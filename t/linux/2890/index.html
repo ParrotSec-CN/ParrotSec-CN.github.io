@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>应急响应：linux服务器之挖矿病毒 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>应急响应：linux服务器之挖矿病毒</h1>
+<div class="summary">2019-04-26　·　1 条回复　·　3,218 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-04-26 00:22</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>应急响应：linux服务器之挖矿病毒</h1>
+<h2>0x00 前言</h2>
+<blockquote>
+<p><strong>2017年10月，360网络安全研究院监控到一个大规模攻击OrientDB 数据库服务器，挖取门罗币（XMR，Monero CryptoCurrency）的僵尸网络，并将其命名为 DDG 挖矿僵尸网络 （DDG Mining Botnet，以下简称 DDG）。DDG 累积挖取的门罗币数目较大，到2018年2月，能够确认该僵尸网络累积挖取的已经超过 3,395枚门罗币，折合人民币超过580万元 。DDG一跃成为继MyKings之后，收益第二大的挖矿僵尸网络。</strong></p>
+</blockquote>
+<h2>0x01 应急场景</h2>
+<p>今天下午，接到一个垃圾客户但单子，问题描述是挖矿病毒，最后却说要解决tomcat，擦，运维这我们不背<br>
+<a class="photo" href="../../../uploads/default/original/2X/f/fcb7617a14334ade55235464f30bec40a5ff69f4.png" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/f/fcb7617a14334ade55235464f30bec40a5ff69f4.png" width="545"></a><br>
+客户说升级了阿里云的cpu，重启后  发现 大部分项目启动不了了，重启完 cpu 300%，貌似之前的病毒没处理干净，清除了tmp 恢复正常，tomcat起不来，<br>
+那就去看看到底啥情况，结果一cat，woc发现看不懂，之前觉得tomcat挺简单的，没想到生产环境这几把复杂，google一下发现貌似是配置文件冲突，咱也不知道是啥，咱也不敢问<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/daea3d204017f6b2c0e7e9248920dd54b0bacf94.jpeg" title="QQ20190426-0.jpg" rel="noopener noreferrer nofollow ugc"><img alt="QQ20190426-0" loading="lazy" src="../../../uploads/default/original/2X/d/daea3d204017f6b2c0e7e9248920dd54b0bacf94.jpeg" width="690"></a></div>
+<h2>0x02 传播途径</h2>
+<p>在cd 退回上一级目录的时候发现confluence这个，woc，还几把有这玩意？ 记得前段时间貌似又一个confluence 远程代码执行漏洞的东西，貌似是CVE-2019-3396，估计那个挖矿应该是从这进来的<br>
+咱也不敢问，233，不过也可能是jenkinsrec，或者redis也说不准</p>
+<h2>0x03 处理流程</h2>
+<p>这个机子好，tmd竟然没有wget，我尝试yum去安装，然后被kill掉了。被kill掉了，是什么鬼？ ？<br>
+我又top了一下，并没有什么异常，也没什么进程占用特别搞，netstat -ano 了一下，也没发现啥可以连接，<br>
+问了同事，了解到这个和变种DDG挖矿类似，并解释到这几把玩意，你使用top、ps aux| grep 啥啥的估计是看不到挖矿进程<br>
+该死的挖矿病毒疯狂到去动了系统/etc/ld.so.preload里边到东西，于是又get到了一个新词“Linux动态链接库预加载机制”<br>
+Linux动态链接库预加载机制，是一种常用的进程隐藏方法，而系统的ls，ps等命令已被通过so库的preload机制被病毒劫持, ls会导致/etc/cron.d/root文件被刷写为病毒定时执行命令<br>
+busybox静态编译，不依赖动态连哭，也不受ld.so.preload劫持，我们可以愉快到应急了<br>
+我们只能从我们到电脑上下载busybox二进制包，然后scp传到云服上，</p>
+<pre><code>wget https://busybox.net/downloads/binaries/1.30.0-i686/busybox
+</code></pre>
+<pre><code>scp busybox username@servername:/path   
+</code></pre>
+<pre><code>chmod +x busybox 
+</code></pre>
+<pre><code>./busybox 
+</code></pre>
+<pre><code>./busybox  top
+</code></pre>
+<p>可以愉快到应急了，<br>
+然后我们，发现，一top出现了三个sleep，然后几秒钟就被kill掉了，估计是被自己kill掉了，这个骚啊，一top就kill自己<br>
+这肯定有问题，我们接着去看一下/tmp<br>
+我们发现了一个十分奇特的文件， tmpkGl393<br>
+我们尝试cat，看一下，看看到底是啥，结果为空？？？？这就更不对劲了<br>
+我们又意识下的看了一下计划任务表，</p>
+<pre><code>crontab -l
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/fe44c2ba1d2b39ae12ca80787cf5563de784c869.png" title="2019-04-25_17-06.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-04-25_17-06" loading="lazy" src="../../../uploads/default/original/2X/f/fe44c2ba1d2b39ae12ca80787cf5563de784c869.png" width="690"></a></div><br>
+呃，可以确定了就几把是挖矿，矿池<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4c50ae1734ff054f5980b166bb3c3a0de9a7bdd1.png" title="2019-04-25_17-08.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-04-25_17-08" loading="lazy" src="../../../uploads/default/original/2X/4/4c50ae1734ff054f5980b166bb3c3a0de9a7bdd1.png" width="578"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/acd9b8ad55c4e0dbf20e7009ab3f3a065972ba66.png" title="2019-04-25_17-09_1.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-04-25_17-09_1" loading="lazy" src="../../../uploads/default/original/2X/a/acd9b8ad55c4e0dbf20e7009ab3f3a065972ba66.png" width="690"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e94d36157624c15111977a73ad462768f9381a53.png" title="2019-04-25_17-09.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-04-25_17-09" loading="lazy" src="../../../uploads/default/original/2X/e/e94d36157624c15111977a73ad462768f9381a53.png" width="690"></a></div><br>
+然后我们删除被preload的so库
+<pre><code>./busybox rm -f /usr/local/lib/libioset.so
+./busybox rm -f /etc/ld.so.preload
+./busybox rm -f /etc/ld.so.cache
+</code></pre>
+<p>验证一下是否卸载了</p>
+<pre><code>lsof |grep usr/local/lib/libioset.so
+echo $LD_PRELOAD
+</code></pre>
+<p>输出为空，动态连哭被成功卸载了<br>
+然后我们</p>
+<pre><code>./busybox pstree -p
+</code></pre>
+<p>发现这三个sleep对应进程pid是</p>
+<pre><code>sleep 2291
+sleep 2289
+sleep 2383
+sleep 23838 布吉岛这个是干啥，反正kill掉没错
+</code></pre>
+<pre><code>./busybox ps aux | grep 23838
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/61cb97caed736366e7a73b7cc468e61c9f31bb7c.png" title="2019-04-25_17-17.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-04-25_17-17" loading="lazy" src="../../../uploads/default/original/2X/6/61cb97caed736366e7a73b7cc468e61c9f31bb7c.png" width="690"></a></div>
+<p>我们再来</p>
+<pre><code>crontab -l
+</code></pre>
+<p>一下，没有那个垃圾玩意了</p>
+<pre><code>cat /etc/crontab //无
+</code></pre>
+<pre><code>lastlog  //貌似没啥异常了
+</code></pre>
+<pre><code>cd /root/.ssh/ //没异常
+</code></pre>
+<pre><code>ls -alR
+</code></pre>
+<pre><code>vim authorized_keys //没异常
+</code></pre>
+<pre><code>cat /etc/passwd //也没发现啥异常
+</code></pre>
+<pre><code>cat /etc/passwd | grep /bin/bashj
+</code></pre>
+<pre><code>cat /etc/passwd | grep /bin/bash
+clear
+exit
+</code></pre>
+<p>等待了一个小时，那个垃圾玩意再也没有出现过</p>
+<h2>0x04应急结束</h2>
+<p>白天的时候只把几张关键的图截下来发给客户，没想着后来要总结，很多有意思的截图gif都没有，以后多发<br>
+应急算是解决了，但是不到位，没有找到挖矿病毒到底是怎样进来的，下次加油～</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-04-28 16:26</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>要么是ssh撞库去了，要么是某个漏洞，清空日志就很骚~</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>怎样分析僵尸网络样本。 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>怎样分析僵尸网络样本。</h1>
+<div class="summary">2021-10-09　·　2 条回复　·　2,230 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(48 45% 37%)">T</span><a class="author" href="../../../archive.html?author=twe">twe</a><time class="stamp">2021-10-09 09:35</time><a href="#p1" class="number">#1</a></div><div class="text"><p>老大给了一个僵尸网络样本，怎么分析啊。直接使用ida 全部看一遍吗？很多函数看不懂啥意思啊。求助大佬分析思路。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-10-09 10:49</time><a href="#p2" class="number">#2</a></div><div class="text"><p>哈哈，你这个问题，我在几个月前也遇到过，但是我比你好一点的是乱七八糟研究的东西比较多，所以一时可能有很多法子。</p>
+<hr>
+<p>你说的问题，其实说白了你没有恶意样本分析的通用的思路，还有一点就是你百度google的少。<br>
+大体上，多去看恶意样本分析的博客和吾爱破解还有看雪，比如这个<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://www.yuque.com/p1ut0/qtmgyx/" rel="noopener noreferrer nofollow ugc">yuque.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.yuque.com/p1ut0/qtmgyx/" rel="noopener noreferrer nofollow ugc">恶意代码分析 · 语雀</a></h3>
+<p>恶意代码分析</p>
+</article>
+
+<div></div>
+</aside>
+<p>我在着手恶意样本分析的时候看的这个大佬的博客比较多<br>
+其次，我给你一下我的分析样本的思路</p>
+<ol>
+<li>你得知道关于这个样本的一些信息，究竟发生了什么，因为很多时候，给你样本或者你采集的样本，拿到的样本可能只是一部分，并不是母体程序，样本分析和推断是关联的</li>
+<li>你的样本有没有加壳，如果有加壳你分析的是不准确的，这个加壳包括但不限于你能从查壳软件可以检测出来的壳</li>
+<li>样本在机器上发生了哪些文件上的变化，哪些注册表上的变化，哪些网络上的变化</li>
+<li>静态分析，包括但不限于一些字符串分析，导入函数分析，导出函数分析，汇编代码分析，伪代码分析，代码流程图分析等等等</li>
+<li>动态分析，调试出你在静态分析的时候分析不出来的代码，调试出<code>C2</code>的地址，我们在静态分析没有分析到的行为，是否还会有第二阶段，第三阶段等等，也是包括但不限于</li>
+<li>沙盒分析，你的样本在自己虚拟机有的时候会导致样本跑不起来，因为各种各样的环境问题，但是沙盒没准能跑起来，而且在前期会帮你节省出来很多时间</li>
+<li>样本/IOCS关联分析，确定攻击者行为意图等等</li>
+</ol></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(48 45% 37%)">T</span><a class="author" href="../../../archive.html?author=twe">twe</a><time class="stamp">2021-10-09 10:56</time><a href="#p3" class="number">#3</a></div><div class="text"><p>感谢大佬！！！抱大腿！！！</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>无线大杀器mdk3 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>无线大杀器mdk3</h1>
+<div class="summary">2017-07-16　·　3 条回复　·　6,305 次浏览　无线攻击</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-07-16 15:35</time><a href="#p1" class="number">#1</a></div><div class="text"><p>###<span class="">#MDK3</span> 是一款无线DOS 攻击测试工具<br>
+能够发起BeaconFlood,AuthenticationDoS,Deauthentication/Disassociation Amok等模式的攻击<br>
+另外它还具有针对隐藏ESSID 的暴力探测模式、802.1X 渗透测试、WIDS干扰等功能</p>
+<p><strong>首先激活无线网卡至监听模式</strong></p>
+<pre><code>    airmon-ng start wlan0
+</code></pre>
+<p>然后输入</p>
+<pre><code>mdk3 --fullhelp
+</code></pre>
+<p>查看详细帮助内容</p>
+<p>攻击命令为：</p>
+<pre><code>mdk3 &lt;mon0&gt; &lt;参数&gt;
+</code></pre>
+<p><em>mon0为监听模式的无线网卡，具体使用ifconfig查看</em></p>
+<hr>
+<p>##<span class="">#beacon</span> flood mode：<br>
+<em>发射大量死亡ssid来干扰其他使用者</em></p>
+<p>使用</p>
+<pre><code>mdk3 --help b  #查看详细内容
+</code></pre>
+<pre><code> -n &lt;ssid&gt;               #自定义ESSID
+ -f &lt;filename&gt;           #读取ESSID列表文件
+ -v &lt;filename&gt;           #自定义ESSID和BSSID对应列表文件
+ -d                     #自定义为Ad-Hoc模式
+ -w                      #自定义为wep模式
+ -g                      #54Mbit模式
+ -t                      # WPA TKIP encryption
+ -a                      # WPA AES encryption
+ -m                      #读取数据库的mac地址
+ -c &lt;chan&gt;               #自定义信道
+ -s &lt;pps&gt;                #发包速率
+
+</code></pre>
+<p>使用样例</p>
+<pre><code>mdk3 mon0 b -f /root/list.txt -c 6 -s 100
+</code></pre>
+<hr>
+<h3>Authentication DoS：</h3>
+<p>验证请求攻击模式：自动模拟随机产生的mac向目标AP发起大量验证请求，导致AP忙于处理过多的请求而停止对正常连接客户端的响应,迫使AP主人重启路由。(对于新型路由器效果不明显)</p>
+<pre><code>mdk3 --help a  #查看详细内容
+</code></pre>
+<pre><code> -a &lt;ap_mac&gt;              #测试指定BSSID
+ -m                     #使用有效数据库中的客户端mac地址
+ -c                    #对应 -a ，不检查是否测试成功
+ -i  &lt;ap_mac&gt;           #对指定BSSID进行智能攻击
+ -s &lt;pps&gt;               #速率，默认50
+</code></pre>
+<p>使用样例</p>
+<pre><code>mdk3 mon0 a -a xx:xx:xx:xx:xx:xx -c -s 100
+</code></pre>
+<hr>
+<h3>Deauthentication/Disassociation Amok：</h3>
+<p>强制解除验证解除连接！在这个模式下，软件会向周围所有可见AP发起循环攻击,可以造成一定范围内的无线网络瘫痪.<br>
+//这是最好玩的模式</p>
+<pre><code>mdk3 --help d #查看详细内容
+</code></pre>
+<pre><code> -w &lt;filename&gt;                  #白名单mac地址列表文件
+ -b &lt;filename&gt;                  #黑名单mac地址列表文件
+ -s &lt;pps&gt;                       #速率
+ -c [chan,chan,chan,...]        #信道，可以多填，如 1,6,11
+</code></pre>
+<p>使用样例</p>
+<pre><code>mdk3 mon0 d -s 200 -c 1,6,11
+</code></pre>
+<p>除了MDK3以外，aireplay-ng也能够实现Deauth攻击</p>
+<p>-0的意思为采用Deauth攻击(使用-deauth同理)<br>
+后跟的参数为发送Deauth包的数量；<br>
+-a后的参数为目标AP的MAC地址<br>
+具体使用方法可用</p>
+<pre><code>aireplay-ng –help
+</code></pre>
+<p>查看</p>
+<pre><code>aireplay-ng --deauth 50 -a A8:57:4E:B5:2E:8A wlan0mon
+</code></pre>
+<p><strong>注意</strong>：aireplay-ng 进行攻击如上时，只会在wlan0mon监听的信道内寻找目标，所以在进行攻击前，应先用</p>
+<pre><code>airodump-ng wlan0mon
+</code></pre>
+<p>寻找目标mac与信道，然后将网卡监听信道调整到目标mac所在信道，</p>
+<pre><code>airmon-ng start wlan0 X(代表目标信道) 
+</code></pre>
+<p>再执行攻击命令，否则会出现No such BSSID available</p>
+<hr>
+<p>##<span class="">#Basic</span> probing and ESSID Bruteforce mode:<br>
+探测AP基本信息和ESSID猜解</p>
+<pre><code>mdk3 --help p #查看详细信息
+</code></pre>
+<pre><code>-e &lt;ssid&gt;             #待检测的ssid
+-f &lt;filename&gt;          #检测AP设置为隐藏的ssid列表文件
+-t &lt;bssid&gt;               #用bssid检测AP的信息
+-s &lt;pps&gt;                 #速率，默认300
+-b &lt;character set&gt;         #设置字符集
+</code></pre>
+<p>使用样例</p>
+<pre><code>mdk3 mon0 p -t xx:xx:xx:xx:xx:xx -s 100
+</code></pre>
+<hr></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(173 45% 37%)">T</span><a class="author" href="../../../archive.html?author=Tsai">Tsai</a><time class="stamp">2017-07-16 15:39</time><a href="#p2" class="number">#2</a></div><div class="text"><p>还是没有断网来的实在。。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-07-16 15:42</time><a href="#p3" class="number">#3</a></div><div class="text"><p>求大规模断网教程。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-07-21 22:12</time><a href="#p4" class="number">#4</a></div><div class="text"><p>aireplay-ng杀器更屌</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

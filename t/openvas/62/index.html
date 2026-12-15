@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>安装Openvas · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>安装Openvas</h1>
+<div class="summary">2017-06-27　·　0 条回复　·　5,025 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-06-27 14:33</time><a href="#p1" class="number">#1</a></div><div class="text"><h3>OpenVAS是开放式漏洞评估系统，也可以说它是一个包含着相关工具的网络扫描器。</h3>
+<p>在Parrot 完整版中已经自带，如果你是Lite版本，安装参考如下</p>
+<p>更新系统</p>
+<pre><code>apt-get update
+apt-get dist-upgrade
+</code></pre>
+<p>安装OpenVAS</p>
+<pre><code>apt-get install openvas
+</code></pre>
+<p>安装配置OpenVAS<br>
+(这一步需要的时间非常久，需要下载很多文件，建议最好挂国外代理进行这一步操作</p>
+<pre><code>openvas-setup
+</code></pre>
+<p>检查安装 (如有提示错误的请按提示修复)</p>
+<pre><code>openvas-check-setup
+</code></pre>
+<p>.如我安装时运行</p>
+<pre><code>openvas-check-setup 
+</code></pre>
+<p>后 step 2 有报错</p>
+<pre><code>...... OK: OpenVAS Manager database is at revision 146. 
+OK: OpenVAS Manager expects database at revision 146. 
+OK: Database schema is up to date. 
+OK: OpenVAS Manager database contains information about 51943 NVTs. 
+OK: At least one user exists. 
+OK: OpenVAS SCAP database found in /var/lib/openvas/scap-data/scap.db. 
+ERROR: No OpenVAS CERT database found. (Tried: /var/lib/openvas/cert-data/cert.db) 
+FIX: Run a CERT synchronization script like openvas-certdata-sync or greenbone-certdata-sync. 
+ERROR: Your OpenVAS-8 installation is not yet complete! 
+Please follow the instructions marked with FIX above and run this 
+script again. 
+If you think this result is wrong, please report your observation 
+and help us to improve this check routine: 
+http://lists.wald.intevation.org/mailman/listinfo/openvas-discuss 
+Please attach the log-file (/tmp/openvas-check-setup.log) to help us analyze the problem. 
+</code></pre>
+<p>根据提示运行</p>
+<pre><code>openvas-check-setup 
+</code></pre>
+<p>后解决</p>
+<pre><code>root@kalitest:~# openvas-certdata-sync 
+</code></pre>
+<pre><code>[i] This script synchronizes a CERT advisory directory with the OpenVAS one. [i] This script is for the SQLite3 backend. [i] CERT dir: /var/lib/openvas/cert-data [i] Will use rsync [i] Using rsync: /usr/bin/rsync [i] Configured CERT data rsync feed: rsync://feed.openvas.org:/cert-data OpenVAS community feed server - http://www.openvas.org/ 
+This service is hosted by Greenbone Networks - http://www.greenbone.net/ 
+All transactions are logged. 
+If you have any questions, please use the OpenVAS mailing lists 
+or the OpenVAS IRC chat. See http://www.openvas.org/ for details. 
+By using this service you agree to our terms and conditions. 
+Only one sync per time, otherwise the source ip will be blocked. 
+receiving incremental file list 
+./ CB-K13.xml 
+1,430,197 100% 24.15kB/s 0:00:57 (xfr#1, to-chk=34/36) CB-K13.xml.asc 
+181 100% 176.76kB/s 0:00:00 (xfr#2, to-chk=33/36) CB-K14.xml 
+4,772,286 100% 22.20kB/s 0:03:29 (xfr#3, to-chk=32/36) CB-K14.xml.asc 
+181 100% 176.76kB/s 0:00:00 (xfr#4, to-chk=31/36) CB-K15.xml 
+6,117,922 100% 22.58kB/s 0:04:24 (xfr#5, to-chk=30/36) CB-K15.xml.asc 
+181 100% 176.76kB/s 0:00:00 (xfr#6, to-chk=29/36) 
+</code></pre>
+<p>… 修复后再次运行</p>
+<pre><code>openvas-check-setup 检查安装 
+</code></pre>
+<p>… 看到 It seems like your OpenVAS-8 installation is OK. 安装完成</p>
+<p>还记得在运行</p>
+<pre><code>openvas-setup 
+</code></pre>
+<p>这步最后一行显示的</p>
+<pre><code>User created with password '47a7baeb-2f48-4fb9-9177-f6ba1fb058d8'.
+</code></pre>
+<p>嘛,这个密码显然不符合我们的使用习惯，改之</p>
+<pre><code>openvasmd --user admin --new-password xxxxxx
+</code></pre>
+<p>升级</p>
+<pre><code>openvas-feed-update
+</code></pre>
+<p>启动OpenVAS</p>
+<pre><code>openvas-start
+</code></pre>
+<p>此时openvas-manager没有启动成功</p>
+<pre><code>openvasmd-rebuild
+service openvas-manager restart
+</code></pre>
+<p>如果openvasmd地址为0.0.0.0</p>
+<pre><code> sudo openvasmd -p 9390 -a 127.0.0.1
+</code></pre>
+<p>查看 GSAD services，OpenVAS manager， OpenVAS manager 端口情况</p>
+<pre><code>netstat -antp | grep 939*  
+tcp        0      0 127.0.0.1:9392          0.0.0.0:*               LISTEN      20764/gsad  
+tcp        0      0 127.0.0.1:9390          0.0.0.0:*               LISTEN      20769/openvasmd  
+tcp        0      0 127.0.0.1:9391          0.0.0.0:*               LISTEN      20773/openvassd: Wa  
+</code></pre>
+<p>一切OK后使用浏览器访问 <a href="https://127.0.0.1:9392" rel="noopener noreferrer nofollow ugc">https://127.0.0.1:9392</a> 应该可以看到</p>
+<p>登录账号 admin 和你前面设置的密码</p>
+<p>配置<br>
+设置OpenVAS服务器的地址</p>
+<p>OpenVAS 在默认配置下，仅允许 127.0.0.1 地址本地连接</p>
+<pre><code>openvas-stop
+</code></pre>
+<p>编辑</p>
+<pre><code>/lib/systemd/system/greenbone-security-assistant.service
+</code></pre>
+<pre><code>nano /lib/systemd/system/greenbone-security-assistant.service
+[Unit]
+Description=Greenbone Security Assistant
+Documentation=man:gsad(8) http://www.openvas.org/
+Wants=openvas-manager.service
+
+[Service]
+Type=simple
+PIDFile=/var/run/gsad.pid
+ExecStart=/usr/sbin/gsad --foreground --listen=127.0.0.1 --port=9392 --mlisten=127.0.0.1 --mport=9390
+
+[Install]
+WantedBy=multi-user.target
+修改 --listen=127.0.0.1 为 --listen=0.0.0.0
+
+[Unit]
+Description=Greenbone Security Assistant
+Documentation=man:gsad(8) http://www.openvas.org/
+Wants=openvas-manager.service
+
+[Service]
+Type=simple
+PIDFile=/var/run/gsad.pid
+ExecStart=/usr/sbin/gsad --foreground --listen=0.0.0.0 --port=9392 --mlisten=127.0.0.1 --mport=9390
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p>启动服务查看</p>
+<pre><code>systemctl daemon-reload
+openvas-start
+netstat -antp | grep 9392
+tcp        0      0 0.0.0.0:9392            0.0.0.0:*               LISTEN      23158/gsad
+</code></pre>
+<p>//教程参考:<a href="https://www.yagami.info/kali-linux-2016-2-rolling-an-zhuang-openvas/" rel="noopener noreferrer nofollow ugc">https://www.yagami.info/kali-linux-2016-2-rolling-an-zhuang-openvas/</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

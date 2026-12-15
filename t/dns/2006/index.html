@@ -1,0 +1,406 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>DNS故障判定和性能测试工具 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>DNS故障判定和性能测试工具</h1>
+<div class="summary">2018-10-08　·　0 条回复　·　2,539 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-10-08 09:41</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>项目地址</h1>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/farrokhi/dnsdiag" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/farrokhi/dnsdiag" rel="noopener noreferrer nofollow ugc">farrokhi/dnsdiag</a></h3>
+<p>DNS Diagnostics and Performance Measurement Tools. Contribute to farrokhi/dnsdiag development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<h1>它能做什么？</h1>
+<p>曾经想知道你的ISP是否在劫持你的DNS流量？<br>
+有没有观察到您的DNS响应有任何不当行为？<br>
+曾被重定向到错误的地址并怀疑您的DNS有问题吗？</p>
+<p>在windows上  你可以通过像<code>netsh winsock reset</code> 或者像360 LSP修复插件 来修复</p>
+<p>在linux下可以使用DNSdiag来对您的DNS请求和响应执行基本判断</p>
+<p>可以使用任意请求测试任何给定DNS服务器的响应时间dnsping 就像传统的ping实用程序一样，它为DNS请求提供了类似的功能</p>
+<p>还可以跟踪DNS请求到达目标的路径，以确保它没有被重定向或被劫持。这可以通过比较发送到同一DNS服务器的不同DNS查询来完成，dnstraceroute并观察路径之间是否存在任何差异</p>
+<p>dnseval评估多个DNS解析器，并帮助您为您的网络选择最佳DNS服务器</p>
+<p>虽然强烈建议您使用自己的DNS解析器并且永远不要信任任何第三方DNS服务器，但是如果您需要为您的网络选择最佳DNS转发器，dnseval可以让您将不同的DNS服务器与性能（延迟）和可靠性进行比较（损失）观点。</p>
+<h1>安装之前你需要做什么？</h1>
+<p>这个脚本需要python3以及最新的 dnspython和 cymruwhois。</p>
+<h2>dnspython安装:</h2>
+<pre><code>wget http://www.dnspython.org/kits/1.9.4/dnspython-1.9.4.tar.gz
+</code></pre>
+<pre><code>tar -zxvf  dnspython-1.9.4.tar.gz
+</code></pre>
+<pre><code>cd dnspython-1.9.4
+</code></pre>
+<pre><code>python setup.py install
+
+</code></pre>
+<p>成功安装之后：</p>
+<pre><code>┌─[root@parrot]─[/home/hacker/dnspython-1.9.4]
+└──╼ #python setup.py install
+running install
+running build
+running build_py
+running install_lib
+creating /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/tsig.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/node.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/renderer.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/name.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/query.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/__init__.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/version.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/update.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/edns.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/inet.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/opcode.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/namedict.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rdataclass.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/ttl.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/tsigkeyring.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rdataset.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rdatatype.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/ipv6.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/entropy.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/tokenizer.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/message.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/dnssec.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/zone.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/resolver.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+creating /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/__init__.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/nsbase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+creating /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/__init__.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/NSAP_PTR.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/DHCID.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/APL.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/AAAA.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/A.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/IPSECKEY.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/KX.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/SRV.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/WKS.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/NAPTR.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/PX.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/IN/NSAP.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/mxbase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/sigbase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/keybase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/dsbase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+creating /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/SOA.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/NSEC3.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/SPF.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/HIP.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/NS.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/SIG.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/AFSDB.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/__init__.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/GPOS.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/DNSKEY.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/MX.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/KEY.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/LOC.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/CNAME.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/HINFO.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/X25.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/CERT.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/TXT.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/PTR.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/RT.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/DS.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/SSHFP.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/NXT.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/RRSIG.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/DNAME.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/DLV.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/NSEC3PARAM.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/RP.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/ISDN.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/ANY/NSEC.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY
+copying build/lib.linux-x86_64-2.7/dns/rdtypes/txtbase.py -&gt; /usr/local/lib/python2.7/dist-packages/dns/rdtypes
+copying build/lib.linux-x86_64-2.7/dns/e164.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rrset.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rcode.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/set.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/exception.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/hash.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/rdata.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/flags.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/ipv4.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+copying build/lib.linux-x86_64-2.7/dns/reversename.py -&gt; /usr/local/lib/python2.7/dist-packages/dns
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/tsig.py to tsig.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/node.py to node.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/renderer.py to renderer.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/name.py to name.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/query.py to query.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/__init__.py to __init__.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/version.py to version.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/update.py to update.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/edns.py to edns.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/inet.py to inet.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/opcode.py to opcode.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/namedict.py to namedict.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdataclass.py to rdataclass.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/ttl.py to ttl.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/tsigkeyring.py to tsigkeyring.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdataset.py to rdataset.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdatatype.py to rdatatype.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/ipv6.py to ipv6.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/entropy.py to entropy.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/tokenizer.py to tokenizer.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/message.py to message.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/dnssec.py to dnssec.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/zone.py to zone.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/resolver.py to resolver.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/__init__.py to __init__.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/nsbase.py to nsbase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/__init__.py to __init__.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/NSAP_PTR.py to NSAP_PTR.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/DHCID.py to DHCID.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/APL.py to APL.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/AAAA.py to AAAA.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/A.py to A.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/IPSECKEY.py to IPSECKEY.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/KX.py to KX.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/SRV.py to SRV.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/WKS.py to WKS.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/NAPTR.py to NAPTR.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/PX.py to PX.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/IN/NSAP.py to NSAP.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/mxbase.py to mxbase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/sigbase.py to sigbase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/keybase.py to keybase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/dsbase.py to dsbase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/SOA.py to SOA.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/NSEC3.py to NSEC3.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/SPF.py to SPF.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/HIP.py to HIP.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/NS.py to NS.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/SIG.py to SIG.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/AFSDB.py to AFSDB.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/__init__.py to __init__.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/GPOS.py to GPOS.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/DNSKEY.py to DNSKEY.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/MX.py to MX.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/KEY.py to KEY.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/LOC.py to LOC.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/CNAME.py to CNAME.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/HINFO.py to HINFO.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/X25.py to X25.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/CERT.py to CERT.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/TXT.py to TXT.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/PTR.py to PTR.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/RT.py to RT.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/DS.py to DS.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/SSHFP.py to SSHFP.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/NXT.py to NXT.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/RRSIG.py to RRSIG.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/DNAME.py to DNAME.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/DLV.py to DLV.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/NSEC3PARAM.py to NSEC3PARAM.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/RP.py to RP.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/ISDN.py to ISDN.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/ANY/NSEC.py to NSEC.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdtypes/txtbase.py to txtbase.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/e164.py to e164.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rrset.py to rrset.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rcode.py to rcode.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/set.py to set.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/exception.py to exception.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/hash.py to hash.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/rdata.py to rdata.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/flags.py to flags.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/ipv4.py to ipv4.pyc
+byte-compiling /usr/local/lib/python2.7/dist-packages/dns/reversename.py to reversename.pyc
+running install_egg_info
+Writing /usr/local/lib/python2.7/dist-packages/dnspython-1.9.4.egg-info
+
+</code></pre>
+<h2>cymruwhois安装：</h2>
+<pre><code>wget https://files.pythonhosted.org/packages/54/a9/183163481f717d435e9a971f28ce8360e4bc2fa2adc7311ab0d321b207d9/cymruwhois-1.6.tar.gz
+</code></pre>
+<pre><code>tar -zxvf  cymruwhois-1.6.tar.gz
+</code></pre>
+<pre><code>cd cymruwhois-1.6
+</code></pre>
+<pre><code>python setup.py install
+</code></pre>
+<p>安装完之后：</p>
+<pre><code>┌─[root@parrot]─[/home/hacker/Downloads/cymruwhois-1.6]
+└──╼ #python setup.py install
+running install
+running bdist_egg
+running egg_info
+writing requirements to cymruwhois.egg-info/requires.txt
+writing cymruwhois.egg-info/PKG-INFO
+writing top-level names to cymruwhois.egg-info/top_level.txt
+writing dependency_links to cymruwhois.egg-info/dependency_links.txt
+writing entry points to cymruwhois.egg-info/entry_points.txt
+reading manifest file 'cymruwhois.egg-info/SOURCES.txt'
+writing manifest file 'cymruwhois.egg-info/SOURCES.txt'
+installing library code to build/bdist.linux-x86_64/egg
+running install_lib
+running build_py
+creating build
+creating build/lib.linux-x86_64-2.7
+copying cymruwhois.py -&gt; build/lib.linux-x86_64-2.7
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/egg
+copying build/lib.linux-x86_64-2.7/cymruwhois.py -&gt; build/bdist.linux-x86_64/egg
+byte-compiling build/bdist.linux-x86_64/egg/cymruwhois.py to cymruwhois.pyc
+creating build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/PKG-INFO -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/SOURCES.txt -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/dependency_links.txt -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/entry_points.txt -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/requires.txt -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+copying cymruwhois.egg-info/top_level.txt -&gt; build/bdist.linux-x86_64/egg/EGG-INFO
+zip_safe flag not set; analyzing archive contents...
+creating dist
+creating 'dist/cymruwhois-1.6-py2.7.egg' and adding 'build/bdist.linux-x86_64/egg' to it
+removing 'build/bdist.linux-x86_64/egg' (and everything under it)
+Processing cymruwhois-1.6-py2.7.egg
+Copying cymruwhois-1.6-py2.7.egg to /usr/local/lib/python2.7/dist-packages
+Adding cymruwhois 1.6 to easy-install.pth file
+Installing cymruwhois script to /usr/local/bin
+
+Installed /usr/local/lib/python2.7/dist-packages/cymruwhois-1.6-py2.7.egg
+Processing dependencies for cymruwhois==1.6
+Finished processing dependencies for cymruwhois==1.6
+</code></pre>
+<h1>如何安装它？</h1>
+<p>你可以通过源码编译安装：<br>
+你必须使用pip3进行安装<br>
+pip3正确安装方法：</p>
+<pre><code>sudo apt-get install python3-pip3
+</code></pre>
+<pre><code>┌─[hacker@parrot]─[~]
+└──╼ $sudo apt-get install python3-pip
+正在读取软件包列表... 完成
+正在分析软件包的依赖关系树       
+正在读取状态信息... 完成       
+将会同时安装下列软件：
+  dh-python libpython3-dev libpython3.6-dev python3-dev python3-entrypoints
+  python3-keyring python3-keyrings.alt python3-secretstorage
+  python3-setuptools python3-wheel python3.6-dev
+建议安装：
+  gir1.2-gnomekeyring-1.0 python-secretstorage-doc python-setuptools-doc
+下列【新】软件包将被安装：
+  dh-python libpython3-dev libpython3.6-dev python3-dev python3-entrypoints
+  python3-keyring python3-keyrings.alt python3-pip python3-secretstorage
+  python3-setuptools python3-wheel python3.6-dev
+升级了 0 个软件包，新安装了 12 个软件包，要卸载 0 个软件包，有 221 个软件包未被升级。
+需要下载 95.8 kB/46.0 MB 的归档。
+解压缩后会消耗 79.5 MB 的额外空间。
+您希望继续执行吗？ [Y/n] y
+获取:1 http://mirrors.tuna.tsinghua.edu.cn/parrot stable/main amd64 dh-python all 3.20180927 [95.8 kB]
+已下载 95.8 kB，耗时 13秒 (7,210 B/s)          
+Selecting previously unselected package dh-python.
+(Reading database ... 491762 files and directories currently installed.)
+Preparing to unpack .../00-dh-python_3.20180927_all.deb ...
+Unpacking dh-python (3.20180927) ...
+Selecting previously unselected package libpython3.6-dev:amd64.
+Preparing to unpack .../01-libpython3.6-dev_3.6.6-1_amd64.deb ...
+Unpacking libpython3.6-dev:amd64 (3.6.6-1) ...
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack .../02-libpython3-dev_3.6.6-1_amd64.deb ...
+Unpacking libpython3-dev:amd64 (3.6.6-1) ...
+Selecting previously unselected package python3.6-dev.
+Preparing to unpack .../03-python3.6-dev_3.6.6-1_amd64.deb ...
+Unpacking python3.6-dev (3.6.6-1) ...
+Selecting previously unselected package python3-dev.
+Preparing to unpack .../04-python3-dev_3.6.6-1_amd64.deb ...
+Unpacking python3-dev (3.6.6-1) ...
+Selecting previously unselected package python3-entrypoints.
+Preparing to unpack .../05-python3-entrypoints_0.2.3-3_all.deb ...
+Unpacking python3-entrypoints (0.2.3-3) ...
+Selecting previously unselected package python3-secretstorage.
+Preparing to unpack .../06-python3-secretstorage_2.3.1-2_all.deb ...
+Unpacking python3-secretstorage (2.3.1-2) ...
+Selecting previously unselected package python3-keyring.
+Preparing to unpack .../07-python3-keyring_15.1.0-1_all.deb ...
+Unpacking python3-keyring (15.1.0-1) ...
+Selecting previously unselected package python3-keyrings.alt.
+Preparing to unpack .../08-python3-keyrings.alt_3.1-1_all.deb ...
+Unpacking python3-keyrings.alt (3.1-1) ...
+Selecting previously unselected package python3-pip.
+Preparing to unpack .../09-python3-pip_9.0.1-2.3_all.deb ...
+Unpacking python3-pip (9.0.1-2.3) ...
+Selecting previously unselected package python3-setuptools.
+Preparing to unpack .../10-python3-setuptools_40.2.0-1_all.deb ...
+Unpacking python3-setuptools (40.2.0-1) ...
+Selecting previously unselected package python3-wheel.
+Preparing to unpack .../11-python3-wheel_0.30.0-0.2_all.deb ...
+Unpacking python3-wheel (0.30.0-0.2) ...
+Setting up python3-entrypoints (0.2.3-3) ...
+Setting up python3-keyrings.alt (3.1-1) ...
+Setting up python3-wheel (0.30.0-0.2) ...
+Setting up libpython3.6-dev:amd64 (3.6.6-1) ...
+Setting up python3-pip (9.0.1-2.3) ...
+Processing triggers for man-db (2.8.4-2) ...
+Setting up python3-setuptools (40.2.0-1) ...
+Setting up python3.6-dev (3.6.6-1) ...
+Setting up python3-secretstorage (2.3.1-2) ...
+Setting up dh-python (3.20180927) ...
+Setting up libpython3-dev:amd64 (3.6.6-1) ...
+Setting up python3-keyring (15.1.0-1) ...
+Setting up python3-dev (3.6.6-1) ...
+Configuring sandbox profiles....
+Sandbox profiles updated!
+
+</code></pre>
+<pre><code>git clone https://github.com/farrokhi/dnsdiag.git
+</code></pre>
+<pre><code>cd dnsdiag
+</code></pre>
+<pre><code>pip3 install -r requirements.txt
+</code></pre>
+<pre><code>┌─[root@parrot]─[/home/hacker/dnsdiag]
+└──╼ #pip3 install -r requirements.txt
+Requirement already satisfied: dnspython&gt;=1.15.0 in /usr/lib/python3/dist-packages (from -r requirements.txt (line 1))
+Collecting cymruwhois&gt;=1.6 (from -r requirements.txt (line 2))
+  Downloading https://files.pythonhosted.org/packages/a4/a4/b17f800098ec72d225882d5741a532c986305a7e9e46eda25fa149ff6ddf/cymruwhois-1.6-py3-none-any.whl
+Installing collected packages: cymruwhois
+Successfully installed cymruwhois-1.6
+
+</code></pre>
+<p>您也可以使用pip3安装软件包：</p>
+<pre><code>pip3 install dnsdiag
+</code></pre>
+<pre><code>┌─[✗]─[root@parrot]─[/home/hacker/dnsdiag]
+└──╼ #pip3 install dnsdiag
+Collecting dnsdiag
+  Downloading https://files.pythonhosted.org/packages/35/45/a6d29c7888fc90994b769a3c6792164f1744444389dd87739691001999c5/dnsdiag-1.6.4.tar.gz
+Requirement already satisfied: dnspython&gt;=1.15.0 in /usr/lib/python3/dist-packages (from dnsdiag)
+Requirement already satisfied: cymruwhois&gt;=1.6 in /usr/local/lib/python3.6/dist-packages (from dnsdiag)
+Building wheels for collected packages: dnsdiag
+  Running setup.py bdist_wheel for dnsdiag ... done
+  Stored in directory: /root/.cache/pip/wheels/ce/42/a7/535acff466c3f032cb295233586a995085f3be7b7685bb3494
+Successfully built dnsdiag
+Installing collected packages: dnsdiag
+Successfully installed dnsdiag-1.6.4
+</code></pre>
+<h1>dnsping</h1>
+<p>dnsping通过发送给定次数的任意DNS查询来ping DNS解析器：</p>
+<p>此脚本计算最小，最大和平均响应时间以及stddev<br>
+<a class="photo" href="../../../uploads/default/original/2X/7/7f19e8d2ac0f610ad57bff70701c7a2497a52311.png" rel="noopener noreferrer nofollow ugc"><img alt="TIM截图20181008092842" loading="lazy" src="../../../uploads/default/original/2X/7/7f19e8d2ac0f610ad57bff70701c7a2497a52311.png" width="504"></a></p>
+<h1>dnstraceroute</h1>
+<p>dnstraceroute是一个traceroute实用程序，用于确定DNS请求通过它到达目的地的路径。您可能希望将其与实际的网络跟踪路由进行比较，并确保您的DNS流量不会路由到任何不需要的路径。<br>
+<a class="photo" href="../../../uploads/default/original/2X/7/73dc73c754a8966792dc3863ddf54bc71352958d.png" rel="noopener noreferrer nofollow ugc"><img alt="TIM截图20181008093220" loading="lazy" src="../../../uploads/default/original/2X/7/73dc73c754a8966792dc3863ddf54bc71352958d.png" width="502"></a></p>
+<h1>dnseval</h1>
+<p>dnseval是一个批量ping实用程序，它将任意DNS查询发送到DNS服务器的给定列表。此脚本用于同时比较多个DNS服务器的响应时间：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/dc6a9f23145a82dbbafd503a91a42975ab4d2ec0.png" title="TIM截图20181008093551.png" rel="noopener noreferrer nofollow ugc"><img alt="TIM截图20181008093551" loading="lazy" src="../../../uploads/default/original/2X/d/dc6a9f23145a82dbbafd503a91a42975ab4d2ec0.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

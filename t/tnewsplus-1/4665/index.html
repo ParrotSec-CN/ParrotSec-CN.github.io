@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>tnewsplus-1样本分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>tnewsplus-1样本分析</h1>
+<div class="summary">2021-04-08　·　0 条回复　·　2,632 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-08 11:16</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>tnewsplus-1样本分析</h1>
+<h2>基本信息</h2>
+<h3>样本概述</h3>
+<p>tnewsplus-1样本为广告推广软件，版本为1.0.31，伪装成小贴士，具有远控、文件操作以及发送邮件等功能。</p>
+<h3>样本发现日期</h3>
+<p>2020年1月27日</p>
+<h3>样本类型</h3>
+<p>远控程序</p>
+<h3>样本文件大小/被感染文件变化长度</h3>
+<p>2348568 bytes</p>
+<h3>样本文件MD5校验值</h3>
+<p>52ffb5a3df52239aa04b23cf2eac8499</p>
+<h3>样本文件SHA1校验值</h3>
+<p>9e77a82bb8c0e58dcb2e753f26dc51b812e71bb3</p>
+<h3>壳信息</h3>
+<p>该样本未发现有加壳迹象。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/fc7219a5656adc21f674178d0bed852087b5c720.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/f/fc7219a5656adc21f674178d0bed852087b5c720.png" width="690"></a></div>
+<h3>可能受到的威胁的系统</h3>
+<p>x86</p>
+<h3>相关漏洞</h3>
+<p>未涉及</p>
+<h3>已知检测名称</h3>
+<p>tnewsplus-1</p>
+<h2>被感染系统及网络症状</h2>
+<h3>文件系统变化</h3>
+<p>当样本运行之后，将会创建</p>
+<pre><code>C:\Sandbox\mac\DefaultBox\user\current\AppData\Local\Microsoft\Windows
+</code></pre>
+<p>由于本地沙箱未能分析具体落地了什么文件，我们将样本投入anyrun<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/983e01a0cc9fa8b8c7e5b8b62412c3986a5350be.png" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/9/983e01a0cc9fa8b8c7e5b8b62412c3986a5350be.png" width="690"></a></div><br>
+得知，样本只是加载了一些缓存
+<h3>注册表变化</h3>
+<p>在本地沙箱运行完，我们打开注册表，在HEKY_USERS中搜索tnewsplus<br>
+我们第一个发现出现在了</p>
+<pre><code>HKEY_USERS\S-1-5-21-1530258831-3335602180-222982360-1000\Software\Microsoft\Internet Explorer\Main\FeatureControl
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0a5d7be14081b1013f64136a8ca390bc85b31c98.png" title="3" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/0/0a5d7be14081b1013f64136a8ca390bc85b31c98.png" width="640"></a></div><br>
+继续搜索
+<pre><code>HKEY_USERS\S-1-5-21-1530258831-3335602180-222982360-1000\Software\PopRetainInfo
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/492ab726ac6aeb3afce476b2b951d896843e50d9.png" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/4/492ab726ac6aeb3afce476b2b951d896843e50d9.png" width="689"></a></div><br>
+我们在沙箱中跑的注册表<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5947bfe7d0df145fe8f68c9292781b1d997e5f83.png" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/5/5947bfe7d0df145fe8f68c9292781b1d997e5f83.png" width="552"></a></div> <div class=""><a class="photo" href="../../../uploads/default/original/2X/3/344b3a098a8a812ab5e7d20bafc5ce5dacbe7826.png" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/3/344b3a098a8a812ab5e7d20bafc5ce5dacbe7826.png" width="690"></a></div><br>
+目前从注册表来看，未发现什么异常
+<h3>网络症状</h3>
+<p>样本运行，首先会访问</p>
+<pre><code>http://tj.kpzip.com/kuaizipreport/stamp_trace?code=CTQxNzFCRDkwM0JEODZDMEY1NkNEODBFMjg0RDI1NDIwCXRuZXdzcGx1cwlrdWFpemlwCQlNUTAwMDAgMSw1ZmYzNGU2YWNjOWZmYmZlODFiNmYyOWJkZGVjZWI0Yzc5NmQ5ZWI3ZjcxNGRlYzZmOWRmYmYwM2E0YTVhMjhhCTFGOEJGQkZGMDAwNTA2RTMJMTItMDMtMzMtNEEtMDQtQUYJV2luZG93cyA3IFNQMXw2LjEuNzYwMXwzMmJpdCwwCTE2MTc2OTIyMDYJNTJGRkI1QTNERjUyMjM5QUEwNEIyM0NGMkVBQzg0OTkJdG5ld3NwbHVzLDEuMC4zLjEJCXRuZXdzcGx1cy5ydW4JCQkJCQk=
+</code></pre>
+<p>解密base64之后</p>
+<pre><code>	4171BD903BD86C0F56CD80E284D25420	tnewsplus	kuaizip		MQ0000 1,5ff34e6acc9ffbfe81b6f29bddeceb4c796d9eb7f714dec6f9dfbf03a4a5a28a	1F8BFBFF000506E3	12-03-33-4A-04-AF	Windows 7 SP1|6.1.7601|32bit,0	1617692206	52FFB5A3DF52239AA04B23CF2EAC8499	tnewsplus,1.0.3.1		tnewsplus.run
+</code></pre>
+<p>返回如上的信息，看样子应该是返回系统的一些信息，版本号什么的<br>
+然后访问</p>
+<pre><code>http://tips.kpzip.com/n/tui/tips/2/tips2.zip.MD5
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/da997a330fa30e630b43822d4250fb94f1abe8a0.png" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/d/da997a330fa30e630b43822d4250fb94f1abe8a0.png" width="595"></a></div><br>
+下载了MD5文件，应该是为了校验tnewsplus的完整性
+<pre><code>	4171BD903BD86C0F56CD80E284D25420	tnewsplus	kuaizip		MQ0000 1,5ff34e6acc9ffbfe81b6f29bddeceb4c796d9eb7f714dec6f9dfbf03a4a5a28a	1F8BFBFF000506E3	12-03-33-4A-04-AF	Windows 7 SP1|6.1.7601|32bit,0	1617692206	52FFB5A3DF52239AA04B23CF2EAC8499	tnewsplus,1.0.3.1		tnewsplus.failed-qid-installpath
+	4171BD903BD86C0F56CD80E284D25420	tnewsplus	kuaizip		MQ0000 1,5ff34e6acc9ffbfe81b6f29bddeceb4c796d9eb7f714dec6f9dfbf03a4a5a28a	1F8BFBFF000506E3	12-03-33-4A-04-AF	Windows 7 SP1|6.1.7601|32bit,0	1617692211	52FFB5A3DF52239AA04B23CF2EAC8499	tnewsplus,1.0.3.1		tnewsplus.show		
+</code></pre>
+<p>解密完，有区别的就是tnewsplus.failed-qid-installpath和tnewsplµus.show，也不知道是啥意思</p>
+<h2>详细分析/功能介绍</h2>
+<p>将样本投入ida，初始函数’004BDA60’<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3232138b09160beeef7e163b8e7209d99831ae75.png" title="9" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/3/3232138b09160beeef7e163b8e7209d99831ae75.png" width="323"></a></div><br>
+我们从<code>004C2430</code>处分析，样本调用curl api获取样本状态以及md5<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/67f6843dc85db91d52f0b6c6e35b2f73066d0d37.png" title="10" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/6/67f6843dc85db91d52f0b6c6e35b2f73066d0d37.png" width="571"></a></div><br>
+然后调用<code>GetTickCount</code>等系统函数，对返回的包进行校验， 如果curl获取的值是和<code>ebp+arg_4</code>的值一样,<code>ebp+arg_4</code>的值就是http请求的base64，看一样则执行下一跳指令，不一样都的话就返回
+<hr>
+<h2>早上和大佬讨论一下，发现这个这个样本在2018年7月，被火绒安全发现并作出分析，参考链接如下<br>
+<a href="https://bbs.huorong.cn/thread-47982-1-2.html" rel="noopener noreferrer nofollow ugc">https://bbs.huorong.cn/thread-47982-1-2.html</a>
+</h2>
+<p>经过对样本对分析，该tips程序应该是快压的一个小组件，关键的恶意代码不在这个小组件上，我们可以从string看出<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f71c661b1fb3e00c37ba10b9571dec51970e691d.png" title="12" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/f/f71c661b1fb3e00c37ba10b9571dec51970e691d.png" width="266"></a></div><br>
+然后随便找一个，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f8e9029d5b0455c338da17bd6a626cce0c8ad2e0.png" title="13" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/f/f8e9029d5b0455c338da17bd6a626cce0c8ad2e0.png" width="406"></a></div><br>
+发现都是在传参数，但是还原回去，并未发现有数据段混淆，所以猜测关键IOC不在这个程序上，所以就不再做过多分析，详细直接看火绒分析的。
+<h2>相关服务器信息分析</h2>
+<p>106.75.95.184 <a href="http://tj.kpzip.com" rel="noopener noreferrer nofollow ugc">tj.kpzip.com</a><br>
+42.56.78.68 <a href="http://tips.kpzip.com" rel="noopener noreferrer nofollow ugc">tips.kpzip.com</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

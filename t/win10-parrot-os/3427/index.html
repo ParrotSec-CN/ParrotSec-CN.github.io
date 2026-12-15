@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>win10+parrot os双系统教程，超详细（新人发帖，有错大佬请指出）！ · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>win10+parrot os双系统教程，超详细（新人发帖，有错大佬请指出）！</h1>
+<div class="summary">2019-08-25　·　0 条回复　·　4,473 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/48c64385494073faf37a3e6ea7f1e42c554b6b40.jpeg" alt=""><a class="author" href="../../../archive.html?author=Grey">Grey</a><time class="stamp">2019-08-25 23:25</time><a href="#p1" class="number">#1</a></div><div class="text"><p><strong>所需的工具：</strong><br>
+系统镜像（官网下载：<a href="https://parrotsec.org/%EF%BC%89" rel="noopener noreferrer nofollow ugc">https://parrotsec.org/）</a><br>
+rufus(做启动盘的工具，官网下载：<a href="https://rufus.ie/" rel="noopener noreferrer nofollow ugc">https://rufus.ie/</a>)<br>
+U盘（8G以上）<br>
+win10自带的分区工具（第三方的分区工具也可以）</p>
+<p><strong>第一歩： 先装好win10，然后把硬盘里的空间分一些出来准备给parrot os。</strong><br>
+选中桌面图标的此电脑，右键—管理—就找到磁盘管理了<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8e452a85fc2a36802c9a76b7aa8c98d66bb66912.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/8/8e452a85fc2a36802c9a76b7aa8c98d66bb66912.png" width="690"></a></div><br>
+右键—— 压缩卷<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2c4d0c370d9ebf6b5d4e6cb398533daec0462e3f.png" title="2.png" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/2/2c4d0c370d9ebf6b5d4e6cb398533daec0462e3f.png" width="690"></a></div><br>
+根据自己的需要压缩的大小，然后等待完成就行了<br>
+<a class="photo" href="../../../uploads/default/original/2X/9/936d9bf275b1489bf607b8e10ccd27ef7430f46e.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/9/936d9bf275b1489bf607b8e10ccd27ef7430f46e.png" width="529"></a>
+<p><strong>第二步：分好空间后，在电脑上插上U盘，做启动盘。</strong><br>
+打开rufus<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e8609acf8a30746076fa98d403052f944eca05b2.png" title="4.png" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/e/e8609acf8a30746076fa98d403052f944eca05b2.png" width="387"></a></div><br>
+选以ISO模式写入，等待完成就可以了。<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a289618dd72c1262496a0e8eea9713a41736da1b.png" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/a/a289618dd72c1262496a0e8eea9713a41736da1b.png" width="546"></a>
+<p><strong>第三歩：重启电脑，用U盘启动（不用的电脑品牌有不同的启动方法），准备安装系统。</strong><br>
+选GKT installer（以图形界面的方式来安装）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2baf52e9f6973e3395e1e7cbedea949d8e477d08.png" title="6.png" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/2/2baf52e9f6973e3395e1e7cbedea949d8e477d08.png" width="690"></a></div><br>
+选一个语言，然后按Continue进入下一步<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8f50f277795bc27bb033b22f0af1ffcf8d8dc5fd.png" title="7.png" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/8/8f50f277795bc27bb033b22f0af1ffcf8d8dc5fd.png" width="669"></a></div><br>
+选一个地区，然后继续<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9ae3201790505053da7ecdc5cb2840141c00b10f.png" title="9.png" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/9/9ae3201790505053da7ecdc5cb2840141c00b10f.png" width="672"></a></div><br>
+配置键盘<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e117c408eb877ca5e7515be27cad59dcc115f3d5.png" title="10.png" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/e/e117c408eb877ca5e7515be27cad59dcc115f3d5.png" width="651"></a></div><br>
+注：如果遇到无法挂载光盘，就把U盘拔出，重新插入。<br>
+设置root密码<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/7e801b9c5769f2643fe8df4442a8560b08380220.png" title="11.png" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/7/7e801b9c5769f2643fe8df4442a8560b08380220.png" width="680"></a></div><br>
+设置一个普通的用户<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e112fec91c0ea09e0cafe226bb7ecb1d5254ba72.png" title="12.png" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/e/e112fec91c0ea09e0cafe226bb7ecb1d5254ba72.png" width="658"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/ba9cf6fb448cec1f486b07794af321ac35d89fd3.png" title="13.png" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/b/ba9cf6fb448cec1f486b07794af321ac35d89fd3.png" width="676"></a></div><br>
+设置用户的密码<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/53bf47e3ff4ca5d4283cffcff74b070e7bab3a15.png" title="14.png" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/5/53bf47e3ff4ca5d4283cffcff74b070e7bab3a15.png" width="666"></a></div>
+<p><strong>第四歩：硬盘分区，然后开始安装系统。</strong><br>
+选使用最大的空闲空间，也就是一开始分的那些空间<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/7120b88a9e65b95434f926f5146dfc27154a8db0.png" title="15.png" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/7/7120b88a9e65b95434f926f5146dfc27154a8db0.png" width="671"></a></div><br>
+用第三种方法<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4fb0801402137e4544490b5fd400eee8486bc15f.png" title="16.png" rel="noopener noreferrer nofollow ugc"><img alt="16" loading="lazy" src="../../../uploads/default/original/2X/4/4fb0801402137e4544490b5fd400eee8486bc15f.png" width="663"></a></div><br>
+选第三种方法的话，默认分区是这样的，并没有交换分区<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/26aaa440f10471f87bd1ecc9d35b924ee9106c3e.png" title="17.png" rel="noopener noreferrer nofollow ugc"><img alt="17" loading="lazy" src="../../../uploads/default/original/2X/2/26aaa440f10471f87bd1ecc9d35b924ee9106c3e.png" width="669"></a></div><br>
+修改后的分区是这样的（根据自己的情况修改，但是要添加一个交换分区）<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/45a633ec5b16ca3ee00244a902295c443f9b7436.png" title="18.png" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/4/45a633ec5b16ca3ee00244a902295c443f9b7436.png" width="654"></a></div><br>
+选“是”，开始安装系统<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0d1926c4932b68ad101a836277e044e3ba322440.png" title="19.png" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/0/0d1926c4932b68ad101a836277e044e3ba322440.png" width="664"></a></div><br>
+等待完成就行了<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8a7a22e3a24d2341bff3cfa8027180b173205168.png" title="20.png" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/8/8a7a22e3a24d2341bff3cfa8027180b173205168.png" width="661"></a></div><br>
+完成了<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/06b627f4e56b4de89a3f6ef2053fbc769ff9e134.png" title="21.png" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/0/06b627f4e56b4de89a3f6ef2053fbc769ff9e134.png" width="671"></a></div><br>
+重启的引导界面<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2cd9eb6e1ccbbc3a20a341b50a4e6974d8de6e7a.png" title="22.png" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/2/2cd9eb6e1ccbbc3a20a341b50a4e6974d8de6e7a.png" width="660"></a></div><br>
+如果引导界面没有出现win10，就sudo update-grub一下
+<p><strong>如果还想把win10设置成默认启动呢？</strong><br>
+sudo pluma /boot/grub/grub.cfg<br>
+找到要修改的启动项<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/88213dafc9485f926028e5755585fab323c3f88c.png" title="23.png" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/8/88213dafc9485f926028e5755585fab323c3f88c.png" width="690"></a></div><br>
+然后把这一段代码放到这里<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a36d53a1d4080e71d9b00fc4adb0baf62b05a681.png" title="24.png" rel="noopener noreferrer nofollow ugc"><img alt="24" loading="lazy" src="../../../uploads/default/original/2X/a/a36d53a1d4080e71d9b00fc4adb0baf62b05a681.png" width="690"></a></div><br>
+注：如果看不懂，就别乱改这里的代码<br>
+重启会发现win10出现在第一个<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/c2ec767b54091f460079eb99cf96141ffca367c2.png" title="25.png" rel="noopener noreferrer nofollow ugc"><img alt="25" loading="lazy" src="../../../uploads/default/original/2X/c/c2ec767b54091f460079eb99cf96141ffca367c2.png" width="665"></a></div>
+<p><strong><em>萌新第一次发帖，如果觉得可以的话就点个赞！</em></strong>😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

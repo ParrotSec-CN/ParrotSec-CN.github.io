@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>大佬求帮忙呀！parrot里面安装vmware提示要编译，然后报错 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>大佬求帮忙呀！parrot里面安装vmware提示要编译，然后报错</h1>
+<div class="summary">2019-07-11　·　7 条回复　·　2,483 次浏览　问题求助</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(146 45% 37%)">X</span><a class="author" href="../../../archive.html?author=xTxOO">xTxOO</a><time class="stamp">2019-07-11 13:31</time><a href="#p1" class="number">#1</a></div><div class="text"><p><a class="photo" href="../../../uploads/default/original/2X/2/2b0bbb5af63f1743c90e4b7581b54c95628b0629.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-07-11 13-24-27 创建的截图" loading="lazy" src="../../../uploads/default/original/2X/2/2b0bbb5af63f1743c90e4b7581b54c95628b0629.png" width="508"></a> </p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e2f0d88108ccdc3eb895a7ea4729257d71da0279.jpeg" title="2.jpg" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/e/e2f0d88108ccdc3eb895a7ea4729257d71da0279.jpeg" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-07-11 18:54</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>这两篇文章估计对你有帮助</strong></p>
+<p><a href="https://askubuntu.com/questions/292049/vmware-workstation-error-modules-must-be-compiled-how-to-fix" rel="noopener noreferrer nofollow ugc">vmware-workstation-error-modules-must-be-compiled-how-to-fix</a></p>
+<p><a href="https://askubuntu.com/questions/286326/unable-to-start-vmware-workstation-after-upgrade-to-13-04" rel="noopener noreferrer nofollow ugc">unable-to-start-vmware-workstation-after-upgrade-to-13-04</a></p>
+<blockquote>
+<p>Fix Error</p>
+</blockquote>
+<ul>
+<li>
+<p>解决办法一、</p>
+<pre><code>cd /lib/modules/$(uname -r)/build/include/linux 
+sudo ln -s ../generated/utsrelease.h 
+sudo ln -s ../generated/autoconf.h 
+sudo ln -s ../generated/uapi/linux/version.h
+</code></pre>
+</li>
+<li>
+<p>解决办法二、</p>
+<p><code>sudo vmware-modconfig --console --install-all</code></p>
+</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(146 45% 37%)">X</span><a class="author" href="../../../archive.html?author=xTxOO">xTxOO</a><time class="stamp">2019-07-13 18:17</time><a href="#p3" class="number">#3</a></div><div class="text"><p>谢谢大佬啦，但还是不行呀，这个好像要加一个补丁才可以，而且要自己修改。。。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/48c64385494073faf37a3e6ea7f1e42c554b6b40.jpeg" alt=""><a class="author" href="../../../archive.html?author=Grey">Grey</a><time class="stamp">2019-07-13 22:55</time><a href="#p4" class="number">#4</a></div><div class="text"><a href="https://www.youtube.com/watch?v=0unvuAJ70TI" rel="noopener noreferrer nofollow ugc">在 YouTube 查看视频</a></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(33 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yk-yk">yk-yk</a><time class="stamp">2019-07-18 21:50</time><a href="#p5" class="number">#5</a></div><div class="text"><p>你好朋友，你的匿名者桌面真好看，能给我一张吗，我上网到处找也没找到。多谢</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(146 45% 37%)">X</span><a class="author" href="../../../archive.html?author=xTxOO">xTxOO</a><time class="stamp">2019-07-19 21:58</time><a href="#p6" class="number">#6</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3f845221e084ef4d17f24989de93d11149ffbed8.jpeg" title="wallhaven-13xrv3.jpg" rel="noopener noreferrer nofollow ugc"><img alt="wallhaven-13xrv3" loading="lazy" src="../../../uploads/default/original/2X/3/3f845221e084ef4d17f24989de93d11149ffbed8.jpeg" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(33 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yk-yk">yk-yk</a><time class="stamp">2019-07-19 22:30</time><a href="#p7" class="number">#7</a></div><div class="text"><p>感谢，非常喜欢</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(340 45% 37%)">G</span><a class="author" href="../../../archive.html?author=greenhand">greenhand</a><time class="stamp">2019-08-07 15:10</time><a href="#p8" class="number">#8</a></div><div class="text"><p>我刚好解决了这个问题，不过我没去研究原理<br>
+复制成bash文件，版本改为你的版本<br>
+#!/bin/bash</p>
+<p>VMWARE_VERSION=workstation-12.5.9</p>
+<p>TMP_FOLDER=/tmp/patch-vmware</p>
+<p>rm -fdr $TMP_FOLDER</p>
+<p>mkdir -p $TMP_FOLDER</p>
+<p>cd $TMP_FOLDER</p>
+<p>git clone <a href="https://github.com/mkubecek/vmware-host-modules.git" rel="noopener noreferrer nofollow ugc">https://github.com/mkubecek/vmware-host-modules.git</a></p>
+<p>cd $TMP_FOLDER/vmware-host-modules</p>
+<p>git checkout $VMWARE_VERSION</p>
+<p>git fetch</p>
+<p>make</p>
+<p>sudo make install</p>
+<p>sudo rm /usr/lib/vmware/lib/libz.so.1/libz.so.1</p>
+<p>sudo ln -s /lib/x86_64-linux-gnu/libz.so.1 /usr/lib/vmware/lib/libz.so.1/libz.so.1</p>
+<p>sudo /etc/init.d/vmware restart</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

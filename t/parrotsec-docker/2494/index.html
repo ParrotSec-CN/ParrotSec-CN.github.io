@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Parrotsec下 Docker 解决方案 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=12"><i class="dot" style="background:#B3B5B4"></i>闲聊</a></nav><h1>Parrotsec下 Docker 解决方案</h1>
+<div class="summary">2019-01-22　·　1 条回复　·　3,148 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/5/5a9690490be521029a4ec1da66159252bd13afa4.jpeg" alt=""><a class="author" href="../../../archive.html?author=epicccal">epicccal</a><time class="stamp">2019-01-22 21:21</time><a href="#p1" class="number">#1</a></div><div class="text"><h3>Parrotsec下 Docker 解决方案</h3>
+<hr>
+<p>前面写了一个</p>
+<blockquote>
+<p><a class="" href="../../../t/linux-tim-wechat/2479/index.html" rel="noopener noreferrer nofollow ugc">Linux下 Tim/Wechat 的一种解决方案</a></p>
+</blockquote>
+<p>但是其中存在一些问题，<strong>我没有具体说明docker的安装方法</strong>，这里我来说明一下</p>
+<p>首先，<strong>Debian这个Linux发行版是不支持 Docker-EE 的</strong>，Parrotsec是基于Debian的发行版。<strong>所以在Parrotsec系统中，我们选择安装 Docker-CE</strong></p>
+<p><s>本来准备用Ubuntu来再做一次的，后来觉得要严谨一点，所以还是选择用parrotsec的虚拟机来再实现一次</s>，刚好前段时间玩了下 <strong>ParrotSec KDE Plasma Home edition</strong> ，这次刚好用这个来安装一遍 Docker-CE</p>
+<blockquote>
+<p><strong>系统详细信息如下</strong><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4a1ac3265f42af6b1e6b96559b9e6d86bbb5b052.jpeg" title="tim1.jpg" rel="noopener noreferrer nofollow ugc"><img alt="tim1" loading="lazy" src="../../../uploads/default/original/2X/4/4a1ac3265f42af6b1e6b96559b9e6d86bbb5b052.jpeg" width="670"></a></div>
+</blockquote>
+<hr>
+<h4>安装步骤如下</h4>
+<p>1.添加 Docker-CE 源</p>
+<blockquote>
+<p>网上有各种各样的添加方法，这里只说我选择的。首先，你会发现默认是无法安装 Docker-CE 的，所以需要额外添加源<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1398d23f3b81a4f650e6e954eaf5a6ced1a54225.png" title="tim2.png" rel="noopener noreferrer nofollow ugc"><img alt="tim2" loading="lazy" src="../../../uploads/default/original/2X/1/1398d23f3b81a4f650e6e954eaf5a6ced1a54225.png" width="690"></a></div><br>
+<br><br>
+同样，Docker-ce 的源也有很多，这里我选择 <strong>Ubuntu 16.04(LTS)</strong> 的 Docker-CE 源。<s>我之前用的就是Ubuntu 16.04</s><br>
+<br><br>
+添加源的过程很简单了，如下所示<br>
+<code>vim /etc/apt/sources.list</code><br>
+在其中添加<br>
+<code>#Docker-CE</code><br>
+<code>deb [arch=amd64] https://download.docker.com/linux/ubuntu xenial stable</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/9/9f073a95de40f4825b53caff5e1aab28f787e26e.png" rel="noopener noreferrer nofollow ugc"><img alt="tim8" loading="lazy" src="../../../uploads/default/original/2X/9/9f073a95de40f4825b53caff5e1aab28f787e26e.png" width="590"></a>
+<br>
+<p><em><strong>其实可以改成最新的源</strong></em></p>
+<blockquote>
+<p>把下面2行代码粘贴到 <code>/etc/apt/sources.list</code></p>
+<pre><code># docker-ce
+deb [arch=amd64] https://download.docker.com/linux/debian stretch stable
+</code></pre>
+</blockquote>
+</blockquote>
+<br>
+<p>2.导入Docker官方的GPG密钥</p>
+<blockquote>
+<p><code>curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a34d6793b06e7774c839a2716146d3c8b335cc6f.png" rel="noopener noreferrer nofollow ugc"><img alt="tim3" loading="lazy" src="../../../uploads/default/original/2X/a/a34d6793b06e7774c839a2716146d3c8b335cc6f.png" width="621"></a></p>
+</blockquote>
+<br>
+<p>3.更新源</p>
+<blockquote>
+<p><code>apt-get update</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/9/9ce5745fa96bd2d0ffafde6189392bfc2b5f77fd.png" rel="noopener noreferrer nofollow ugc"><img alt="tim4" loading="lazy" src="../../../uploads/default/original/2X/9/9ce5745fa96bd2d0ffafde6189392bfc2b5f77fd.png" width="637"></a></p>
+</blockquote>
+<br>
+<p>4.安装 Docker-CE</p>
+<blockquote>
+<p>此时，你会发现已经可以安装Docker-CE了<br>
+<code>apt-get install docker-ce</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/c/cb02e574ed08ba7053c8e3e2ac2a2c4fb047ed0e.png" rel="noopener noreferrer nofollow ugc"><img alt="tim5" loading="lazy" src="../../../uploads/default/original/2X/c/cb02e574ed08ba7053c8e3e2ac2a2c4fb047ed0e.png" width="627"></a></p>
+</blockquote>
+<br>
+<p><em><strong>虚拟机装这个实在是太慢了！<s>1个多小时</s> ，而且到这一步的安装基本完成了，下面直接拿我的实机演示</strong></em></p>
+<br>
+<p>5.配置 Docker 国内加速</p>
+<blockquote>
+<p>这个加速还是要配置一下的，否则拉镜像的时候实在太慢了,这里建议直接配置永久加速，即通过<strong>配置 Docker守护进程 来默认使用 Docker 官方镜像加速</strong>.<br>
+<br><br>
+配置方法如下<br>
+<code>cd /etc/docker/</code><br>
+<code>vim daemon.json # 这个文件默认应该是没有的，需要自己创建</code></p>
+<pre><code>{
+ "registry-mirrors": ["https://registry.docker-cn.com"]
+}
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/479b50f2d9b6c20d308e265d4564a1400e9a9b7b.png" title="tim6.png" rel="noopener noreferrer nofollow ugc"><img alt="tim6" loading="lazy" src="../../../uploads/default/original/2X/4/479b50f2d9b6c20d308e265d4564a1400e9a9b7b.png" width="690"></a></div>
+</blockquote>
+<br>
+<p>6.重启 Docker 服务</p>
+<blockquote>
+<p><code>systemctl restart docker.service</code></p>
+</blockquote>
+<br>
+<p>7.Hello-World !</p>
+<blockquote>
+<p>通过 hello-world 来测试 docker-ce 是否安装成功 <s>第一次可能会比较慢</s><br>
+<code>sudo docker run hello-world</code><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6bc0755a60a7598fd04a95b34bc35de8abacd865.png" title="tim7.png" rel="noopener noreferrer nofollow ugc"><img alt="tim7" loading="lazy" src="../../../uploads/default/original/2X/6/6bc0755a60a7598fd04a95b34bc35de8abacd865.png" width="544"></a></div>
+</blockquote>
+<br>
+<p><strong>如果还有什么问题，请直接在下面留言～</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2019-01-22 23:50</time><a href="#p2" class="number">#2</a></div><div class="text"><p>Parrot4.x之前官方源是有 docker-ce 的，不过现在不知道为啥没了==</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=12">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

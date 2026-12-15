@@ -1,0 +1,264 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>PentestDB- WEB渗透测试数据库 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>PentestDB- WEB渗透测试数据库</h1>
+<div class="summary">2018-03-02　·　2 条回复　·　2,723 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-03-02 01:46</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>PentestDB</h1>
+<p>项目主页<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/alpha1e0/pentestdb" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/alpha1e0/pentestdb" rel="noopener noreferrer nofollow ugc">alpha1e0/pentestdb</a></h3>
+<p>WEB渗透测试数据库. Contribute to alpha1e0/pentestdb development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p></p>
+<h2>1 介绍</h2>
+<h2>1.1 辅助工具</h2>
+<p>提供轻量级的易扩展的工具，可以快速编写exploit、添加漏洞验证/扫描规则、添加指纹规则、爆破规则等；<br>
+包含以下功能：</p>
+<ul>
+<li>Exploit系统。易扩展的exploit系统，能够使用API快速编写exploit，能够批量执行exploit</li>
+<li>子域名爆破。爆破子域名，使用域传送、DNS爆破、GoogleHacking进行子域名爆破</li>
+<li>C段扫描。C段扫描，支持生成html格式输出文件</li>
+<li>服务端应用识别。识别CMS类型、Web服务器、操作系统、WEB中间件等</li>
+<li>URI敏感资源爆破。爆破WEB敏感文件，整站备份、配置备份、敏感文件等</li>
+<li>社工密码字典生成。根据社工信息生成密码爆破字典</li>
+<li>Google Hacking。GoogleHacking，生成URL字典</li>
+<li>编解码等功能。支持非常丰富的编解码方式，方便做payload编码</li>
+</ul>
+<h3>1.2 资源文件</h3>
+<p>各种渗透测试常用的资源文件，包括各种爆破字典、exploit、webshell、攻击payload等</p>
+<h2>2 安装</h2>
+<p>从这里下载最新版本，或使用命令</p>
+<pre><code>git clone https://github.com/alpha1e0/pentestdb.git
+</code></pre>
+<p>Clone到本地</p>
+<p>PentestDB支持Windows/Linux/MacOS，需使用python 2.6.x 或 2.7.x运行</p>
+<h3>2.1 解决lxml依赖</h3>
+<p>项目中的脚本文件依赖于lxml</p>
+<p>linux系统一般默认安装lxml，如果没有可通过以下方式安装：</p>
+<pre><code>pip install lxml
+</code></pre>
+<pre><code>apt-get install lxml
+</code></pre>
+<h3>2.2 解决nmap依赖</h3>
+<p>项目中的C段扫描依赖于nmap扫描器</p>
+<p>到这里下载nmap相应版本</p>
+<p>在windows下需要设置环境变量，让系统能够找到nmap.exe。</p>
+<h2>3 使用</h2>
+<h3>3.1 常用脚本</h3>
+<p>项目中的python脚本提供用有用的渗透辅助功能，根目录下的pen.py为脚本入口，另外script目录下也有其他一些脚本。</p>
+<h3>3.1.1 Exploit系统</h3>
+<p>pen.py的exploit子命令提供了exploit模块相关操作，exploit模块是一个轻量级的exploit框架，可以编写各种web漏洞的exploit：</p>
+<ul>
+<li>搜索exploit信息</li>
+<li>增加、删除、修改exploit信息</li>
+<li>执行某个exploit</li>
+<li>搜索并批量执行exploit<br>
+exploit保存在项目根目录下的exploit目录下</li>
+</ul>
+<p>例如：</p>
+<pre><code># 列举、搜索、注册、更新、删除
+pen.py exploit -l
+pen.py exploit -q appName:joomla
+pen.py exploit --register exploit
+pen.py exploit --update cms_joomla_3_4_session_object_injection.py
+pen.py exploit -d "Joomla 1.5~3.4 session对象注入漏洞exploit"
+pen.py exploit --detail "Joomla 1.5~3.4 session对象注入漏洞exploit"
+
+# 执行exploit
+pen.py exploit -e cms_joomla_3_4_session_object_injection.py -u http://127.0.0.1:1234 --attack
+pen.py exploit -s appName:joomla -u http://127.0.0.1:1234 --verify
+pen.py exploit -s appName:joomla -u @url.txt
+
+</code></pre>
+<p>注：有关exploit模块的详细信息请参考exploit/readme.md</p>
+<h3>3.1.2 服务端应用识别</h3>
+<p>pen.py的service子命令提供了服务端应用识别的功能，能够识别服务器信息，包括：</p>
+<pre><code>操作系统 web服务器 web中间件 CMS等
+</code></pre>
+<p>例如：</p>
+<pre><code>python pen.py service www.cyborghawk.cn
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/4d4caeeadc9033243c40ac0e5bbd86fe5204e269.jpg" title="psb" rel="noopener noreferrer nofollow ugc"><img alt="psb" loading="lazy" src="../../../uploads/default/original/1X/4d4caeeadc9033243c40ac0e5bbd86fe5204e269.jpg" width="431"></a></div>
+<h1>开启CMS识别加强模式</h1>
+<pre><code>python pen.py service http://xxx.com --cms
+</code></pre>
+<h2>3.1.3 社工密码字典生成</h2>
+<p>pen.py的password子命令提供了根据社工信息生成密码字典的功能，能够设置不同关键字生成密码字该模块可通过以下要素组合生成密码：</p>
+<ul>
+<li>全名，–fullname，名字中各个字中间加空格，例如"lin zhi ling"</li>
+<li>昵称，–nickname</li>
+<li>英文名称，–englishname</li>
+<li>伴侣名字，–partnername</li>
+<li>生日，–birthday</li>
+<li>手机号，–phone</li>
+<li>QQ号，–qq</li>
+<li>公司名称，–company</li>
+<li>域名，–domian</li>
+<li>老密码，–oldpasswd</li>
+<li>关键字，–keyword</li>
+<li>关键数字，–keynumbers</li>
+<li>例如：</li>
+</ul>
+<pre><code>pen.py passwdgen --fullname "lin zhi ling" --birthday 1980-1-1 --phone 12344445555 --qq 34233888 -o password.txt
+</code></pre>
+<p>3.1.4 URI敏感文件爆破<br>
+pen.py的uribrute子命令提供了URI敏感文件爆破，URI爆破字典生成的功能</p>
+<p>例如：</p>
+<pre><code># 生成web打包备份、敏感文件字典，后缀名使用jsp和jspx，自定义关键字xxx，指定输出结果dict.txt
+pen.py uribrute -t webbak,interestfile -e jspx,jsp --keyword "xxx" -o dict.txt
+
+# 爆破目标站点，使用safeurl bypass waf
+pen.py uribrute -b -u http://127.0.0.1/discuz/6.0/ --safeurl "http://127.0.0.1/discuz/6.0/"
+
+# 爆破url.txt中的所有站点，爆破敏感文件，自定义notfound页面关键字为“找不到页面”
+pen.py uribrute -b -u @urls.txt -t interestfile --notfound "找不到页面"
+</code></pre>
+<h3>3.1.5 Google Hacking功能</h3>
+<p>pen.py的search子命令提供了Google Hacking的功能，目前支持以下搜索引擎：</p>
+<ul>
+<li>bing</li>
+<li>google</li>
+<li>baidu<br>
+例如：</li>
+</ul>
+<pre><code>pen.py search "inurl:viewthread.php" -s 10 -o tmp.txt
+</code></pre>
+<pre><code># --unique设定域名唯一，相同域名只记录一个搜索结果
+pen.py search "inurl:viewthread.php" -s 10 --unique -o tmp.txt
+注意，由于百度关闭了 localsearch 功能，因此目前 baidu 方式目前暂不可用。
+</code></pre>
+<h3>3.1.6 子域名爆破</h3>
+<p>pen.py的domain子命令提供了子域名爆破功能：</p>
+<p>该模块使用3种技术进行子域名爆破：</p>
+<ul>
+<li>域传送漏洞检测、利用</li>
+<li>DNS字典爆破</li>
+<li>Google Hacking搜索<br>
+注：支持输出到html文件，使用*-o xxx.html*做为输出文件即可</li>
+</ul>
+<p>例如：</p>
+<pre><code># 使用域传送技术、Google Hacking对aaa.com 进行子域名爆破
+pen.py domamin aaa.com -t zg
+
+# 使用字典爆破子域名，自定义字典文件domain_large.txt，同时指定爆破顶级域名
+pen.py domain aaa.com -t d --dict domain_large.txt --topdomian
+</code></pre>
+<h3>3.1.7 C段扫描</h3>
+<p>pen.py的subnet子命令提供了C段扫描功能。</p>
+<p>注：支持输出到html文件，使用*-o xxx.html*做为输出文件即可</p>
+<p>例如：</p>
+<pre><code>pen.py subnet test.com -o result.html
+</code></pre>
+<h3>3.1.8 编码</h3>
+<p>pen.py的encode子命令提供了编码的功能</p>
+<p>编码方式*-t/–type*支持：</p>
+<pre><code>url url-all hex decimal unicode unicode-all md5 sha base64 base32 html html-all php-chr utf7 utf7-all
+其中**-all编码会编码所有字符包括非特殊字符
+</code></pre>
+<p>非ASCII编码*-m/–method*支持：</p>
+<pre><code>utf8 gbk gb2312 big5 utf16 utf7 等所有python支持的编码方式，具体请参考如下链接：
+
+python支持的编解码格式
+</code></pre>
+<p>例如：</p>
+<pre><code>pen.py encode -t unicode "aaa=你好"
+pen.py encode -t url-all -m gbk "id=你好"
+pen.py encode -t md5 "aaaaaaaa"
+</code></pre>
+<p>3.1.9 解码<br>
+pen.py的decode子命令提供了解码的功能，并提供非ASCII编码编码推测功能</p>
+<p>解码方式*-t/–type*支持：</p>
+<pre><code>auto(默认) hex url unicode decimal base64 base32 html php-chr utf7
+
+其中auto方式会自动检测url类型、hex类型的字符串并进行解码
+</code></pre>
+<p>非ASCII编码*-m/–method*支持：</p>
+<pre><code>utf8 gbk gb2312 big5 utf16 utf7 等所有python支持的编码方式，具体请参考如下链接：
+
+python支持的编解码格式
+</code></pre>
+<p>例如：</p>
+<pre><code>pen.py decode -t base64 5ZOI5ZOI
+pen.py decode -m utf8 aaa%E5%93%88%E5%93%88
+pen.py encode -t hex "\x61\x61\xe5\x93\x88\xe5\x93\x88"
+</code></pre>
+<h1>推测编码</h1>
+<pre><code>pen.py decode -d "\x61\x61\xe5\x93\x88\xe5\x93\x88"
+</code></pre>
+<p>3.1.10 文件处理功能<br>
+pen.py的file子命令提供了常用的文件操作，包括：文件查看、文件编码推断、文件类型转换、文件hash计算、文件图片隐藏(制作php图片木马)</p>
+<p>使用*–list*查看支持的文件编码转换格式：</p>
+<pre><code>utf-32le utf-32le-bom utf-32 utf-32-bom utf-32be utf-32be-bom utf-16be utf-16be-bom utf-8 utf-8-bom utf-16 utf-16-bom utf-16le utf-16le-bom gbk gb2312 big5 ...
+</code></pre>
+<p>例如：</p>
+<pre><code># 检测文件编码类型
+pen.py file cmdb.jsp -d
+
+# 计算文件hash
+pen.py file cmdb.jsp --hash md5
+
+# 以16进制方式查看文件
+pen.py file cmdb.jsp@hex
+
+# 将utf-8编码的文件test.txt转换为gbk编码的gbk.txt
+pen.py file test.txt@utf8 -c gbk.txt@gbk
+
+# 文件转换，转换为utf-16-bom类型文件(jsp/aspx的utf-16-bom类型文件可绕过一些安全软件)
+pen.py file cmd.jsp -c dst.jsp@utf-16-bom
+
+# 制作图片木马，会生成caidao_hiddenin_aa.jpg
+pen.py file caidao.php --hidein aa.jpg
+</code></pre>
+<h3>3.1.11 Mail账户验证/爆破</h3>
+<p>script/mail.py提供简单的Mail账户验证、爆破功能：</p>
+<p>例如：</p>
+<h1>验证/tmp/maillist.txt中的Mail账户</h1>
+<pre><code>mail.py -c -a @/tmp/maillist.txt
+</code></pre>
+<h1>爆破邮箱</h1>
+<pre><code>mail.py -b -u @mail.txt -p @pass.txt
+</code></pre>
+<h3>3.1.12 字典维护</h3>
+<p>script/wordlist.py提供了字典文件维护的功能，包括：</p>
+<p>将多个字典文件merge到数据库中<br>
+对每个字典项进行打分计算<br>
+按照评分高低导出字典文件<br>
+例如：</p>
+<pre><code># 按照评分高低从数据库password.db中导出字典文件pass.txt，长度为100
+wordlist.py -d pass.txt ../user-password/password/password.db -s 100
+
+# 将字典文件test.txt merge 到数据库password.db中，重复项分值+1
+wordlist.py -l test.txt ../user-password/password/password.db
+</code></pre>
+<h3>3.2 user-passwd字典</h3>
+<p><code>password</code>目录包含密码字典文件</p>
+<p><code>user</code>目录包含用户名字典文件</p>
+<h3>3.3 dns字典</h3>
+<p>dns爆破字典</p>
+<h3>3.4 directory字典</h3>
+<p>web目录爆破字典，详见相关目录readme.md文件</p>
+<h3>3.5 attack-payload</h3>
+<p>各种攻击payload字典，详见相关目录readme.md文件</p>
+<h3>3.6 webshell</h3>
+<p>webshell收集，详见相关目录readme.md文件</p>
+<h3>3.7 script</h3>
+<p>常用脚本</p>
+<h3>3.8 exploit</h3>
+<p>一些有用的exploit，详见相关目录readme.md文件</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-03-02 11:53</time><a href="#p2" class="number">#2</a></div><div class="text"><p>qq截图挂了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-03-02 17:47</time><a href="#p3" class="number">#3</a></div><div class="text"><p>纳尼？ 我重新上传一下</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

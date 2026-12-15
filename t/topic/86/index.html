@@ -1,0 +1,421 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>镜像列表 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>镜像列表</h1>
+<div class="summary">2017-07-01　·　0 条回复　·　8,166 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(131 45% 37%)">S</span><a class="author" href="../../../archive.html?author=sakura">sakura</a><time class="stamp">2017-07-01 10:55</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>镜像列表</h1>
+<p>以下是我们的仓库的所有镜像的列表<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/cfe93075128106dd4efe242014ff5a67e1ccb172.jpg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/cfe93075128106dd4efe242014ff5a67e1ccb172.jpg" width="690"></a></div>
+<h2>sources.list</h2>
+<p>我的sources.list应该是什么样的？<br>
+<strong>/etc/apt/sources.list应该是空的</strong><br>
+<strong>/etc/apt/sources.list.d/parrot.list</strong>应包含以下内容</p>
+<pre><code>deb http://mirrordirector.archive.parrotsec.org/parrot stable main contrib non-free 
+＃deb-src http://mirrordirector.archive.parrotsec.org/parrot stable main contrib non-free
+</code></pre>
+<h2>北美</h2>
+<pre><code>Massachussetts 
+SIPB MIT（麻省理工学院学生信息处理委员会）
+1 Gbps 
+      http://mit-usa.archive.parrotsec.org/parrot/ 
+      http://mirrors.mit.edu/parrot/ 
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mit-usa.archive.parrotsec.org/parrot/ parrot main contrib non-free
+        #deb-src http://mit-usa.archive.parrotsec.org/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>弗吉尼亚
+JMU(詹姆斯·麦迪逊大学)
+1 Gbps 
+      http://mirror.jmu.edu/pub/parrot/ 
+
+
+repository setup（etc / apt / sources.list.d / parrot.list）
+        #stable repository 
+        deb http：// mirror。 jmu.edu/pub/parrot/ parrot main contrib non-free 
+        ＃deb-src http://mirror.jmu.edu/pub/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>纽约
+克拉克森大学
+1 Gbps的
+      http://mirror.clarkson.edu/parrot/ 
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirror.clarkson.edu/parrot/ parrot main contrib non-free
+        #deb-src http://mirror.clarkson.edu/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>加州
+伯克利开放计算机设备
+1 Gbps 
+      http://mirrors.ocf.berkeley.edu/parrot/ 
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirrors.ocf.berkeley.edu/parrot/ parrot main contrib non-free
+        #deb-src http://mirrors.ocf.berkeley.edu/parrot/ parrot main contrib non-free
+</code></pre>
+<h2>南美</h2>
+<pre><code>Ecuador
+RED CEDIA (National research and education center of Ecuador)
+100 Mbps
+      http://mirror.cedia.org.ec/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirror.cedia.org.ec/parrot/ parrot main contrib non-free
+        #deb-src http://mirror.cedia.org.ec/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>Ecuador
+UTA (Universidad Técnica de ambato)
+100 Mbps
+      http://uta-sam.archive.parrotsec.org/parrot/
+      http://uta.archive.parrotsec.org/parrot/
+      http://mirror.uta.edu.ec/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://uta-sam.archive.parrotsec.org/parrot/ parrot main contrib non-free
+        #deb-src http://uta-sam.archive.parrotsec.org/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>Ecuador
+UEB (Universidad Estatal de Bolivar)
+100 Mbps
+      http://ueb-sam.archive.parrotsec.org/parrot/
+      http://ueb.archive.parrotsec.org/parrot/
+      http://mirror.ueb.edu.ec/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://ueb-sam.archive.parrotsec.org/parrot/ parrot main contrib non-free
+        #deb-src http://ueb-sam.archive.parrotsec.org/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>Ecuador
+ESPOCH (Escuela Superior Politecnica de Chimborazo)
+----------
+      This mirror is no more available, but we
+      want to dedicate a big "Thank you" to the ESPOCH
+      mirror maintainers.
+</code></pre>
+<p>#<span class="">#欧洲</span></p>
+<pre><code>意大利
+GARR Consortium (Italian Research &amp; Education Network)
+10 Gbps
+      http://garr-euro.archive.parrotsec.org/mirrors/parrot/
+      http://euro.archive.parrotsec.org/mirrors/parrot/
+      http://ba.mirror.garr.it/mirrors/parrot/
+      http://ct.mirror.garr.it/mirrors/parrot/
+      http://na.mirror.garr.it/mirrors/parrot/
+      http://rm.mirror.garr.it/mirrors/parrot/
+      http://bo.mirror.garr.it/mirrors/parrot/
+      http://mi.mirror.garr.it/mirrors/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://garr-euro.archive.parrotsec.org/mirrors/parrot/ parrot main contrib non-free
+        #deb-src http://garr-euro.archive.parrotsec.org/mirrors/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>法国
+Frozenbox Network
+250 Mbps
+      http://frozenbox-euro.archive.parrotsec.org/parrot
+      http://euro2.archive.parrotsec.org/parrot/
+      http://archive.parrotsec.org/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://archive.parrotsec.org/parrot/ parrot main contrib non-free
+        #deb-src http://archive.parrotsec.org/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>德国
+RWTH-Aachen (Halifax students group)
+20 Gbps
+      http://rwth-aachen-euro.archive.parrotsec.org/parrotsec/      
+      http://euro3.archive.parrotec.org/parrotsec/
+      http://ftp.halifax.rwth-aachen-de/parrotsec/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://rwth-aachen-euro.archive.parrotsec.org/parrotsec/ parrot main contrib non-free
+        #deb-src http://rwth-aachen-euro.archive.parrotsec.org/parrotsec/ parrot main contrib non-free
+</code></pre>
+<pre><code>荷兰
+Nluug
+10 Gbps
+      http://nluug-euro.archive.parrotsec.org/os/Linux/distr/parrot/
+      http://ftp.nluug.nl/os/Linux/distr/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://nluug-euro.archive.parrotsec.org/os/Linux/distr/parrot/ parrot main contrib non-free
+        #deb-src http://nluug-euro.archive.parrotsec.org/os/Linux/distr/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>波兰
+Onet Datacenter
+10 Gbps
+      http://onet-euro.archive.parrotsec.org/pub/mirrors/parrot/
+      http://mirror.onet.pl/pub/mirrors/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://onet-euro.archive.parrotsec.org/pub/mirrors/parrot/ parrot main contrib non-free
+        #deb-src http://onet-euro.archive.parrotsec.org/pub/mirrors/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>瑞典
+ACC UMU (Academic Computer Club, Umea University)
+20 Gbps
+      https://ftp.acc.umu.se/mirror/parrotsec.org/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb https://ftp.acc.umu.se/mirror/parrotsec.org/parrot/ parrot main contrib non-free
+        #deb-src https://ftp.acc.umu.se/mirror/parrotsec.org/parrot/ parrot main contrib non-free
+
+</code></pre>
+<pre><code>爱尔兰
+Heanet (Ireland's National Research &amp; Education Network)
+10 Gbps
+     http://ftp.heanet.ie/pub/parrotsec/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://ftp.heanet.ie/pub/parrotsec/ parrot main contrib non-free
+        #deb-src http://ftp.heanet.ie/pub/parrotsec/ parrot main contrib non-free
+
+</code></pre>
+<pre><code>德国
+Esslingen (University of Applied Sciences)
+10 Gbps
+      https://esslingen-euro.archive.parrotsec.org/pub/Mirrors/archive.parrotsec.org/
+      https://ftp-stud.hs-esslingen.de/pub/Mirrors/archive.parrotsec.org/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://esslingen-euro.archive.parrotsec.org/pub/Mirrors/archive.parrotsec.org/ parrot main contrib non-free
+        #deb-src http://esslingen-euro.archive.parrotsec.org/pub/Mirrors/archive.parrotsec.org/ parrot main contrib non-free
+</code></pre>
+<pre><code>法国
+Dasaweb (Parrot Cloud VPS node1)
+250 Mbps
+      http://dasa1-euro.archive.parrotsec.org/parrot
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://dasa1-euro.archive.parrotsec.org/parrot parrot main contrib non-free
+        #deb-src http://dasa1-euro.archive.parrotsec.org/parrot parrot main contrib non-free
+</code></pre>
+<pre><code>希腊
+UoC (University of Crete - Computer Center)
+1 Gbps
+      http://ftp.cc.uoc.gr/mirrors/linux/parrot/
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://ftp.cc.uoc.gr/mirrors/linux/parrot/ parrot main contrib non-free
+        #deb-src http://ftp.cc.uoc.gr/mirrors/linux/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>法国
+Babylon.network
+10 Gbps
+      https://fr.mirror.babylon.network/parrot/
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://fr.mirror.babylon.network/parrot/ parrot main contrib non-free
+        #deb-src http://fr.mirror.babylon.network/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>荷兰
+Babylon.network
+10 Gbps
+      http://nl.mirror.babylon.network/parrot/
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://nl.mirror.babylon.network/parrot/ parrot main contrib non-free
+        #deb-src http://nl.mirror.babylon.network/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>比利时
+Belnet (The Belgian National Research)
+10 Gbps
+     http://ftp.belnet.be/archive.parrotsec.org/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://ftp.belnet.be/archive.parrotsec.org/ parrot main contrib non-free
+        #deb-src http://ftp.belnet.be/archive.parrotsec.org/ parrot main contrib non-free
+</code></pre>
+<pre><code>葡萄牙
+U.Porto (University of Porto)
+1 Gbps
+     http://mirrors.up.pt/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirrors.up.pt/parrot/ parrot main contrib non-free
+        #deb-src http://mirrors.up.pt/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>丹麦
+Dotsrc (Aalborg university)
+10 Gbps
+     http://mirrors.dotsrc.org/parrot-iso/ (ISO archive)
+     http://mirrors.dotsrc.org/parrot-repo/ (Repository archive)
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirrors.dotsrc.org/parrot-repo/ parrot main contrib non-free
+        #deb-src http://mirrors.dotsrc.org/parrot-repo/ parrot main contrib non-free
+</code></pre>
+<p>#<span class="">#亚洲</span></p>
+<pre><code>Yandex
+1 Gbps
+      http://yandex-asia.archive.parrotsec.org/mirrors/parrot/
+      http://asia.archive.parrotsec.org/mirrors/parrot/
+      http://mirror.yandex.ru/mirrors/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://yandex-asia.archive.parrotsec.org/mirrors/parrot/ parrot main contrib non-free
+        #deb-src http://yandex-asia.archive.parrotsec.org/mirrors/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>孟加拉国
+Amberit (formerly Dhakacom)
+1 Gbps
+      http://amberit-asia.archive.parrotsec.org/parrotsec/
+      http://asia2.archive.parrotsec.org/parrotsec/
+      http://mirror.dhakacom.com.bd/parrotsec/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://amberit-asia.archive.parrotsec.org/parrotsec/ parrot main contrib non-free
+        #deb-src http://amberit-asia.archive.parrotsec.org/parrotsec/ parrot main contrib non-free
+</code></pre>
+<pre><code>台湾
+NCHC (Free Software Lab)
+20 Gbps
+      http://free.nchc.org.tw/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://free.nchc.org.tw/parrot/ parrot main contrib non-free
+        #deb-src http://free.nchc.org.tw/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>新加坡
+
+10 Gbps
+	http://mirror.0x.sg/parrot/repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirror.0x.sg/parrot/ parrot main contrib non-free
+        #deb-src http://mirror.0x.sg/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>中国
+USTC (University of Science and Technology of China and USTCLUG) - Hefei University
+1 Gbps for CMCC
+1 Gbps for Cernet
+300 Mbps for ChinaNet
+      http://mirrors.ustc.edu.cn/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirrors.ustc.edu.cn/parrot/ parrot main contrib non-free
+        #deb-src http://mirrors.ustc.edu.cn/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>中国
+TUNA (Tsinghua university of Beijing, TUNA association)
+2 Gbps
+	https://mirrors.tuna.tsinghua.edu.cn/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+        #deb-src http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+</code></pre>
+<h2>中东</h2>
+<pre><code>伊朗
+ASIS
+1 Gbps
+http://parrot.asis.io/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+#stable repository
+deb http://parrot.asis.io/ parrot main contrib non-free
+#deb-src http://parrot.asis.io/ parrot main contrib non-free
+</code></pre>
+<h2>大洋洲</h2>
+<pre><code>New Caledonia
+Lagoon
+1 Gbps
+      http://lagoon-ocean.archive.parrotsec.org/pub/parrot/
+      http://mirror.lagoon.nc/pub/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://lagoon-ocean.archive.parrotsec.org/pub/parrot/ parrot main contrib non-free
+        #deb-src http://lagoon-ocean.archive.parrotsec.org/pub/parrot/ parrot main contrib non-free
+</code></pre>
+<pre><code>Thailand
+KKU (Khon Kaen University)
+1 Gbps
+      http://mirror.kku.ac.th/parrot/
+
+
+repository setup (etc/apt/sources.list.d/parrot.list)
+        #stable repository
+        deb http://mirror.kku.ac.th/parrot/ parrot main contrib non-free
+        #deb-src http://mirror.kku.ac.th/parrot/ parrot main contrib non-free
+</code></pre>
+<h1>制作你自己的镜像</h1>
+<p>您可以使用rsync配置Parrot镜像</p>
+<p>设置您喜欢的网络服务器（例如Apache）以满足您自己的需求。</p>
+<p>默认情况下，Apache使用公用文件夹/var/www/html，但您可以自定义</p>
+<p>一切如你所愿。</p>
+<p>以下命令将Parrot存储库下载到/var/www/html/parrot目录中</p>
+<p>更改参数以将其下载到自定义文件夹中</p>
+<h2>下载parrot镜像</h2>
+<pre><code>Note: 如果你要托管我们服务器中的整个存档（所有archive.parrotsec.org目录下的镜像），请使用以下代码
+
+rsync -az --delete rsync：//archive.parrotsec.org：/ parrot / var / www / html / parrot
+</code></pre>
+<h2>仅下载iso</h2>
+<pre><code>rsync -az --delete rsync：//archive.parrotsec.org：/ parrot-iso / var / www / html / parrot
+</code></pre>
+<h2>配置cronjob</h2>
+<p>如何设置一个小时的cronjob？<br>
+打开终端窗口并键入<br>
+<code>crontab -e</code><br>
+然后添加命令执行并保存</p>
+<pre><code>30 * * * * flock -xn /tmp/parrot-rsync.lock -c'rsync -az --delete rsync：//archive.parrotsec.org：/ parrot / var / www / html / parrot'
+</code></pre>
+<h2>在此列表添加镜像</h2>
+<p>如果您正在建立一个个人存档，那这就是您所需要的，但如果您想要将其设为官方鹦鹉镜像，请发送电子邮件给我们的团队AT parrotsec DOT org</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

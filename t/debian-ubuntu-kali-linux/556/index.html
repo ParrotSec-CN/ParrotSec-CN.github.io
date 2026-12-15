@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Debian/Ubuntu下克隆 kali linux 渗透工具包 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>Debian/Ubuntu下克隆 kali linux 渗透工具包</h1>
+<div class="summary">2017-12-02　·　9 条回复　·　7,693 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-12-02 19:18</time><a href="#p1" class="number">#1</a></div><div class="text"><p>首先你的ubuntu需要安装有python2.7，使用下面的命令查看python版本。</p>
+<pre><code>python
+</code></pre>
+<p>然后添加Kalilinux的更新源</p>
+<pre><code>sudo nano /etc/apt/sources.list
+</code></pre>
+<pre><code>deb http://http.kali.org/kali kali main non-free contrib  
+deb http://security.kali.org/kali-security kali/updates main contrib non-free  
+deb-src http://http.kali.org/kali kali main non-free contrib  
+deb-src http://security.kali.org/kali-security kali/updates main contrib non-free 
+</code></pre>
+<pre><code>gpg --keyserver subkeys.pgp.net --recv-key 44C6513A8E4FB3D30875F758ED444FF07D8D0BF6  
+</code></pre>
+<pre><code>gpg --export --armor 7D8D0BF6 | apt-key add -
+</code></pre>
+<p>在终端中输入下面命令克隆GitHub仓库</p>
+<pre><code>sudo apt-get install git sudo git clone https://github.com/LionSec/katoolin.git
+</code></pre>
+<p>为python脚本添加可执行权限</p>
+<pre><code>sudo chmod ugo+x /usr/bin/katoolin
+</code></pre>
+<p>输入下面的命令启动katoolin</p>
+<pre><code>sudo katoolin
+</code></pre>
+<p>我们先选择1<br>
+完成后，输入back返回上一级菜单。然后选择2 View Categories，然后再输入数字0<br>
+安装所有工具.<br>
+然后 Ctrl+c 退出就可以了<br>
+会有一个菜单弹出，根据终端里的菜单启动你需要的渗透测试工具。我们可以看到一共有330个工具。你可以选择1来添加kali linux的软件库，选择2查看分类，选择3安装经典菜单通知，选择4安装kali菜单，选择5查看帮助信息。<br>
+然后输入back返回上一级，输入gohome返回主菜单。按Ctrl+C退出katoolin</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-02 19:33</time><a href="#p2" class="number">#2</a></div><div class="text"><p>据我所知kali有的工具Parrot都有，而且Parrot的工具还要比Kali丰富。。。<br>
+emm原文是用做给Debian或者Ubuntu克隆吧</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-12-02 20:47</time><a href="#p3" class="number">#3</a></div><div class="text"><p>嘿嘿  大佬就是大佬  不知道写点什么  随便写的  没什么技术性</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-12-03 07:53</time><a href="#p4" class="number">#4</a></div><div class="text"><p>说实话这个脚本bug真多…<br>
+我写个手动gpg方法吧</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-12-03 08:09</time><a href="#p5" class="number">#5</a></div><div class="text"><p>外加说一下，apt upgrade后就变成目标源的系统了。。如果使用的发行版本号不同的话，小心系统boom。外加说一句，arm开发板千万别使用其他发行源更新，</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p1">↩ 回复 #1</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-12-04 13:35</time><a href="#p6" class="number">#6</a></div><div class="text"><p>是的。系统会出问题的。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-12-05 15:19</time><a href="#p7" class="number">#7</a></div><div class="text"><p>大佬 翻车  翻出来经验:grimacing:</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/412b5821c34e378d8e3244b0d46977a01c207ddd.jpeg" alt=""><a class="author" href="../../../archive.html?author=Aizizhu">Aizizhu</a><time class="stamp">2017-12-05 19:26</time><a href="#p8" class="number">#8</a></div><div class="text"><p>deepin 不可用</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-05 19:27</time><a href="#p9" class="number">#9</a></div><div class="text"><blockquote>
+<p><a href="../../../t/debian-parrot/578/index.html" rel="noopener noreferrer nofollow ugc">Debian使用parrot源</a></p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p8">↩ 回复 #8</a></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/412b5821c34e378d8e3244b0d46977a01c207ddd.jpeg" alt=""><a class="author" href="../../../archive.html?author=Aizizhu">Aizizhu</a><time class="stamp">2017-12-05 19:40</time><a href="#p10" class="number">#10</a></div><div class="text"><p>deepin:joy:禁用外源</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

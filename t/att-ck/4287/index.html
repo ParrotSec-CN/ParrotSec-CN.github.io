@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>ATT&amp;CK矩阵自己的理解和思考 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>ATT&amp;CK矩阵自己的理解和思考</h1>
+<div class="summary">2020-06-10　·　0 条回复　·　3,069 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-06-10 19:51</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>ATT&amp;CK矩阵自己的理解和思考</h1>
+<h2>什么是ATT&amp;CK</h2>
+<blockquote>
+<p>会随着自己的理解，不断对每块内容，每个文字进行更新，大家如果有什么不同见解或者更好对见解可以提issues</p>
+</blockquote>
+<p>ATT&amp;CK(Adversarial Tactics, Techniques, and Common Knowledge),翻译过来就是<code>对抗策略，技巧和常识</code>。按名字可能不太好理解，它是由一家做美国军方做威胁建模公司MITRE提出的，ATT&amp;CK与其他的模型并不相同，比如说CVSS它是侧重漏洞评估，还比如说DREAD它是侧重风险评估，而ATT&amp;CK完全站在攻击者的视角来描述攻击中各阶段用到的技术模型。</p>
+<h2>ATT&amp;CK分类</h2>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>技术域(TechnologyDomains)</th>
+<th>平台(PlatformsDefined)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Linux,macos,Windows</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Android,ios</td>
+</tr>
+</tbody>
+</table>
+</div><h2>设计理念</h2>
+<ul>
+<li>基于攻击者的视角</li>
+<li>通过红队经验案例中使用和出现的攻击手法</li>
+<li>抽象化可以更好的将攻击手段和防守措施联系起来</li>
+</ul>
+<h2>ATT&amp;CK抽象化模型</h2>
+<blockquote>
+<p>为什么要有这个，我觉得因为安全本身就是比较乱的，这一块哪一块的，攻击者在攻击时候思路大多数都是杂乱无章的，打到内网不知道该做什么，如何做，所以这个抽象模型把每一次完整的攻击梳理出来，用的什么工具，什么样的技术，怎么样的战术策略，所以这个抽象化模型可以理解为红队攻击手法模型，用来突破企业的安全防御，对于企业安全运营可以用来评估自己安全运营中心成熟度</p>
+</blockquote>
+<p><a class="photo" href="../../../uploads/default/original/2X/3/31a7972a4245a875089df74976566c93bb525e93.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/3/31a7972a4245a875089df74976566c93bb525e93.jpeg" width="395"></a></p>
+<hr>
+<p><strong>这张关系图是官方的，下面的是我自己理解的</strong><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8ca7d6ecd6d83c9642d09089a82288d0229e61df.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/8/8ca7d6ecd6d83c9642d09089a82288d0229e61df.png" width="690"></a></div>
+<h3>战术 (Tactics)</h3>
+<p>战术在ATT&amp;CK中可以理解为红队使用攻击手法的标签(持久性，发现信息，横向移动，执行文件和泄露数据… …)，每个标签的战术目标也是不同的，战术目标其实就是采取行动的原因，比如说执行被定义为战术，表示可以在本地或远程执行恶意代码的技术，这种战术通常与初始攻击结合使用，用来获取拿到权限后执行命令，以及横向移动的访问权限</p>
+<h3>技术 (Techniques)</h3>
+<p>技术在ATT&amp;CK中可以理解为红队实现战术目标的方式，比如说攻击者可能会用凭据转储对用来获取网络中可被控制的访问权限</p>
+<h3>组 (Groups)</h3>
+<p>组的概念其实是区别于团队和个人，ATT&amp;CK主要关注APT组织和其他黑客组织，例如有经济目的的黑客组织</p>
+<h3>软件 (Software)</h3>
+<p>ATT&amp;CK针对攻击者入侵过程中会使用不同的软件把软件分为三大类：</p>
+<ul>
+<li>渗透测试工具，如burpSuite、nmap、metasploit、mimikatz等</li>
+<li>系统自带的实用程序，如widows的netstat，tasklist，powershell</li>
+<li>恶意软件，旨在被攻击者用于恶意目的的商业，闭源或开源软件，如plugx、chopstick</li>
+</ul>
+<hr>
+<p>闲的时候在来更新</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

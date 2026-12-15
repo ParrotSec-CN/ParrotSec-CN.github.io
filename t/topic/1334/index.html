@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Linux下QQ Appimage 解决方案 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>Linux下QQ Appimage 解决方案</h1>
+<div class="summary">2018-05-15　·　8 条回复　·　7,158 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-05-15 21:37</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>安装wine</h1>
+<pre><code>sudo apt install wine
+</code></pre>
+<h1>下载qq</h1>
+<p>项目地址: <a href="https://github.com/askme765cs/Wine-QQ-TIM" rel="noopener noreferrer nofollow ugc">https://github.com/askme765cs/Wine-QQ-TIM</a></p>
+<p>下载地址</p>
+<pre><code>http://yun.tzmm.com.cn/index.php/s/5hJNzt2VR9aIEF2
+</code></pre>
+<pre><code>mkdir qq &amp;&amp; cd qq
+wget http://yun.tzmm.com.cn/index.php/s/5hJNzt2VR9aIEF2/download
+mv download TIM-x86_64.AppImage
+sudo chmod +x TIM-x86_64.AppImage
+</code></pre>
+<p><em>权限是+x还是777忘记了，如果只给执行权限不能正常启动的话试一下<code>chmod 777 TIM-x86_64.AppImage</code></em></p>
+<h1>补充字体</h1>
+<p>参考:<a class="" href="../../../t/wine-wine/78/index.html" rel="noopener noreferrer nofollow ugc">安装wine及解决wine乱码</a></p>
+<p>注意 <code>~/.wine/drive_c/windows/</code>是 <code>~/.wine/drive_c/windows/</code><br>
+第一次运行qq的时候用的root权限。。不知道是不是因为这个导致文件路径在</p>
+<pre><code>cd root/.TIM.unionfs/drive_c/windows
+</code></pre>
+<p>按照教程把windows的字体库复制进去就好了</p>
+<h1>启动qq</h1>
+<pre><code>┌─[✗]─[root@parrot]─[/home/parrot/Desktop/qq]
+└──╼ #./TIM-x86_64.AppImage
+wine: cannot find L"c:\\Program Files\\Tencent\\TIM\\Bin\\TXPlatform.exe"
+init server success 127.0.0.1 12291
+init server success 127.0.0.1 4300
+
+</code></pre>
+<p>中文输入法可以正常使用<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a888701116aca06dd2574d8763559812e51d0f19.jpg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/a888701116aca06dd2574d8763559812e51d0f19.jpg" width="486"></a></div>
+<p>然后可以参考 <a class="" href="../../../t/topic/843/index.html" rel="noopener noreferrer nofollow ugc">Linux 下.desktop 文件编写</a> 写一个快捷方式放到dock或者桌面上。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>5</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-05-16 13:01</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这个项目除了Appimage版本的qq还有安装版的，不过安装版没有tim</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/f/f83982196e38adc1fe0183da1e180ae9d2d2d125.png" alt=""><a class="author" href="../../../archive.html?author=joker">joker</a><time class="stamp">2018-12-14 14:09</time><a href="#p3" class="number">#3</a></div><div class="text"><p>兄弟这个我安装后没有启动起来</p>
+<pre><code>Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the ncurses library (libncurses.so.5).
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Cleaning up
+</code></pre>
+<p>这是啥字体库</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-12-14 16:06</time><a href="#p4" class="number">#4</a></div><div class="text"><p>不清楚啊==</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2018-12-27 01:06</time><a href="#p5" class="number">#5</a></div><div class="text"><p>同样遇到了这个问题，难道就没有解决方案吗……我先睡了，今天一天就这么烦恼的过去了……</p>
+<p>尝试编译过freetype，还是没有用、</p>
+<p>也尝试安装过library，还是没有用</p>
+<p>也复制过字体到各个目录，还是没有用</p>
+<p>不知道你操作成功是用的谁的Windows字体包？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2018-12-27 10:44</time><a href="#p6" class="number">#6</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/topic/1334/index.html#p3" rel="noopener noreferrer nofollow ugc">joker:</a></div>
+<blockquote>
+<p>兄弟这个我安装后没有启动起来</p>
+<pre><code>Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the ncurses library (libncurses.so.5).
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Wine cannot find the FreeType font library.  To enable Wine to
+use TrueType fonts please install a version of FreeType greater than
+or equal to 2.0.5.
+http://www.freetype.org
+Cleaning up
+</code></pre>
+</blockquote>
+</aside>
+<p>这个问题已经解决。<br>
+具体方案参考 <a href="https://forum.siduction.org/index.php?topic=4608.0" rel="noopener noreferrer nofollow ugc">https://forum.siduction.org/index.php?topic=4608.0</a></p>
+<p>apt-get install libfreetype6:i386</p>
+<p>目前剩下的问题：</p>
+<p>./TIM…<br>
+打印出<br>
+<code>Wine cannot find the ncurses library (libncurses.so.5).</code></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2018-12-27 13:19</time><a href="#p7" class="number">#7</a></div><div class="text"><p>算了，不弄了，依赖问题目前我没能力解决啊啊啊啊一天时间已经过去了什么也没做。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(132 45% 37%)">J</span><a class="author" href="../../../archive.html?author=jonty">jonty</a><time class="stamp">2019-01-01 23:13</time><a href="#p8" class="number">#8</a></div><div class="text"><p>兄弟，你只要把wine32安装上就能启动，就是有的字体乱码</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2019-01-01 23:22</time><a href="#p9" class="number">#9</a></div><div class="text"><p>谢谢老哥。</p>
+<p>不过不遛鸟了，已转车。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p8">↩ 回复 #8</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

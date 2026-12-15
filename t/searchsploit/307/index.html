@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>SearchSploit漏洞查找工具使用指南 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>SearchSploit漏洞查找工具使用指南</h1>
+<div class="summary">2017-08-30　·　0 条回复　·　3,405 次浏览　漏洞利用</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-30 22:46</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>SearchSploit漏洞查找工具使用指南</h1>
+<p>*<a href="https://www.exploit-db.com/searchsploit/#using" rel="noopener noreferrer nofollow ugc">SearchSploit</a>*官网文档</p>
+<hr>
+<h2>详细参数</h2>
+<pre><code>Usage: searchsploit [options] term1 [term2] ... [termN]
+
+==========
+ Examples
+==========
+  searchsploit afd windows local
+  searchsploit -t oracle windows
+  searchsploit -p 39446
+  searchsploit linux kernel 3.2 --exclude="(PoC)|/dos/"
+
+  For more examples, see the manual: https://www.exploit-db.com/searchsploit/
+
+=========
+ Options
+=========
+   -c, --case     [Term]      区分大小写(默认不区分大小写)
+   -e, --exact    [Term]      对exploit标题进行EXACT匹配 (默认为 AND) [Implies "-t"].
+   -h, --help                 显示帮助
+   -j, --json     [Term]      以JSON格式显示结果
+   -m, --mirror   [EDB-ID]    把一个exp拷贝到当前工作目录,参数后加目标id
+   -o, --overflow [Term]      Exploit标题被允许溢出其列
+   -p, --path     [EDB-ID]    显示漏洞利用的完整路径（如果可能，还将路径复制到剪贴板），后面跟漏洞ID号
+   -t, --title    [Term]      仅仅搜索漏洞标题（默认是标题和文件的路径）
+   -u, --update               检查并安装任何exploitdb软件包更新（deb或git）
+   -w, --www      [Term]      显示Exploit-DB.com的URL而不是本地路径（在线搜索）
+   -x, --examine  [EDB-ID]    使用$ PAGER检查（副本）Exp
+       --colour               搜索结果不高亮显示关键词
+       --id                   显示EDB-ID
+       --nmap     [file.xml]  使用服务版本检查Nmap XML输出中的所有结果（例如：nmap -sV -oX file.xml）
+                                使用“-v”（详细）来尝试更多的组合
+       --exclude="term"       从结果中删除值。通过使用“|”分隔多个值
+	                          例如--exclude=“term1 | term2 | term3”。
+                                
+
+=======
+ Notes
+=======
+ * 你可以使用任意数量的搜索词。
+ * Search terms are not case-sensitive (by default), and ordering is irrelevant.
+   * 搜索术语不区分大小写(默认情况下)，而排序则无关紧要。
+   * 如果你想用精确的匹配来过滤结果，请使用用 -e 参数
+ * 使用' - t '将文件的路径排除，以过滤搜索结果
+   * 删除误报(特别是在搜索使用数字时 - i.e. 版本).
+ * 当更新或显示帮助时，搜索项将被忽略。
+ 
+</code></pre>
+<h2>使用实例</h2>
+<h3>基本搜索</h3>
+<p><em>基本搜索会同时匹配标题和路径中的内容</em></p>
+<pre><code>┌─[✗]─[parrot@parrot]─[~]
+└──╼ $searchsploit smb windows remote
+--------------------------------------------- ----------------------------------
+ Exploit Title                               |  Path
+                                             | (/usr/share/exploitdb/platforms/)
+--------------------------------------------- ----------------------------------
+Microsoft DNS RPC Service - 'extractQuotedCh | windows/remote/16366.rb
+Microsoft Windows - 'srv2.sys' SMB Code Exec | windows/remote/40280.py
+Microsoft Windows - 'srv2.sys' SMB Negotiate | windows/remote/14674.txt
+Microsoft Windows - 'srv2.sys' SMB Negotiate | windows/remote/16363.rb
+Microsoft Windows - SMB Authentication Remot | windows/remote/20.txt
+Microsoft Windows - SMB Relay Code Execution | windows/remote/16360.rb
+Microsoft Windows - SmbRelay3 NTLM Replay Ex | windows/remote/7125.txt
+Microsoft Windows - Unauthenticated SMB Remo | windows/dos/41891.rb
+Microsoft Windows 2003 SP2 - 'ERRATICGOPHER' | windows/remote/41929.py
+Microsoft Windows 95/WfW - smbclient Directo | windows/remote/20371.txt
+Microsoft Windows NT 4.0 SP5 / Terminal Serv | windows/remote/19197.txt
+Microsoft Windows Server 2008 R2 (x64) - 'Sr | windows/remote/41987.py
+Microsoft Windows Vista/7 - SMB2.0 Negotiate | windows/dos/9594.txt
+Microsoft Windows Windows 7/2008 R2 (x64) -  | win_x86-64/remote/42031.py
+Microsoft Windows Windows 7/8.1/2008 R2/2012 | windows/remote/42315.py
+Microsoft Windows Windows 8/8.1/2012 R2 (x64 | win_x86-64/remote/42030.py
+VideoLAN VLC Media Player 0.8.6f - 'smb://'  | windows/remote/9303.c
+VideoLAN VLC Media Player 0.8.6f - 'smb://'  | windows/remote/9318.py
+VideoLAN VLC Media Player 1.0.2 - 'smb://' U | windows/remote/9816.py
+VideoLAN VLC Media Player 1.0.3 - 'smb://' U | windows/dos/10333.py
+VideoLAN VLC Media Player &lt; 1.1.4 - '.xspf'  | windows/dos/14892.py
+--------------------------------------------- ----------------------------------
+</code></pre>
+<p><strong>注意</strong>:SearchSploit使用AND运算符，而不是OR运算符。使用的术语越多，滤除的结果越多。<br>
+<strong>Tip</strong>:如果你没有收到预期的结果，可以使用更通用的术语进行更广泛的搜索。<br>
+如:<code>Kernel 2.6.25 - &gt;Kernel 2.6 / / Kernel 2.x</code>。<br>
+<strong>Tip</strong>:不要使用缩写<br>
+如:<code>SQLi -&gt; SQL Injection</code>。</p>
+<h3>标题搜索</h3>
+<p><em>标题搜索只匹配标题,不会对路径中的关键词进行匹配</em></p>
+<pre><code>┌─[parrot@parrot]─[~]
+└──╼ $searchsploit -t smb windows remote
+------------------------------------------------------------------------------------------------ ----------------------------------
+ Exploit Title                                                                                  |  Path
+                                                                                                | (/usr/share/exploitdb/platforms/)
+------------------------------------------------------------------------------------------------ ----------------------------------
+Microsoft Windows - SMB Authentication Remote Exploit                                           | windows/remote/20.txt
+Microsoft Windows - Unauthenticated SMB Remote Code Execution Scanner (MS17-010) (Metasploit)   | windows/dos/41891.rb
+Microsoft Windows 2003 SP2 - 'ERRATICGOPHER' SMB Remote Code Execution                          | windows/remote/41929.py
+Microsoft Windows Server 2008 R2 (x64) - 'SrvOs2FeaToNt' SMB Remote Code Execution (MS17-010)   | windows/remote/41987.py
+Microsoft Windows Vista/7 - SMB2.0 Negotiate Protocol Request Remote Blue Screen of Death (MS07 | windows/dos/9594.txt
+Microsoft Windows Windows 7/2008 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-010)  | win_x86-64/remote/42031.py
+Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Code Executi | windows/remote/42315.py
+Microsoft Windows Windows 8/8.1/2012 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-0 | win_x86-64/remote/42030.py
+------------------------------------------------------------------------------------------------ ----------------------------------
+</code></pre>
+<h3>删除不想要的结果</h3>
+<p><em>使用<code>--exclude=</code>选项删除不想要的结果</em></p>
+<pre><code>┌─[parrot@parrot]─[~]
+└──╼ $searchsploit  smb windows remote --exclude="(POC)|txt"
+------------------------------------------------------------------------------------------------ ----------------------------------
+ Exploit Title                                                                                  |  Path
+                                                                                                | (/usr/share/exploitdb/platforms/)
+------------------------------------------------------------------------------------------------ ----------------------------------
+Microsoft DNS RPC Service - 'extractQuotedChar()' Overflow 'SMB' (MS07-029) (Metasploit)        | windows/remote/16366.rb
+Microsoft Windows - 'srv2.sys' SMB Code Execution (Python) (MS09-050)                           | windows/remote/40280.py
+Microsoft Windows - 'srv2.sys' SMB Negotiate ProcessID Function Table Dereference (MS09-050) (M | windows/remote/16363.rb
+Microsoft Windows - SMB Relay Code Execution (MS08-068) (Metasploit)                            | windows/remote/16360.rb
+Microsoft Windows - Unauthenticated SMB Remote Code Execution Scanner (MS17-010) (Metasploit)   | windows/dos/41891.rb
+Microsoft Windows 2003 SP2 - 'ERRATICGOPHER' SMB Remote Code Execution                          | windows/remote/41929.py
+Microsoft Windows Server 2008 R2 (x64) - 'SrvOs2FeaToNt' SMB Remote Code Execution (MS17-010)   | windows/remote/41987.py
+Microsoft Windows Windows 7/2008 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-010)  | win_x86-64/remote/42031.py
+Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Code Executi | windows/remote/42315.py
+Microsoft Windows Windows 8/8.1/2012 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-0 | win_x86-64/remote/42030.py
+VideoLAN VLC Media Player 0.8.6f - 'smb://' URI Handling Remote Buffer Overflow                 | windows/remote/9303.c
+VideoLAN VLC Media Player 0.8.6f - 'smb://' URI Handling Remote Buffer Overflow (Universal)     | windows/remote/9318.py
+------------------------------------------------------------------------------------------------ ----------------------------------
+</code></pre>
+<h3>利用管道输出(删除不想要的结果的另一种方法)</h3>
+<pre><code>┌─[parrot@parrot]─[~]
+└──╼ $searchsploit  smb windows remote | grep rb
+Microsoft DNS RPC Service - 'extractQuotedChar()' Overflow 'SMB' (MS07-029) (Metasploit)        | windows/remote/16366.rb
+Microsoft Windows - 'srv2.sys' SMB Negotiate ProcessID Function Table Dereference (MS09-050) (M | windows/remote/16363.rb
+Microsoft Windows - SMB Relay Code Execution (MS08-068) (Metasploit)                            | windows/remote/16360.rb
+Microsoft Windows - Unauthenticated SMB Remote Code Execution Scanner (MS17-010) (Metasploit)   | windows/dos/41891.rb
+
+</code></pre>
+<p><strong>Pro Tip</strong>:建议使用grep而不是“dos”</p>
+<h3>复制到剪贴板</h3>
+<p><em><code>-p</code>参数可以获取更多关于该漏洞的信息,以及将完整的路径复制到剪贴板上(如果可能的话)</em></p>
+<pre><code>┌─[parrot@parrot]─[~]
+└──╼ $searchsploit eternalblue
+------------------------------------------------------------------------------------------------ ----------------------------------
+ Exploit Title                                                                                  |  Path
+                                                                                                | (/usr/share/exploitdb/platforms/)
+------------------------------------------------------------------------------------------------ ----------------------------------
+Microsoft Windows Windows 7/2008 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-010)  | win_x86-64/remote/42031.py
+Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Code Executi | windows/remote/42315.py
+Microsoft Windows Windows 8/8.1/2012 R2 (x64) - 'EternalBlue' SMB Remote Code Execution (MS17-0 | win_x86-64/remote/42030.py
+------------------------------------------------------------------------------------------------ ----------------------------------
+┌─[parrot@parrot]─[~]
+└──╼ $searchsploit -p 42315.py
+Exploit: Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Code Execution (MS17-010)
+    URL: https://www.exploit-db.com/exploits/42315/
+   Path: /usr/share/exploitdb/platforms/windows/remote/42315.py
+
+</code></pre>
+<h3>复制到文件夹</h3>
+<p><em>不建议在本地的漏洞数据库中修改exp,建议使用<code>-m</code>参数复制那些有用的到当前的工作目录</em></p>
+<pre><code>┌─[parrot@parrot]─[/tmp]
+└──╼ $searchsploit -m 42315.py
+Exploit: Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Code Execution (MS17-010)
+    URL: https://www.exploit-db.com/exploits/42315/
+   Path: /usr/share/exploitdb/platforms/windows/remote/42315.py
+
+Copied to '/tmp/'
+
+
+┌─[parrot@parrot]─[/tmp]
+└──╼ $ls
+42315.py                   sogou-qimpanelparrot
+
+</code></pre>
+<h3>联网搜索</h3>
+<p><em>一些开发的元数据没有保存在本地，如果要访问他们，需要联网搜索</em></p>
+<pre><code>┌─[parrot@parrot]─[/tmp]
+└──╼ $searchsploit eternalblue -w
+-------------------------------------------------------------------------------------- --------------------------------------------
+ Exploit Title                                                                        |  URL
+-------------------------------------------------------------------------------------- --------------------------------------------
+Microsoft Windows Windows 7/2008 R2 (x64) - 'EternalBlue' SMB Remote Code Execution ( | https://www.exploit-db.com/exploits/42031/
+Microsoft Windows Windows 7/8.1/2008 R2/2012 R2/2016 R2 - 'EternalBlue' SMB Remote Co | https://www.exploit-db.com/exploits/42315/
+Microsoft Windows Windows 8/8.1/2012 R2 (x64) - 'EternalBlue' SMB Remote Code Executi | https://www.exploit-db.com/exploits/42030/
+-------------------------------------------------------------------------------------- --------------------------------------------
+</code></pre>
+<hr>
+<p>*<em>转载请注明来自<a href="https://ares-x.com" rel="noopener noreferrer nofollow ugc">AresX’s Blog</a></em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

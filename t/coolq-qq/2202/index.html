@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>打造一个属于你自己的基于Coolq的QQ机器人 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=12"><i class="dot" style="background:#B3B5B4"></i>闲聊</a></nav><h1>打造一个属于你自己的基于Coolq的QQ机器人</h1>
+<div class="summary">2018-11-18　·　0 条回复　·　3,818 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2018-11-18 17:57</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>前言</h2>
+<p>此文小白向</p>
+<p>我看见群里的 <em>鸟</em> 和 <em>鱼鱼鱼</em> ，非常心动，自己也照着论坛内的文章照着弄，结果遇到许多问题，后来一一解决了，成功拥有属于我自己的“兔叽”！</p>
+<p>在此</p>
+<p>感谢 <span class="">@Sid</span> Vicious 大佬在论坛的文章</p>
+<p>感谢 <span class="">@Gray.Ad</span> 大佬愿意花时间帮我分析问题</p>
+<h2>材料</h2>
+<ul>
+<li>
+<p>docker</p>
+</li>
+<li>
+<p>cool-q</p>
+</li>
+<li>
+<p>python2</p>
+</li>
+<li>
+<p>QQ_bot.rar（附件未公开归档） (170.0 KB)</p>
+</li>
+<li>
+<p>virtualenv</p>
+</li>
+</ul>
+<h2>安装所需程序</h2>
+<p>安装 <code>python2</code> 和 <code>python-pip</code></p>
+<pre><code>sudo apt install python2 python-pip
+</code></pre>
+<p>安装 <code>virtualenv</code></p>
+<pre><code>sudo pip install virtualenv
+</code></pre>
+<h2>正式开始</h2>
+<h3>0x01 解压压缩包</h3>
+<p>在你喜欢的地方解压 <code>QQ_bot.rar</code> （我喜欢在 <code>~/</code> 目录）</p>
+<pre><code>unrar x QQ_bot.rar
+</code></pre>
+<h3>0x02 创建所需虚拟环境</h3>
+<blockquote>
+<p>作用是防止各个程序之间所需库的冲突</p>
+</blockquote>
+<p>进入文件夹，创建文件夹</p>
+<pre><code>cd QQ_bot/
+mkdir QQ_bot_env
+</code></pre>
+<p>虚拟化环境</p>
+<pre><code>cd QQ_bot_env/
+virtualenv QQ_bot_env
+</code></pre>
+<blockquote>
+<p>提示：三个常用的 <code>virtualenv</code> 命令(可保存为 <strong>readme</strong> 方便查看)</p>
+<pre><code># virtualenv常用命令
+
+# 创建
+virtualenv QQ_bot_env
+
+# 激活
+source bin/activate
+
+# 退出
+deactivate
+</code></pre>
+</blockquote>
+<h3>0x03 安装所需库</h3>
+<p>安装所需库</p>
+<pre><code>pip install -r ../requirements.txt
+</code></pre>
+<p>(注意根据需要更新pip和安装提到的其他所必须的库)</p>
+<h3>0x04 安装集成好的docker</h3>
+<blockquote>
+<p>以下可参考 coolq-http-api 的官网文档：<a href="https://cqhttp.cc/docs/4.5/#/Docker" rel="noopener noreferrer nofollow ugc">https://cqhttp.cc/docs/4.5/#/Docker</a></p>
+</blockquote>
+<p>安装 <code>docker</code></p>
+<pre><code>sudo wget -qO- https://get.docker.io|sh
+</code></pre>
+<p>下载集成好的 <code>docker</code></p>
+<pre><code>sudo docker pull richardchien/cqhttp:latest
+</code></pre>
+<h3>0x05 启动容器</h3>
+<p>创建用于储存酷Q程序文件的文件夹</p>
+<pre><code>mkdir ~/coolq/
+</code></pre>
+<p>启动容器</p>
+<pre><code># 先看清楚，不要无脑复制命令
+
+# docker部署coolq，所有操作都要sudo权限
+
+sudo docker run -ti --rm --name cqhttp-test -v ~/coolq:/home/user/coolq -e VNC_PASSWD=12345678 -p 9000:9000 -p 127.0.0.1:5700:5700 -e COOLQ_ACCOUNT=212521306 -e CQHTTP_POST_URL=http://127.0.0.1:8080/ -e CQHTTP_SERVE_DATA_FILES=no richardchien/cqhttp:latest
+
+# 参数说明
+-v ~/coolq:/home/user/coolq \  # 将宿主目录挂载到容器内用于持久化酷Q的程序文件
+
+-p 9000:9000 \  # noVNC端口(这端口意思类似只开放一个端口，如果改为8999:9001，估计是占用8999，9000，9001都可以访问登陆酷Q的控制面板了吧)，用于从浏览器登陆服务器，控制酷Q(当然你也可以搞为其他端口，类似7788:7788，这就你从服务器登陆控制面板就是 服务器ip:7788)
+
+-p 5700:5700 \  # HTTP API 插件开放的端口(用于监听QQ群消息，端口都可以随意设置)
+
+-e COOLQ_ACCOUNT=212521306 \ # 要登录的 QQ 账号，可选但建议填
+
+-e CQHTTP_POST_URL=http://127.0.0.1:8080/ \  # 相当于request api，把群里的信息上报(访问)到地址，如果提示端口占用，那么就相应得修改此参数的端口值
+
+-e CQHTTP_SERVE_DATA_FILES=no \  # 不允许通过 HTTP 接口访问酷 Q 数据文件
+</code></pre>
+<blockquote>
+<p>相关注意事项</p>
+</blockquote>
+<ul>
+<li>嘤嘤机器人的flask后台，用于监听qq数据的api接口是http://127.0.0.1:8080/msg</li>
+<li>详见代码的131行</li>
+<li>所以你启动docker的时候CQHTTP_POST_URL要改为(或者docker启动后再修改coolq/app/io.github.richardchien.coolqhttpapi/config里面的ini文件或json文件)</li>
+<li>CQHTTP_POST_URL=http://127.0.0.1:8080/msg</li>
+<li>如有需要长期在后台运行docker，可把 <code>--rm</code> 换成 <code>-d</code>
+</li>
+</ul>
+<h3>0x06 配置 config 配置文件</h3>
+<p><em>大佬的相关config配置文件</em></p>
+<blockquote>
+<p>*.ini 前面是 <strong>你自己</strong> 的qq号码，它将会在你第一次运行 <code>docker run</code> 后出现在 <code>~/coolq/app/io.xxxxxx/config/</code> 里面</p>
+</blockquote>
+<p><code>212521306.ini</code></p>
+<pre><code>[212521306]
+host=0.0.0.0
+port=5700
+use_http=yes
+post_url=http://内网ip:8080/msg
+post_message_format=string
+</code></pre>
+<blockquote>
+<p>注意！尽量看清楚了跟着教程来，不要添加自己的想法 ( /捂脸 我就是吃了这个的亏 )</p>
+<p><strong>内网IP</strong> 根据情况填 <code>192.168.x.x</code> ，没有的话就填外网ip，不是填 <code>127.0.0.1</code></p>
+<p>( 我就是自己多想，填了 <code>127.0.0.1:8080/msg</code> ，导致一直消息无法上报，浪费了好几天 )</p>
+</blockquote>
+<p><code>212521306.json</code></p>
+<pre><code>{
+    "host": "0.0.0.0",
+    "port": 5700,
+    "use_http": true,
+    "ws_host": "0.0.0.0",
+    "ws_port": 6700,
+    "use_ws": false,
+    "post_url": "http://127.0.0.1:8080/msg",
+    "ws_reverse_url": "",
+    "ws_reverse_api_url": "",
+    "ws_reverse_event_url": "",
+    "ws_reverse_reconnect_interval": 3000,
+    "ws_reverse_reconnect_on_code_1000": true,
+    "use_ws_reverse": false,
+    "post_url": "",
+    "access_token": "",
+    "secret": "",
+    "post_message_format": "string",
+    "serve_data_files": false,
+    "update_source": "github",
+    "update_channel": "stable",
+    "auto_check_update": false,
+    "auto_perform_update": false,
+    "show_log_console": false,
+    "log_level": "info"
+}
+</code></pre>
+<h3>0x07 flask相关配置</h3>
+<p><strong>填好你的机器人QQ号</strong><br>
+<code>atMe = '[CQ:at,qq=xxxxxx]' # 18行</code></p>
+<p><strong>配置flask端口，端口是你docker启动后CQHTTP_POST_URL的端口</strong><br>
+<em>CQHTTP_POST_URL配置的端口不是占用此端口，而是数据请求此端口</em></p>
+<p><em>比如我docker配置的CQHTTP_POST_URL端口是8080，那么我flask的启动端口就是8080</em></p>
+<p><code>http = WSGIServer(('', 8080), app) # 308行</code></p>
+<h3>0x08 gevent启动flask</h3>
+<p><strong>直接启动</strong></p>
+<p><code>python webhook.py</code></p>
+<h3>0x09 根据需要修改代码</h3>
+<p>根据自己的需求修改 <code>webhook.py</code></p>
+<p>以此打造属于自己的QQ机器人</p>
+<h2>后记</h2>
+<p>参考链接:</p>
+<ul>
+<li><a href="../../../t/topic/928/index.html" rel="noopener noreferrer nofollow ugc">使用酷Q机器人实现Discourse论坛动态推送</a></li>
+<li><a href="https://cqhttp.cc/docs/4.5/#/API" rel="noopener noreferrer nofollow ugc">CoolQ HTTP API 文档</a></li>
+</ul>
+<p>如有更优方法或何处出现错误，可在下方留言告知～</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=12">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

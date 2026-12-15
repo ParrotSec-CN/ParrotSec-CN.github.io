@@ -1,0 +1,376 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>一步一步教你制作自己的ParrotSec镜像-树莓派3B-64位 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>一步一步教你制作自己的ParrotSec镜像-树莓派3B-64位</h1>
+<div class="summary">2019-03-28　·　6 条回复　·　4,957 次浏览　rpi3b64</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2019-03-28 12:02</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>一步一步教你制作自己的ParrotSec镜像-树莓派3B-64位</h1>
+<blockquote>
+<p>本文假设读者在一个终端进行,中途没有任何中断(比如,重启,退出终端)</p>
+</blockquote>
+<blockquote>
+<p>运行系统: Parrot amd64</p>
+</blockquote>
+<hr>
+<ol start="0">
+<li>
+<p>树莓派3B</p>
+</li>
+<li>
+<p>主机环境需求</p>
+</li>
+<li>
+<p>初始化环境</p>
+</li>
+<li>
+<p>准备需要的文件</p>
+</li>
+<li>
+<p>编译内核</p>
+</li>
+<li>
+<p>配置引导</p>
+</li>
+<li>
+<p>制作rootfs</p>
+</li>
+<li>
+<p>制作镜像</p>
+</li>
+<li>
+<p>挂载镜像</p>
+</li>
+<li>
+<p>把引导和rootfs拷贝到镜像</p>
+</li>
+<li>
+<p>卸载镜像</p>
+</li>
+<li>
+<p>刷入测试</p>
+</li>
+</ol>
+<hr>
+<h1>树莓派3B</h1>
+<ul>
+<li>CPU: 4核 1.2Ghz Cortex-a53</li>
+<li>内存: 1GB</li>
+<li>USB接口: 4</li>
+<li>网口: 1</li>
+<li>3.5mm输出口: 1</li>
+<li>HDMI输出口: 1</li>
+<li>GPIO: 40Pin</li>
+<li>供电方式: microusb,GPIO</li>
+<li>WIFI: 1</li>
+<li>蓝牙: 1</li>
+<li>屏幕接口: 1</li>
+<li>摄像头接口: 1</li>
+<li>SD卡槽: 1</li>
+<li>OTG: 无</li>
+</ul>
+<hr>
+<h1>主机环境需求</h1>
+<p>编译内核需要:</p>
+<ul>
+<li>
+<p>build-essential</p>
+</li>
+<li>
+<p>bc</p>
+</li>
+<li>
+<p>libssl-dev</p>
+</li>
+<li>
+<p>aarch64-linux-gnu-gcc</p>
+</li>
+<li>
+<p>aarch64-linux-gnu-binutils</p>
+</li>
+</ul>
+<p>安装:</p>
+<pre><code># apt-get install build-essential gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu bc libssl-dev -y
+</code></pre>
+<p>制作rootfs需要:</p>
+<ul>
+<li>
+<p>debootstrap</p>
+</li>
+<li>
+<p>qemu-user-static</p>
+</li>
+</ul>
+<pre><code># apt-get install debootstrap qemu-user-static -y
+</code></pre>
+<hr>
+<h1>初始化环境</h1>
+<p>设置工作目录:</p>
+<pre><code># mkdir -p /mnt/parrotsec/rpi3-64bit/
+</code></pre>
+<p>设置工作目录变量:</p>
+<pre><code># export WORKDIR="/mnt/parrotsec/rpi3-64bit/"
+</code></pre>
+<p>创建需要的文件夹:</p>
+<pre><code># mkdir -p $WORKDIR/kernel
+# mkdir -p $WORKDIR/bootloader
+# mkdir -p $WORKDIR/firmware
+# mkdir -p $WORKDIR/rootfs
+# mkdir -p $WORKDIR/images
+</code></pre>
+<hr>
+<h1>准备需要的文件</h1>
+<p>内核源码:</p>
+<pre><code># cd ${WORKDIR}/kernel/
+# git clone https://github.com/raspberrypi/linux/
+</code></pre>
+<p>引导文件:</p>
+<pre><code># cd ${WORKDIR}/bootloader
+# git clone --depth=1 https://github.com/raspberrypi/firmware
+</code></pre>
+<p>设备固件:</p>
+<pre><code># cd ${WORKDIR}/firmware
+# git clone --depth=1 https://github.com/RPi-Distro/bluez-firmware
+# git clone --depth=1 https://github.com/RPi-Distro/firmware-nonfree
+</code></pre>
+<hr>
+<h1>编译内核</h1>
+<p>进入源码目录</p>
+<pre><code># cd ${WORKDIR}/kernel/linux
+</code></pre>
+<p>设置环境变量</p>
+<pre><code># export ARCH=arm64
+# export CROSS_COMPILE=aarch64-linux-gnu-
+</code></pre>
+<p>载入默认配置</p>
+<pre><code># make bcmrpi3_defconfig
+</code></pre>
+<p>编译</p>
+<pre><code># make -j4
+</code></pre>
+<p>收集编译出来的东西:</p>
+<pre><code># mkdir ${WORKDIR}/kernel/output
+</code></pre>
+<p>内核:</p>
+<pre><code># cp arch/arm64/boot/Image ${WORKDIR}/kernel/output
+</code></pre>
+<p>内核模块:</p>
+<pre><code># make INSTALL_MOD_PATH=${WORKDIR}/kernel/output modules_install
+</code></pre>
+<p>dtb:</p>
+<pre><code># cp arch/arm64/boot/dts/broadcom/*.dtb ${WORKDIR}/kernel/output
+</code></pre>
+<hr>
+<h1>配置引导</h1>
+<pre><code># cd $WORKDIR/bootloader/firmware/boot
+</code></pre>
+<p>删除没有必要的文件</p>
+<pre><code># rm *.dtb cmdline.txt config.txt kernel.img kernel7.img
+</code></pre>
+<p>新建cmdline.txt</p>
+<pre><code># touch cmdline.txt
+</code></pre>
+<p>写入新系统的内核参数</p>
+<pre><code># echo 'root=/dev/mmcblk0p2 rootwait console=tty1' &gt; cmdline.txt
+</code></pre>
+<hr>
+<h1>制作rootfs</h1>
+<pre><code># cd ${WORKDIR}/rootfs/
+</code></pre>
+<p>创建存放 rootfs 的文件夹</p>
+<pre><code># mkdir ${WORKDIR}/rootfs/parrotsec_arm64
+</code></pre>
+<p>使用debootstrap制作rootfs</p>
+<pre><code># qemu-debootstrap --arch arm64 parrot parrotsec_arm64 https://mirrors.ustc.edu.cn/parrot
+</code></pre>
+<p>rootfs的调整</p>
+<p>挂载虚拟文件系统并chroot</p>
+<pre><code># mount -B /dev ${WORKDIR}/rootfs/parrotsec_arm64/dev
+# mount -B /sys ${WORKDIR}/rootfs/parrotsec_arm64/sys
+# mount -t proc /proc ${WORKDIR}/rootfs/parrotsec_arm64/proc
+# mount -t devpts devpts ${WORKDIR}/rootfs/parrotsec_arm64/dev/pts
+# mount -t tmpfs tmpfs ${WORKDIR}rootfs/parrotsec_arm64/tmp
+</code></pre>
+<p>复制qemu-aarch64-static 以用来chroot</p>
+<pre><code># cp /usr/bin/qemu-aarch64-static ${WORKDIR}/rootfs/parrotsec_arm64/usr/bin
+</code></pre>
+<p>复制网络需要的文件</p>
+<pre><code># cp /etc/hosts ${WORKDIR}/rootfs/parrotsec_arm64/etc
+# cp /etc/resolv.conf ${WORKDIR}/rootfs/parrotsec_arm64/etc
+</code></pre>
+<p>使qemu注册binfmt</p>
+<pre><code># service binfmt-support start
+</code></pre>
+<p>chroot进root</p>
+<pre><code># chroot ${WORKDIR}/rootfs/parrotsec_arm64/
+# source /etc/profile
+# export PS1="(in chroot) ${PS1}"
+</code></pre>
+<p>设置root密码</p>
+<pre><code>(in chroot) # passwd root
+</code></pre>
+<p>添加新用户</p>
+<pre><code>(in chroot) # useradd 用户名
+(in chroot) # passwd 用户名
+</code></pre>
+<p>设置主机名</p>
+<pre><code>(in chroot) # echo '主机名' &gt; /etc/hostname
+</code></pre>
+<p>添加包</p>
+<pre><code>(in chroot) # apt update
+(in chroot) # apt install wpa_supplicant             # wifi连接支持
+(in chroot) # apt install nano vim                   # 编辑器
+(in chroot) # apt install net-tools wget curl        # 基础网络工具
+(in chroot) # apt install openssh-server             # ssh服务
+(in chroot) # apt install 包名                       # 添加你需要的包
+</code></pre>
+<p>启用开机自启服务</p>
+<pre><code>(in chroot) # systemctl enable ssh    # 启用开机自启ssh
+</code></pre>
+<blockquote>
+<p>开机自动连接指定wifi, 开机自动连接usb网络, 开机自动扩展文件系统, 这里不会多说，因为它涉及脚本的知识太多</p>
+</blockquote>
+<p>退出</p>
+<pre><code>(in chroot) # exit
+
+# umount -l ${WORKDIR}/rootfs/parrotsec_arm64/dev/pts
+# umount -l ${WORKDIR}/rootfs/parrotsec_arm64/dev
+# umount -l ${WORKDIR}/rootfs/parrotsec_arm64/sys
+# umount -l ${WORKDIR}/rootfs/parrotsec_arm64/proc
+# umount -l ${WORKDIR}/rootfs/parrotsec_arm64/tmp
+</code></pre>
+<hr>
+<h1>制作镜像</h1>
+<p>计算镜像大小</p>
+<pre><code># du -sh ${WORKDIR}/rootfs/parrotsec_arm64/
+# du -sh ${WORKDIR}/kernel/output/
+# du -sh ${WORKDIR}/bootloader/boot/
+</code></pre>
+<p>将得出的3个数字加起来再加300M就是镜像的大小<br>
+并换算成 M 为单位的数字</p>
+<pre><code># export IMAGESIZE=换算出来的数字
+</code></pre>
+<p>创建空镜像</p>
+<pre><code># mkdir ${WORKDIR}/images/rpi3b-64/
+# cd ${WORKDIR}/images/rpi3b-64/
+# dd bs=1M count=${IMAGESIZE} if=/dev/zero of=rpi3b-64.img status=progress
+</code></pre>
+<p>在空镜像中创建分区表和分区</p>
+<pre><code># parted rpi3b-64.img --script -- mklable msdos # 创建MBR分区表
+# parted rpi3b-64.img --script -- mkpart fat32 0 100 # 创建第一个分区并且标识为FAT32
+# parted rpi3b-64.img --script -- set 1 boot # 将第一个分区标识为可启动
+# parted rpi3b-64.img --script -- mkpart ext4 100 -1 # 创建第二个分区用来放rootfs
+</code></pre>
+<blockquote>
+<p>-1 这个用法是从kali的jio本学来的,意思为全部</p>
+</blockquote>
+<p>将镜像内的分区挂载到loop设备上</p>
+<p>查看一下分区的位置</p>
+<pre><code># parted rpi3b-64.img --script -- unit b print
+</code></pre>
+<p>显示第一个分区的start记录一下:</p>
+<pre><code># export BOOTSTART=数字
+</code></pre>
+<blockquote>
+<p>一般为512</p>
+</blockquote>
+<p>显示第一个分区的size记录一下:</p>
+<pre><code># export BOOTSIZE=数字
+</code></pre>
+<blockquote>
+<p>按100M换算来是99999744</p>
+</blockquote>
+<p>显示第二个分区start记录一下:</p>
+<pre><code># export ROOTSTART=数字
+</code></pre>
+<p>显示第二个分区size记录一下:</p>
+<pre><code># export ROOTSIZE=数字
+</code></pre>
+<p>挂载boot分区到loop0:</p>
+<pre><code># losetup --offset=${BOOTSTART} --sizelimit=${BOOTSIZE} loop0 rpi3b-64.img
+</code></pre>
+<p>挂载boot分区到loop1:</p>
+<pre><code># losetup --offset=${ROOTSTART} --sizelimit=${ROOTSIZE} loop1 rpi3b-64.img
+</code></pre>
+<p>格式化boot分区</p>
+<pre><code># mkfs.vfat -F32 /dev/loop0
+</code></pre>
+<p>格式化rootfs分区</p>
+<pre><code># mkfs.ext4 /dev/loop1
+</code></pre>
+<hr>
+<h1>挂载镜像</h1>
+<p>创建挂载点</p>
+<pre><code># mkdir -p ${WORKDIR}/mount
+# mkdir -p ${WORKDIR}/mount/boot
+# mkdir -p ${WORKDIR}/mount/root
+</code></pre>
+<p>挂载boot</p>
+<pre><code># mount /dev/loop0 ${WORKDIR}/mount/boot
+</code></pre>
+<p>挂载root</p>
+<pre><code># mount /dev/loop1 ${WORKDIR}/mount/root
+</code></pre>
+<hr>
+<h1>把引导和rootfs拷贝到镜像</h1>
+<p>将固件放进rootfs</p>
+<pre><code># mkdir -p ${WORKDIR}/rootfs/parrot_arm64/lib/firmware
+# cp ${WORKDIR}/firmware/bluez-firmware/broadcom/* ${WORKDIR}/rootfs/parrot_arm64/lib/firmware/
+# cp -r ${WORKDIR}/firmware/firmware-nonfree/brcm/ ${WORKDIR}/rootfs/parrot_arm64/lib/firmware/
+</code></pre>
+<p>将内核模块放进rootfs</p>
+<pre><code># cp -r ${WORKDIR}/kernel/output/lib/modules ${WORKDIR}/rootfs/parrot_arm64/lib/
+</code></pre>
+<p>将rootfs打包</p>
+<pre><code># cd ${WORKDIR}/rootfs/parrot_arm64
+# tar cpf ${WORKDIR}/rootfs/rpi3b_parrot_arm64.tar .
+</code></pre>
+<p>将内核放进引导</p>
+<pre><code># cp ${WORKDIR}/kernel/output/Image ${WORKDIR}/bootloader/firmware/boot/kernel8.img
+</code></pre>
+<p>将dtb放进引导</p>
+<pre><code># cp ${WORKDIR}/kernle/output/*.dtb ${WORKDIR}/bootloader/firmware/boot/
+</code></pre>
+<p>打包引导</p>
+<pre><code># cd ${WORKDIR}/bootloader/firmware/boot
+# tar cf ${WORKDIR}/bootloader/rpi3b64.tar ./
+</code></pre>
+<p>将引导放进boot分区</p>
+<pre><code># cd ${WORKDIR}/mount/boot
+# tar xf ${WORKDIR}/bootloader/rpi3b64.tar -C .
+</code></pre>
+<p>将rootfs放进root分区</p>
+<pre><code># cd ${WORKDIR}/mount/root
+# tar xpf ${WORKDIR}/rootfs/rpi3b_parrot_arm64.tar -C .
+</code></pre>
+<hr>
+<h1>卸载镜像</h1>
+<pre><code># sync    # 同步写入
+# umount ${WORKDIR}/mount/boot  # 卸载分区挂载
+# umount ${WORKDIR}/mount/root  # 卸载分区挂载
+# losetup -d /dev/loop0 #卸载loop挂载
+# losetup -d /dev/loop1 #卸载loop挂载
+</code></pre>
+<hr>
+<h1>刷入测试</h1>
+<pre><code># ls ${WORKDIR}/images/rpi3b-64.img # 最终产物
+
+# dd bs=1M status=progress if=${WORKDIR}/images/rpi3b-64.img of=/dev/sdX
+</code></pre>
+<p>不出意外的话你的树莓派已经启动并且显示tty登录界面了</p>
+<blockquote>
+<p>本文如有错误或者不妥的地方请指出</p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-03-28 12:50</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>稳啊，官方放出树莓派的镜像了</strong></p>
+<p><a href="https://mirrors.ustc.edu.cn/parrot/iso/arm/rpi/" rel="noopener noreferrer nofollow ugc">中科大 - parrotsec-headless-armhf-rpi-20190307.img.tar.xz</a></p>
+<p><a href="https://nest.parrotsec.org/parrot-build/parrot-raspberrypi" rel="noopener noreferrer nofollow ugc">官方 parrot-raspberrypi Git</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2019-03-28 12:53</time><a href="#p3" class="number">#3</a></div><div class="text"><p>期待官方出arm64的树莓派3</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-03-28 12:55</time><a href="#p4" class="number">#4</a></div><div class="text"><p><strong>Parrot 官方库的那个 parrot-raspberry支持1，2，3</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2019-03-28 13:57</time><a href="#p5" class="number">#5</a></div><div class="text"><p>表示不是很确定 1 是否支持, armhf 看起来是开启了vfpv3及以上的硬浮点加速,<br>
+1 的 cpu 不支持 vfpv3</p>
+<p>…</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(15 45% 37%)">W</span><a class="author" href="../../../archive.html?author=woqidaideshi">woqidaideshi</a><time class="stamp">2019-12-23 10:33</time><a href="#p6" class="number">#6</a></div><div class="text"><p>你好， Parrot Linux有修改内核吗？其实还是不太理解从树莓派上下载的linux代码编译得到的kernel.img的具体作用（除了引导启动之外）。如果我的内核源码改了，怎么跑到树莓派呢？要把树莓派修改的内容添加到自己内核编译吗？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2019-12-27 22:00</time><a href="#p7" class="number">#7</a></div><div class="text"><p>在github下载的源码是内核源码</p>
+<p>kernel.img 是内核</p>
+<p>如果要自己修改内核的话请修改官方提供的源码</p>
+<p>要部署内核请自行替换需要的文件</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

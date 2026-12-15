@@ -1,0 +1,311 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>小米路由器4 刷Openwrt踩坑记录 (未完待续...) · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>小米路由器4 刷Openwrt踩坑记录 (未完待续...)</h1>
+<div class="summary">2019-03-22　·　10 条回复　·　17,930 次浏览　openwrt</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-03-22 15:55</time><a href="#p1" class="number">#1</a></div><div class="text"><blockquote>
+<p><strong>写在前面</strong></p>
+</blockquote>
+<ul>
+<li><em>当然刷是不能瞎鸡儿乱刷的，这个米4路由器是个MT7621的板子，刚好Openwrt支持</em></li>
+</ul>
+<blockquote>
+<p><strong>小米路由器4刷Openwrt</strong></p>
+</blockquote>
+<ul>
+<li><strong>路由器：XIaomi route 4</strong></li>
+<li><strong>开发板：MT7621</strong></li>
+</ul>
+<blockquote>
+<p><strong>连接USB串口，并安装驱动</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>插入USB串口线，注意RT和TX互换位置</strong></p>
+</li>
+<li>
+<p><strong>右键计算机 --&gt; Manage --&gt; Device Manager --&gt; Other devices --&gt; 未知设备 --&gt; 右键属性 --&gt; Details --&gt; Hardware Ids --&gt; 搜索引擎搜索相关Value，得出串口型号，并下载相关驱动文件</strong></p>
+</li>
+<li>
+<p><strong>之后在Device Manager找到Ports(COM &amp; LPT)，查看设备后面的COM值</strong></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>查看板子型号</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>打开<a href="https://pan.baidu.com/s/10Os3xavfXQfm6Vtn99GAYw" rel="noopener noreferrer nofollow ugc">putty</a>，点击Serial，串口号COM xx，速率115200</strong> --&gt; <em>提取码: e7ar</em></p>
+</li>
+<li>
+<p><strong>路由器上电，先进入刷好的mi4，之后回车，进入busybox，回车</strong></p>
+</li>
+<li>
+<p><strong>根据cpu型号，搜索开发板型号</strong><br>
+<code>cat /prox/cpuinfo</code></p>
+</li>
+<li>
+<p><strong>找到路由器默认网关地址</strong><br>
+<code>ip addr</code></p>
+</li>
+<li>
+<p><strong>拔掉路由器电源</strong></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>下载开发板对应已生成的bin文件</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><a href="https://downloads.openwrt.org/releases/18.06.0/targets/ramips/mt7621/" rel="noopener noreferrer nofollow ugc">Openwrt_MT7621</a></p>
+</li>
+<li>
+<p><strong>我自己下载的<a href="https://downloads.openwrt.org/releases/18.06.0/targets/ramips/mt7621/openwrt-18.06.0-ramips-mt7621-u7621-06-256M-16M-initramfs-kernel.bin" rel="noopener noreferrer nofollow ugc">openwrt-18.06.0-ramips-mt7621-u7621-06-256M-16M-initramfs-kernel.bin</a></strong></p>
+</li>
+<li>
+<p><strong>我把bin文件重命名为abc.bin，并放入D:\tftp文件夹</strong></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>创建本地TFTP服务器</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>修改网关静态ip，与路由器同网段</strong></p>
+<pre><code>192.168.31.102
+
+255.255.255.0
+
+192.168.31.2
+</code></pre>
+</li>
+<li>
+<p><strong>打开<a href="https://pan.baidu.com/s/1gRQxkXquTvMuNIjQJivpvQ" rel="noopener noreferrer nofollow ugc">TFTP Server TFTPDWIN</a>，关闭启动，点击配置按钮，Output，Browse…找到你存放bin文件的位置</strong> --&gt; <em>提取码: 6e3d</em></p>
+</li>
+<li>
+<p><strong>然后点启动按钮</strong></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>刷入新的Openwrt</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>路由器上电</strong></p>
+</li>
+<li>
+<p><strong>按键盘2，选择</strong></p>
+</li>
+<li>
+<p><code>2：Load system code then write to Flash via TFTP</code></p>
+</li>
+<li>
+<p><strong>之后：</strong></p>
+<pre><code>Input device IP (192.168.31.1) ==:192.168.31.2
+Input server IP (192.168.31.100) ==:192.168.31.102
+Input Linux Kernel filename () ==:abc.bin
+</code></pre>
+</li>
+<li>
+<p><strong>等待路由器刷机完成</strong></p>
+</li>
+<li>
+<p><strong>openwrt刷完之后，按回车，就可以进入busybox，此时openwrt处于一个初始状态，所以这才有了定制！</strong></p>
+</li>
+<li>
+<p><strong>路由器掉电，上电，进入busybox，修改root密码</strong><br>
+<code>passwd root</code></p>
+</li>
+<li>
+<p><strong>浏览器打开<a href="http://192.168.1.1/cgi-bin/luci" rel="noopener noreferrer nofollow ugc">http://192.168.1.1/cgi-bin/luci</a>，密码登陆是你自己修改的那个，当然此时你也可以用ssh连接了！</strong></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>编译Openwrt</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>OS：</strong> <code>ParrotSecOS 4.5.1 (debian)</code></p>
+</li>
+<li>
+<p><strong>安装软件:</strong><br>
+<code>sudo apt install g++ libncurses5-dev zlib1g-dev bison flex unzip autoconf gawk make gettext gcc binutils patch bzip2 libz-dev asciidoc subversion sphinxsearch libtool sphinx-common libssl-dev libssl1.1 -y</code></p>
+</li>
+<li>
+<p><strong>下载最新源码</strong></p>
+<pre><code>git clone git://github.com/openwrt/openwrt.git
+
+cd openwrt
+
+cp feeds.conf.default feeds.conf
+</code></pre>
+</li>
+<li>
+<p><strong>更新feeds扩展</strong><br>
+<code>./scripts/feeds update -a</code></p>
+</li>
+<li>
+<p><strong>安装feeds扩展</strong><br>
+<code>./scripts/feeds install -a</code></p>
+</li>
+<li>
+<p><strong>测试编译环境</strong><br>
+<code>make defconfig</code></p>
+</li>
+<li>
+<p><strong>编译固件，进入定制界面</strong><br>
+<code>make menuconfig</code></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>配置Menu</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><em>空格选中，sava保存为.config配置文件</em></p>
+<pre><code>Target System –&gt; 选择路由器CPU (我的是雷凌)
+
+Subtarget –&gt; 选择板子型号 (选择的MT7621)
+
+Target Profile –&gt; 选择路由器型号 (小米 3G)
+
+LuCI –&gt; Modules –&gt; &lt;*&gt; luci-base………LuCI core libraries 然后进入下面的Translations –&gt; 选择语言
+
+# 添加LuCI界面
+LuCI –&gt; Collections –&gt; &lt;*&gt; luci
+
+LuCI—&gt;Translations—- &lt;*&gt; luci-i18n-chinese
+
+# 添加UTF-8编码
+Kernel modules –&gt; Native Language Support –&gt; &lt;*&gt; kmod-nls-utf8
+
+# 添加硬盘支持格式
+Kernel modules —&gt; Filesystems —&gt; &lt;*&gt; kmod-fs-ext4
+</code></pre>
+</li>
+<li>
+<p><strong>设置LuCI默认语言</strong></p>
+<p><code>vi feeds/luci/modules/luci-base/root/etc/config/luci</code></p>
+<pre><code>config core main
+  option lang auto //此处修改为option lang zh_cn
+  option mediaurlbase /luci-static/bootstrap
+  option resourcebase /luci-static/resources
+  
+config extern flash_keep
+  option uci         "/etc/config/"
+  option dropbear "/etc/dropbear/"
+  option openvpn    "/etc/openvpn/"
+  option passwd    "/etc/passwd"
+  option opkg        "/etc/opkg.conf"
+  option firewall    "/etc/firewall.user"
+  option uploads    "/lib/uci/upload/"
+  
+config internal languages
+  option zh_cn chinese //新增
+  option en English //新增
+  
+config internal sauth
+  option sessionpath "/tmp/luci-sessions"
+  option sessiontime 3600
+  
+config internal ccache
+  option enable 1
+      
+config internal themes
+</code></pre>
+</li>
+<li>
+<p><strong>设置默认开启WIFI</strong></p>
+<p><code>vi package/kernel/mac80211/files/lib/wifi/mac80211.sh</code></p>
+<pre><code>$ht_capab
+    # REMOVE THIS LINE TO ENABLE WIFI:
+    # option disabled 1
+
+config wifi-iface
+    option device    radio$devidx
+    option network    lan
+    option mode ap
+    option ssid    OpenWrt
+    option enctvption none
+    option disabled 0
+
+</code></pre>
+</li>
+<li>
+<p><strong>修改固件大小</strong></p>
+<p><code>vi target/linux/ar71xx/image/Makefile</code></p>
+</li>
+<li>
+<p><strong>修正网口顺序问题</strong></p>
+<p><code>vi target/linux/ar71xx/files/arch/mips/ath79/mach-tl-wr841n-v8.c</code></p>
+<pre><code>ath79_setup_ar934x_eth_cfg(AR934X_ETH_CFG_SW_PHY_SWAP);
+改为
+ath79_setup_ar934x_eth_cfg(AR934X_ETH_CFG_SW_ONLY_MODE);
+
+
+ath79_switch_data.phy_poll_mask = BIT(0);
+改为
+ath79_switch_data.phy_poll_mask = BIT(4);
+
+
+ath79_eth0_data.phy_mask = BIT(0);
+改为
+ath79_eth0_data.phy_mask = BIT(4);
+</code></pre>
+</li>
+<li>
+<p><strong>由于网速不够，所以先下载编译过程所需的资源：</strong></p>
+<p><code>make download</code></p>
+</li>
+<li>
+<p><strong>开始编译，当然最初的编译不建议用多线程，毕竟很有可能会出错（V=99输出debug信息）：</strong></p>
+<p><code>make V=99</code></p>
+</li>
+<li>
+<p><strong>或者编译时保存本地日志</strong></p>
+<p><code>make -j1 V=s 2&gt;&amp;1 | tee build.log</code></p>
+</li>
+<li>
+<p><strong>之后当然是开始交叉多线程编译了（make -jN，其中N是CPU核心数+ 1），我给了虚拟机4个线程数，所以编译时：</strong></p>
+<p><code>make -j5 V=99</code></p>
+</li>
+<li>
+<p><strong>当然了，你也可以后台利用空闲I/O和CPU编译：</strong></p>
+<p><code>ionice -c 3 nice -n19 make -j5</code></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>配置Feeds</strong></p>
+</blockquote>
+<ul>
+<li>
+<p><strong>未配置…</strong></p>
+</li>
+<li>
+<p><a href="https://www.cnblogs.com/rohens-hbg/articles/4969222.html" rel="noopener noreferrer nofollow ugc">Feeds配置</a></p>
+</li>
+</ul>
+<blockquote>
+<p><strong>配置GUI</strong></p>
+</blockquote>
+<ul>
+<li><strong>未配置…</strong></li>
+</ul>
+<blockquote>
+<p><strong>其他</strong></p>
+</blockquote>
+<ul>
+<li><strong><a href="https://www.jianshu.com/p/da01ce070688" rel="noopener noreferrer nofollow ugc">Openwrt安装中文包</a></strong></li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/8/8ec1cf987447a488677df4148d58ef5f64d42104.png" alt=""><a class="author" href="../../../archive.html?author=AOQNRMGYXLMV">AOQNRMGYXLMV</a><time class="stamp">2019-07-21 01:54</time><a href="#p2" class="number">#2</a></div><div class="text"><p>你好，小米路由4是没有USB接口的，请问你是怎么连接到电脑的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-07-23 00:58</time><a href="#p3" class="number">#3</a></div><div class="text"><p><strong>就是TTL串口 和 网线口啊</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/8/8ec1cf987447a488677df4148d58ef5f64d42104.png" alt=""><a class="author" href="../../../archive.html?author=AOQNRMGYXLMV">AOQNRMGYXLMV</a><time class="stamp">2019-07-27 00:13</time><a href="#p4" class="number">#4</a></div><div class="text"><p>楼主，求助……<br>
+我小米路由4通电后启动太快，根本来不及按键，就进入后面的启动程序了。<br>
+我写了个按键脚本都没用，求支招呀:weary:</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-07-28 01:33</time><a href="#p5" class="number">#5</a></div><div class="text"><p><strong>我就是串口putty然后一直按2，然后进刷机命令框</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(300 45% 37%)">Z</span><a class="author" href="../../../archive.html?author=zdphpn">zdphpn</a><time class="stamp">2019-07-29 17:52</time><a href="#p6" class="number">#6</a></div><div class="text"><p>您好，请教一下想要修改默认的时区(默认是UTC，想改为ShangHai)应该怎么做呢？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2019-08-09 20:53</time><a href="#p7" class="number">#7</a></div><div class="text"><p>我知道个地方有一堆汉化处理好的包，老毛子，潘多拉，ｏｐｅｎｗｒｔ等都有<br>
+<a href="http://lean.ys168.com" rel="noopener noreferrer nofollow ugc">网址</a></p>
+<p>你自己到里面下吧</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-08-10 14:58</time><a href="#p8" class="number">#8</a></div><div class="text"><p><strong>潘多拉，不禁让我想起了蝴蝶路由器</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2019-08-10 23:32</time><a href="#p9" class="number">#9</a></div><div class="text"><p>似乎都是基于openwrt。装个ｓｓ就能卖上钱。韭菜太好割了吧</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p8">↩ 回复 #8</a></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-08-13 09:13</time><a href="#p10" class="number">#10</a></div><div class="text"><p><strong>嘘，傻子的钱好赚，蝴蝶跑路之后，国内贴吧大肆敛钱(傻吊的钱)，就是改改潘多拉，然后再搞个梯子</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/2/24415874fb5e9426788aa912249488750d41bc50.png" alt=""><a class="author" href="../../../archive.html?author=jueshidunai">jueshidunai</a><time class="stamp">2021-05-09 14:48</time><a href="#p11" class="number">#11</a></div><div class="text"><p>小米路由器4——两天折腾现在被刷的出故障了。查了恩山论坛教程帖子刷的3G与4同引导的不死（breed web）这一步成功了，后来固件升级（上传）就一直失败。又重新尝试刷原厂bootloader（从论坛里找的），接着就用小米路由器修复工具上传官方固件（失败报错，显示网卡IP的这一步就卡住了）；现在路由器橘色的灯频闪，处于刷机状态。该怎么拯救一下？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

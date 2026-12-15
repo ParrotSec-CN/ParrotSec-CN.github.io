@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>无用的折腾：小米路由器4A刷Openwrt · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=10"><i class="dot" style="background:#738df2"></i>硬件相关</a></nav><h1>无用的折腾：小米路由器4A刷Openwrt</h1>
+<div class="summary">2021-11-08　·　2 条回复　·　7,320 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-11-08 22:58</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>小米路由器4A刷Openwrt</h2>
+<h2>描述</h2>
+<p>在国内有傻逼百度还有CSDN这种败类情况下，我基本时时刻刻都会挂着代理，基本每个软件都要用到科学代理，每次用的时候都要重新测一遍连通性，有的需要需要全局，如果是linux需要用全局，就会很麻烦。</p>
+<h2>硬件部分</h2>
+<p>我目前有的设备，两个设备均是小米4A千兆版，英文<code>Mi Router 4A (MIR4A)	Gigabit Edition</code><br>
+请在折腾前确定你的路由器是否一致，如果不一致，请去google是否有成功方案</p>
+<p>最起码你得准备2根网线，最好准备3根网线</p>
+<h2>关于刷机必须要知道的事</h2>
+<p>小米路由器4A刷Openwrt是利用<code>2.28.62</code>版本固件的一个<code>shell</code>命令注入的漏洞，所以要想刷机成功就必须得升（降）级到这个版本，<a href="https://github.com/acecilia/OpenWRTInvasion" rel="noopener noreferrer nofollow ugc">github(点击我跳转git)</a>上说<code>2.28.65</code>以及其他有的版本也支持，但是我测了<code>2.28.65</code>不行，所以刷的时候尽量在<code>2.28.62</code>这个固件版本<br>
+<code>2.28.62</code>版本的固件可以在这下载，直接点击就行：</p>
+<pre><code>https://raw.githubusercontent.com/acecilia/OpenWRTInvasion/master/firmwares/stock/miwifi_r4a_firmware_72d65_2.28.62.bin
+</code></pre>
+<p>下载完管理界面选择手动更新，导入升级包，等待就行。</p>
+<h2>开始刷机</h2>
+<p>我们需要利用漏洞攻击程序对路由器进行破解</p>
+<h3>项目地址</h3>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/acecilia/OpenWRTInvasion" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/acecilia/OpenWRTInvasion" rel="noopener noreferrer nofollow ugc">GitHub - acecilia/OpenWRTInvasion: Root shell exploit for several Xiaomi...</a></h3>
+<p>Root shell exploit for several Xiaomi routers: 4A Gigabit, 4A 100M, 4, 4C, 3Gv2, 4Q, miWifi 3C... - GitHub - acecilia/OpenWRTInvasion: Root shell exploit for several Xiaomi routers: 4A Gigabit, 4A ...</p>
+</article>
+
+<div></div>
+</aside>
+<p>直接把它clone下来</p>
+<pre><code>git clone https://github.com/acecilia/OpenWRTInvasion
+</code></pre>
+<p>代码是python3写的，然后进去用pip3安装依赖</p>
+<pre><code>pip3 install -r requirements.txt
+</code></pre>
+<p>攻击成功几个必要的条件：</p>
+<ol>
+<li>你的设备必须和路由同一网段</li>
+<li>路由器必须联网(<code>2.28.62</code>版本必须联网)</li>
+<li>攻击肯定100%成功，但需要很多次，我已经试了N多设备，请耐心尝试</li>
+</ol>
+<p>然后，我们执行</p>
+<pre><code>python3 remote_command_execution_vulnerability.py
+Router IP address [press enter for using the default 192.168.31.1]:
+stok:
+****************
+router_ip_address: 192.168.31.1
+stok:
+****************
+start uploading config file...
+start exec command...
+done! Now you can connect to the router using several options: (user: root, password: root)
+* telnet 192.168.31.1
+* ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -c 3des-cbc -o UserKnownHostsFile=/dev/null root@192.168.31.1
+* ftp: using a program like cyberduck
+</code></pre>
+<p>几个必要的参数:</p>
+<ol>
+<li>第一个参数是路由器IP，默认都是<code>192.168.31.1</code>，如果你的不是记得修改</li>
+<li>stok值，当你登陆路由器管理界面，stok值会出现你的url中，复制填入即可</li>
+</ol>
+<p>这个攻击程序的作用理论上是开启路由器的<code>telnet</code>或者<code>ssh</code>，但实际中，我们开启<code>telnet</code>的可能性大，执行成功之后<br>
+我们尝试</p>
+<pre><code>telnet 192.168.31.1
+</code></pre>
+<p>如果可以通，直接会让你输入密码</p>
+<pre><code>user: root
+password: root
+</code></pre>
+<p>一次大概率是不会成功的，多试几次，运气好5，6次能成功，运气不好，10多次甚至需要更多</p>
+<p>成功之后，如下图：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8095bca6c9c322f847d4cfe1250fcd600a71259b.jpeg" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/8/8095bca6c9c322f847d4cfe1250fcd600a71259b.jpeg" width="690"></a></div>
+<p>我们访问<code>openwrt</code>固件网站</p>
+<pre><code>https://openwrt.org/toh/views/toh_fwdownload
+</code></pre>
+<p>搜索<code>Gigabit Edition</code>，跳转到该行，划到最后一栏<code>Firmware OpenWrt snapshot Upgrade URL</code>这个栏，复制那一行的链接</p>
+<pre><code>https://downloads.openwrt.org/snapshots/targets/ramips/mt7621/openwrt-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin
+</code></pre>
+<p>类似于这样的链接<br>
+我们需要把这个固件传输到路由器上，怎么传输就不讲了，各路大佬可以各显神通<br>
+我的操作是，先将固件下载到本机，因为路由器本身不具备科学上网，所以得现在自己电脑上下载完，然后启一个web服务，路由器上无论是通过<code>wget</code>还是<code>curl</code>去下载到路由器</p>
+<p>这块有一个坑，路由器本身到存储就不算大，只有<code>/tmp</code>目录存储还算稍微大点，所以你也只能放在<code>tmp</code>，后续你如果想要安装一些其他的软件，也只能把一些安装包或者软件装在<code>tmp</code>下</p>
+<p>成功把固件传到路由器之后，执行</p>
+<pre><code>mtd -e OS1 -r write 固件名称.bin OS1
+</code></pre>
+<p>执行完回车，等着就行了，当路由器两个蓝色的等再次亮起的时候，代表刷机成功了。</p>
+<p>这时候，你可以拿根网线，一头接<code>lan</code>口，一头接电脑，如果<code>openwrt</code>安装好了，它的默认地址是<code>192.168.1.1</code>，你配一个和他同网段的地址就行配个<code>192.168.1.11</code>都行</p>
+<p>这时候你装完了，是没有<code>gui</code>的，也没有网络，你需要配置网络<br>
+<code>openwrt</code>有关网络的配置文件在</p>
+<pre><code>/etc/config/network
+</code></pre>
+<p>我们可以通过系统自带的<code>vim</code>进行配置</p>
+<pre><code>config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '10.1.1.1'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+
+config interface 'wan'
+	option device 'wan'
+	option proto 'static'
+	option ipaddr '192.168.2.223'
+	option netmask '255.255.255.0'
+	option gateway '192.168.2.1'
+	option dns	'192.168.1.1 114.114.114.114'
+</code></pre>
+<p>我们只需要修改上面的部分，一个是<code>lan</code>口，一个是<code>wan</code>口，如果你是公司网，或者校园网，你可能需要配静态那就按照我这样设置，如果你是直接怼到你家路由器的保持默认就行，上面那个<code>lan</code>口地址，实际上是路由器的地址，所以你不能设置为动态获取，切记。</p>
+<p>还有，在你后面每次配置错误，需要重新恢复出厂设置的时候，网络还有你安装的软件，你的/etc下的配置都会一起恢复出厂设置，也就是说你需要重新配置网络。</p>
+<p>配置完成之后，我们<code>!wq</code>，保存，然后执行</p>
+<pre><code>/etc/init.d/network reload
+</code></pre>
+<p>重启网络<br>
+重启之后，更改和路由器同一网段的地址，你就应该能上网了，如果不能，请检查上述步骤，是否一致</p>
+<p>接下来，我们配置<code>openwrt</code>的图形界面</p>
+<pre><code>opkg update
+opkg install luci
+</code></pre>
+<p>装完之后，访问路由器管理地址<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3866d291422069e5d72f50361de50130e7672713.png" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/3/3866d291422069e5d72f50361de50130e7672713.png" width="667"></a></div><br>
+此时，你还是只能通过有线，需要你去开启无线功能，怎么开始就不说了，就是点点点。
+<p>然后就可以开始装各种插件了，通过小于一周的折腾，发现由于路由器性能太弱了，稍微装一点东西，平时上网就卡的不行，负载很高，实际我也没装太多东西，只装了个<code>shellclash</code>都卡的不行。</p>
+<p>很多人都想拿路由器直接<code>openclash</code>，由于存储大小限制，你根本没法成功的装上<code>openclash</code>，全部的<code>clash</code>核心组件需要<code>8.5M</code>，而你的<code>/etc</code>下一共才<code>9.5M</code>，通过我不断百度，发现可以通过扩容来实现，但是由于不熟悉系统结构，你也不知道剩下的几个分区都是什么东西，里边有没有内容，不敢贸然格式化，进行磁盘分配，而且那个磁盘格式是特殊的，mount并不兼容那种格式，啥格式我忘了，可以自己去看一下。</p>
+<p>最后一句话，路由器只能当路由器，除非你的路由器配置特别高，要不然还不如直接买个树莓派刷<code>openwrt</code>呢，都比直接拿路由器强。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2022-08-08 18:17</time><a href="#p2" class="number">#2</a></div><div class="text"><p>太对了，路由器除非配置很高的，不然啥都玩不了，真的是垃圾。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2022-08-15 15:08</time><a href="#p3" class="number">#3</a></div><div class="text"><p>对的，有钱换高配置路由器，也不差个树莓派了</p>
+<p>我在家里改了个服务器，基本天天开，基本就当作个软路由了，不过总是用机场便利倒是有了，但是隐私也没法保证，目前基本都在用谷歌的vps做代理。我前段时间整了个企业路由，直接<code>ipsec</code>，缺点就是没发分流，回头搞搞<code>clash</code>自建节点分流。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=10">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

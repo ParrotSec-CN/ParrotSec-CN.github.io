@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>勒索病毒信息总结（更新中） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>勒索病毒信息总结（更新中）</h1>
+<div class="summary">2021-04-29　·　0 条回复　·　2,198 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2021-04-29 18:13</time><a href="#p1" class="number">#1</a></div><div class="text"><ul>
+<li>
+<p>Attention     特征 大写的随机[10-12]个英文字母                                        详细分析： <a href="https://mp.weixin.qq.com/s/yU3jfTbl9CRp2BJEsGTSFw" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/yU3jfTbl9CRp2BJEsGTSFw</a></p>
+</li>
+<li>
+<p>Clop          勒索特征：”.Clop“后缀                                                   详细分析：<a href="https://mp.weixin.qq.com/s/xQ8ycFhjuSAnbSzUHHYsqQ" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/xQ8ycFhjuSAnbSzUHHYsqQ</a></p>
+</li>
+<li>
+<p>Cobain        勒索特征：创建!!!READ_ME!!!勒索信息                                     详细信息：<a href="https://xz.aliyun.com/t/6736" rel="noopener noreferrer nofollow ugc">https://xz.aliyun.com/t/6736</a></p>
+</li>
+<li>
+<p>CrySiS</p>
+<ul>
+<li>jack变种   特征：jack                                                            详细分析   <a href="https://mp.weixin.qq.com/s/aoR2eFtRi9K2rUNJQMX3Hg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/aoR2eFtRi9K2rUNJQMX3Hg</a>
+</li>
+<li>2018.08    特征：“.arrow”结尾                                                    详细分析： <a href="https://www.freebuf.com/articles/system/181498.html" rel="noopener noreferrer nofollow ugc">https://www.freebuf.com/articles/system/181498.html</a>
+</li>
+<li>2017.08    特征：“.arena”结尾</li>
+</ul>
+</li>
+<li>
+<p>Cryptomix<br>
++keqi变种                                                                         详细分析：<a href="https://xz.aliyun.com/t/2236" rel="noopener noreferrer nofollow ugc">https://xz.aliyun.com/t/2236</a></p>
+</li>
+<li>
+<p>CryptON       勒索特征：id-[数字]<em>[x3m-pro@protonmail.com]</em>[x3m@usa.com].x3m         详细分析：<a href="https://mp.weixin.qq.com/s/h4c0n1gV-ghp5CKTo83HZA" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/h4c0n1gV-ghp5CKTo83HZA</a></p>
+</li>
+<li>
+<p>CrazyCrypt</p>
+<ul>
+<li>2.1               勒索特征：“原文件名 + id.主机id.[crazydecrypt@horsefucker.org].crazy”   详细分析：<a href="https://mp.weixin.qq.com/s/ndf_F6xiNOvTw1LgYoP0kg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/ndf_F6xiNOvTw1LgYoP0kg</a>
+</li>
+</ul>
+</li>
+<li>
+<p>GandCrab</p>
+<ul>
+<li>v1                勒索特征：.GDCB后缀</li>
+<li>v2                勒索特征：使用CC地址malwarehunterteam.bit</li>
+<li>v3                勒索特征： .CRAB后缀</li>
+<li>v5.2              勒索特征：随机后缀                                              详细分析：<a href="https://mp.weixin.qq.com/s/M93V2oWuwjdtOxI9-Vz6SQ" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/M93V2oWuwjdtOxI9-Vz6SQ</a>
+</li>
+<li>“蓝屏” 变种                                                                      详细分析：<a href="https://mp.weixin.qq.com/s/0-5xweSvuGpDhHdNAMO6qg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/0-5xweSvuGpDhHdNAMO6qg</a>
+</li>
+</ul>
+</li>
+<li>
+<p>GhostPetya</p>
+</li>
+<li>
+<p>GlobeImposter</p>
+<ul>
+<li>3.0变种             勒索特征：十二生肖英文名+4444的加密后缀                        详细分析：<a href="https://xz.aliyun.com/t/2711" rel="noopener noreferrer nofollow ugc">https://xz.aliyun.com/t/2711</a>
+</li>
+<li>4.0变种             勒索特征：“.auchentoshan”后缀                                详细分析：<a href="https://mp.weixin.qq.com/s/fmeZZiRmkfYi-K1H0RAKTg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/fmeZZiRmkfYi-K1H0RAKTg</a>
+</li>
+<li>5.0变种             勒索特征：古希腊宗教中最受崇拜的十位主神+666的加密后缀</li>
+</ul>
+</li>
+<li>
+<p>Gorgon                  勒索特征：.[buy-decryptor@pm.me]后缀                         详细分析：<a href="https://mp.weixin.qq.com/s/AMMD0Hm3IFNuKXvlpoY5nQ" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/AMMD0Hm3IFNuKXvlpoY5nQ</a></p>
+</li>
+<li>
+<p>Golden Axe              勒索特征：五位随机字符后缀                                    详细分析：<a href="https://mp.weixin.qq.com/s/QaHJ1S-4zgH5IaUprekgHw" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/QaHJ1S-4zgH5IaUprekgHw</a></p>
+</li>
+<li>
+<p>Guesswho</p>
+</li>
+<li>
+<p>JSWorm</p>
+</li>
+<li>
+<p>Jcry                    勒索特征：”.cry”后缀                                        详细分析：<a href="https://mp.weixin.qq.com/s/OnaWth1_Q5HtH8vEGQFnBA" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/OnaWth1_Q5HtH8vEGQFnBA</a></p>
+</li>
+<li>
+<p>Kasidet                                                                            详细分析：<a href="https://www.freebuf.com/articles/terminal/192987.html" rel="noopener noreferrer nofollow ugc">https://www.freebuf.com/articles/terminal/192987.html</a></p>
+</li>
+<li>
+<p>LockerGoga              勒索特征：”.locked”后缀                                     详细分析：<a href="https://mp.weixin.qq.com/s/Izl9dGKObok2Wlu_qh32_w" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/Izl9dGKObok2Wlu_qh32_w</a></p>
+</li>
+<li>
+<p>Matrix</p>
+</li>
+<li>
+<p>Mount Locker</p>
+</li>
+<li>
+<p>Paradise                 勒索特征：[原文件名]<em>[随机字符串]</em>{immortalsupport@cock.li}.p3rf0rm4    详细分析：<a href="https://mp.weixin.qq.com/s/O4uMtDdFWVmAh2VEP3n7Kg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/O4uMtDdFWVmAh2VEP3n7Kg</a></p>
+</li>
+<li>
+<p>Planetary                勒索特征：.pluto、.mecury、.Neptune、.yum、.mira后缀        详细分析：<a href="https://mp.weixin.qq.com/s/hoD1gqTC5IPjZhDT4o9Wdw" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/hoD1gqTC5IPjZhDT4o9Wdw</a></p>
+</li>
+<li>
+<p>Phobos                   特征：[原文件名]+id[随机字符串]+[邮箱地址].phobos            详细分析 <a href="https://mp.weixin.qq.com/s/qe4MdwK6HAMHERF2xGo_EQ" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/qe4MdwK6HAMHERF2xGo_EQ</a></p>
+</li>
+<li>
+<p>Ryuk                    勒索特征：”.RYK”后缀                                        详细分析：<a href="https://mp.weixin.qq.com/s/5WlAyZvyfoiEmv4JQSTaVg" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/5WlAyZvyfoiEmv4JQSTaVg</a></p>
+</li>
+<li>
+<p>RickRoll</p>
+</li>
+<li>
+<p>Sauron Locker                                                                       详细分析：<a href="https://www.freebuf.com/articles/terminal/236158.html" rel="noopener noreferrer nofollow ugc">https://www.freebuf.com/articles/terminal/236158.html</a></p>
+</li>
+<li>
+<p>Scarab</p>
+</li>
+<li>
+<p>Satan                                                                               分析：<a href="https://www.freebuf.com/articles/system/175248.html" rel="noopener noreferrer nofollow ugc">https://www.freebuf.com/articles/system/175248.html</a></p>
+</li>
+<li>
+<p>Seon                    特征：.FIXT                                                  分析   <a href="https://mp.weixin.qq.com/s/t_L9ARGiiCusImPvhB6ifA" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/t_L9ARGiiCusImPvhB6ifA</a></p>
+</li>
+<li>
+<p>Sodinokibi</p>
+</li>
+<li>
+<p>tater                   勒索特征：“.tater”后缀                                        详细分析：<a href="https://mp.weixin.qq.com/s/fMTkQHX6icjyFnZV4B5VXw" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/fMTkQHX6icjyFnZV4B5VXw</a></p>
+</li>
+<li>
+<p>X_Mister                勒索特征：[原文件名]+[.Mr-X666]                               详细分析：<a href="https://mp.weixin.qq.com/s/UOL7HwgS-nNjxLltAroNZA" rel="noopener noreferrer nofollow ugc">https://mp.weixin.qq.com/s/UOL7HwgS-nNjxLltAroNZA</a></p>
+</li>
+<li>
+<p>Xbash数据库勒索</p>
+</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

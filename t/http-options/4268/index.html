@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>危险的HTTP请求OPTIONS · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>危险的HTTP请求OPTIONS</h1>
+<div class="summary">2020-05-29　·　0 条回复　·　2,853 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-05-29 11:38</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>危险的HTTP请求OPTIONS</h1>
+<h2>为什么要写这个？</h2>
+<p>危险的HTTP请求这个看似很简单，也的确很简单，但是我遇到的很多客户都会问有关这个的一些非常愚蠢的问题</p>
+<pre><code>1. 为什么请求方式一样，请求内容也差不多一个告警是中危，一个告警是低危？
+2. WebDAV是什么？我们业务中没有遇到啊？
+3. 我们业务中都需要啊？使用了这么多年也没发生什么问题
+</code></pre>
+<p>你不解释明白了，人家就觉得你技术不行，很可能转身就要投诉你，WTF？</p>
+<h2>什么是WebDav？</h2>
+<p>它是基于HTTP1.1协议的通信协议，可用于处理Web服务器的文件,如果攻击者可以访问这些功能，那么这些方法就可以为攻击者攻击提供很好的途径，WebDav是HTTP Method统一的叫法，HTTP可以使用除GET和POST以外的其他办法比如：</p>
+<pre><code>-PUT        /*将文件上传到指定位置*/
+-DELETE     /*删除指定的资源*/
+-COPY       /*将指定的文件复制到指定的位置*/
+-MOVE       /*将指定的文件移动到指定的位置*/
+-SEARCH     /*在目录路径中搜索资源*/  
+-PROPFIND   /*检索有关指定资源的信息*/
+</code></pre>
+<p>我们测试一下<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/5/537b69f3b40d5a130affc632d426880458433ad0.png" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/5/537b69f3b40d5a130affc632d426880458433ad0.png" width="544"></a></div><br>
+可以看到实际上是允许使用一些十分危险的请求的<br>
+此时攻击者直接就会在服务器上传shell.<br>
+我们尝试PUT一个一句话，我们会看到201创建成功的状态码<br>
+<a class="photo" href="../../../uploads/default/original/2X/5/580ca6cc42b622060e9881613e7979bba5be49e1.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/5/580ca6cc42b622060e9881613e7979bba5be49e1.png" width="685"></a><br>
+我们可以直接上传反向shell<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/949d9d581e1b5fc593896d06758901977265f29f.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/9/949d9d581e1b5fc593896d06758901977265f29f.png" width="690"></a></div>
+<h2>tips</h2>
+<ol>
+<li>如果存在这个安全问题，可以尝试使用PUT上传shell</li>
+<li>如果直接上传shell报后缀名不被允许，你可以先以shell.txt方式上传再用MOVE更改后缀名，如果没有MOVE你可以使用COPY</li>
+<li>如果都不行，你还可以试试上传jar文件或者一个包含请求头的html文件</li>
+<li>不一定每个目录都有执行权限，所以我们在攻击中的需要进行递归权限检查，比如说davtest</li>
+</ol>
+<h2>修复方法</h2>
+<p>在配置文件仅允许GET和POST的方法，其他危险的方法禁用即可</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

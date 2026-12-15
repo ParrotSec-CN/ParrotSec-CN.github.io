@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>DNS域名解析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>DNS域名解析</h1>
+<div class="summary">2018-03-02　·　2 条回复　·　3,841 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-03-02 01:10</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>DNS：</h1>
+<pre><code>全称：（Domain Name System 域名系统）
+作用：域名解析
+</code></pre>
+<h1>正向解析</h1>
+<pre><code>(域名解析为IP)
+</code></pre>
+<h1>反向解析</h1>
+<pre><code>（IP解析为域名）
+</code></pre>
+<h1>DNS Port：</h1>
+<pre><code>TCP和UDP 53端口  基本都使用UDP 
+</code></pre>
+<h1>根域</h1>
+<pre><code>13组域名服务器管理 10台在美国 另外三台在英国 日本 瑞士
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/f407bf91c1a35eb8b5b8ec9c15d2c88930bb52ce.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f407bf91c1a35eb8b5b8ec9c15d2c88930bb52ce.jpg" width="645"></a></p>
+<h1>顶级域</h1>
+<pre><code>   ## 组织域：com(商业组织) org(非盈利组织) gov(政府部门) net(网络服务商) edu(教研机构) pub(公共大众)
+   ## 地址域：.cn是中国 .kr是韩国 .au是澳大利亚 .jp是日本        
+   ## 反向域：特殊域，英文为（in-addr,arpa）用于将IP地址映射到名字（反向查询）
+</code></pre>
+<p>注意：通常域名不超过256个字节</p>
+<h1>DNS 解析流程</h1>
+<pre><code>模式：C/S模式
+    ## 主服务器：在特定区域内具有唯一性  负责维护该的区域内的域名和IP地址之间的对应
+    ## 从服务器：从主服务器中获得域名与IP地址的对应关系并进行维护 以防止主服务器宕机
+    ## 缓存服务器：通过向其他域名解析服务器查询获得域名与IP地址的对应关系
+                         并经常查询的域名信息保存到服务器本地 来提高反复查询时的效率
+查询方式：
+    ## 递归查询
+    ##  迭代查询
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/9325de83472edd28913f9b1de4ff773396c24760.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/9325de83472edd28913f9b1de4ff773396c24760.jpg" width="537"></a></p>
+<pre><code>   ## 例：
+            www.baidu.com
+                a.Client要访问www.baidu.com 首先查找本机DNS缓存 在查找自己的hosts文件 若没有找DNS服务器（DNS Server指计算机设置指向的DNS）
+                b.DNS Sever收到request 首先查看自己是有www.baidu.com 的缓存 若有直接返回给Client 若没有越级上访到根域 并询问根域 
+                c.根域看到是找.com域的，把到.com域的路（也就是Address）告诉DNS Server 让DNS Sever去找.com
+                d.DNS Server 去找.com 看到.com 是自己管辖下 baidu.com的  就把baidu.com的IP Adress给DNS Server 让他去找baidu.com 
+                e.DNS 找到baidu.com baidu.com发现DNS Sever要找的是 自己区域里的www主机 就把这个Host IP 给DNS Server
+                f.DNS Server会把得到的www.baidu.com  的IP结果告诉Client，并缓存一份结果在自己的机器中 (默认会缓存 因 为该服务器允许为Client递归 否则不会缓存非权威数据)
+                g.Client得到回答的 IPAdress 后缓存下来 并去访问www.baidu.com 然后www.baidu.com 就把页面内容发送给 Client  
+</code></pre>
+<h2>一些小提示</h2>
+<p>本机查找完缓存后如果没有结果 还查找hosts文件 如果没有找到再把查询发给DNS Serve 这是默认情况的  顺序是可以改          变的</p>
+<h2>一般情况下 从PC Client到本地DNS Server是属于递归查询 而DNS Server服务器之间交互查询是迭代查询</h2>
+<h2>例</h2>
+<p>A 主机要查询C域中的一个主机 A指向的DNS Server为B 递归和迭代查询方式如下：<br>
+递归查询：A—&gt;B–&gt;C—&gt;B–&gt;A<br>
+迭代查询：A–&gt;B        A–&gt;C–&gt;A<br>
+<a class="photo" href="../../../uploads/default/original/1X/3f2c7022b4c41192083ece1347e41ea0be318e68.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/3f2c7022b4c41192083ece1347e41ea0be318e68.jpg" width="624"></a><br>
+附上一张DNS 查询流程图<br>
+为什么客户端到DNS服务器阶段是递归查询？因为客户端本身不是DNS服务器，它自己是找不到互联网上的域名地址的，所以只能询问DNS服务器，最后一定由DNS服务器来返回答案，所以DNS Server需要对这个客户端允许递归。因此，dns解析器(nslookup、host、dig等)所发出的查询都是递归查询。</p>
+<h2>权威服务器和(非)权威应答</h2>
+<p>权威服务器（权威者）可以理解为直接上层域的DNS服务器。<br>
+如果解析www.baidu.com时要获得权威应答，应该将DNS指向baidu.com这个域内负责解析的DNS服务器。</p>
+<h2>DNS缓存</h2>
+<p>在Client和DNS服务器这些个人订制的DNS解析系统中都会使用缓存来加速解析以减少网络流量和查询压力，就算是解析不到的否定答案也会缓存。<br>
+但是要访问的主机IP可能会改变，所有使用缓存得到的答案不一定是对的，因此缓存给的答案是非权威的，只有对方主机的上一级给的答案才是权威答案。缓存给的非权威答案应该设定缓存时间，这个缓存时间的长短由权威者指定。<br>
+另外访问某个域下根本不存在的主机，这个域的DNS服务器也会给出答案，但是这是否定答案，否定答案也会缓存，并且有缓存时间。例如某个Client请求parrotsec-cn.org域下的ftp主机，但是实际上parrotsec-cn.org下面可能根本没有这个ftp主机，那么parrotsec-cn.org就会给否定答案，为了防止Client不死心的访问ftp搞破坏，parrotsec-cn.org这个域负责解析的DNS服务器有必要给Client指定否定答案的缓存时间</p>
+<h2>资源记录</h2>
+<p>每个区域数据库文件都是由资源记录构成的。主要有：SOA记录、NS记录、A记录、CNAME记录、MX记录和PTR记录。<br>
+标准的资源记录具有其基本格式：<br>
+[name]   [ttl]   IN  type  rdata<br>
+name:名称字段，此字段是资源记录引用的域对象名，可以是一台单独的主机也可以是整个域。字段值："."是根域，@是默认域，即当前域，<br>
+ttl：生存时间字段，它以秒为单位定义该资源记录中的信息存放在DNS缓存中的时间长度。通常此字段值为空，表示采用SOA记录中的最小TTL值(即1小时)。<br>
+IN：此字段用于将当前湖泊记录标识为一个INTERNET的DNS资源记录。<br>
+TYPE：类型字段，用于标识当前资源记录的类型。<br>
+资源记录类型：<br>
+A (host)，即是A记录，也称为主机记录，是DNS名称到IP地址的映射，用于正向解析。<br>
+CNAME：CNAME记录，也是别名记录，用于定义A记录的别名。<br>
+MX （mail exchange）： 邮件交换器记录，用于告知邮件服务器进程将邮件发送到指定的另一台邮件服务器。（该服务器知道如何将邮件传送到最终目的地）。<br>
+NS ：NS记录，用于标识区域的DNS服务器，即是说负责此DNS区域的权威名称服务器，用哪一台DNS服务器来解析该区域。一个区域有可能有多条ns记录，例如zz.com有可能有一个主服务器和多个辅助服务器。<br>
+PTR：是IP地址到DNS名称的映射，用于反向解析。<br>
+SOA：用于一个区域的开始，SOA记录后的所有信息均是用于控制这个区域的，每个区域数据库文件都必须包谷一个SOA记录，并且必须是其中的第一个资源记录，用以标识DNS服务器管理的起始位置，SOA说明能解析这个区域的dns服务器中哪个是主服务器。<br>
+radata: 数据字段用于指定与当前资源记录有关的数据，数据字段的内容取决于类型字段。<br>
+<a class="photo" href="../../../uploads/default/original/1X/e35541a78323d8408be1ae2ba055cf13010ef581.png" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/1X/e35541a78323d8408be1ae2ba055cf13010ef581.png" width="666"></a></p>
+<h2>安装DNS</h2>
+<p>首先安装Bind服务程序<br>
+BIND（Berkeley Internet Name Domain，伯克利因特网名称域）服务是全球范围内使用最广泛、最安全可靠且高效的域名解析服务程序。DNS域名解析服务作为互联网基础设施服务，其责任之重可想而知，因此建议大家在生产环境中安装部署bind服务程序时加上chroot（俗称牢笼机制）扩展包，以便有效地限制bind服务程序仅能对自身的配置文件进行操作，以确保整个服务器的安全。</p>
+<pre><code>apt-get install bind9
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0a0ba380aff6daf89c6aa9760c5558734a0af651.jpg" title="2.jpg" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/1X/0a0ba380aff6daf89c6aa9760c5558734a0af651.jpg" width="481"></a></div>
+<h2>未完待续。。。。。</h2></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-03-07 11:14</time><a href="#p2" class="number">#2</a></div><div class="text"><p>赞，基础理论以及实例相关的文档平时多看看很有好处，感谢楼主辛勤整理</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-03-07 23:59</time><a href="#p3" class="number">#3</a></div><div class="text"><p>最近在恶补基础<br>
+写的 不是很好  还请大佬多指教</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

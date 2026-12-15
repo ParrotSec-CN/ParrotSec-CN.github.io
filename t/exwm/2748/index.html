@@ -1,0 +1,327 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>exwm 的使用 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>exwm 的使用</h1>
+<div class="summary">2019-03-20　·　0 条回复　·　6,444 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(21 45% 37%)">P</span><a class="author" href="../../../archive.html?author=pluhuxc">pluhuxc</a><time class="stamp">2019-03-20 17:46</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>使用exwm窗口管理器</h1>
+<p>exwm 是一个基于emacs編辑器的平铺窗口管理器</p>
+<blockquote>
+<p>建议直接看插件和Emacs官方文挡,这里只是安利一些插件</p>
+</blockquote>
+<h1>环境</h1>
+<h2>系统</h2>
+<ul>
+<li>可以安装X 和 emacs 的所有 类unix 系统</li>
+<li>无登陆管理器 (使用startx)</li>
+<li>完备的X环境 (wayland不保证可以正常使用)</li>
+</ul>
+<h2>Emacs</h2>
+<ul>
+<li>带有图形界面的版本</li>
+<li>建议安装26.1及以上版本</li>
+</ul>
+<h1>开始安装</h1>
+<h2>创建emacs init文件</h2>
+<pre><code>$ touch ~/.emacs
+</code></pre>
+<h2>添加国内源</h2>
+<p>在 emacs init 文件加入:</p>
+<pre><code>;; 设置软件源
+(setq package-archives
+      '(("gnu"   . "https://mirrors.tuna.tsinghua.edu.cn/elpa/gnu/")
+	("melpa" . "https://mirrors.tuna.tsinghua.edu.cn/elpa/melpa/")))
+(package-initialize)
+</code></pre>
+<h2>刷新包目录</h2>
+<p>刷新包目录:</p>
+<p>在emacs中执行</p>
+<pre><code>M-x package-refresh-contents RET
+</code></pre>
+<h2>安装exwm:</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/ch11ng/exwm" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/ch11ng/exwm" rel="noopener noreferrer nofollow ugc">ch11ng/exwm</a></h3>
+<p>Emacs X Window Manager. Contribute to ch11ng/exwm development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>在emacs中执行:</p>
+<pre><code>M-x package-install RET exwm RET
+</code></pre>
+<p>安装配置:</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; EXWM 窗口管理器
+(require 'exwm)
+(require 'exwm-config)
+(exwm-config-default)
+</code></pre>
+<p>关闭一些用不到的东西:</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; 无栏
+(menu-bar-mode -1) ;; 关闭菜单栏
+(scroll-bar-mode -1) ;; 关闭滚动栏
+(tool-bar-mode -1) ;; 关闭工具栏
+
+;; 关闭启动提示
+(setq inhibit-startup-screen t)
+(setq inhibit-splash-screen t)
+</code></pre>
+<h1>安装辅助插件:</h1>
+<h2>which-key 快截键提示</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/justbur/emacs-which-key" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/justbur/emacs-which-key" rel="noopener noreferrer nofollow ugc">justbur/emacs-which-key</a></h3>
+<p>Emacs package that displays available keybindings in popup - justbur/emacs-which-key</p>
+</article>
+
+<div></div>
+</aside>
+<p>功能：按到一半的快截键忘了的话它会提示你</p>
+<p>在emacs中执行:</p>
+<pre><code>M-x package-install RET which-key RET
+</code></pre>
+<p>安装配置:</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; which-key 按键提示
+(which-key-mode 1)
+</code></pre>
+<p>使用:</p>
+<p>比如我按了 Ctrl +x  ， 等待一秒后它会提示下面的所有快截键</p>
+<h2>powerline 美化</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/milkypostman/powerline" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/milkypostman/powerline" rel="noopener noreferrer nofollow ugc">milkypostman/powerline</a></h3>
+<p>emacs powerline. Contribute to milkypostman/powerline development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>功能：把默认的那个丑的一匹的MODELINE美化一下</p>
+<p>在emacs中执行:</p>
+<pre><code>M-x package-install RET powerline RET
+</code></pre>
+<p>安装配置:</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; powerline MODELINE美化
+(powerline-default-theme)
+</code></pre>
+<h2>base16-theme 主题集</h2>
+<p>功能：一个主题集，用来美化丑的一匹的默认主题</p>
+<p>在emacs中执行:</p>
+<pre><code>M-x package-install RET base16-theme RET
+</code></pre>
+<p>安装配置: (比如使用spacemacs主题)</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; 主题设置
+(load-theme `base16-spacemacs)
+</code></pre>
+<h2>pyim 输入法</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/tumashu/pyim" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/tumashu/pyim" rel="noopener noreferrer nofollow ugc">tumashu/pyim</a></h3>
+<p>一个 emacs 中文输入法，支持全拼，双拼，五笔，仓颉和Rime，在线文档： . Contribute to tumashu/pyim development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>功能: 用来在emacs中输入中文</p>
+<p>在emacs中执行:</p>
+<pre><code>M-x package-install RET pyim RET
+</code></pre>
+<p>安装配置:</p>
+<p>在 emacs init 文件中追加:</p>
+<pre><code>;; pyim 中文输入法
+(require 'pyim)
+(setq default-input-method "pyim")
+(setq pyim-page-tooltip 'posframe)
+(setq pyim-default-scheme 'quanpin) ;; 比如我使用全拼
+(global-set-key (kbd "C-\\") 'toggle-input-method) ;; 使用 Ctrl + \ 作为切换输入法状态的按键
+</code></pre>
+<p>使用:</p>
+<p>在缓冲区使用 Ctrl + \ 快截键切换中文输入</p>
+<blockquote>
+<p>新版很快很快，就像加了特技一样…duang ~~</p>
+</blockquote>
+<h2>在EXWM中使用Emacs内置输入法</h2>
+<p>新版exwm已经添加了将emacs输入法使用于应用程序的功能:</p>
+<p>这个功能意味着exwm可以不强制依赖于外部输入法输入中文或其他语言</p>
+<p>启用:</p>
+<p>在emacs init文件中加入:</p>
+<pre><code>(require 'exwm-xim)
+(exwm-xim-enable)
+(push ?\C-\\ exwm-input-prefix-keys)   ;; 使用Ctrl + \ 切换输入法
+</code></pre>
+<h1>在startx中启用exwm</h1>
+<pre><code>    $ cp ~/.emacs.d/elpa/exwm-0.22.1/xinitrc ~/.xinitrc
+</code></pre>
+<p>启用emacs-xim</p>
+<p>将默认xinitrc 中的注释取消:</p>
+<pre><code>export XMODIFIERS=@im=exwm-xim
+export GTK_IM_MODULE=xim
+export CLUTTER_IM_MODULE=xim
+</code></pre>
+<ul>
+<li>xinitrc 最后一行必须是 exec emacs , 添加内容请在文件中间加</li>
+</ul>
+<p>使用:</p>
+<p>在emacs打开的程序使用 Ctrl  + \ 然后输入中文</p>
+<h2>emacs 中的音乐播放器前端EMMS</h2>
+<p>功能: 播放音乐</p>
+<p><a class="" href="http://www.gnu.org/software/emms/" rel="noopener noreferrer nofollow ugc">http://www.gnu.org/software/emms/</a></p>
+<p>安装:</p>
+<pre><code>M-x package-install RET emms RET
+</code></pre>
+<p>配置:</p>
+<p>在emacs init文件添加:</p>
+<pre><code>(require 'emms-player-mplayer)
+(setq emms-player-list '(emms-player-mplayer)) ;; 使用mplayer 命令作为后端
+(emms-mode-line-enable) ;; 当前的播放会显示在modeline
+</code></pre>
+<p>使用:</p>
+<pre><code>M-x emms RET 文件夹 RET ;; 播放文件夹下面所有歌曲
+</code></pre>
+<pre><code>M-x emms-next RET ;; 播放下一首
+</code></pre>
+<h2>emacs中的pdf查看器pdf-tools</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/politza/pdf-tools" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/politza/pdf-tools" rel="noopener noreferrer nofollow ugc">politza/pdf-tools</a></h3>
+<p>Emacs support library for PDF files. Contribute to politza/pdf-tools development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>功能： 在emacs 中看pdf</p>
+<p>安装:</p>
+<pre><code>M-x package-install RET pdf-tools RET
+</code></pre>
+<p>使用:</p>
+<pre><code>C-x C-f PDF文件
+</code></pre>
+<h1>ivy minibuffer 补全</h1>
+<p>我也没搞懂他主页，自行google吧</p>
+<p>功能: 提供更好的 minibuffer 补全</p>
+<p>安装:</p>
+<pre><code>M-x package-install RET ivy RET
+</code></pre>
+<pre><code>;; 禁用EXWM默认的ido然后启用ivyminibuffer补全
+(ido-mode nil)
+(ivy-mode 1)
+</code></pre>
+<p>使用:</p>
+<p>在打开minibuffer时会出现可用的补全，使用Ctrl + p Ctrl + n来切换</p>
+<h1>使用exwm</h1>
+<h2>运行exwm</h2>
+<p>在tty登陆用户并</p>
+<pre><code>$ startx
+</code></pre>
+<h2>简单使用</h2>
+<p>打开一个程序:</p>
+<pre><code>S+&amp; 程序命令 RET
+</code></pre>
+<ul>
+<li>S+&amp; 是指 Super(Windows徽标键+Shift+7)</li>
+</ul>
+<p>比如打开sakura终端</p>
+<pre><code>S+&amp; sakura RET
+</code></pre>
+<p>将一个窗口全屏:</p>
+<pre><code>C+c C+f
+</code></pre>
+<ul>
+<li>大致可以理解为 C+c 是exwm指定的前缀,C+f (f 可以理解为 fullscreen 的缩写)</li>
+</ul>
+<p>将一个全屏窗口恢复原来状态:</p>
+<pre><code>S+r
+</code></pre>
+<p>将一个窗口关闭:</p>
+<pre><code>C+x k 窗口名 RET
+</code></pre>
+<ul>
+<li>窗口名不用一个字一个字敲，exwm把窗口认为缓冲区，输入前缀后TAB补全</li>
+</ul>
+<p>在不同的窗口之间切换</p>
+<pre><code>C+x b 窗口名 RET
+</code></pre>
+<ul>
+<li>窗口名不用一个字一个字敲，exwm把窗口认为缓冲区，输入前缀后TAB补全</li>
+</ul>
+<p>在不同工作区之间切换</p>
+<p>exwm 支持多工作区, 并吧每个工作区分配一个frame，每个frame下分配buffer作为窗口</p>
+<p>切换到第一个工作区:</p>
+<pre><code>S+0
+</code></pre>
+<p>切换到第二个工作区:</p>
+<pre><code>S+1
+</code></pre>
+<p>切换到第十个工作区:</p>
+<pre><code>S+9
+</code></pre>
+<p>在窗口中使用输入法:</p>
+<p>打开窗口并:</p>
+<pre><code>Ctrl + \
+</code></pre>
+<p>然后输入中文</p>
+<h1>截图:</h1>
+<p>启动后:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/eff6c0d307a309ca228432fdf3beda34f145178d.png" title="exwm_start_01.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_start_01" loading="lazy" src="../../../uploads/default/original/2X/e/eff6c0d307a309ca228432fdf3beda34f145178d.png" width="690"></a></div>
+<p>Chromium:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/ca6ade6b91842e08bba8eb1424409b65f23bc774.png" title="exwm_running_chromium_02.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_running_chromium_02" loading="lazy" src="../../../uploads/default/original/2X/c/ca6ade6b91842e08bba8eb1424409b65f23bc774.png" width="690"></a></div>
+<p>窗口分割:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/75da8f0886eb921766603294f4fdf78699e937a4.png" title="exwm_split_03.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_split_03" loading="lazy" src="../../../uploads/default/original/2X/7/75da8f0886eb921766603294f4fdf78699e937a4.png" width="690"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8847e22c0b32caf7ad40db2736697c2cc1794936.png" title="exwm_split_04.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_split_04" loading="lazy" src="../../../uploads/default/original/2X/8/8847e22c0b32caf7ad40db2736697c2cc1794936.png" width="690"></a></div>
+<p>按键提示:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/fa7a1ee45f8f775bc28ed54c139aaff9d4b90097.png" title="wich-key_05.png" rel="noopener noreferrer nofollow ugc"><img alt="wich-key_05" loading="lazy" src="../../../uploads/default/original/2X/f/fa7a1ee45f8f775bc28ed54c139aaff9d4b90097.png" width="690"></a></div>
+<p>中文输入:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/ff742a7c51442feaa41dafae53b852cacb14f3bd.png" title="exwm_xim_chineseime_06.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_xim_chineseime_06" loading="lazy" src="../../../uploads/default/original/2X/f/ff742a7c51442feaa41dafae53b852cacb14f3bd.png" width="690"></a></div>
+<p>窗口分割居中:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e211107c4de7937f902d02769073dfdaf2cd81b5.png" title="exwm_split_center_07.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_split_center_07" loading="lazy" src="../../../uploads/default/original/2X/e/e211107c4de7937f902d02769073dfdaf2cd81b5.png" width="690"></a></div>
+<p>多个窗口分割:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/44ec6b9d76281b02328e13dc29d2be3e7095bfcf.png" title="exwm_split_more_08.png" rel="noopener noreferrer nofollow ugc"><img alt="exwm_split_more_08" loading="lazy" src="../../../uploads/default/original/2X/4/44ec6b9d76281b02328e13dc29d2be3e7095bfcf.png" width="690"></a></div>
+<p>Music!:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/712f79b0ebfb2a315f22da90f163ff046b9f4db5.png" title="emacs_emms_music.png" rel="noopener noreferrer nofollow ugc"><img alt="emacs_emms_music" loading="lazy" src="../../../uploads/default/original/2X/7/712f79b0ebfb2a315f22da90f163ff046b9f4db5.png" width="690"></a></div>
+<p>ivy:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8741566869770af3d6dd59b879b1a8bd7f9b51e8.png" title="emacs_ivy.png" rel="noopener noreferrer nofollow ugc"><img alt="emacs_ivy" loading="lazy" src="../../../uploads/default/original/2X/8/8741566869770af3d6dd59b879b1a8bd7f9b51e8.png" width="690"></a></div>
+<h1>一些问题的解决方案</h1>
+<h2>pyim 运行缓慢</h2>
+<p>可能是磁盘IO太慢</p>
+<h3>解决方法:</h3>
+<p>使用vmtouch 将整个 .emacs.d 缓冲到内存里面</p>
+<pre><code>$ vmtouch -t ~/.emacs.d
+</code></pre>
+<h2>加载包的速度太慢</h2>
+<p>同上</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

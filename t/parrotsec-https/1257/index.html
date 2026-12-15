@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>为搭建在ParrotSec上的网站配置https · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>为搭建在ParrotSec上的网站配置https</h1>
+<div class="summary">2018-05-04　·　5 条回复　·　3,633 次浏览　高级定制</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2018-05-04 00:25</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>让你在ParrotSec上的网站拥抱https</h1>
+<h2>ParrotSec+nginx+certbot+Let’s encrypt+crontab最佳实践</h2>
+<hr>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/4442f9bdf5b7d87fab018d7e04f3373235ab27f1.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/4442f9bdf5b7d87fab018d7e04f3373235ab27f1.png" width="690"></a></div>
+<p>之前在论坛里发布了一篇<a href="../../../t/parrotsec-lemp/1228/index.html" rel="noopener noreferrer nofollow ugc">《基于ParrotSec从头开始搭建一个LNMP服务器环境》</a>，有兴趣的大佬可以看一下。</p>
+<p>这一篇算是上一篇的进阶，在有一个LNMP的服务器环境之后，你可以随意的去写一些东西，但是现在Chrome之类的浏览器对于http协议的网站是越来越不友好了，国内的电信运营商也各种劫持，你常常能看到一个不安全的图标，你会不会想，凭什么我们的网站就是不安全的呢？让我们来一起走近https，让你的网站挂上绿色小锁。</p>
+<hr>
+<h1>背景知识介绍</h1>
+<p>下面引用了一段摘自知乎 <a href="https://zhuanlan.zhihu.com/p/25538921" rel="noopener noreferrer nofollow ugc">《HTTPS 简介及使用官方工具 Certbot 配置 Let’s Encrypt SSL 安全证书详细教程》</a>的背景知识，感谢主动分享知识的大佬！</p>
+<pre><code>1、http 和 https 是什么？
+简单来说，http 是一个传输网页内容的协议，比如你看到的 http 开头的网站 网易，其网页上的文字、图片、 CSS 、 JS 等文件都是通过 http 协议传输到我们的浏览器，然后被我们看到。
+
+而 https 可以理解为“ HTTP over SSL/TLS ”，好端端的 http 为什么需要“ over SSL/TLS ”呢，因为 http 是明文传输的，通过 http 协议传输的内容很容易被偷看和篡改，为了安全（你肯定不想被人偷看或者篡改网页内容吧，比如网站银行密码什么的。）就为 http 协议再加上了一层 SSL/TLS 安全协议，所以就有了 https 。
+
+
+2、SSL/TLS 是什么？
+“ HTTP over SSL/TLS ”字面意思就是带“安全套接层”的 http 协议，内心纯洁的同学也可以理解为“带安全套的 http ”，因为带了安全套，所以当然会比较安全（/(ㄒoㄒ)/~~）。其中 SSL 是“ Secure Sockets Layer ” 的缩写，是“安全套接层”的意思。 TLS 是 “Transport Layer Security” 的缩写，是 ” 传输层安全协议 ” 的意思。 SSL 和 TLS 是同一个东西的不同阶段，理解为同一个东西也行，都是安全协议就对了。
+
+
+3、为什么要部署 https？
+说到底，就是 https 更安全。甚至为了安全，一个专业可靠的网站， https 是必须的。 Firefox 和 Chrome 都计划将没有配置 SSL 加密的 http 网站标记为不安全（貌似 Firefox 50 已经这么干了），目前它们也正在联合其他相关的基金会与公司推动整个互联网 https 化，现在大家访问的一些主要的网站。如 Google 多年前就已经全部启用 https ，国内的淘宝、搜狗、知乎、百度等等也全面 https 了。甚至 Google 的搜索结果也正在给予 https 的网站更高的排名和优先收录权。
+
+4、怎么部署 https 呢？
+你只需要有一张被信任的 CA （ Certificate Authority ）也就是证书授权中心颁发的 SSL 安全证书，并且将它部署到你的网站服务器上。一旦部署成功后，当用户访问你的网站时，浏览器会在显示的网址前加一把小绿锁，表明这个网站是安全的，当然同时你也会看到网址前的前缀变成了 https ，不再是 http 了。
+
+5、怎么获得 SSL 安全证书呢？
+理论上，我们自己也可以签发 SSL 安全证书，但是我们自己签发的安全证书不会被主流的浏览器信任，所以我们需要被信任的证书授权中心（ CA ）签发的安全证书。而一般的 SSL 安全证书签发服务都比较贵，比如 Godaddy 、 GlobalSign 等机构签发的证书一般都需要20美金一年甚至更贵，不过为了加快推广 https 的普及， EEF 电子前哨基金会、 Mozilla 基金会和美国密歇根大学成立了一个公益组织叫 ISRG （ Internet Security Research Group ），这个组织从 2015 年开始推出了 Let’s Encrypt 免费证书。这个免费证书不仅免费，而且还相当好用，所以我们就可以利用 Let’s Encrypt 提供的免费证书部署 https 了。
+
+注：对 https  、数字证书及 CA 的工作原理感兴趣的同学可以阅读编程随想的系列文章。
+</code></pre>
+<hr>
+<p><a class="photo" href="../../../uploads/default/original/1X/06865ea629cc8fb0dd021ab6abb9d7d778895108.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/06865ea629cc8fb0dd021ab6abb9d7d778895108.png" width="339"></a></p>
+<h1>使用 Let’s encrypt 签发证书</h1>
+<p>上面提到了可以通过Let’s encrypt来部署https，那么怎么部署呢？</p>
+<blockquote>
+<p>ISRG 的发起者 EFF （电子前哨基金会）为 Let’s Encrypt 项目发布了一个官方的客户端 Certbot ，利用它可以完全自动化的获取、部署和更新安全证书。</p>
+</blockquote>
+<hr>
+<p><a class="photo" href="../../../uploads/default/original/1X/7d5d67fc87934e13fef7932c11571070eb67f592.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/7d5d67fc87934e13fef7932c11571070eb67f592.png" width="612"></a></p>
+<h1>使用certbot自动获取Let’s encrypt签发的https证书</h1>
+<p>如果你阅读过<a href="https://certbot.eff.org/" rel="noopener noreferrer nofollow ugc">官方教程</a>的话，你就会发现<del>，教程教的他娘的根本不好使</del>。所以我们针对ParrotSec和我们上一篇中搭建好的LNMP环境，换个思路找方法。</p>
+<h3>1. 对于我来说，Debian最出名的是丰富的源，所以我们尝试通过Parrot源来安装<code>letsencrypt</code>包：</h3>
+<pre><code>sudo apt update &amp;&amp; sudo apt dist-upgrade &amp;&amp; sudo apt install letsencrypt
+</code></pre>
+<h3>2. 安装完成之后，不可以直接进行官方教程说的<code>certbot-auto --nginx</code>，你可以试试，反正我的报错了。</h3>
+<p>需要安装<code>python-certbot-nginx</code>包，这个是certbot的一个nginx扩展（插件），你可以通过这个来自动配置nginx。</p>
+<pre><code>apt install python-certbot-nginx
+</code></pre>
+<h3>3. 使用<code>letsencrypt</code>（也就是debian下的<code>certbot</code>）进行指定域名的https自动配置</h3>
+<pre><code>sudo letsencrypt --nginx
+</code></pre>
+<p>或者</p>
+<pre><code>sudo certbot --nginx #不推荐，我就是觉得安装的letsencrypt不用而去直接用certbot不好
+</code></pre>
+<p>输入这个命令之后，一步步按提示输入一个邮箱（只有第一次需要）、域名、是否自动配置重定向到https（推荐选择redirect），全部完成后会提示“Congudulations！”和一大堆英文<del>（文化强国、科技强国啊同志们！！）</del>。</p>
+<h3>4. 检验</h3>
+<p>可以使用<a href="https://www.ssllabs.com/ssltest/index.html" rel="noopener noreferrer nofollow ugc">全球知名https检测工具</a>，或者直接浏览器输入不加https的域名访问试试。</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/ef00371d7bf92ffdedd6dd3721b2d2e6d50905b9.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/ef00371d7bf92ffdedd6dd3721b2d2e6d50905b9.png" width="636"></a></p>
+<hr>
+<h1>为Let’s encrypt签发的证书续签</h1>
+<p>到此为止，你的网站已经可以通过https访问了，Let’s encrypt 是不是个大福利~<br>
+但是强归强，它也有缺陷，那就是只有三个月有效期，所以我们下一步要考虑的，就是怎么为我们的https证书续签。</p>
+<h3>1.  通过certbot直接为Let’s encrypt续签</h3>
+<pre><code>sudo letsencrypt renew --dry-run
+</code></pre>
+<p>据说</p>
+<blockquote>
+<p>Certbot 会帮你启动一个定时任务，在证书过期时自动更新。</p>
+</blockquote>
+<p>但是总感觉还不保险，万一重启系统了呢？</p>
+<h3>2. 通过crontab配置定时任务</h3>
+<pre><code>sudo crontab -l #查看定时任务
+</code></pre>
+<pre><code>sudo crontab -e #编辑定时任务
+</code></pre>
+<p>这里有一些相关的介绍，比如：</p>
+<pre><code>每个月都强制更新一下：
+
+0 0 1 * * letsencrypt renew
+5 0 1 * * nginx -s reload
+
+当然，你也可以每天凌晨1点检查一下：
+
+0 1 * * * letsencrypt renew
+5 1 * * * nginx -s reload
+注：crontab 中有六个字段，其含义如下：
+
+第1个字段：分钟 (0-59)
+第2个字段：小时 (0-23)
+第3个字段：日期 (1-31)
+第4个字段：月份 (1-12 [12 代表 December])
+第5个字段：一周当中的某天 (0-7 [7 或 0 代表星期天])
+/path/to/command – 计划执行的脚本或命令的名称
+</code></pre>
+<hr>
+<p>基本就是这样了，到此为止我们的lnmp环境搭建和https都已经弄好了，可以通过这个环境来搭一个WordPress写写技术博客<del>，写个钓鱼网站、黄色网站啦</del>。</p>
+<h1><em><strong>PHP必须是世界上最好的网站，不信你点开看 <a href="https://zuihaodeyuyan.com/" rel="noopener noreferrer nofollow ugc">https://zuihaodeyuyan.com/</a> ,有小绿锁哦~</strong></em></h1></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2018-05-04 09:18</time><a href="#p2" class="number">#2</a></div><div class="text"><p>大佬的技术贴就是专业，配图排版什么的比我那篇好看多了╮(╯▽╰)╭</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2018-05-04 09:57</time><a href="#p3" class="number">#3</a></div><div class="text"><p>你去看看我上一篇。。那个排版惨不忍睹。。/捂脸</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-05-18 00:16</time><a href="#p4" class="number">#4</a></div><div class="text"><p>深夜 拜读  受教了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2018-05-21 09:54</time><a href="#p5" class="number">#5</a></div><div class="text"><p>兄，言重了 😅</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2019-01-06 19:29</time><a href="#p6" class="number">#6</a></div><div class="text"><p>certbot-auto --server <a href="https://acme-v02.api.letsencrypt.org/directory" rel="noopener noreferrer nofollow ugc">https://acme-v02.api.letsencrypt.org/directory</a> -d *.doylee.cn --manual --preferred-challenges dns-01 certonly</p>
+<p>挖坑，配置泛域名</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

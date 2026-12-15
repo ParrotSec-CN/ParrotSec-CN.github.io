@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>使用Sn1per进行自动化信息收集 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>使用Sn1per进行自动化信息收集</h1>
+<div class="summary">2017-12-08　·　2 条回复　·　3,853 次浏览　信息搜集</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/255d060048a11af5c42e6e1d14f39f8ab5424725.jpg" alt=""><a class="author" href="../../../archive.html?author=MrDiao">MrDiao</a><time class="stamp">2017-12-08 13:38</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>使用Sn1per进行自动化信息收集</h1>
+<h2>特点:</h2>
+<ul>
+<li>自动扫描基本信息 (ie. whois, ping, DNS, etc.)</li>
+<li>自动搜索Google结果</li>
+<li>自动扫描开放端口</li>
+<li>自动爆破子域名跟DNS信息</li>
+<li>自动调用NMap脚本针对端口进行扫描</li>
+<li>自动扫描所有的web漏洞</li>
+<li>自动爆破所有开放服务</li>
+</ul>
+<p>下载地址：</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/1N3/Sn1per" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/1N3/Sn1per" rel="noopener noreferrer nofollow ugc">1N3/Sn1per</a></h3>
+<p>Automated pentest framework for offensive security experts - 1N3/Sn1per</p>
+</article>
+
+<div></div>
+</aside>
+<h2>安装:</h2>
+<p>下载  解压缩  切换目录  加权  运行</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/71818d0670aa7501857ee822dc7acfd8b5f5f17a.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/71818d0670aa7501857ee822dc7acfd8b5f5f17a.png" width="554"></a></p>
+<p>检测版本 之后自更新 会下载不一定大小的依赖包</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/aa1597ddf574d283f3fc998f1d2c36b14c3a052b.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/aa1597ddf574d283f3fc998f1d2c36b14c3a052b.png" width="436"></a></div>
+<h2>使用:</h2>
+<pre><code>sn1per domain/IP/hostname
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/6fb963bf9904b5a1b96dca0381ef5e5a4389c9ae.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/6fb963bf9904b5a1b96dca0381ef5e5a4389c9ae.png" width="362"></a></div>
+<p><strong>首先进行的是域名查询:</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/e66c2a456820690ddfafa309e27c70a1fb8597d8.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/e66c2a456820690ddfafa309e27c70a1fb8597d8.png" width="404"></a></div>
+<p><strong>搜索引擎信息收集:</strong><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/f00853d99216edf2943804c661a0ce0302845272.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/f00853d99216edf2943804c661a0ce0302845272.png" width="392"></a></div>
+<p><strong>文件泄露搜集:</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a4b59fd3ce453887c70e6d02ee6303678c7611e2.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a4b59fd3ce453887c70e6d02ee6303678c7611e2.png" width="248"></a></div>
+<p><strong>dns:</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/18687fae620793f285502006433cd219bf11251e.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/18687fae620793f285502006433cd219bf11251e.png" width="460"></a></div>
+<p><strong>调用nmap扫描端口:</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/40eb14362d011e91a04f64477f68aac0b079c45a.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/40eb14362d011e91a04f64477f68aac0b079c45a.png" width="479"></a></div>
+<p><strong>端口爆破:</strong></p>
+<p>这里有一个报错  是因为 我没有 开postgresql服务  所以 脚本加载msf的时候 会有如下报错<br>
+在运行软件之前 请先开启postgresql服务 以确保 msf能正常运行，但实际情况好像没有多大的影响</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/6a4da60b2503dc4b372d9d9438ab1ceec374d8f2.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/6a4da60b2503dc4b372d9d9438ab1ceec374d8f2.png" width="554"></a></p>
+<p>有了端口 ，该工具会使用自带的字典针对相关端口进行爆破 ，使用的是 msf  而不是  hydra  所以线程什么的还是不用考虑的</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/ccd1c4e01c3c2c7dcbc7859b579550630b3ded40.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/ccd1c4e01c3c2c7dcbc7859b579550630b3ded40.png" width="553"></a></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/8c62c9107a40b448cc2bc1a9b663e7aa9e4084c1.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/8c62c9107a40b448cc2bc1a9b663e7aa9e4084c1.png" width="460"></a></div>
+<p><strong>漏洞扫描:</strong></p>
+<p>针对系统服务的通用漏洞扫描</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/c0d95d97830007c85e9c7fc14e58ff469d1f0c17.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c0d95d97830007c85e9c7fc14e58ff469d1f0c17.png" width="554"></a></p>
+<p><strong>探测waf:</strong></p>
+<p><a class="photo" href="../../../uploads/default/original/1X/c16cfcfb7683224cecec03d9e9cf6b18fc165474.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c16cfcfb7683224cecec03d9e9cf6b18fc165474.png" width="554"></a></p>
+<p><strong>网站指纹探测:</strong></p>
+<p><a class="photo" href="../../../uploads/default/original/1X/c03ae194b51106c07249fa389491a4a52551f4ba.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c03ae194b51106c07249fa389491a4a52551f4ba.png" width="553"></a></p>
+<p><strong>请求包测试：</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/d7830c6bf9d1acf5eac62bfe17d7aa3b3d380a1d.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/d7830c6bf9d1acf5eac62bfe17d7aa3b3d380a1d.png" width="330"></a></div>
+<p><strong>INURLB测试:</strong></p>
+<p><em>INURLB是一款基于PHP的黑客高级搜索引擎，其支持24个搜索引擎，拥有6个深度web或者特殊选项。这些对于渗透测试的信息收集和漏洞评估，有着十分重要的意义</em></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/95d934661477ca1e188be4e1b167c62b76c761a9.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/95d934661477ca1e188be4e1b167c62b76c761a9.png" width="519"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/255d060048a11af5c42e6e1d14f39f8ab5424725.jpg" alt=""><a class="author" href="../../../archive.html?author=MrDiao">MrDiao</a><time class="stamp">2017-12-08 14:12</time><a href="#p2" class="number">#2</a></div><div class="text"><p>后续输出还有很多，时间所限 ，没有一样列举，在着 该工具查询时间比较长，输出比较多，总体来说 中规中矩</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-08 14:27</time><a href="#p3" class="number">#3</a></div><div class="text"><p>有个问题<br>
+ssh的root用户名是存在的，但是扫描结果显示not found</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

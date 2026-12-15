@@ -1,0 +1,422 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>自己编译定制一个牛逼的安卓内核 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>自己编译定制一个牛逼的安卓内核</h1>
+<div class="summary">2018-11-11　·　5 条回复　·　19,170 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-11-11 21:31</time><a href="#p1" class="number">#1</a></div><div class="text"><ol>
+<li>确定设备信息</li>
+<li>寻找设备源码</li>
+<li>安装对应的工具链</li>
+<li>初始化环境</li>
+<li>config文件</li>
+<li>make menuconfig</li>
+<li>make -j4</li>
+<li>把编译出来的文件拷贝出来</li>
+<li>提取设备boot.img</li>
+<li>解包设备boot.img</li>
+<li>替换原内核</li>
+<li>打包boot.img</li>
+<li>刷入</li>
+<li>测试</li>
+<li>作者唠几句</li>
+<li>感谢名单</li>
+</ol>
+<h1>确定设备信息</h1>
+<h2>获取设备代号</h2>
+<p>在安卓设备上执行:</p>
+<pre><code>android # getprop | grep device
+</code></pre>
+<p>并寻找带有 ro.xx.device这一行</p>
+<p>如果是cm它为：</p>
+<pre><code>[ro.cm.device]: [设备代号]
+</code></pre>
+<p>我的设备：</p>
+<p>我的设备是红米2,系统为rros:</p>
+<pre><code>android # getprop | grep device
+[ro.boot.bootdevice]: [7824900.sdhci]
+[ro.device.cache_dir]: [/cache]
+[ro.device.chipset]: [Qualcomm MSM8916 Snapdragon 410]
+[ro.device.cpu]: [Quad-core 1.2 GHz Cortex-A53]
+[ro.device.front_cam]: [2 MP]
+[ro.device.gpu]: [Adreno 306]
+[ro.device.rear_cam]: [8 MP]
+[ro.device.screen_res]: [720x1280]
+[ro.device_owner]: [false]
+[ro.frp.pst]: [/dev/block/bootdevice/by-name/config]
+[ro.opa.eligible_device]: [true]
+[ro.product.device]: [HM2014811]
+[ro.rr.device]: [wt88047]
+</code></pre>
+<p>可以看出最后一行为我的设备代号:</p>
+<pre><code>[ro.rr.device]: [wt88047]
+</code></pre>
+<h2>获取设备架构</h2>
+<p>在安卓设备上执行:</p>
+<pre><code>android # uname -m
+</code></pre>
+<p>如果是armv7设备它会显示为:</p>
+<pre><code>armv7
+</code></pre>
+<p>如果是arm64设备它会显示为:</p>
+<pre><code>armv8
+</code></pre>
+<p>我的安卓设备为红米2</p>
+<pre><code>android # uname -m
+armv7l
+</code></pre>
+<p>可以看出我的设备为armv7设备</p>
+<h2>获取设备内核版本</h2>
+<p>在安卓设备上执行:</p>
+<pre><code>android # uname -r 
+</code></pre>
+<p>它会输出：</p>
+<pre><code>版本.版本.版本-内核自定义字符串
+</code></pre>
+<p>我的设备为红米2,rros:</p>
+<pre><code>android # uname -r
+3.10.107-ImmortalKernel
+</code></pre>
+<p>可以看出我的内核版本为 3.10.107</p>
+<h1>寻找设备源码</h1>
+<h2>在github上</h2>
+<p>这里我直接拿我的红mi2举例 ， 请看举例</p>
+<h3>在LineageOS寻找</h3>
+<p>LineageOS 的仓库地址:</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/LineageOS/" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/LineageOS/" rel="noopener noreferrer nofollow ugc">LineageOS</a></h3>
+<p>LineageOS has 30 repositories available. Follow their code on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>在仓库的搜索栏中输入:</p>
+<pre><code>kernel
+</code></pre>
+<p>并搜索</p>
+<p>并在搜索出来的仓库名中寻找你的设备</p>
+<pre><code>android_kernel_设备厂商_cpu代号
+</code></pre>
+<p>比如我的红米2，厂商为小米， 设备代号为 wt88047 , cpu是msm8916(高通晓龙410)</p>
+<p>但是我设备有点特殊，我设备的实际厂商为wingtech并不是XiaoMi</p>
+<p>所以我找到了我的设备源码仓库:</p>
+<pre><code>https://github.com/LineageOS/android_kernel_wingtech_msm8916
+</code></pre>
+<p>确认内核版本:</p>
+<ul>
+<li>内核版本离当前内核越近越好，版本差别太大的内核可能导致各种问题</li>
+</ul>
+<p>查看源内的Makefile前几行:</p>
+<pre><code>VERSION = 3
+PATCHLEVEL = 10
+SUBLEVEL = 108
+</code></pre>
+<p>看出了:</p>
+<p>这个源码版本为:</p>
+<pre><code>3.10.108
+</code></pre>
+<p>我设备的为3.10.107</p>
+<p>寻找属于我设备的config文件</p>
+<p>在仓库内寻找:</p>
+<pre><code>arch/你设备的架构/configs/lineageos_你设备架构_defconfig
+</code></pre>
+<p>我的设备为红米2 架构为armv7 代号为wt88047</p>
+<pre><code>arch/arm/configs/lineageos_wt88047_defconfig
+</code></pre>
+<p>找到!</p>
+<p>很符合我的设备，所以使用</p>
+<h3>下载源码：</h3>
+<p>点 clone or download -&gt; download zip</p>
+<h3>如果未找到符合的怎么办？</h3>
+<ul>
+<li>
+<p>去论坛找源码</p>
+</li>
+<li>
+<p>切换搜索方式试试</p>
+</li>
+<li>
+<p>全github搜索</p>
+</li>
+</ul>
+<h3>源码是找到了.可是版本差距太大怎么办</h3>
+<ul>
+<li>
+<p>去切换当前仓库的分支</p>
+</li>
+<li>
+<p>就拿这个凑活用</p>
+</li>
+<li>
+<p>全github搜索</p>
+</li>
+</ul>
+<h1>安装对应工具链</h1>
+<p>建议安装4.9.x的gcc工具链</p>
+<p>如果是armv7设备:</p>
+<pre><code>arm-linux-gnueabihf-
+</code></pre>
+<p>如果是arm64设备:</p>
+<pre><code>aarch64-linux-gnu-
+</code></pre>
+<p>x86 64的机器可以去linaro下载:</p>
+<pre><code>https://releases.linaro.org/components/toolchain/binaries/4.9-2017.01/
+</code></pre>
+<p>下载后解压到~/.local/</p>
+<p>解压后看起来就像这样</p>
+<p>我的设备armv7 用的 arm-linux-gnueabihf-</p>
+<pre><code>linux $ ls ~/.local/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/
+arm-linux-gnueabihf  bin  include  lib  libexec  share
+</code></pre>
+<ul>
+<li>如果你编译内核的机器就是arm那么你直接apt或者yum安装一个gcc-arm-linux-gnueabihf 或者 gcc-aarch64-linux-gnu</li>
+</ul>
+<h1>初始化环境</h1>
+<h2>添加工具链到环境变量</h2>
+<p>记住你解压后的工具链目录名和路径</p>
+<p>在工具链目录创建一个脚本来将工具链添加到PATH</p>
+<pre><code>linux $ touch ~/.local/你工具链目录/gccenv.sh
+linux $ vim ~/.local/你工具链目录/gccenv.sh
+</code></pre>
+<p>添加:</p>
+<pre><code>export PATH="${PATH}:${HOME}/.local/你的工具链目录/bin"
+</code></pre>
+<p>并保存关闭</p>
+<p>比如我的linaro arm-linux-gnueabihf 工具链:</p>
+<pre><code>linux $ touch ~/.local/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/gccenv.sh
+linux $ vim ~/.local/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/gccenv.sh
+</code></pre>
+<p>加入:</p>
+<pre><code>export PATH="${PATH}:${HOME}/.local/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/bin"
+</code></pre>
+<p>保存关闭</p>
+<h2>创建工作目录</h2>
+<pre><code>$ mkdir ~/android_kernel_work
+$ cd ~/android_kernel_work
+</code></pre>
+<p>将下载的源码解压并拷贝到此目录</p>
+<p>我的看起来是这样:</p>
+<pre><code>linux $ tree -L 2
+.
+├── android_kernel_wingtech_msm8916-lineage-16.0
+│   ├── android
+│   ├── AndroidKernel.mk
+│   ├── arch
+│   ├── block
+│   ├── COPYING
+│   ├── CREDITS
+│   ├── crypto
+│   ├── Documentation
+│   ├── drivers
+│   ├── env.sh
+│   ├── firmware
+│   ├── fs
+│   ├── include
+│   ├── init
+│   ├── ipc
+│   ├── Kbuild
+│   ├── Kconfig
+│   ├── kernel
+│   ├── lib
+│   ├── MAINTAINERS
+│   ├── Makefile
+│   ├── mm
+│   ├── net
+│   ├── README
+│   ├── REPORTING-BUGS
+│   ├── samples
+│   ├── scripts
+│   ├── security
+│   ├── sound
+│   ├── tools
+│   ├── usr
+│   └── virt
+</code></pre>
+<h2>设置编译变量</h2>
+<p>创建初始化编译变量的脚本</p>
+<pre><code>$ touch ~/android_kernel_work/env.sh
+$ vim ~/android_kernel_work/env.sh
+</code></pre>
+<p>并加入:</p>
+<pre><code>export ARCH=你的安卓设备架构
+export CROSS_COMPILE=你的工具链前缀
+</code></pre>
+<p>保存退出</p>
+<p>比如我的红米2 设备架构为 armv7 使用 arm-linux-gnueabihf-</p>
+<pre><code>$ touch ~/android_kernel_work/env.sh
+$ vim ~/android_kernel_work/env.sh
+</code></pre>
+<p>加入</p>
+<pre><code>export ARCH=arm
+export CROSS_COMPILE=arm-linux-gnueabihf-
+</code></pre>
+<p>保存并退出</p>
+<h2>应用环境变量:</h2>
+<pre><code>linux $ source ~/.local/你的工具链目录/gccenv.sh
+linux $ source ~/android_kernel_work/env.sh
+</code></pre>
+<p>我的设备是红米2工具链目录为 gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf :所以</p>
+<pre><code>linux $ source ~/android_kernel_work/env.sh
+linux $ source ~/.local/gcc-linaro-4.9.4-2017.01-x86_64_arm-linux-gnueabihf/gccenv.sh
+</code></pre>
+<h2>检查源码目录</h2>
+<pre><code>linux $ cd ~/android_kernel_work/你的源码目录/
+linux $ make clean
+linux $ make distclean
+</code></pre>
+<p>我的:</p>
+<pre><code>linux $ cd ~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/
+linux $ make clean
+linux $ make distclean
+</code></pre>
+<p>这样就创造了一个干净的编译目录</p>
+<h1>config文件</h1>
+<h2>从设备提取</h2>
+<p>在安卓设备执行</p>
+<pre><code>android # ls /proc/config.gz
+</code></pre>
+<p>如果存在的话使用cp将config.gz复制出来拷贝到电脑</p>
+<pre><code>android # cp /proc/config.gz /sdcard/config.gz
+</code></pre>
+<p>并拷贝到源码目录下面命名为 .config</p>
+<p>像这样:</p>
+<pre><code>~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/.config
+</code></pre>
+<p>如果不存在的话使用源码中的config文件</p>
+<h2>使用源码中的</h2>
+<pre><code>linux $ cp ~/android_kernel_work/你的源码目录/arch/设备架构/configs/你的设备_defconfig ~/android_kernel_work/你的源码目录/.config
+</code></pre>
+<p>比如我的红米2 设备代号wt88047 架构armv7</p>
+<pre><code>linux $ cp ~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/arch/arm/configs/lineageos_wt88047_defconfig ~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/.config
+</code></pre>
+<h1>make menuconfig</h1>
+<p>一切初始化就绪，现在开始定制内核</p>
+<pre><code>linux $ cd ~/android_kernel_work/你的源码目录/
+linux $ make menuconfig
+</code></pre>
+<p>在其中勾选你需要的功能和驱动</p>
+<p>勾选完成后保存退出</p>
+<p>我的：</p>
+<pre><code>linux $ cd ~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/
+linux $ make menuconfig
+</code></pre>
+<h1>make -j4</h1>
+<p>万事就绪，只欠编译</p>
+<pre><code>linux $ cd ~/android_kernel_work/你的源码目录/
+linux $ make -j4 
+</code></pre>
+<ul>
+<li>-j数字     代表编译的线程</li>
+</ul>
+<p>我的:</p>
+<pre><code>linux $ cd ~/android_kernel_work/android_kernel_wingtech_msm8916-lineage-16.0/
+linux $ make -j24
+</code></pre>
+<ul>
+<li>我的机器可以撑住24个线程同时编译</li>
+</ul>
+<h1>我曰，编译失败了…</h1>
+<ul>
+<li>
+<p>检查config文件并返回初始化环境的make clean开始重新编译</p>
+</li>
+<li>
+<p>检查源码并返回初始化环境的make clean开始重新编译</p>
+</li>
+<li>
+<p>去掉不合理的config项并返回初始化环境的make clean开始重新编译</p>
+</li>
+<li>
+<p>更换源码</p>
+</li>
+</ul>
+<h1>把编译好的内核拷贝出来</h1>
+<p>编译完成后会在源码目录下的 arch/架构/boot/ 生成 zImage 文件</p>
+<p>这个文件就是我们最终编译下来的内核</p>
+<p>比如我的红米2 armv7:</p>
+<pre><code>linux $ cp arch/arm/boot/zImage ~/
+</code></pre>
+<h1>提取设备boot.img</h1>
+<p>在安卓设备执行</p>
+<pre><code>android # dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
+</code></pre>
+<p>将boot.img拷贝到电脑一份，再在手机上留一份</p>
+<h1>解包设备boot.img</h1>
+<p>其实这个方法我是觉得十分方便，哈哈。</p>
+<p>当然网上也有好多方法可以用</p>
+<p>在安卓手机执行:</p>
+<pre><code>android # mkdir /data/bootimg_work
+</code></pre>
+<p>下载magisk卡刷包到手机并移动到</p>
+<pre><code>/data/bootimg_work
+</code></pre>
+<p>进入工作目录:</p>
+<pre><code>android # cd /data/bootimg_work/
+</code></pre>
+<p>解压卡刷包</p>
+<pre><code>android # unzip Magisk-v17.1.zip
+</code></pre>
+<p>使用其中的解包打包二进制:</p>
+<p>授予执行权限:</p>
+<pre><code>android # chmod +x arm/*
+</code></pre>
+<p>将boot.img 拷贝到当前工作目录:</p>
+<pre><code>android # cp /sdcard/boot.img ./boot.img
+</code></pre>
+<p>解包:</p>
+<pre><code>android # ./arm/magiskboot --unpack boot.img
+</code></pre>
+<p>解包下来的kernel就是内核:</p>
+<pre><code>android # ls -lh kernel
+</code></pre>
+<h1>替换原内核</h1>
+<p>将编译好的zImage重新命名为kernel并拷贝到手机</p>
+<p>并拷贝到工作目录替换原来的kernel文件</p>
+<pre><code>android # cp /sdcard/kernel ./kernel
+</code></pre>
+<h1>打包boot.img</h1>
+<p>在工作目录执行:</p>
+<pre><code>android # ./arm/magiskboot --repack boot.img
+</code></pre>
+<p>这里的boot.img是原来的boot.img</p>
+<p>这样的话生成了new-boot.img</p>
+<p>将它拷贝到电脑</p>
+<h1>刷入</h1>
+<p>重启手机并使用fastboot刷入</p>
+<pre><code>linux $ fastboot flash boot new-boot.img
+</code></pre>
+<h1>测试</h1>
+<p>刷入成功后重启<br>
+并测试你要的功能</p>
+<p>如果刷入失败或者启动失败，请重新进入fastboot刷入原来备份出来的boot.img(恢复原来内核)</p>
+<h1>我说几句</h1>
+<p>总之就是看网上没有一个像样的安卓内核编译教程，自己心血来潮写了一个编译指南。提供给需要的人吧。</p>
+<p>你要编译进去usb网卡的话可以拿otg 接 usb网卡和aircrack-ng配合抓包，或者攻击wpawifi，哈哈，</p>
+<p>你要是再把kali-netunder的内核patch打进去的话你就有一个名副其实的黑客手机内核了,</p>
+<p>用法很多，自己想吧</p>
+<h1>感谢名单</h1>
+<p>感谢纯真大佬与我交流这个想法</p>
+<p>感谢xiaomi开源</p>
+<p>感谢github</p>
+<p>感谢天空</p>
+<p>感谢大地</p>
+<p>感谢重力</p>
+<p>感谢电力</p>
+<p>感谢</p>
+<p>…</p>
+<p>作者: luhux</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>7</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-11-11 21:42</time><a href="#p2" class="number">#2</a></div><div class="text"><p>再唠几句，打上hid 什么的 wifi驱动什么的    再往手机里跑个大鸟容器  哈哈，移动parrot。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-11-11 22:02</time><a href="#p3" class="number">#3</a></div><div class="text"><p>再上两张编译了ralink网卡和rtl网卡的驱动的内核使用otg网卡和aircrack-ng抓包的图：</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/417ad1dd6b8f24c5926c72b2063d581ac1ab66a0.jpeg" title="IMG20181111215513.jpg" rel="noopener noreferrer nofollow ugc"><img alt="IMG20181111215513" loading="lazy" src="../../../uploads/default/original/2X/4/417ad1dd6b8f24c5926c72b2063d581ac1ab66a0.jpeg" width="375"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b09771c41d64ff21d055bdac57aeed10ee158da4.jpeg" title="IMG20181111215527.jpg" rel="noopener noreferrer nofollow ugc"><img alt="IMG20181111215527" loading="lazy" src="../../../uploads/default/original/2X/b/b09771c41d64ff21d055bdac57aeed10ee158da4.jpeg" width="375"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>5</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-11-16 13:08</time><a href="#p4" class="number">#4</a></div><div class="text"><p>大佬NB 👍👍👍</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(280 45% 37%)">T</span><a class="author" href="../../../archive.html?author=TaXue-DuBa">TaXue-DuBa</a><time class="stamp">2018-11-26 06:33</time><a href="#p5" class="number">#5</a></div><div class="text"><p>大佬有没有办法把你的手机直接刷成Linux</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(21 45% 37%)">P</span><a class="author" href="../../../archive.html?author=pluhuxc">pluhuxc</a><time class="stamp">2018-11-26 19:25</time><a href="#p6" class="number">#6</a></div><div class="text"><p>红米2 wt88047有旗鱼os 的移植，使用glibc的手机系统。要什么交叉编译进去十分简单</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

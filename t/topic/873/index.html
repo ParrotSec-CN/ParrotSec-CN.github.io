@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Linux系统文件访问权限 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>Linux系统文件访问权限</h1>
+<div class="summary">2018-02-12　·　0 条回复　·　2,012 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-02-12 13:29</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>系统文件访问权限</h1>
+<h2>三种访问方式限制访问权限</h2>
+<ul>
+<li>只允许用户自己访问；</li>
+<li>允许一个预先指定的用户组中的用户访问；</li>
+<li>允许系统中的任何用户访问。</li>
+</ul>
+<h2>三种不同的用户类型</h2>
+<ul>
+<li>所有者（User简u）</li>
+<li>用户组（Group简g）</li>
+<li>其他用户（Others简o）</li>
+</ul>
+<h2>不同类型的用户被赋予9种权限组</h2>
+<p>用户共有9种的权限组，当不同类型的用户（即所有者、用户组和其他用户）被分别赋予以下三套权限的读、写及执行能力。<br>
+每一个用户都有它自身的读、写和执行权限<br>
+第一套权限控制访问自己的文件权限，即所有者权限。<br>
+第二套权限控制用户组访问其中一个用户的文件的权限。<br>
+第三套权限控制其他所有用户访问一个用户的文件的权限，</p>
+<h2>一般权限</h2>
+<p>我们使用以下命令可以看到</p>
+<pre><code>ls -lh
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/3d94067880fb011248f4aec9eb9d5c936d324218.png" title="456.png" rel="noopener noreferrer nofollow ugc"><img alt="456" loading="lazy" src="../../../uploads/default/original/1X/3d94067880fb011248f4aec9eb9d5c936d324218.png" width="501"></a></div>
+<h3>权限详解：</h3>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>权限代表</th>
+<th>详解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-rwx------</td>
+<td>文件所有者对文件具有读取、写入和执行的权限。</td>
+</tr>
+<tr>
+<td>-rwxr―r–</td>
+<td>文件所有者具有读、写与执行的权限，其他用户则具有读取的权限。</td>
+</tr>
+<tr>
+<td>-rw-rw-r-x</td>
+<td>文件所有者与同组用户对文件具有读写的权限，而其他用户仅具有读取和执行的权限。</td>
+</tr>
+<tr>
+<td>drwx–x--x</td>
+<td>目录所有者具有读写与进入目录的权限,其他用户近能进入该目录，却无法读取任何数据。</td>
+</tr>
+<tr>
+<td>drwx------</td>
+<td>除了目录所有者具有完整的权限之外，其他用户对该目录完全没有任何权限。</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>r w x</th>
+<th>详解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r (Read，读取)</td>
+<td>对于目录来说 可以查看目录下面的文件或者目录  对于文件来说 可以获取 文件内容</td>
+</tr>
+<tr>
+<td>w (Write,写入)</td>
+<td>对于目录来说 创建（删除）目录文件 都可以的   对于文件来说  不能修改文件内容</td>
+</tr>
+<tr>
+<td>x (eXecute，执行)</td>
+<td>对于 目录来说 是可以穿透的 但是对于文件只是 可用来执行的  执行程序 脚本</td>
+</tr>
+</tbody>
+</table>
+</div><p>我们通常用的这条命令来进行文件提权</p>
+<pre><code>chmod ABC filename 
+</code></pre>
+<pre><code>A位置 B位置 C位置分别代表
+     A     B       C
+   User  Group   Other
+</code></pre>
+<p>实际上ABC三个数字（例777）是二进制</p>
+<pre><code>常用规则如下：
+
+如果可读、可写、可运行，就表示为二进制的111，转换成十进制就是7
+如果可读、可写、不可运行，就表示为二进制的110，转换成十进制就是6
+如果可读、不可写、可运行，就表示为二进制的101，转换成十进制就是5
+如果可读，权限是二进制的100，十进制是4
+如果可写，权限是二进制的010，十进制是2
+如果可运行，权限是二进制的001，十进制是1
+具备多个权限，就把相应的 4、2、1 相加就可以了：
+若要 rwx 则 4+2+1=7
+若要 rw- 则 4+2=6
+若要 r-x 则 4+1=5
+若要 r-- 则 =4
+若要 -wx 则 2+1=3
+若要 -w- 则 =2
+若要 --x 则 =1
+若要 --- 则 =0
+</code></pre>
+<p>为不同的角色分配不同的权限，放在一起，就出现 777、677这样的数字</p>
+<h2>rwt rwT rws rwS 特殊权限</h2>
+<p>如果是一个可执行文件, 那么在执行时, 一般该文件只拥有调用该文件的用户具有的权限. 而setuid, setgid 可以来改变这种设置.</p>
+<h3>首先 了解三个概念</h3>
+<pre><code>setuid： 该位是让普通用户可以以root用户的角色运行只有root帐号才能运行的程序或命令。
+</code></pre>
+<h3>例：用普通用户运行passwd命令来更改自己的口令</h3>
+<p>我们都知道只有通过root权限才能更改<br>
+但还可以有另一种方法</p>
+<pre><code>ls -l usr/bin/passwd
+</code></pre>
+<p>可以看到<br>
+<a class="photo" href="../../../uploads/default/original/1X/17b717f4f94efe589cc35528cfb15da9221e609c.jpg" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/1X/17b717f4f94efe589cc35528cfb15da9221e609c.jpg" width="660"></a></p>
+<p>所以可以通过修改/etc/passwd，来劲儿修改自己口令，因为/usr/bin/passwd 文件已经设置了setuid 权限位（-rwsr-xr-x 中的s），这时普通用户能临时变成root</p>
+<pre><code>setgid  该权限只对目录有效. 目录被设置该位后, 任何用户在此目录下创建的文件都具有和该目录所属的组相同的组.
+</code></pre>
+<pre><code>sticky bit  该位可以理解为防删除位
+</code></pre>
+<p>一个文件是否可以被某用户删除  主要取决于该文件所属的组是否对该用户具有写权限. 如果没有写权限  则这个目录下的所有文件都不能被删除  同时也不能添加新的文件  如果希望用户能够添加文件但同时不能删除文件  则可以对文件使用sticky bit位  设置该位后  就算用户对目录具有写权限  也不能删除该文件</p>
+<h3>标志常见用法</h3>
+<p>标志与文件权限的命令是一相似的, 都是 chmod. 有两种方法来实现<br>
+第一种</p>
+<pre><code>chmod u+s temp    为temp文件加上setuid标志. (setuid 只对文件有效)
+
+chmod g+s tempdir 为tempdir目录加上setgid标志 (setgid 只对目录有效)
+
+chmod o+t temp    为temp文件加上sticky标志 (sticky只对文件有效)
+</code></pre>
+<p>第二种</p>
+<pre><code>采用八进制方式   对一般文件通过三组八进制数字来置标志  如 666 777 644等 如果设置这些特殊标志 则在这组数字之外外加一组八进制数字 如 4666  2777等  这一组八进制数字三位的意义如下
+
+ABC
+
+A - setuid位, 如果该位为1, 则表示设置setuid 4---
+
+B - setgid位, 如果该位为1, 则表示设置setgid 2---
+
+C - sticky位, 如果该位为1, 则表示设置sticky 1---
+
+设置完这些标志后, 可以用 ls -l 来查看. 如果有这些标志, 则会在原来的执行标志位置上显示. 如
+
+rwsrw-r-- 表示有setuid标志
+
+rwxrwsrw- 表示有setgid标志
+
+rwxrw-rwt 表示有sticky标志
+
+那么原来的执行标志x到哪里去了呢? 系统是这样规定的, 如果本来在该位上有x, 则这些特殊标志显示为小写字母 (s, s, t). 否则, 显示为大写字母 (S, S, T)
+
+</code></pre>
+<h3>切换路径时常见符号代表含义</h3>
+<pre><code>”.”代表当前目录；
+”..”代表上一层目录，当前目录的父目录；
+”-“代表前一个目录，我刚才从哪个目录cd过来；
+”~”代表当前用户的宿主目录；
+”/”代表根目录；
+”$”代表普通用户的命令行提示符；
+”#”代表root用户的命令行提示符；
+”*”代表万能匹配符。 
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>5</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

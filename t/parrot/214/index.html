@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>安装双系统后无法进入Parrot卡在输入密码后的界面 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>安装双系统后无法进入Parrot卡在输入密码后的界面</h1>
+<div class="summary">2017-08-06　·　8 条回复　·　5,247 次浏览　问题求助　<a class="navlink" href="#p12">✓ 查看已采纳回复</a></div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(49 45% 37%)">B</span><a class="author" href="../../../archive.html?author=Binary">Binary</a><time class="stamp">2017-08-06 19:29</time><a href="#p1" class="number">#1</a></div><div class="text"><p>安装完双系统后输入密码就卡在这里，本来以为第一次进系统要很久，结果等了一晚上也没进去。控制台切换不了，可以进恢复模式。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/42e2b429eec0774c2a46ec31ebfef49945b7efef.png" title="parrot.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/42e2b429eec0774c2a46ec31ebfef49945b7efef.png" width="665"></a></div><br>
+只要进入修复模式输入更新的命令，重启就能进系统了。<br>
+命令如下：<br>
+apt-get update<br>
+apt-get dist-upgrade</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-06 22:38</time><a href="#p2" class="number">#2</a></div><div class="text"><p>到了这一步系统安装应该是没有出问题。。。没遇见过这种情况，重启之后呢？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-06 22:40</time><a href="#p3" class="number">#3</a></div><div class="text"><p>用这种方法把parrot安装到u盘然后引导启动试试能不能进入系统，如果还不能就是电脑的问题了<br>
+</p><aside class="quote">
+<div class="title"><a href="../../../t/parrot-u/138/index.html" rel="noopener noreferrer nofollow ugc">把Parrot安装到U盘 Parrot文档</a></div>
+<blockquote>
+    本文目的是创建一个便携的Linux设备，实现即插即用 
+
+准备： 
+
+
+一个不低于8GB的usb3.0储存盘 (USB2.0感人的读写速度在当前不适合作为系统盘）
+Parrot ISO(根据你的需求选择对应的版本)
+VMware Workstation（作为安装工具）
+
+
+重点:如果你没有安装虚拟机的经验，请认真阅读<a href="../../../t/topic/57/index.html" rel="noopener noreferrer nofollow ugc">在虚拟机中安装Parrot</a>，安装过程将变的十分简单 
+
+
+
+步骤：
+
+1 格式化u…
+  </blockquote>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(49 45% 37%)">B</span><a class="author" href="../../../archive.html?author=Binary">Binary</a><time class="stamp">2017-08-07 00:13</time><a href="#p5" class="number">#5</a></div><div class="text"><p>重启不行,我试下安装在u盘上:kissing_heart:</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-08 18:38</time><a href="#p8" class="number">#8</a></div><div class="text"><pre><code>apt-get update
+</code></pre>
+<p>和</p>
+<pre><code>apt-get dist-upgrade
+</code></pre>
+<p>意义相同但是功能有区别，<code>dist-upgrade</code>会根据依赖关系的变化，添加包，删除包。</p>
+<p>建议用<code>apt-get dist-upgrade</code>代替<code>apt-get upgrade</code></p>
+<p>没有必要输入两次命令</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-08-10 15:04</time><a href="#p9" class="number">#9</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrot/214/index.html" rel="noopener noreferrer nofollow ugc">Binary:</a></div>
+<blockquote>
+<p>只要进入修复模式输入更新的命令，重启就能进系统了。</p>
+</blockquote>
+</aside>
+<p>请教一下~这块是具体是实现的？能不能详细说一下具体怎么进救援模式~3Q~</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-10 17:27</time><a href="#p10" class="number">#10</a></div><div class="text"><p>恢复模式好像是启动界面选<code>Advanced options for Parrot GNU/Linux</code>然后选<code>recovery mode</code></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-08-10 18:11</time><a href="#p11" class="number">#11</a></div><div class="text"><p>嗯呢，发现按e进入命令行模式之后<code>linux rescue</code>也可以</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p10">↩ 回复 #10</a></div></article><article id="p12" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(39 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yy469588162">yy469588162</a><time class="stamp">2017-08-26 11:08</time><span class="solved">✓ 已采纳</span><a href="#p12" class="number">#12</a></div><div class="text"><p>在grub引导界面的parrot选项上按e进入编辑模式，在倒数后几行中找到ro这个单词，将这一行ro后面的auto啥的去掉，键入nomodeset然后按crtl+X引导就可以了<br>
+但是这种方法每次重启都要弄，所以很麻烦，最好是进去系统后在/boot/grub中修改grub的配置文件，和在引导界面一样，找到ro修改后面的东西</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

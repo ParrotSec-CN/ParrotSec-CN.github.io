@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>关于升级到metasploit5遇到的问题及其解决方法 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>关于升级到metasploit5遇到的问题及其解决方法</h1>
+<div class="summary">2019-01-30　·　0 条回复　·　2,048 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(152 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lsy">lsy</a><time class="stamp">2019-01-30 17:56</time><a href="#p1" class="number">#1</a></div><div class="text"><p>今天和往常一样打开parrot，提示更新，OK那就更吧。<br>
+更好了之后重启，打开metasploit，发现已经是metasploit5了，但是出现了一些问题：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/98f1cbe5aa9fef5d66f4d0998579e81fa28682da.png" title="Screenshot at 2019-01-29 21-17-55.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-17-55" loading="lazy" src="../../../uploads/default/original/2X/9/98f1cbe5aa9fef5d66f4d0998579e81fa28682da.png" width="690"></a></div><br>
+看了看数据库连接情况，确实出了问题：<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4e6291e7d16b9881efdb4eaa15ec7ffc276d1fc2.png" title="Screenshot at 2019-01-29 21-27-11.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-27-11" loading="lazy" src="../../../uploads/default/original/2X/4/4e6291e7d16b9881efdb4eaa15ec7ffc276d1fc2.png" width="690"></a></div><br>
+看到这个首先觉得是数据库没有连接，于是想到初始化数据库：<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/67d9a68e1276f7c2626c14c745b7e855881bc353.png" title="Screenshot at 2019-01-29 21-32-00.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-32-00" loading="lazy" src="../../../uploads/default/original/2X/6/67d9a68e1276f7c2626c14c745b7e855881bc353.png" width="690"></a></div> <div class=""><a class="photo" href="../../../uploads/default/original/2X/b/ba50de5c64de36e4ae8eff414d1f4648de1daf68.png" title="Screenshot at 2019-01-29 21-32-39.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-32-39" loading="lazy" src="../../../uploads/default/original/2X/b/ba50de5c64de36e4ae8eff414d1f4648de1daf68.png" width="690"></a></div><br>
+还是报错，然后又仔细看了看启动metasploit时的错误提示，觉得应该是postgresql更新了之后配置出错了，于是：<br>
+在终端里输入<br>
+<code>locate postgresql.conf</code><br>
+<code>sudo nano /etc/postgresql/11/main/posqgresql.conf</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d134b05a8a4d0584d055d472d407115fa58c334d.png" title="Screenshot at 2019-01-29 21-36-36.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-36-36" loading="lazy" src="../../../uploads/default/original/2X/d/d134b05a8a4d0584d055d472d407115fa58c334d.png" width="690"></a></div><br>
+这里我个人喜欢用nano编辑器<br>
+定位到listen_addresses<br>
+这里本来是被注释了的，所以去掉注释，并吧监听地址的‘localhost’设为‘*’，监听端口设为5432.<br>
+保存退出。如下图：<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5423c3bfa85eea3364a37de607cc981bf56cc32d.png" title="Screenshot at 2019-01-29 21-47-32.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-47-32" loading="lazy" src="../../../uploads/default/original/2X/5/5423c3bfa85eea3364a37de607cc981bf56cc32d.png" width="690"></a></div><br>
+然后初始化数据库看看：<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a48043bc895873abb1b4738057b2bb0713308c8f.png" title="Screenshot at 2019-01-29 21-50-20.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-50-20" loading="lazy" src="../../../uploads/default/original/2X/a/a48043bc895873abb1b4738057b2bb0713308c8f.png" width="690"></a></div><br>
+进入metasploit看看：<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/57143f1584e49930216472b0c7fabe101a3dcf8f.png" title="Screenshot at 2019-01-29 21-51-40.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2019-01-29 21-51-40" loading="lazy" src="../../../uploads/default/original/2X/5/57143f1584e49930216472b0c7fabe101a3dcf8f.png" width="690"></a></div><br>
+没有再报错，数据库连接也显示正常。</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

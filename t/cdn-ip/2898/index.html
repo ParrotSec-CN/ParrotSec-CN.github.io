@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>绕CDN，网站真实IP · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>绕CDN，网站真实IP</h1>
+<div class="summary">2019-04-28　·　2 条回复　·　5,263 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-04-28 13:43</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>0x00 前言</h2>
+<p>之前看群友有提到过如何查找到网站真实ip，今天正好碰到来做一下记录</p>
+<h2>0x01 绕CDN，验证是否存在CDN</h2>
+<h3>方法1</h3>
+<p>超级 ping ，查看对应 IP 地址是否唯一，如果不唯一大概率使用了CDN， ping一个站，响应多个IP，肯定用了CDN，多地 Ping 网站有很多，如下，根据响应包判断是否存在CDN</p>
+<pre><code>http://ping.chinaz.com/
+http://ping.aizhan.com/
+http://ce.cloud.360.cn/
+</code></pre>
+<h3>方法2</h3>
+<p>nslookup 进行检测，如果返回域名解析对应多个 IP 地址大概率使用了 CDN。<br>
+比如：</p>
+<pre><code>&gt; www.163.com
+服务器:  public1.114dns.com
+Address:  114.114.114.114
+
+非权威应答:
+名称:    163.xdwscache.ourglb0.com
+Addresses:  58.223.164.86  
+          125.75.32.252
+Aliases:  www.163.com  
+          www.163.com.lxdns.com
+</code></pre>
+<p>在比如：</p>
+<pre><code>无 CDN 的示例：
+
+&gt; je2se.com
+服务器:  public1.114dns.com
+Address:  114.114.114.114
+
+非权威应答:
+名称:    je2se.com
+Address:  192.168.1.1  
+### 方法3
+</code></pre>
+<p>还有使用各种工具帮助检测目标网站是否使用了 CDN，<br>
+比如：</p>
+<pre><code>http://www.cdnplanet.com/tools/cdnfinder/
+http://www.ipip.net/ip.html
+</code></pre>
+<p>绕过 CDN 查找网站真实 IP</p>
+<h4>查询历史DNS记录</h4>
+<p>查看 IP 与 域名绑定的历史记录，可能会存在使用 CDN 前的记录，<br>
+比如：</p>
+<pre><code>https://dnsdb.io/zh-cn/
+https://x.threatbook.cn/
+http://toolbar.netcraft.com/site_report?url=
+http://viewdns.info/
+</code></pre>
+<h4>查询子域名</h4>
+<p>很多站长也许只会对主站或者流量大的子站点加 CDN，很多小站点又跟主站在同一台服务器或者同一个C段内，此时就可以通过子域名查询对应的 IP 来辅助查找网站的真实IP。</p>
+<h4>利用网站漏洞</h4>
+<p>/滑稽 ，利用漏洞目标服务器主动来连接我们，这样就能知道真实IP，比如XSS盲打，命令执行反弹shell，SSRF等等。</p>
+<h4>服务器合法服务主动连接我们</h4>
+<p>一样的思路就是让服务器主动连接我们告诉我们它的IP，不过使用的是合法的服务，如RSS邮件订阅，很多网站都自带 sendmail，会发邮件给我们，此时查看邮件源码里面就会包含服务器的真实 IP 了。</p>
+<h4>使用国外主机解析域名</h4>
+<p>国内很多 CDN 厂商因为各种原因只做了国内的线路，而针对国外的线路可能几乎没有，此时我们使用国外的主机直接访问可能就能获取到真实IP。</p>
+<h3>目标敏感文件泄露</h3>
+<p>也许目标服务器上存在一些泄露的敏感文件中会告诉我们网站的IP，另外就是如 phpinfo之类的探针了。</p>
+<h4>从 CDN 入手</h4>
+<p>无论是用社工还是其他手段，反正是拿到了目标网站管理员在CDN的账号了，此时就可以自己在CDN的配置中找到网站的真实IP了。</p>
+<p>还有各种啥骚操作，望回复</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-04-28 16:29</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>骚操作，反正我没有，保存书签可以+1</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-09-16 16:20</time><a href="#p4" class="number">#4</a></div><div class="text"><pre><code>子域名
+https://dnsdb.io/zh-cn/
+Ping根域名
+Nslookup
+Cloudflare的真实IP寻找
+  http://crimeflare.org:82/cfs.html
+  https://github.com/gwen001/pentest-tools/blob/master/cloudflare-origin-ip.py
+查找老域名
+查找关联域名
+  www.baidu.com
+  www.baidu.cn
+  www.baidu.org
+  www.baidu.xyz等等
+信息泄露/配置文件
+Phpinfo
+网页源码
+Svn
+Github
+Shodan/fofa/zoomeye
+SSL证书记录
+https://censys.io/
+网站漏洞
+  Xss
+  Ssrf
+  命令执行
+  SQL注入(某种情况loadfile读取linux的ip配置文件，hosts文件等)
+DNS记录，证书记录
+设置xff/x-remote-ip/x-remote-addr为127.0.0.1/或ipv6地址
+RSS订阅/邮件头
+APP反编译搜索/截取APP的请求信息
+修改hosts文件指向
+</code></pre>
+<p>详细参考项目：<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/xiaoy-sec/Pentest_Note#%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8cdn" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/xiaoy-sec/Pentest_Note#%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8cdn" rel="noopener noreferrer nofollow ugc">xiaoy-sec/Pentest_Note</a></h3>
+<p>渗透测试常规操作记录. Contribute to xiaoy-sec/Pentest_Note development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

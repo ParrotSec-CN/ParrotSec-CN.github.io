@@ -1,0 +1,319 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>IRC客户端Fishroom配置记录 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>IRC客户端Fishroom配置记录</h1>
+<div class="summary">2018-01-15　·　3 条回复　·　2,934 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-15 12:39</time><a href="#p1" class="number">#1</a></div><div class="text"><p><strong><a href="https://github.com/tuna/fishroom" rel="noopener noreferrer nofollow ugc">fishroom项目主页</a></strong></p>
+<hr>
+<h3>安装过程(直接在服务器上部署，不使用docker)</h3>
+<p><em>采用的系统是ubuntu 16.04,debian记忆中安装时候有报错</em></p>
+<h4>下载项目</h4>
+<pre><code>git clone https://github.com/tuna/fishroom
+cd fishroom
+</code></pre>
+<h4>安装redis</h4>
+<pre><code>apt update
+apt install redis-server
+</code></pre>
+<h4>安装依赖</h4>
+<p><em>首先确认python最新的3.5版本已经安装</em></p>
+<pre><code>apt-get install -y python3-dev python3-pip libmagic1 libjpeg-dev libpng-dev libwebp-dev zlib1g-dev gcc
+pip3 install --upgrade pip setuptools
+pip3 install -r requirements.txt
+</code></pre>
+<h4>编辑配置文件(重点)</h4>
+<pre><code>mv fishroom/config.py.example fishroom/config.py
+vim fishroom/config.py
+</code></pre>
+<p>这是一开始配置文件的内容:</p>
+<pre><code>config = {
+    "debug": True,
+    "timezone": "Asia/Shanghai",
+    "baseurl": "http://fishroom.example.com",  # do not end with "/"
+    "name": "teleboto",
+    "cmd_me": "tg_bot",  # username of the telegram bot
+
+    "redis": {
+        # "unix_socket_path": "/var/run/redis/redis.sock"
+        "host": "redis-host",  # hostname for redis server
+        "port": 6379,
+        "prefix": "fishroom",
+    },
+
+    "irc": {
+        "server": "irc.freenode.net",
+        "port": 6697,
+        "nick": "XiaoT",       # IRC nick name
+        "password": None,      # IRC account password, if nickname registered
+        "ssl": True,
+        "blacklist": [
+            "[Olaf]",
+        ],
+    },
+
+    # Uncomment these if you want telegram access
+    # "telegram": {
+    #     "token": "",  # get this from @BotFather
+    #     "me": None,
+    #     "admin": [],  # admin id (integer)
+    # },
+
+    # Uncomment these if you want XMPP-MUC access
+    # "xmpp": {
+    #     "server": "xmpp.jp",
+    #     "port": 5222,
+    #     "jid": "user@xmpp.jp/resource",
+    #     "password": "",
+    #     "nick": "XiaoT",
+    # },
+
+    # Uncomment these if you want gitter access
+    # "gitter": {
+    #     "token": "",
+    #     "me": "",  # bot username
+    # },
+
+    # Uncomment these if you want Matrix access
+    # "matrix": {
+    #     "server": "https://matrixim.cc:8448",
+    #     "user": "fishroom",
+    #     "password": "",
+    #     "nick": "bot_fishroom",
+    #     "bot_msg_pattern": "^mubot|^!wikipedia",
+    # },
+
+    # Uncomment these if you want WeChat access
+    # "wechat": {},
+
+    # Optional, only if you use qiniu for file_store
+    # Comment this out if you don"t use qiniu
+    "qiniu": {
+        "access_key": "",
+        "secret_key": "",
+        "bucket": "",
+        "base_url": "",
+    },
+
+    "photo_store": {
+        # set one in ("imgur", "vim-cn", "qiniu")
+        "provider": "vim-cn",
+        "options": {
+            "client_id": "",
+        }
+    },
+
+    # this is the web interface
+    "chatlog": {
+        "host": "tornado-host",  # hostname for web server
+        "port": 8000,
+        "default_channel": "teleboto-dev",
+    },
+
+    # Comment this out if you don"t use qiniu
+    "file_store": {
+        "provider": "qiniu",
+    },
+
+    "text_store": {
+        "provider": "vinergy",
+        "options": {
+        },
+    },
+
+    "plugins": [
+        "pia", "imglink", "vote", "hualao"
+    ],
+
+    "bindings": {
+        "archlinux-cn": {
+            "irc": "#archlinux-cn",
+            "telegram": "-1001031857103",  # group id can be obtained using bot api
+            "xmpp": "chat@conference.xmpp.jp",
+            "matrix": "#archlinux:matrixim.cc"
+        },
+        "test": {
+            # Use room nick name to identify a room
+            # TODO: use Uins (https://itchat.readthedocs.io/zh/latest/intro/contact/#uins)
+            # to identify a room, but currently I can"t get room Uins on login.
+            "wechat": "xxx chat room"
+        }
+    }
+}
+
+# vim: ft=python
+</code></pre>
+<p><em>我的需求是使用web服务,然后用bot把irc和telegram互通起来</em></p>
+<p>为了方便阅读，把配置文件拆开</p>
+<pre><code>config = {
+    "debug": True,
+    "timezone": "Asia/Shanghai",
+    "baseurl": "http://irc.parrotsec-cn.org",  # do not end with "/"
+    "name": "teleboto",
+    "cmd_me": "ParrotSecCN_bot",  # username of the telegram bot
+</code></pre>
+<p><code>baseurl</code>:设置成你web想要访问的url,如http://irc.parrotsec-cn.org ,需要注意的是这里会强制跳转,如果你这里写的是https,但是你并没有配置https，会导致web服务无法使用,如果你这里设置的是 <a href="http://www.baidu.com" rel="noopener noreferrer nofollow ugc">http://www.baidu.com</a> 那么通过ip访问你的web服务的时候,会跳转到百度, 如果你dns中还没有添加a记录解析域名到你服务器的ip,这里先填 <a href="http://xn--ip-0p3cl7jf7fm8ahdo48l9c3a" rel="noopener noreferrer nofollow ugc">http://你的服务器ip地址</a> 即可<br>
+<code>cmd_me</code>:设置成你telegrambot的用户名,比如我的bot用户名是<code>ParrotSecCN_bot</code></p>
+<pre><code>    "redis": {
+        # "unix_socket_path": "/var/run/redis/redis.sock"
+        "host": "127.0.0.1",  # hostname for redis server
+        "port": 6379,
+        "prefix": "fishroom",
+    },
+</code></pre>
+<p>这里如果你和我一样是直接在服务器上部署,<code>host</code>请改为<code>127.0.0.1</code></p>
+<pre><code>    "irc": {
+        "server": "irc.freenode.net",
+        "port": 6697,
+        "nick": "ParrotSecCN_bot",       # IRC nick name
+        "password": None,      # IRC account password, if nickname registered
+        "ssl": True,
+        "blacklist": [
+            "[Olaf]",
+        ],
+    },
+</code></pre>
+<p>这里是设置irc频道,默认使用的服务器是freenode端口6697，你也可以设置为其他irc服务器<br>
+<code>nick</code>是你的bot在irc频道中的昵称，比如<code>ParrotSecCN_bot</code></p>
+<pre><code>    # Uncomment these if you want telegram access
+     "telegram": {
+         "token": "11111111:XXXX-LgxxxxxxA6ueyN_xxxxxxxxxUY",  # get this from @BotFather
+         "me": [123456789],
+         "admin": [987654321],  # admin id (integer)
+     },
+</code></pre>
+<p>我需要使用telegrambot去和irc互通,所以要把这条配置中的注释符删掉</p>
+<p><code>token</code>是telegram @BotFather给你创建的机器人的token,格式为<code>数字:字母</code><br>
+<code>me</code>是你机器人的id,如果你不知道你机器人的id是多少,访问<code>https://api.telegram.org/bot+token/getMe</code>(把你的token加在bot后面没有’+’) 返回内容中的id即是你bot的id<br>
+<code>admin</code>:这是群组管理员的id,先把你的bot加到你想要添加的群组,然后使用管理员用户随便发句话,访问:<code>https://api.telegram.org/bot+token/getUpdates</code>即可看到新发的内容,找到username和管理员一样的那段前面的id即是管理员的id,注意这里还可以看到一个群组id,把它记录下来</p>
+<pre><code>    # Uncomment these if you want XMPP-MUC access
+    # "xmpp": {
+    #     "server": "xmpp.jp",
+    #     "port": 5222,
+    #     "jid": "user@xmpp.jp/resource",
+    #     "password": "",
+    #     "nick": "XiaoT",
+    # },
+
+    # Uncomment these if you want gitter access
+    # "gitter": {
+    #     "token": "",
+    #     "me": "",  # bot username
+    # },
+
+    # Uncomment these if you want Matrix access
+    # "matrix": {
+    #     "server": "https://matrixim.cc:8448",
+    #     "user": "fishroom",
+    #     "password": "",
+    #     "nick": "bot_fishroom",
+    #     "bot_msg_pattern": "^mubot|^!wikipedia",
+    # },
+
+    # Uncomment these if you want WeChat access
+    # "wechat": {},
+</code></pre>
+<p>这些我都不需要,不需要修改</p>
+<pre><code>    # Optional, only if you use qiniu for file_store
+    # Comment this out if you don"t use qiniu
+    #"qiniu": {
+    #   "access_key": "",
+    #    "secret_key": "",
+    #    "bucket": "",
+    #    "base_url": "",
+    #},
+</code></pre>
+<p>把这里注释掉因为我不需要七牛来储存内容</p>
+<pre><code>    "photo_store": {
+        # set one in ("imgur", "vim-cn", "qiniu")
+        "provider": "vim-cn",
+        "options": {
+            "client_id": "",
+        }
+    },
+</code></pre>
+<p>不需要修改</p>
+<pre><code>    # this is the web interface
+    "chatlog": {
+        "host": "0.0.0.0",  # hostname for web server
+        "port": 80,
+        "default_channel": "parrotsec-cn",
+    },
+</code></pre>
+<p>这里是web服务监听的地址,我想要外网访问，并且不想配置https,直接监听外网ip然后端口设置为80即可</p>
+<p><code>default_channel</code>是默认加入的irc频道,设置为你聊天使用的irc频道即可</p>
+<pre><code>    # Comment this out if you don"t use qiniu
+    #"file_store": {
+    #    "provider": "qiniu",
+    #},
+</code></pre>
+<p>同样注释掉这里，不使用七牛</p>
+<pre><code>    "text_store": {
+        "provider": "vinergy",
+        "options": {
+        },
+    },
+
+    "plugins": [
+        "pia", "imglink", "vote", "hualao"
+    ],
+</code></pre>
+<p>不需要修改</p>
+<pre><code>    "bindings": {
+        "parrotsec-cn": {
+            "irc": "#parrotsec-cn",
+            "telegram": "-1001031857103",  # group id can be obtained using bot api
+            #"xmpp": "chat@conference.xmpp.jp",
+            #"matrix": "#archlinux:matrixim.cc"
+        },
+        #"test": {
+            # Use room nick name to identify a room
+            # TODO: use Uins (https://itchat.readthedocs.io/zh/latest/intro/contact/#uins)
+            # to identify a room, but currently I can"t get room Uins on login.
+            #"wechat": "xxx chat room"
+        #}
+    }
+}
+
+# vim: ft=python
+</code></pre>
+<p>最后这里,bindings和test是在网页右上角可以切换的频道,如果你只需要一个irc频道,把后面的test内容注释掉</p>
+<p><code>irc</code>:是irc频道<br>
+<code>telegram</code>:是tg群组的id,在通过之前的方法应该已经得到了<br>
+<code>xmpp</code>和<code>matrix</code>我不需要使用，所以注释掉</p>
+<h4>启动</h4>
+<p>依次执行即可</p>
+<pre><code># run fishroom core
+python3 -m fishroom.fishroom
+
+# start IM interfaces, select not all of them are needed
+python3 -m fishroom.telegram
+python3 -m fishroom.IRC
+#python3 -m fishroom.gitter
+#python3 -m fishroom.xmpp
+
+python3 -m fishroom.web
+</code></pre>
+<p>你会发现需要多个窗口来执行，很麻烦，所以我写了一个脚本来批量启动并且记录log</p>
+<p><code>start.sh</code>:</p>
+<pre><code>#! /bin/bash
+
+nohup python3 -m fishroom.fishroom &gt; log/fishroom.txt 2&gt;&amp;1 &amp;
+nohup python3 -m fishroom.IRC &gt; log/irc.txt 2&gt;&amp;1 &amp;
+nohup python3 -m fishroom.web &gt; log/web.txt 2&gt;&amp;1 &amp;
+nohup python3 -m fishroom.telegram &gt; log/telegram.txt 2&gt;&amp;1 &amp;
+
+</code></pre>
+<p>保存后添加执行权限<code>chmod +x start.sh</code></p>
+<p>启动:<code>./start.sh</code></p>
+<p>log会保存到<code>fishroom/log/</code>目录下</p>
+<hr>
+<p><em>转载请注明来自ParrotSec中文社区</em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2018-01-18 11:53</time><a href="#p2" class="number">#2</a></div><div class="text"><p>支持下。20年前每天混迹irc的路过。。。。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-01-18 16:53</time><a href="#p3" class="number">#3</a></div><div class="text"><p>每天夜里TELNET上BBS灌水的也路过一下。。。。。  🤝</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-10-18 10:48</time><a href="#p4" class="number">#4</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/ce27bb4b1804d3ef4b806687ea8755035ced70f6.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/c/ce27bb4b1804d3ef4b806687ea8755035ced70f6.png" width="690"></a></div><br>
+出现这个错误，正在努力解决，，， /滑稽 /2333333 /emmmm</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

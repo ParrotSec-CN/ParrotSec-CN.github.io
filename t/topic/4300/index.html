@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>某国企勒索病毒应急响应 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>某国企勒索病毒应急响应</h1>
+<div class="summary">2020-06-15　·　0 条回复　·　4,232 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-06-15 19:53</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>某国企勒索病毒应急响应</h1>
+<h2>整体排查思路</h2>
+<ul>
+<li>先看日志，要和勒索争分夺秒，你得看这台终端怎么中的毒，哪个IP过来的</li>
+<li>看对外连接，有没有攻击其他人</li>
+<li>看异常进程，父进程，签名，启动项，注册表，dll调用,计划任务,驱动</li>
+<li>关键目录文件排查，感染时间，文件后缀，解密联系方式</li>
+</ul>
+<hr>
+<h5>应急开始一定要记住，不要使用删除以及更改文件属性的命令，建议在桌面建立sample文件夹，作为我们存放样本的文件夹</h5>
+<h2>检测阶段</h2>
+<p>某国企上午来突然接到通知，总部中了勒索病毒，迅速通知受害主机相关人员对其断网隔离。电话和客户了解以下现场大概情况，由于受害主机是终端PC查明勒索病毒如何进来的，是否有扩散，扩散什么程度，直接重装系统即可。某日上午，远程终端进行排查，发现前一天晚上22:32分左右，来自于安徽的一台终端机器对北京终端进行<strong>3389</strong>爆破，安徽终端密码为0，这你就没办法了对吧。终端PC装有360天擎，但是当我远程过去的时候，360天擎处于关闭状态，应该是攻击者利用某种手段把天擎关闭掉了，并破坏了天擎主动防御模块。</p>
+<h3>日志</h3>
+<p>因为甲方这边只有天擎，没有态势感知之类的设备，一切只能看咱自己经验了<br>
+诶，由于分析日志全是在客户机器上日志什么的都没拿出来，没法给大家分享，我就说说我如何现场百度<strong>logparse</strong> 用法现场分析各种日志</p>
+<h3>logparse</h3>
+<p>你在应急的时候像<strong>logparse</strong>，<strong>autoruns</strong>,<strong>processexplore</strong>,<strong>processmonitor</strong>,还有其他的各种工具是应该直接打包压缩，准备随时传给客户到机器上的</p>
+<blockquote>
+<p><a href="https://www.microsoft.com/en-us/download/details.aspx?id=24659" rel="noopener noreferrer nofollow ugc">https://www.microsoft.com/en-us/download/details.aspx?id=24659</a></p>
+</blockquote>
+<p>上面是下载地址，安装也是比较简单的直接双击打开，点击点击点击即可</p>
+<pre><code>C:\Program Files (x86)\Log Parser 2.2\LogParser.exe //logparse的路径
+</code></pre>
+<p>我用到的命令组合</p>
+<pre><code>LogParser.exe -i:EVT "SELECT TimeGenerated,EXTRACT_TOKEN(Strings,0,'|') AS USERNAME,EXTRACT_TOKEN(Strings,2,'|') AS SERVICE_NAME,EXTRACT_TOKEN(Strings,5,'|') AS Client_IP FROM '日志的路径.evtx' WHERE EventID=675" &gt; 1.csv
+___________
+/*字段说明*/
+-i:EVT: 指定evtx类型的日志格式，当然也可以有CSV格式的还有IIW3C格式的
+TimeGenerated,EXTRACT_TOKEN: 时间戳字段
+USERNAME,EXTRACT_TOKEN： 用户名字段
+SERVICE_NAME,EXTRACT_TOKEN： 服务名字段
+</code></pre>
+<p>然后用excle打开csv文件，对其进行处理得到以下表格中的数据，用来后续进行排查</p>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>外网IP</th>
+<th>内网IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>220.*.184.157</td>
+<td>9.<em>.</em>.241</td>
+</tr>
+<tr>
+<td>95.*.252.94</td>
+<td>9.<em>.</em>.88</td>
+</tr>
+<tr>
+<td>112.*.100.151</td>
+<td>9.<em>.</em>.13</td>
+</tr>
+<tr>
+<td>119.1*.58.165</td>
+<td>9.<em>.</em>.25</td>
+</tr>
+<tr>
+<td>218.1*9.86.210</td>
+<td>9.<em>.</em>.8</td>
+</tr>
+<tr>
+<td>141.9*.81.191</td>
+<td>9.<em>.</em>.50</td>
+</tr>
+<tr>
+<td>2.187.7*.96</td>
+<td>9.<em>.</em>.51</td>
+</tr>
+<tr>
+<td>61.14*.213.18</td>
+<td>9.*.97.123</td>
+</tr>
+<tr>
+<td>193.1*.16.246</td>
+<td>9.<em>.</em>.122</td>
+</tr>
+<tr>
+<td>61.1*7.103.187</td>
+<td>9.*.20.34</td>
+</tr>
+<tr>
+<td>125.*7.40.217</td>
+<td>89.*.62.91</td>
+</tr>
+<tr>
+<td>125.1*7.174.145</td>
+<td>193.1*8.16.250</td>
+</tr>
+<tr>
+<td>193.*8.16.252</td>
+<td>11.*.97.123</td>
+</tr>
+</tbody>
+</table>
+</div><p>这些机器都是由另一位安服同志排查的，所以后来情况也没和我同步，诶，所以我就不清楚了</p>
+<h3>确定感染时间</h3>
+<p>勒索感染时间为早上5:27分<br>
+</p>
+<h3>感染后缀名</h3>
+<pre><code>C4H
+</code></pre>
+<h3>解密联系方式</h3>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f7b7e0adb493e4b8e42d95e59b31299addc4f8af.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/f/f7b7e0adb493e4b8e42d95e59b31299addc4f8af.png" width="690"></a></div>
+<h3>敏感目录文件</h3>
+<p>我们在用户的<strong>temp</strong>目录下发现了一个名称叫做<strong>tmp61DD.tmp.bat</strong>的<strong>bat</strong>文件</p>
+<pre><code>@echo off
+vssadmin.exe Delete Shadows /All /Quiet
+reg delete "HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client\Default" /va /f
+reg delete "HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client\Servers" /f
+reg add "HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client\Servers"
+cd %userprofile%\documents\
+attrib Default.rdp -s -h
+del Default.rdp
+for /F "tokens=*" %1 in ('wevtutil.exe el') DO wevtutil.exe cl "%1"%
+</code></pre>
+<p>在<strong>C:\Users\lazy\Videos&gt;<strong>目录下发现了黑客爆破的工具</strong>hydra</strong>,NS估计也是黑客的工具，但是被加密了也分析不出来<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2be026b1bc8e04f6d4f427b28b27d0283b7ad31c.png" title="3" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/2/2be026b1bc8e04f6d4f427b28b27d0283b7ad31c.png" width="690"></a></div>
+<h3>进程分析</h3>
+<p>我们祭出了<strong>AutoRuns</strong>,<strong>ProcessExplorer</strong>,<strong>ProcessMonitor</strong>,这三个工具应该是我们应急的过程中常用的三剑客，其实火绒剑就足够了，但是不太喜欢用这个<br>
+我们用<strong>autoruns</strong>发现了一个很可疑的东西，就是暴风一键激活的工具，而且2016年就有了，这就很可能构成APT，但是甲方不太重视这里边我们忽略后边在说<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/33af213c890ac9c12635c986a2fe413100981b77.png" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/3/33af213c890ac9c12635c986a2fe413100981b77.png" width="690"></a></div><br>
+用<strong>ProcessExplorer</strong>发现这个终端一直在请求一个矿池和勒索的IP，那个截图我找不到了<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5b67fedc5c8d3e631d2313ad03047d14d353763a.png" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/5/5b67fedc5c8d3e631d2313ad03047d14d353763a.png" width="690"></a></div><br>
+我们从注册表中看到<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5e39fc43b4b047ecad73d6652347bae5c6c722de.png" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/5/5e39fc43b4b047ecad73d6652347bae5c6c722de.png" width="690"></a></div><br>
+然后，我们在进程中嗨发现iexplore.exe这个程序也不对劲，疑似是dll劫持，截图找不到了<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6542e045dbdd3053a1c1325be82662a9b59d7a45.png" title="9" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/6/6542e045dbdd3053a1c1325be82662a9b59d7a45.png" width="690"></a></div><br>
+于是我把所有程序都丢到<strong>virustotal</strong>,发现确实有问题，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5713e5429169a27b102e47a3e782759b0e50aa1b.png" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/5/5713e5429169a27b102e47a3e782759b0e50aa1b.png" width="690"></a></div><br>
+然后我们发现这个勒索的命名都非常奇怪，叫做
+<pre><code>$360Honeypot
+$360LockFile
+</code></pre>
+<p>有没有觉得很熟悉？DLP(数据防泄漏？)这黑客竟然以这个命名，我觉得十分的奇怪，不深究了</p>
+<h2>抑制阶段</h2>
+<p>因为是终端机器，所以也没必要升级打补丁恢复数据什么的直接重装系统就行<br>
+但是，如果你是碰到的服务器被勒索了，那还是一步一步做把</p>
+<pre><code>1. 对系统进行补丁更新，封堵病毒传播途径；
+2. 制定严格的口令策略，避免弱口令；
+3. 结合备份的网站日志对网站应用进行全面代码审计，找出攻击者利用的漏洞入口进行封堵；
+4. 配合全流量设备对全网中存在的威胁进行分析，排查问题；
+</code></pre>
+<h3>样本取证</h3>
+<p>取证的样本大概就是这样<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5fb4d964fc7d7ee3f017a9077514e5cf82c0d685.png" title="7" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/5/5fb4d964fc7d7ee3f017a9077514e5cf82c0d685.png" width="690"></a></div>
+<h2>根除阶段</h2>
+<p>重装系统</p>
+<h2>相关安全建议</h2>
+<ol>
+<li>使用强密码</li>
+<li>别什么垃圾软件都用，激活买个序列号比啥不强，或者搭个KMS服务器比啥不强，用什么暴风激活</li>
+</ol></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

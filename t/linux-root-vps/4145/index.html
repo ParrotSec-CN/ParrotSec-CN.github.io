@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>用另一块硬盘给linux系统扩容（拯救没root密码的vps） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>用另一块硬盘给linux系统扩容（拯救没root密码的vps）</h1>
+<div class="summary">2020-04-11　·　1 条回复　·　2,353 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2020-04-11 03:09</time><a href="#p1" class="number">#1</a></div><div class="text"><p>更多精彩请关注公众号：<strong>蓝色先驱</strong><br>
+租了个烂服务器，Root密码无论怎么重置都是错的。写邮件给服务商不回，打电话打不通。<br>
+只有rescue模式能进去。。。<br>
+可是rescue模式我给装了Debian10好歹也能用啊。<br>
+之前试过chroot到主硬盘改密码，不行。<br>
+不得已，拆了主系统的空间给rescue模式用。<br>
+<em>这个vps是我生日时买的。说送自己个生日礼物。今年生日，没有蛋糕没有聚会。也不敢办聚会。没了聚会也没人记得我生日。生日也没和刚在一起不久的新欢说，总觉得刚在一起不久就让人家花钱不好。这个vps便宜是真的便宜。50来块钱1年。可是面板密码是错的。重置还是错的。重装系统还是错的。联系客服总是遮遮掩掩，没有重点，客服电话打不通，只能发邮件，一天一回复，保证回的是没用的内容。仿佛我交了个笔友。近来太穷，没什么生意，又不好意思去吃软饭。小鸡也是肉啊。一鼓作气把只有rescue模式的小鸡搞好了，大不了以后就只用rescue呗。</em></p>
+<h1>探索</h1>
+<p>先看看硬盘<code>df -h</code>,有两块硬盘。没法直接全扩到根分区去。</p>
+<pre><code>Disk /dev/vda: 10 GiB, 10737418240 bytes, 20971520 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x4cd40c9a
+
+Device     Boot    Start      End  Sectors  Size Id Type
+/dev/vda1  *        2048 19920511 19918464  9.5G 83 Linux
+/dev/vda2       19920512 20969087  1048576  512M 82 Linux swap / Solaris
+
+
+
+
+Disk /dev/vdb: 1.1 GiB, 1181115904 bytes, 2306867 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xb52fd1c0
+</code></pre>
+<h1>用parted分区</h1>
+<p>rescue模式用的是/dev/vdb。<br>
+下来拆分了/dev/vda，好让我能在rescue模式下舒服一点点</p>
+<p><code>parted /dev/sda</code></p>
+<pre><code>(parted) print
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 10.7GB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags:
+
+Number  Start   End     Size    Type     File system     Flags
+ 1      1049kB  10.2GB  10.2GB  primary  ext3            boot
+ 2      10.2GB  10.7GB  537MB   primary  linux-swap(v1)
+ 
+</code></pre>
+<p>下面移除分区1，开始分区<code>mkpart primary</code>可以创建新的主分区。start最好与上一分区的end差一点，不然可能出错。</p>
+<pre><code>(parted) rm 1
+(parted) print
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 10.7GB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags:
+
+Number  Start   End     Size   Type     File system     Flags
+ 2      10.2GB  10.7GB  537MB  primary  linux-swap(v1)
+
+(parted) mkpart primary
+File system type?  [ext2]? ext4
+Start? 2
+End? 4096
+(parted) mkpart primary
+File system type?  [ext2]? ext4
+Start? 4097
+End? 8193
+(parted) mkpart primary
+File system type?  [ext2]? ext4
+Start? 8194
+End? 9728
+(parted) quit
+Information: You may need to update /etc/fstab.
+</code></pre>
+<p>现在看看分区情况</p>
+<pre><code>rescue # fdisk -l
+Disk /dev/vda: 10 GiB, 10737418240 bytes, 20971520 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x4cd40c9a
+
+Device     Boot    Start      End Sectors  Size Id Type
+/dev/vda1           4096  7999487 7995392  3.8G 83 Linux
+/dev/vda2       19920512 20969087 1048576  512M 82 Linux swap / Solaris
+/dev/vda3        8001536 16001023 7999488  3.8G 83 Linux
+/dev/vda4       16003072 18999295 2996224  1.4G 83 Linux
+
+Partition table entries are not in disk order.
+
+
+
+
+Disk /dev/vdb: 1.1 GiB, 1181115904 bytes, 2306867 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xb52fd1c0
+
+Device     Boot Start     End Sectors  Size Id Type
+/dev/vdb1  *     2048 2304511 2302464  1.1G 83 Linux
+</code></pre>
+<h1>用<code>mkfs</code>格式化分区 -t 文件系统格式 分区</h1>
+<pre><code>rescue # mkfs -t ext4 /dev/vda1
+mke2fs 1.44.5 (15-Dec-2018)
+Creating filesystem with 999424 4k blocks and 249984 inodes
+Filesystem UUID: 1a34e155-0e57-45cc-9074-24a553772500
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+rescue # mkfs -t ext4 /dev/vda3
+mke2fs 1.44.5 (15-Dec-2018)
+Creating filesystem with 999936 4k blocks and 249984 inodes
+Filesystem UUID: 987ca10e-0bb0-45fb-8a27-57e0a44bb88f
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+rescue # mkfs -t ext4 /dev/vda4
+mke2fs 1.44.5 (15-Dec-2018)
+Creating filesystem with 374528 4k blocks and 93696 inodes
+Filesystem UUID: 6819294e-8b71-4af6-8620-a3b63c078953
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: done
+</code></pre>
+<h1>数据迁移及删除原空间文件</h1>
+<pre><code>在mnt创建三个文件夹
+rescue # cd /mnt
+rescue # mkdir usr home var
+rescue # ls
+home  usr  var
+
+#挂载分区并拷贝数据
+rescue # mount /dev/vda1 /mnt/usr&amp;&amp;cp -a /usr/* /mnt/usr/
+rescue # mount /dev/vda3 /mnt/home&amp;&amp;cp -a /home/* /mnt/home/
+rescue # mount /dev/vda4 /mnt/var&amp;&amp;cp -a /var/* /mnt/var/
+
+#删除这些数据，毕竟寸土寸金
+rescue # rm -rf /usr/*
+rescue # rm -rf /home/*
+rescue # rm -rf /var/*
+
+#卸载全部分区
+rescue # umount /dev/vda1
+rescue # umount /dev/vda3
+rescue # umount /dev/vda4
+</code></pre>
+<p>检查检查是不是全卸载了</p>
+<pre><code>rescue # df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            109M     0  109M   0% /dev
+tmpfs            25M  3.0M   22M  13% /run
+/dev/vdb1       1.1G  320M  715M  31% /
+tmpfs           121M     0  121M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           121M     0  121M   0% /sys/fs/cgroup
+tmpfs            25M     0   25M   0% /run/user/0
+/dev/vda3       3.7G   16M  3.5G   1% /mnt/var
+</code></pre>
+<h1>自动挂载分区<code>nano /etc/fstab</code>
+</h1>
+<ol>
+<li>分区位置</li>
+<li>挂载点</li>
+<li>文件系统格式</li>
+<li>默认</li>
+<li>0 0表示不需要开机进行检查</li>
+</ol>
+<pre><code>#/dev/vda1       /               ext3    discard,errors=remount-ro 0       1
+/dev/vda1       /usr               ext4    defaults 0       0
+/dev/vda3       /home               ext4    defaults 0       0
+/dev/vda4       /var               ext4    defaults 0       0
+</code></pre>
+<h1>最后挂载<code>mount -a</code>
+</h1>
+<p>检查一下。</p>
+<pre><code>rescue # df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            109M     0  109M   0% /dev
+tmpfs            25M  2.9M   22M  13% /run
+/dev/vdb1       1.1G  988M   47M  96% /
+tmpfs           121M     0  121M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           121M     0  121M   0% /sys/fs/cgroup
+tmpfs            25M     0   25M   0% /run/user/0
+/dev/vda1       3.7G   16M  3.5G   1% /usr
+/dev/vda3       3.7G   16M  3.5G   1% /home
+/dev/vda4       1.4G  4.3M  1.3G   1% /var
+</code></pre>
+<h1>大功告成了，更多精彩请关注公众号：<strong>蓝色先驱</strong>
+</h1>
+<p>接各种网站小程序开发，如有意介绍生意，有红包，具体电话谈。<br>
+微信: <strong>hero141to</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-04-12 23:51</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这操作倒是清奇</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

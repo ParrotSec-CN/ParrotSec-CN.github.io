@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>记一次 win10 更新导致的双系统 grub 引导丢失（无法进入linux） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>记一次 win10 更新导致的双系统 grub 引导丢失（无法进入linux）</h1>
+<div class="summary">2018-04-16　·　1 条回复　·　6,369 次浏览　问题解决</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/b8962f60d05277a37362a69aa7844e48497b598c.jpg" alt=""><a class="author" href="../../../archive.html?author=Sephiroth">Sephiroth</a><time class="stamp">2018-04-16 01:33</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>闲话</h2>
+<ul>
+<li>本来这两天折腾好爱国渠道，想到 parrot 还没配置，，，然而发现每次都进的 win10，之前一直没留意-_-||，<br>
+只是感觉少了点什么。在 bios 里面设置了一下也是直接闪退，然后转 win10启动了</li>
+</ul>
+<h2>LIVE 进入</h2>
+<ul>
+<li>先 从 LIVE 进入系统看下资料还在不在，看了下 boot 目录下面 grub 下没有看到明显的文件缺失，EFI 下面变成空的了。</li>
+<li>所以重新安装一下 grub 缺的文件就装回来了吧emmm，挂载原来的 linux 分区。</li>
+</ul>
+<h3>方案一</h3>
+<ol>
+<li>
+<p>LIVE 进入，先查看一下 linux 的系统分区,如下图所示我的系统在 sda7</p>
+<pre><code>sudo fdisk -l
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/f1b436fe2aee4c75da4714ae8216622243c8024c.png" title="fdisk.png" rel="noopener noreferrer nofollow ugc"><img alt="fdisk" loading="lazy" src="../../../uploads/default/original/1X/f1b436fe2aee4c75da4714ae8216622243c8024c.png" width="690"></a></div>
+</li>
+<li>
+<p>挂载分区</p>
+<pre><code>sudo mount /dev/sda7 /mnt
+</code></pre>
+</li>
+<li>
+<p>暂时挂载需要用到的目录</p>
+<pre><code>sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --bind /sys /mnt/sys
+</code></pre>
+</li>
+<li>
+<p>修改程序执行的 参考根目录位置为原系统目录</p>
+<pre><code>sudo chroot /mnt
+</code></pre>
+</li>
+<li>
+<p><span>安装修复 grub</span></p>
+<pre><code>sudo grub-install /dev/sda7
+sduo update-grub
+</code></pre>
+</li>
+<li>
+<p>退出环境&amp;卸载挂载的目录和设备</p>
+<pre><code>exit
+sudo umount /mnt/dev
+sudo umount /mnt/proc
+sudo umount /mnt/sys
+sudo umount /mount
+</code></pre>
+</li>
+<li>
+<p>重启收工</p>
+<p><strong>ps:</strong> 在执行 步骤5 有可能遇到找不到文件问题 缺少EFI等，导致安装失败，所以我换了方案二</p>
+</li>
+</ol>
+<h3><span>方案二（推荐）</span></h3>
+<ol>
+<li>
+<p>从 LIVE u盘选择界面按 c 进入 grub 命令行</p>
+</li>
+<li>
+<p>输入  <code>set</code>  可以查看 当前引导是哪个分区</p>
+<pre><code>cmdpath=(hd0,gpt1)/EFI/parrot
+prefix=(hd0,gpt1)/boot/grub
+root=hd0,gpt1
+</code></pre>
+<p>主要看上面这三个其他可以忽略。(hd0,gpt1)这个部分是第一块硬盘的第一个分区，即u盘。</p>
+</li>
+<li>
+<p>输入  <code>ls</code>  显示类似如下信息</p>
+<pre><code>(hd0,gpt1) (hd1,gpt2) (hd1,gpt3) (hd1,gpt4) (hd1,gpt5) (hd1,gpt6) (hd1,gpt7)......
+</code></pre>
+<p>找到你的 linux 分区<br>
+如果不知道具体是哪个分区可以使用  <code>ls (hd1,gpt7)/boot/grub</code>  一个个试，当出现一堆文件就是在这个分区了。</p>
+<p><strong>ps:</strong>  之前进入 live 也可以直接使用  <code>sudo fdisk -l</code>  查看具体位置只不过名字不太一样，比如我的是 sdb7 则对应 （hd1,gpt7）</p>
+</li>
+<li>
+<p>使用  <code>set</code>  把当前的引导换到原来那个系统路径</p>
+<pre><code>set root=hd1,gpt7
+set prefix=(hd1,gpt7)/boot/grub
+</code></pre>
+<p>再用  <code>set</code>  看一下这两项是不是已经改好了，因为前面的两句输入错的有人不会有回显，会创建新的项目<br>
+（我不知道我为什么知道( ╯-_-)╯┴—┴ )</p>
+</li>
+<li>
+<p>确认之后 输入下面两条命令，不出意外应该进到系统了</p>
+<pre><code>insmod /boot/grub/normal
+normal
+</code></pre>
+</li>
+<li>
+<p>成功的请直接看跳到步骤7，一些奇怪的症状（希望有人补充），下面的是我的情况</p>
+<p><strong>情况1：</strong>  输入  <code>normal</code>  出现载入界面 然后报错 回到 live 选择界面</p>
+<p><strong>解决方案1：</strong> 往下翻一页发现多了一页，刚好看到有 parrot 回车成功进入系统。<br>
+恩貌似是挂载成功了，但是启动还是引导有问题。可惜无法复现测试一下了。</p>
+<p><strong>待添加：</strong></p>
+</li>
+<li>
+<p><span>重新安装修复引导</span></p>
+<pre><code>sudo grub-install /dev/sda7
+sudo update-grub
+</code></pre>
+<p><strong>ps:</strong>    注意这里我已经吧 u 盘拔掉了，所以不是 sdb7 了</p>
+<p>如下图，还好留了张图<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/22da095110bfa9ec768c95737aabd96e153f7fb6.png" title="抢救存档.png" rel="noopener noreferrer nofollow ugc"><img alt="抢救存档" loading="lazy" src="../../../uploads/default/original/1X/22da095110bfa9ec768c95737aabd96e153f7fb6.png" width="577"></a></div>
+</li>
+<li>
+<p>重启收工</p>
+</li>
+</ol>
+<h2>参考链接：</h2>
+<p></p><aside class="onebox">
+<header>
+<a href="https://www.cnblogs.com/zhaojk2010/p/4591838.html" rel="noopener noreferrer nofollow ugc">cnblogs.com</a>
+</header>
+<article>
+<h3><a href="https://www.cnblogs.com/zhaojk2010/p/4591838.html" rel="noopener noreferrer nofollow ugc">[转]使用Ubuntu Live CD修复Grub引导教程 - 飞翔雨 - 博客园</a></h3>
+<p>这个教程的方法我用过了，能够解决了我的问题。这篇文章主要介绍了使用Ubuntu Live CD修复Grub引导教程,本文以 Ubuntu Live CD 修复 Grub 引导为例,需要的朋友可以参考下</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<a class="" href="https://blog.csdn.net/weixin_39772481/article/details/79212364" rel="noopener noreferrer nofollow ugc">https://blog.csdn.net/weixin_39772481/article/details/79212364</a><br>
+<a href="https://wiki.archlinux.org/index.php/GRUB_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)" rel="noopener noreferrer nofollow ugc">ArchWiki-GRUB</a><p></p>
+<p>话说 Arch 的 wiki 果然名不虚传啊</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-04-16 19:07</time><a href="#p2" class="number">#2</a></div><div class="text"><p>话说双系统win10下的更新真是个坑 🤣🤣🤣</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

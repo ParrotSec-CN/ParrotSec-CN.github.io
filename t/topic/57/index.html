@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>在虚拟机中安装Parrot系统 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>在虚拟机中安装Parrot系统</h1>
+<div class="summary">2017-06-26　·　8 条回复　·　26,357 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-06-26 19:33</time><a href="#p1" class="number">#1</a></div><div class="text"><p><strong>在本指南中，我将介绍以下内容</strong>:</p>
+<ul>
+<li>创建一个新的虚拟机</li>
+<li>加载Parrot系统的ISO</li>
+<li>修改一些VMware设置(分配物理和视频内存，选择操作系统类型，CPU加速等)</li>
+<li>启动Parrot ISO(初始信息、位置、时区等)</li>
+<li>Parrot安全性磁盘分区(您或许应该尝试其他方 法，而不是我在这里展示的内容)</li>
+<li>在VMware上完成安装和运行Parrot。</li>
+<li>你有两种选择:<br>
+1 你可以只在这页浏览图片过程，大致上安装过程是如此。<br>
+2 你可以阅读这篇非常长的指南来更好地了解该做什么</li>
+</ul>
+<hr>
+<p><strong>你需要安装的东西</strong></p>
+<p>我将展示在Windows系统下如何操作<br>
+你需要提前下载好Parrot Security的镜像，如果你不知道在哪下载，请看<a href="../../../t/topic/47/index.html" rel="noopener noreferrer nofollow ugc">在哪获得Parrot</a><br>
+这是VMware虚拟机软件的下载链接<a href="https://my.vmware.com/cn/web/vmware/downloads" rel="noopener noreferrer nofollow ugc">Download</a><br>
+你也可以下载Mac或者Linux安装版本然后跟随基本上完全一样的安装过程。</p>
+<hr>
+<p>##<span class="">#第一步:创建一个新的虚拟机</span><br>
+我已经给出了指导，并提供了如何获取VMware的链接。如果您已经错过了它，请返回并安装VMware。<br>
+当你完成了VMware的安装:<br>
+1.打开它。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/c2d11aabbe295fad65ffe6415fcea0dd17c411a1.jpg" title="1.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c2d11aabbe295fad65ffe6415fcea0dd17c411a1.jpg" width="690"></a></div>
+<ol start="2">
+<li>点击创建新的虚拟机<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/ed3339a6871aa30f0ba30aae5e8ada78e9d12e2c.jpg" title="2.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/ed3339a6871aa30f0ba30aae5e8ada78e9d12e2c.jpg" width="690"></a></div>
+</li>
+</ol>
+<p>3.选择典型。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/289ed02c979684b72e52a02b522c189351c5c3ac.jpg" title="3.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/289ed02c979684b72e52a02b522c189351c5c3ac.jpg" width="690"></a></div>
+<p>4,在第二个安装程序光盘映像中找到你下载的Parrot 系统的ISO。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0cfa930bf6b5cb9629d17a063f0736a954eca951.jpg" title="4.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0cfa930bf6b5cb9629d17a063f0736a954eca951.jpg" width="690"></a></div>
+<p>5.单击打开<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0f2fa1212b6a9f6f56f4f0f1bbbe2f5920f8007e.jpg" title="5.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0f2fa1212b6a9f6f56f4f0f1bbbe2f5920f8007e.jpg" width="690"></a></div>
+<p>6.选择下一步选择Linux系统，Debian 8.x 64位（如果你下载的是x86系统选择32位）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/db2f41b44a6e0250d1b644192f02b37215007436.jpg" title="8.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/db2f41b44a6e0250d1b644192f02b37215007436.jpg" width="690"></a></div>
+<p>7.单机下一步，为你的虚拟机设置名字和存放虚拟机文件的路径<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/1989d840963f87cc41c5ab1ec2f795d8c24d6aea.jpg" title="9.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/1989d840963f87cc41c5ab1ec2f795d8c24d6aea.jpg" width="690"></a></div>
+<p>8.设置磁盘大小，建议不要低于20G，并且选择将虚拟机储存为单个文件<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a2f73bc423ed5d3fb5f9fd48f5bbf822b2eaaabf.jpg" title="10.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a2f73bc423ed5d3fb5f9fd48f5bbf822b2eaaabf.jpg" width="690"></a></div>
+<p>9.单机下一步，设定你的Parrot系统的硬件配置（在安装完成之后设置也可以）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/8fbecbb2cba1979f4325e6d49446da2a006ee3cc.jpg" title="11.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/8fbecbb2cba1979f4325e6d49446da2a006ee3cc.jpg" width="690"></a></div>
+<p>10.建议内存不要低于1G,CPU不要低于2线程，选择好后点击关闭<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/99e694120b91491c34822da94d55e14bfd374f9a.jpg" title="12.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/99e694120b91491c34822da94d55e14bfd374f9a.jpg" width="690"></a></div>
+<p>11.选择完成<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/7e17bccb5efd82a53a42ccce1d8b1c3c2a31e57c.jpg" title="13.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7e17bccb5efd82a53a42ccce1d8b1c3c2a31e57c.jpg" width="690"></a></div>
+<p>#<span class="">#第二步:安装Parrot系统</span><br>
+<em>这部分与安装其他Debian系系统并没有太大区别</em></p>
+<p>12.选择开启此虚拟机<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0771e8d3155d14f0a9b4865aa9eba238615e8b72.jpg" title="14.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0771e8d3155d14f0a9b4865aa9eba238615e8b72.jpg" width="690"></a></div>
+<p>13.如果看到这个提示，说明你主机中连接的这些设备可以连接到虚拟机，通常情况可以直接关闭<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/7992171ddc8e95246505383d8e726ca511a96455.jpg" title="15.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7992171ddc8e95246505383d8e726ca511a96455.jpg" width="634"></a></div>
+<p>14.关闭后你会看到如下界面，选择Install</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/3e5fbd8bb4d867adbbf58dfc817b4a2735b580bc.jpg" title="16.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/3e5fbd8bb4d867adbbf58dfc817b4a2735b580bc.jpg" width="690"></a></div>
+<p>15.选择Install with GTK GUI（图形界面安装）</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0bccd70a1e8abd19e90c00324a6a1ecd25b841ba.jpg" title="17.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0bccd70a1e8abd19e90c00324a6a1ecd25b841ba.jpg" width="690"></a></div>
+<p>16.设置语言，向上找到中文简体（如果你需要的话<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/846546474fec283f013763758c359fd4d3a5b134.png" title="[W}E~_)XDBN4Y(L69O_VU55.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/846546474fec283f013763758c359fd4d3a5b134.png" width="678"></a></div>
+<p>17.因为系统汉化不完全，会提醒，选择是<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/4bb579465e33f89441429aa9a8b1bda3862cca3a.png" title="`K2N5G)LXKUYM16557SK$SI.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/4bb579465e33f89441429aa9a8b1bda3862cca3a.png" width="663"></a></div>
+<p>18.配置键盘，选择汉语<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/79c58cbbe3047bfdc09b76392218749fc3cd843a.png" title="PAC3BHJ`FTCKO}8J5O9DE3R.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/79c58cbbe3047bfdc09b76392218749fc3cd843a.png" width="661"></a></div>
+<p>19.选择时区 中国<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a3ed26110434c3b5a20e23da47214dedc7ee28d2.jpg" title="X2QXI5~T52RQU3}3E%$M7K2.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a3ed26110434c3b5a20e23da47214dedc7ee28d2.jpg" width="664"></a></div>
+<p>20.设置Root用户密码<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/b64e956a7e1119b7750501b6db6ad927bd5d1a0f.png" title="QI83K3DEMZIATP{PLM4GDJM.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/b64e956a7e1119b7750501b6db6ad927bd5d1a0f.png" width="666"></a></div>
+<p>21.设置普通用户名称<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a0cf83d9aeb735004e8a6fec9cec8278d5a20133.png" title="_9OD][GIVL]O]5SU5PGNAYC.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a0cf83d9aeb735004e8a6fec9cec8278d5a20133.png" width="665"></a></div>
+<p>22.设置普通用户密码<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/30e9e1f5fbdf55373b6eb6adb4ee325b645d589f.png" title="77DB5SULP_B`BTE)@)UW}$J.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/30e9e1f5fbdf55373b6eb6adb4ee325b645d589f.png" width="666"></a></div>
+<p>23.配置磁盘分区，选择第一个（如果你按照教程来做这里只有这一个选择）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/25ef5a66b6ef1d23005f4f1bfdcb30caa19c4b8a.jpg" title="S~QCSBR~XMYH7Y[ID4GQ({M.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/25ef5a66b6ef1d23005f4f1bfdcb30caa19c4b8a.jpg" width="681"></a></div>
+<p>24.选择使用整个磁盘（你可以根据你自己的高级需要进行其他的选择）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/699f241b3fa9fb858228dd6877c8365f894bd9ee.png" title="DFJ13ZU4(FPRHUCAM7}71(U.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/699f241b3fa9fb858228dd6877c8365f894bd9ee.png" width="663"></a></div>
+<p>25.选择是，将改动写入磁盘<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/dbb668f26f4a7c369bc8fc7ecb9a83941108d046.jpg" title="P4J~GPR@JJ5952YBX{6EY]E.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/dbb668f26f4a7c369bc8fc7ecb9a83941108d046.jpg" width="671"></a></div>
+<p>26.如果选择将所有文件放在同一个分区（如果你有自己的需求请进行其他的选择）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/39bdef8fb64a5a4e8bf4ff67d44ec961e01bccac.png" title="~5I72S9C@PH[3{1[1S7GT~N.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/39bdef8fb64a5a4e8bf4ff67d44ec961e01bccac.png" width="673"></a></div>
+<p>27.选择分区设定结束并将改动写入磁盘<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a6b6c377d877e06b42cf03b47ac932c59e48e43d.png" title="1ZAQY]A$G}A]RXC]7YY$_EJ.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a6b6c377d877e06b42cf03b47ac932c59e48e43d.png" width="664"></a></div>
+<p>28.等待系统安装<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/e7d1a8e9157b484198f3e33a9247ff9b44fd396a.png" title="D0D5E94AEE720042463BA752EBF2E61F.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/e7d1a8e9157b484198f3e33a9247ff9b44fd396a.png" width="658"></a></div>
+<p>29.提示安装完成<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/5c6036d9c04e80ac27e48d01e12e98d7259a17cd.jpg" title="IIW%C`AVYN@K%D[N_DLUK00.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/5c6036d9c04e80ac27e48d01e12e98d7259a17cd.jpg" width="670"></a></div>
+<p>30.提示安装GRUB引导，选择是，//如果你选择否并且没有其他的引导器系统将无法启动<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/3a433446f74b67f784feb637fce4a3f88bc91755.png" title="G8S@HTMHRDK49B~NM5X}`)M.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/3a433446f74b67f784feb637fce4a3f88bc91755.png" width="657"></a></div>
+<p>31.选择安装引导的设备，/dev/sda<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/b807f2b6753652b874a2f3e1f5d7e7e8b35cc865.png" title="31P4%S(CT9}TA39MF3J(2]J.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/b807f2b6753652b874a2f3e1f5d7e7e8b35cc865.png" width="663"></a></div>
+<p>32.结束安装进程<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/b2ddeeb3e5e5f35dd3ca4dcd892c072e2f5f3104.png" title="QE(L5$QRJR)H3C87TH~V6IQ.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/b2ddeeb3e5e5f35dd3ca4dcd892c072e2f5f3104.png" width="662"></a></div>
+<p>33.结束后系统将会自动重启，重启后你讲看到这个界面，进行系统初始配置建议选择root用户进入<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/7d89cebf124e9a438b0be551c7704126f3735a36.jpg" title="(8_XN3FC%PIGD{FUH11[G(T.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7d89cebf124e9a438b0be551c7704126f3735a36.jpg" width="660"></a></div>
+<p>34.输入正确的用户名密码后你讲看到这个界面，代表安装顺利完成<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/31fd1c2fce7996f0762506ad85489d51164f820d.jpg" title="~83%$OWNAH%V3LG}SU1SV[P.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/31fd1c2fce7996f0762506ad85489d51164f820d.jpg" width="666"></a></div>
+<p>35.系统安装已经完成，<a href="../../../t/topic/36/index.html" rel="noopener noreferrer nofollow ugc">这里</a>是另一篇个人总结的用来参考系统常用的初始配置的文章</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(38 45% 37%)">7</span><a class="author" href="../../../archive.html?author=74n9y3">74n9y3</a><time class="stamp">2018-03-09 18:05</time><a href="#p2" class="number">#2</a></div><div class="text"><p>插入自己的移动硬盘，安装时选择移动硬盘，这样就可以用虚拟机把parrot安装到移动硬盘里，这样就可以带着自己的移动硬盘，在任何电脑上使用parrot了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-03-09 18:07</time><a href="#p3" class="number">#3</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/usb-live-parrot-os/548/index.html" rel="noopener noreferrer nofollow ugc">Parrot在Usb中安装持久性Live模式 Parrot文档</a></div>
+<blockquote>
+    前言
+注意！ 步骤虽然简单，可是一旦 操作不当 极其容易造成重大损失（导致整个硬盘文件丢失等）。建议完全熟悉整个方法后再进行操作，若是在操作过程中造成损失本人一概不负任何责任。 
+介绍
+作为一个同时尝试过 直接把系统用vm安装到U盘 和使用 持久性Live 的parrot用户，我更推荐使用持久性Live而不是安装到U盘，下面我来给大家说说这两种方式有什么不同。 
+直接把系统安装在U盘上 
+
+
+安装…
+  </blockquote>
+</aside>
+<aside class="quote">
+<div class="title"><a href="../../../t/usb-live-parrot-os/548/index.html" rel="noopener noreferrer nofollow ugc">Parrot在Usb中安装持久性Live模式</a></div>
+<blockquote>
+<p>直接把系统安装在U盘上</p>
+<p>安装时间较长<br>
+在安装的机子以外的机器可能难以启动<br>
+若不会自己分区的话系统会自动在U盘里分出一个swap分区，swap分区频繁读写可能会导致U盘损坏</p>
+</blockquote>
+</aside>
+<p>按照持久性live模式的安装文档来说,这样直接安装用自己电脑以外的其他电脑启动可能会出问题</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2018-03-09 18:08</time><a href="#p4" class="number">#4</a></div><div class="text"><p>大佬，请问这个办法真的可以行得通吗，我试过安装在u盘里的鹦鹉在其他电脑上是开不了机的(๑• . •๑)，是什么原因呢</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/8/84fdd58c798fa278d40c5ac4778102c297182a85.jpeg" alt=""><a class="author" href="../../../archive.html?author=X-LSWAB">X-LSWAB</a><time class="stamp">2019-08-13 15:01</time><a href="#p6" class="number">#6</a></div><div class="text"><p>你真是天才 😄</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2020-05-23 09:53</time><a href="#p8" class="number">#8</a></div><div class="text"><p>安装open vm tools 重启</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2020-05-24 14:44</time><a href="#p11" class="number">#11</a></div><div class="text"><pre><code>sudo apt install open-vm-tools-desktop fuse
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p13" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/d/d18781f17077a64e8b007bf6eb89eb029aaebb59.png" alt=""><a class="author" href="../../../archive.html?author=danxianchengz">danxianchengz</a><time class="stamp">2022-10-17 12:58</time><a href="#p13" class="number">#13</a></div><div class="text"><p>命令/user/bin/sources-media -u未能在600秒内完成 老哥帮忙看看这个错误是啥原因啊<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/62818ade2a5dc39e2280a6020fc06fcebcc4bdd9.jpeg" title="屏幕截图 2022-10-17 125809" rel="noopener noreferrer nofollow ugc"><img alt="屏幕截图 2022-10-17 125809" loading="lazy" src="../../../uploads/default/original/2X/6/62818ade2a5dc39e2280a6020fc06fcebcc4bdd9.jpeg" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p14" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2022-10-17 14:13</time><a href="#p14" class="number">#14</a></div><div class="text"><p>就是你没按回车 🥲</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p13">↩ 回复 #13</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

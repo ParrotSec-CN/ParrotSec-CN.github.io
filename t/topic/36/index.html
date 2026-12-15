@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Parrot系统常用配置 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>Parrot系统常用配置</h1>
+<div class="summary">2017-06-24　·　7 条回复　·　20,179 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-06-24 23:09</time><a href="#p1" class="number">#1</a></div><div class="text"><p>//文章为个人整理搜集，部分借鉴他人经验，能找到原文的已经注明链接</p>
+<hr>
+<h3>Parrot设置(更改默认)更新源（已经不适用于3.7之后的版本）</h3>
+<p><strong>3.7版本</strong> <em>由于工具设计理念的问题，去掉了自动设置更新源的工具改成了由服务器根据ip所在地自动提供重定向到最近的源，如果有必要，请参考<a href="../../../t/topic/81/index.html" rel="noopener noreferrer nofollow ugc">更改更新源</a>进行更改</em></p>
+<p>输入</p>
+<pre><code>parrot-mirror-selector
+</code></pre>
+<p>查看所有可用更新源，最后添加id回车即可改变更新源</p>
+<p>更新系统</p>
+<pre><code>apt-get update
+apt-get dist-upgrade
+</code></pre>
+<hr>
+<h3>如果你使用的是lite版</h3>
+<p>可以使用</p>
+<pre><code>apt-get install parrot-tools-full
+</code></pre>
+<p>变身成为完整版</p>
+<hr>
+<h3>终端中文支持以及解决部分应用中文方块 ：</h3>
+<p>//终端中文直接更新系统即可</p>
+<pre><code>dpkg-reconfigure locales
+</code></pre>
+<p>打开图形界面，向下找到</p>
+<pre><code>en_US.UTF-8和zh_CN.UTF-8
+将zh_CN.UTF-8
+</code></pre>
+<p>选为默认</p>
+<p>重启即可。</p>
+<hr>
+<h3>SSH</h3>
+<p>编辑sshd_config文件：</p>
+<pre><code>pluma /etc/ssh/sshd_config
+</code></pre>
+<p>将sshd_config文件中的语句</p>
+<pre><code>"PermitRootLogin prohibit-password"
+</code></pre>
+<p>修改为：</p>
+<pre><code>"PermitRootLogin yes"，保存文件。
+</code></pre>
+<p>使用“service ssh start”命令启动SSH服务，在远程终端上测试用SSH登录系统。</p>
+<p>SSH正常登录后设置系统开机自动启动SSH服务：</p>
+<pre><code>update-rc.d ssh enable
+</code></pre>
+<hr>
+<h3>增强工具open-vm-tools的安装：</h3>
+<pre><code>apt-get update
+apt-get install open-vm-tools-desktop fuse
+</code></pre>
+<hr>
+<h3>wine-qq8.2(方法1，下文有另一个方法) //原文找不到了</h3>
+<p>1：安装wine32</p>
+<p>64位先打开dpkg32位支持：</p>
+<pre><code>dpkg --add-architecture i386    
+apt-get update
+apt-get install wine32
+</code></pre>
+<p>2：安装wine-qq  <a href="http://pan.baidu.com/s/1jI974kY" rel="noopener noreferrer nofollow ugc">http://pan.baidu.com/s/1jI974kY</a> 密码：h5ed</p>
+<p>下载目录下打开终端</p>
+<pre><code>dpkg -i cxwine_1.7.25_i386.deb
+apt-get install -f  修复依赖
+dpkg -i wine-qq-8.2_2016.4.3_all.deb
+</code></pre>
+<p>3.打开root文件夹 打开显示隐藏文件选项</p>
+<p>打开.longene 打开qq8.2属性 权限 所有者改为root</p>
+<hr>
+<h3>百度云</h3>
+<pre><code>git clone https://github.com/LiuLang/bcloud-packages
+
+apt-get -f install
+dpkg -i bcloud-x.x.x.deb
+apt-get -f install
+dpkg -i bcloud-x.x.x.deb
+</code></pre>
+<hr>
+<h3>输入法安装</h3>
+<p>下载搜狗拼音for linux</p>
+<pre><code>dpkg -i sougoupinyinXXX.deb
+apt-get -f install
+</code></pre>
+<p>或者</p>
+<pre><code>apt-get install fcitx-googlepinyin  谷歌拼音
+</code></pre>
+<hr>
+<p>多窗口终端</p>
+<pre><code>apt-get install terminator
+</code></pre>
+<h3>Chrome</h3>
+<pre><code>wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+
+dpkg -i 
+
+apt-get -f install
+</code></pre>
+<p>用文件资源管理器按照这个路径打开  /usr/share/applications/  找到 google chrome 图标，鼠标右键打开属性，命令中添加改成/usr/bin/google-chrome-stable %U - -no-sandbox - -user-data-dir &amp;</p>
+<hr>
+<h3>为知笔记</h3>
+<p>添加源</p>
+<pre><code>#deb http://ppa.launchpad.net/wiznote-team/ppa/ubuntu trusty main
+apt-get update
+apt-get install wiznote
+</code></pre>
+<hr>
+<h3>telegram</h3>
+<pre><code>#deb http://ppa.launchpad.net/atareao/telegram/ubuntu trusty main 
+apt-get update
+apt-get install telegram
+</code></pre>
+<hr>
+<h3>安装十六进制编辑器</h3>
+<pre><code>apt-get insatll hexedit
+</code></pre>
+<p>wine</p>
+<pre><code>apt-get install playonlinux（好像无法联网）推荐使用crossover
+</code></pre>
+<hr>
+<h3>Shadowsocks-gui</h3>
+<p>在 /etc/apt/sources.list 中添加</p>
+<pre><code>deb http://ppa.launchpad.net/hzwhuang/ss-qt5/ubuntu devel main 
+
+apt-get update &amp;&amp; apt-get install shadowsocks-qt5 
+</code></pre>
+<p>如出现</p>
+<pre><code>由于没有公钥，无法验证下列签名： NO_PUBKEY 6DA746A05F00FA99
+</code></pre>
+<p>如果您缺少的是此公钥：6DA746A05F00FA99<br>
+执行</p>
+<pre><code>apt-key adv --recv-keys --keyserver keyserver.Ubuntu.com 6DA746A05F00FA99
+</code></pre>
+<p>若不是</p>
+<pre><code>apt-key adv --recv-keys --keyserver keyserver.Ubuntu.com  接缺少公钥
+</code></pre>
+<hr>
+<h3>shadowsocks-console</h3>
+<pre><code>sudo apt-get install python-pip
+sudo pip install shadowsocks
+</code></pre>
+<p>● 然后创建配置文件</p>
+<pre><code>sudo gedit /etc/shadowsocks.json
+</code></pre>
+<p>加入下面的配置内容，并补全配置信息</p>
+<pre><code>{
+    "server":"服务器地址",
+    "server_port":服务器端口号,
+    "local_address": "127.0.0.1",
+    "local_port":1080,
+    "password":"密码",
+    "timeout":300,
+    "method":"加密方式",
+    "fast_open": true,
+    "workers": 1
+}
+</code></pre>
+<p>● 启动客户端</p>
+<pre><code> sslocal -c /etc/shadowsocks.json
+</code></pre>
+<p>● 配置proxychain</p>
+<pre><code>默认已经安装
+
+
+sudo vi /etc/proxychains.conf
+</code></pre>
+<p>将socks4 127.0.0.1 9095改为<br>
+socks5  127.0.0.1 1080  //1080改为你自己的端口</p>
+<hr>
+<p>代理设置 ProxyChains</p>
+<p>1.打开ProxyChains配置文件</p>
+<pre><code>vi /etc/proxychains.conf
+</code></pre>
+<p>2.去掉dynamic_chain前面的注释符</p>
+<p>3.添加代理服务器列表</p>
+<ol start="4">
+<li>通过用户连接代理解析目标主机</li>
+</ol>
+<p>执行</p>
+<pre><code>proxyresolv www.target.com
+</code></pre>
+<p>出现命令未找到</p>
+<pre><code>cp /usr/lib/proxychains3/proxyresolv /usr/bin/
+</code></pre>
+<hr>
+<h3>全局tor（匿名模式）</h3>
+<pre><code>anonsurf start  //启动
+anonsurf stop //退出
+anonsurf restart //重启
+anonsurf change //改变某个神奇的东西
+anonsurf status //查看状态
+</code></pre>
+<hr>
+<h3>I2P</h3>
+<p>直接点运行出错的话</p>
+<pre><code>i2prouter start
+</code></pre>
+<p>会自动弹出控制端，需要前置代理获取种子节点</p>
+<hr>
+<p>wing IDE  //从某处借鉴来的</p>
+<ol>
+<li>WingIDE 5下载</li>
+</ol>
+<pre><code>从官方网站下载最新版本，或从这里下载
+
+http://pan.baidu.com/s/1c07rRXm
+</code></pre>
+<p>版本为5.0.0-1 (rev 30231)</p>
+<ol start="2">
+<li>注册破解</li>
+</ol>
+<pre><code>破解需要使用一个Python脚本，下载地址http://pan.baidu.com/s/1mgE3g60
+</code></pre>
+<p>具体破解方法：</p>
+<ol>
+<li>
+<p>安装WingIDE成功后启动，激活时输入</p>
+<p>license id CN123-12345-12345-12345</p>
+</li>
+<li>
+<p>点击Continue后弹框，拷贝框中的request code</p>
+</li>
+<li>
+<p>修改Python脚本中的Request Code为刚才得到的Request Code值，运行脚本后得到激活码，填入即可成功注册</p>
+</li>
+</ol>
+<hr>
+<p>脚本设置命令别名，修改vim /etc/profile，直接使用命令</p>
+<p>sqlmap为例</p>
+<p>命令</p>
+<pre><code>alias sqlmap=‘python /usr/local/src/sqlmapproject-sqlmap-7eab1bc/sqlmap.py‘
+</code></pre>
+<p>命令</p>
+<pre><code>source /etc/profile  //配置立即生效
+</code></pre>
+<hr>
+<h3>crossover安装qq</h3>
+<p>原文<br>
+<a href="https://www.yagami.info/kali-2-0-rolling-crossover-an-zhuang-qq-8-9/" rel="noopener noreferrer nofollow ugc">https://www.yagami.info/kali-2-0-rolling-crossover-an-zhuang-qq-8-9/</a></p>
+<p>直接装 16.1 会乱码。先安装 16.0</p>
+<p>需要文件</p>
+<pre><code>wget https://media.codeweavers.com/pub/crossover/cxlinux/demo/crossover_16.0.0-1.deb
+</code></pre>
+<p>百度盘 <a href="http://pan.baidu.com/s/1pKCHuo7" rel="noopener noreferrer nofollow ugc">http://pan.baidu.com/s/1pKCHuo7</a></p>
+<pre><code>wget https://media.codeweavers.com/pub/crossover/cxlinux/demo/crossover_16.1.0-1.deb
+</code></pre>
+<p>百度盘 <a href="http://pan.baidu.com/s/1jHMuZaQ" rel="noopener noreferrer nofollow ugc">http://pan.baidu.com/s/1jHMuZaQ</a></p>
+<p><a href="http://winewrapper.exe.so" rel="noopener noreferrer nofollow ugc">winewrapper.exe.so</a> 百度盘 <a href="http://pan.baidu.com/s/1eSgLS6u" rel="noopener noreferrer nofollow ugc">http://pan.baidu.com/s/1eSgLS6u</a></p>
+<p>安装 16.0</p>
+<pre><code>dpkg --add-architecture i386
+apt-get update
+apt-get install gdebi -y
+gdebi crossover_16.0.0-1.deb
+apt-get install libgphoto2-6:i386
+</code></pre>
+<p>打开 crossover 后选择安装 windows 软件</p>
+<p>点顶上的 现在更新 然后稍等片刻</p>
+<p>左下查看所有可用应用程序</p>
+<p>网络与通讯–即时聊天工具–腾讯 QQ 8.9</p>
+<p>注意查看安装提示</p>
+<p>出现 CrossOver linux Demo 选择暂先试用</p>
+<p>升级 16.1</p>
+<pre><code>apt-get remove crossover
+
+gdebi crossover_16.1.0-1.deb
+</code></pre>
+<p>打开 crossover 运行一下之前装的QQ<br>
+8.9</p>
+<p>出现 CrossOver linux Demo<br>
+选择暂先试用</p>
+<p>增强试用</p>
+<pre><code>cp winewrapper.exe.so /opt/cxoffice/lib/wine
+</code></pre>
+<hr>
+<p><strong>安装网易云音乐</strong></p>
+<aside class="quote">
+<div class="title"><a href="../../../t/topic/279/index.html" rel="noopener noreferrer nofollow ugc">安装网易云音乐 系统配置和定制</a></div>
+<blockquote>
+    最新版本的网易云音乐可以直接安装在Parrot上，不需要再去修改deb包 
+1 下载网易云音乐for Linux <a href="http://music.163.com/#/download" rel="noopener noreferrer nofollow ugc">Download</a> 选择Deepin版本，对应自己的系统架构即可 
+2 下载完成后双击deb包，会打开package installer 
+[图片] 
+点击Install即可，会自动安装所需依赖 
+3 安装完成，可选择重装/卸载 等其他操作 
+[图片] 
+4 网易云音乐会在应用-&gt;影音选…
+  </blockquote>
+</aside>
+<h4>使用Playonlinux在Linux中安装Windows软件</h4>
+<pre><code>apt-get install playonlinux
+apt-get install -f
+</code></pre>
+<hr></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>9</span></div></article><div class="notice" id="p2">2017-06-30 18:18　Akira　置顶主题</div><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-09-01 01:33</time><a href="#p3" class="number">#3</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/topic/36/index.html" rel="noopener noreferrer nofollow ugc">Akira:</a></div>
+<blockquote>
+<p>sslocal -c /etc/shadowsocks.json</p>
+</blockquote>
+</aside>
+<p>此处报错的可以参照<a href="http://blog.csdn.net/blackfrog_unique/article/details/60320737" rel="noopener noreferrer nofollow ugc">这篇帖子</a>来解 决,parrotsec-3.7亲测可完全按照此帖操作</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-24 13:28</time><a href="#p5" class="number">#5</a></div><div class="text"><p>🙂 搜狗输入法我改了下。kali rolling 2017.3 测试通过。不知道parrot是否通用。<a href="http://yagami.info/sr" rel="noopener noreferrer nofollow ugc">yagami.info/sr</a><br>
+主要是修改了依赖中的<br>
+fcitx (&gt;= 1:4.2.8.3-3~), 改为 fcitx,<br>
+libopencc2 | libopencc1, 改为 libopencc2,<br>
+fcitx-libs (&gt;= 4.2.7), 改为 fcitx-libs,<br>
+删除 fcitx-libs-qt (&gt;= 4.2.7),</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-11-24 13:30</time><a href="#p6" class="number">#6</a></div><div class="text"><p>这里有一个类似的解决方案</p>
+<blockquote>
+<p><a href="../../../t/parrotsec3-8-kail/458/index.html" rel="noopener noreferrer nofollow ugc">Parrotsec3.8 最新版kail可用搜狗输入法，重新打包安装</a></p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-24 13:45</time><a href="#p7" class="number">#7</a></div><div class="text"><p>我有看到。。。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(106 45% 37%)">J</span><a class="author" href="../../../archive.html?author=josephpriestley">josephpriestley</a><time class="stamp">2018-07-06 22:29</time><a href="#p8" class="number">#8</a></div><div class="text"><p>赞赞6666666</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2018-07-06 23:32</time><a href="#p9" class="number">#9</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/topic/36/index.html" rel="noopener noreferrer nofollow ugc">Akira:</a></div>
+<blockquote>
+<p>apt-key adv --recv-keys --keyserver <a href="http://keyserver.Ubuntu.com" rel="noopener noreferrer nofollow ugc">keyserver.Ubuntu.com</a> 6DA746A05F00FA99</p>
+</blockquote>
+</aside>
+<p>this code cannot been used /  Finding another way</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-07-07 09:29</time><a href="#p10" class="number">#10</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/topic/36/index.html#p9" rel="noopener noreferrer nofollow ugc">Doylee:</a></div>
+<blockquote>
+<p>apt-key adv --recv-keys --keyserver <a href="http://keyserver.Ubuntu.com" rel="noopener noreferrer nofollow ugc">keyserver.Ubuntu.com</a> 6DA746A05F00FA99</p>
+</blockquote>
+</aside>
+<p>Really? My Parrot OS is normal running.<br>
+<a class="photo" href="../../../uploads/default/original/2X/9/9632bd429eff0ce85c30755c19344f3a7ead2ea1.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2018-07-06 21-29-12" loading="lazy" src="../../../uploads/default/original/2X/9/9632bd429eff0ce85c30755c19344f3a7ead2ea1.png" width="576"></a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

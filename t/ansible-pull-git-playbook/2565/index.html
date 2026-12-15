@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>利用ansible-pull配合放在git上的playbook初始化新安装的操作系统。 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>利用ansible-pull配合放在git上的playbook初始化新安装的操作系统。</h1>
+<div class="summary">2019-02-07　·　1 条回复　·　2,348 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2019-02-07 19:37</time><a href="#p1" class="number">#1</a></div><div class="text"><p>最近在两个电脑之间互换硬盘，然后就涉及到分别重装了下双系统，第一台在初始设置的时候稍做了些记录整理到ansible-playbook脚本里面，然后第二台只要连网先安装个ansible再执行下脚本即可，直接上放在git上的脚本(git上usernames用户下prj项目的initdeb.yml)：</p>
+<pre><code>---
+#ansible-pull -U https://github.com/usernames/prj  initdeb.yml
+- hosts: localhost
+  become: root
+  #sudo: yes
+  vars:
+    inst: [chromium,font-manager,fonts-wqy-microhei,fonts-wqy-zenhei,sshpass,python-lockfile-doc,ipython3,python-netaddr-docs,filezilla,kazam,rdesktop,htop,screen,iptraf,expect,vim,vim-gtk,vim-doc,wget,curl,dstat,w3m,im-switch,fcitx,fcitx-bin,fcitx-libs,fcitx-libs-dev,fcitx-table-wbpy,fcitx-config-common,fcitx-config-gtk,fcitx-data,fcitx-frontend-gtk2,fcitx-frontend-gtk3,fcitx-frontend-qt4,fcitx-frontend-qt5,fcitx-frontend-all,fcitx-modules,fcitx-module-lua,fcitx-module-dbus,fcitx-module-x11,fcitx-table,fcitx-ui-classic]
+                                                                                                                                   #   fcitx-module-kimpanel    
+  tasks: 
+  
+  - name: Run the equivalent of "apt-get update" as a separate step
+    tags: aptupd
+    apt:
+      update_cache: yes
+    
+  - name: InstallSoftware
+    tags: aptinst
+    apt: name={{ inst }} state=latest
+
+  - name: Update all packages to the latest version
+    tags: aptupgrd
+    apt:
+      upgrade: dist
+
+  - name: Remove dependencies that are no longer required
+    tags: aptrm
+    apt:
+      autoremove: yes
+    
+  - name: Remove useless packages from the cache
+    tags: aptcln
+    apt:
+      autoclean: yes
+    
+  # Set sshd not use DNS
+  #
+
+  - name: Sshd_Not_Use_DNS
+    tags: sshd
+    lineinfile: 
+      backrefs: yes
+      path: /etc/ssh/sshd_config
+      regexp: "^.*UseDNS.*$"
+      line: "UseDNS no"
+
+  - name: Sshd_Not_Check_Key
+    tags: sshd
+    lineinfile: 
+      backrefs: yes
+      path: /etc/ssh/ssh_config
+      regexp: "^.*StrictHostKeyChecking.*$"
+      line: "StrictHostKeyChecking no"
+
+  - name: Sshd_Service_Restart
+    tags: sshd
+    service:
+     name=sshd
+     state=restarted
+     enabled=yes
+
+  - name: Get_Sshd_cfg
+    tags: sshd
+    shell: 
+      cat /etc/ssh/sshd_config /etc/ssh/ssh_config | grep -E "UseDNS|StrictHostKeyChecking" 
+    register: sshdRst
+
+  - name: Get_Sshd_cfg_Rst
+    tags: sshd
+    debug: 
+      msg: "{{sshdRst.stdout_lines}}"
+      
+  # Set His Info
+  #
+  - name: Set_History
+    tags: history
+    blockinfile: 
+      marker: "#{mark} Set History Parameter"
+      path: /etc/profile
+      insertafter: "EOF"
+      block: "export HISTTIMEFORMAT='%F %T '"
+
+  - name: Get_History
+    tags: history
+    shell: 
+      "cat /etc/profile | grep -C1 'HISTTIMEFORMAT' "
+    register: profHis
+
+  - name: DebugInfo_Get_profileHIS
+    tags: history
+    debug: 
+      msg: "{{profHis.stdout_lines}}"
+
+  # Set Default Multi-user
+  #
+  - name: Default_MultiUser
+    tags: cmdline
+    shell: 
+      " systemctl set-default multi-user.target "
+
+  - name: Get_Default_MultiUser
+    tags: cmdline
+    shell: 
+      " systemctl get-default "
+    register: syRst
+
+  - name: Get_Selinux_Rst
+    tags: cmdline
+    debug: 
+      msg: "{{syRst.stdout_lines}}"
+
+  # Delete VirNet
+  #
+  - name: Delete_virnet
+    tags: virnet
+    shell: 
+      " virsh net-destroy default "
+    ignore_errors: yes
+
+  - name: Destroy_virnet
+    tags: virnet
+    shell: 
+      " virsh net-undefine default "
+    register: virRst
+    ignore_errors: yes
+
+  - name: Get_virnet
+    tags: virnet
+    debug: 
+      msg: "{{virRst.stdout_lines}}"
+    ignore_errors: yes
+
+</code></pre>
+<p>顺序大概是先更新一下软件包，然后个性习惯设置：包括ssh、设置命令行历史记录格式、最后是从centos移过来的初始安装带kvm时删除自带的网段可忽略，如有其它个性化需求自行增加即可。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-02-11 12:22</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这个管理工具不错呦</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>开机进入initramfs模式的解决办法 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>开机进入initramfs模式的解决办法</h1>
+<div class="summary">2017-12-02　·　1 条回复　·　10,732 次浏览　问题解决</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2017-12-02 10:02</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>0x00前言</h2>
+<p>我相信，有非常多的用户在使用 <em>Linux</em> 的过程中时不时会遇到开机时进入 <code>initramfs</code> 模式的情况，例如我就遇到不少次了。一般遇到这种情况，我们束手无策，只能重装系统。可总重装也不是个办法，于是我就去问了度娘，度娘告诉我开机会进入 <code>initramfs</code> 的原因是</p>
+<blockquote>
+<ul>
+<li>没正常关机导致的磁盘损坏 #大部分情况下</li>
+<li>文件系统无法正常挂载   #我通常遇到的情况</li>
+</ul>
+</blockquote>
+<hr>
+<h2>0x01解决办法</h2>
+<h3>1、没正常关机导致的磁盘损坏</h3>
+<p>我们需要</p>
+<blockquote>
+<ul>
+<li>Live模式启动盘一个or一个Linux系统</li>
+</ul>
+</blockquote>
+<p>进入Live模式，打开终端<br>
+使用 <code>blkid</code> 或者 <code>fdisk</code> 查看你的分区<br>
+使用 <code>fsck</code> 来修复你的磁盘</p>
+<p><em>PS:原谅我写的如此短，毕竟我没遇到过这种情况。如果有其他大佬有更详细的步骤可以找我替换。谢谢~</em></p>
+<hr>
+<h3>2、文件系统无法正常挂载</h3>
+<p>首先，使用 <code>blkid</code> 来查看我们有哪些磁盘和分区（因为在initramfs没有fdisk）</p>
+<pre><code>blkid
+</code></pre>
+<p>假设你已经知道了你的 <code>/</code> 在 <code>/dev/sdb1</code> , <code>/boot</code> 在 <code>/dev/sdb3</code>。我们需要新建一个文件夹并把对应分区挂载进去，注意根目录和boot目录不要挂反，boot目录是在根目录下↓的。</p>
+<pre><code>mkdir mnt
+mount /dev/sdb1 /mnt
+mount /dev/sdb3 /mnt/boot
+</code></pre>
+<p>挂载完成后我们还需要挂载一些必要文件夹以供使用</p>
+<pre><code>mount --bind /dev /mnt/dev
+mount --bind /sys /mnt/sys
+mount -t proc proc /mnt/proc
+</code></pre>
+<p>如果你还有其他分区，也需要挂载到对应挂载点</p>
+<p>现在使用 <code>chroot</code> 命令切换到 <code>/mnt</code></p>
+<pre><code>chroot /mnt
+</code></pre>
+<p>用户变成 <strong>root@(none)</strong>，这时你就可以和终端一样用各种工具进行修复了。</p>
+<p>接下来我们修改 <code>/etc/fstab</code>，先把分区情况导入fstab以便对照修改</p>
+<pre><code>blkid &gt;&gt; /etc/fstab
+</code></pre>
+<p>接着用你习惯的编辑器打开对照修改 <code>fstab</code> 并把多余的行删除。</p>
+<p>保存退出，键入</p>
+<pre><code>sync
+</code></pre>
+<p>完成后 <code>reboot</code> 重启电脑，你就可以进入系统了</p>
+<p><strong>其实你刚才所做的这些步骤和电脑真实开机流程相似</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(5 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lalalalala">lalalalala</a><time class="stamp">2018-05-18 10:14</time><a href="#p2" class="number">#2</a></div><div class="text"><p>一般是镜像文件坏了   重新在官网下个新的  官网有个专门的写入工具   用专门的写入工具就能装成功   用其他写入工具  或者虚拟机都可能出这个问题</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

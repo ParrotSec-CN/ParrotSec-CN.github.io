@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>用Digispark制作一个简单的Badusb · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=10"><i class="dot" style="background:#738df2"></i>硬件相关</a></nav><h1>用Digispark制作一个简单的Badusb</h1>
+<div class="summary">2018-01-17　·　0 条回复　·　5,216 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-17 19:38</time><a href="#p1" class="number">#1</a></div><div class="text"><p>Digispark是一个这样的很小的开发板</p>
+<p><a class="photo" href="../../../remote/0c6da1ad3723f10aa3fec7f5100446e81b38691a1df497ee21e5ec5372205186.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/0c6da1ad3723f10aa3fec7f5100446e81b38691a1df497ee21e5ec5372205186.jpeg"></a></p>
+<p>淘宝上10元左右一个</p>
+<h2>准备</h2>
+<ul>
+<li>Digispark ATtiny 85</li>
+<li>
+<a href="https://www.arduino.cc/en/Main/Software" rel="noopener noreferrer nofollow ugc">Arduino IDE 1.8.4</a> (parrot 中的ide是2.x版本的没有Board Manager)</li>
+<li>
+<a href="https://github.com/digistump/DigistumpArduino/releases" rel="noopener noreferrer nofollow ugc">Digispark驱动程序</a> (Windows)</li>
+</ul>
+<h3>配置Arduino IDE</h3>
+<p>打开 文件-&gt;首选项</p>
+<p>把这个网址添加到附加开发板管理网址</p>
+<p><code>https://raw.githubusercontent.com/digistump/arduino-boards-index/master/package_digistump_index.json</code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/c49c06b58bbdb944430372ccd6574ede0408b16b.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/c49c06b58bbdb944430372ccd6574ede0408b16b.png" width="572"></a></div>
+<p>点击确定(好)</p>
+<p>然后打开开发板管理器</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/8677c19309987bfd867bb9834c7f02a017579322.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/8677c19309987bfd867bb9834c7f02a017579322.png" width="627"></a></p>
+<p>这时会自动更新一些东西，建议挂上代理，不然很慢</p>
+<h3>在Arduino中添加Digispark的支持</h3>
+<p>等待开发板管理器加载完成，搜索digistump并安装第一个<code>Digistump AVR Boards </code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a7fc526ee5140d430f1d0700b3a283acf7aac949.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/a7fc526ee5140d430f1d0700b3a283acf7aac949.png" width="690"></a></div>
+<p>等待安装完成,完成后会有绿色表示</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/5f2450c84847d201da547251ca44b9054c103e31.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/5f2450c84847d201da547251ca44b9054c103e31.png" width="690"></a></div>
+<h3>安装Windows下的驱动</h3>
+<p>打开上面的链接,下载<code>Digistump.Drivers</code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/2c749a3ccd9753f3c1fac2a0c0265b9673ba39d6.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/2c749a3ccd9753f3c1fac2a0c0265b9673ba39d6.png" width="690"></a></div>
+<p>解压后执行<code>Install Drivers.exe</code>即可</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/661153d08ab88d60b760435ae02eec1b00706483.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/661153d08ab88d60b760435ae02eec1b00706483.png" width="690"></a></div>
+<h2>代码</h2>
+<p>拿一个最简单的键盘功能来演示</p>
+<p>badusb现成代码最多的就是给大黄鸭准备的代码</p>
+<p>在<a href="https://github.com/hak5darren/USB-Rubber-Ducky/wiki/Payload---hello-world" rel="noopener noreferrer nofollow ugc">这里</a>可以看到一些示例代码</p>
+<p>比如第一个Hello World的样例代码,把hello world改成Happy Hacking</p>
+<pre><code>DELAY 3000
+GUI r
+DELAY 500
+STRING notepad
+DELAY 500
+ENTER
+DELAY 750
+STRING Happy Hacking  !!!
+ENTER
+</code></pre>
+<p>然后用这里的<a href="https://nixu-corp.github.io/" rel="noopener noreferrer nofollow ugc">在线工具</a><br>
+把大黄鸭代码转换成Digispark的代码(注意Board要选Digispark)</p>
+<pre><code>/*
+ * Generated with &lt;3 by Dckuino.js, an open source project !
+ */
+
+#include &lt;avr/pgmspace.h&gt;
+#include "DigiKeyboard.h"
+const char line1[] PROGMEM = "notepad";
+const char line2[] PROGMEM = "Happy Hacking!!!";
+
+char buffer[256];
+
+#define GetPsz(x) (strncpy_P(buffer, (char*)x, 256))
+#define KEY_UP_ARROW		0x52
+#define KEY_DOWN_ARROW	0x51
+#define KEY_LEFT_ARROW		0x50
+#define KEY_RIGHT_ARROW		0x4F
+#define KEY_LEFT_GUI			0xE3
+#define KEY_ESC				0x29
+#define KEY_TAB				0x2B
+
+void digiBegin() {
+  DigiKeyboard.sendKeyStroke(0,0);
+  DigiKeyboard.delay(50);
+}
+
+void digiEnd() {
+  const int led=1;
+  pinMode(led, OUTPUT);
+  while (1) {
+    digitalWrite(led, !digitalRead(led));
+    DigiKeyboard.delay(1000);
+  }
+}
+
+void printText(char *txt) {
+  DigiKeyboard.print(txt);
+  DigiKeyboard.update();
+}
+
+void setup() {
+  digiBegin();
+
+  DigiKeyboard.delay(3000);
+
+  DigiKeyboard.sendKeyStroke(KEY_R,MOD_GUI_LEFT);
+
+  DigiKeyboard.delay(500);
+
+  // notepad
+  printText(GetPsz(line1));
+
+  DigiKeyboard.delay(500);
+
+  DigiKeyboard.sendKeyStroke(KEY_ENTER);
+
+  DigiKeyboard.delay(750);
+
+  // Happy Hacking!!!
+  printText(GetPsz(line2));
+
+  DigiKeyboard.sendKeyStroke(KEY_ENTER);
+
+  digiEnd();
+
+}
+/* Unused endless loop */
+void loop() {}
+</code></pre>
+<h2>上传</h2>
+<p>Ardunio IDE中选择<code>工具-&gt;开发板-&gt;Digispark (Default - 16.5mhz)</code></p>
+<p><a class="photo" href="../../../uploads/default/original/1X/4d513964d35b6040ee4e7891764605bc2967fe3d.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/4d513964d35b6040ee4e7891764605bc2967fe3d.png" width="494"></a></p>
+<p>然后点击<code>项目-&gt;上传</code>等待编译完成</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/cf250007eda6032aad17acea1dd87818d616b653.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/cf250007eda6032aad17acea1dd87818d616b653.png" width="576"></a></p>
+<p>然后插入Digispark 开始上传</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/f573e0bcbfd1f5ac31c3414418e070b3571131ec.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f573e0bcbfd1f5ac31c3414418e070b3571131ec.png" width="483"></a></div>
+<p>一旦上传完成，你会看到电脑自动的打开了<code>运行</code>然后打开了<code>notepad</code>,自动写了一句话</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/5bf997a079fc7c9de9afb4927e26eb0e2fb22a2b.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/5bf997a079fc7c9de9afb4927e26eb0e2fb22a2b.png" width="620"></a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=10">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

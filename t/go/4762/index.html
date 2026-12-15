@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>go样本加载过程分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>go样本加载过程分析</h1>
+<div class="summary">2021-06-22　·　1 条回复　·　3,887 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-22 17:20</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>go样本加载过程分析</h1>
+<h2>descriptions</h2>
+<p>在某一次投稿时候，审核的大佬发现我分析的偏了(其实就是菜)，分析了很多的库函数，还犯了些很有意思的错误，既然分析偏了，那就把go的加载过程好好研究一番，弄明白了，本篇文章只是站在样本分析的角度去看go的加载，更加的详细的直接看底部的引用链接。</p>
+<h2>加载符号表</h2>
+<p>当我们将样本投入<code>exeinfo</code>或者<code>die</code>查壳发现是go的样本，然后在投入<code>ida</code>分析的时候，我们发现<code>ida</code>没有识别函数符号，都是<code>sub_xxxxxx</code>这样的函数，此时我们是没有办法分析的，我们需要加载go的符号表</p>
+<hr>
+<h2>项目地址</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/sibears/IDAGolangHelper" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/sibears/IDAGolangHelper" rel="noopener noreferrer nofollow ugc">GitHub - sibears/IDAGolangHelper: Set of IDA Pro scripts for parsing GoLang...</a></h3>
+<p>Set of IDA Pro scripts for parsing GoLang types information stored in compiled binary - GitHub - sibears/IDAGolangHelper: Set of IDA Pro scripts for parsing GoLang types information stored in compi...</p>
+</article>
+
+<div></div>
+</aside>
+<hr>
+<p>以上贴的版本是<code>Python3</code>的，由于我自己是mac的，所以，只能用py2的，py2的版本如下<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://gitlab.com/zaytsevgu/GoUtils2.0" rel="noopener noreferrer nofollow ugc">GitLab</a>
+</header>
+<article>
+
+<h3><a href="https://gitlab.com/zaytsevgu/GoUtils2.0" rel="noopener noreferrer nofollow ugc">Egor Zaytsev / GoUtils2.0 · GitLab</a></h3>
+<p>Rewritted version of goutils</p>
+</article>
+
+<div></div>
+</aside>
+<h3>使用以及安装方法</h3>
+<p><code>git clone</code>之后，将<code>GO_Utils</code>和<code>go_entry.py</code>移动到<code>ida</code>的<code>python</code>内<br>
+然后重启<code>ida</code>，<code>File——&gt;Script Command</code>，载入插件<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/48a84642940f7f2f0d884e3b400cd5f021b2e573.jpeg" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/4/48a84642940f7f2f0d884e3b400cd5f021b2e573.jpeg" width="690"></a></div>
+<p>然后点击<code>run</code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2d52a53e32af3ee1f17ee589c4814b9a1e87b48f.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/2/2d52a53e32af3ee1f17ee589c4814b9a1e87b48f.png" width="609"></a></div>
+<p>看以上图片 ，第一步第二步是检测样本go版本，检测结果会输出到<code>OUTPUT Windows</code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f6f9421834cfd2b724fc51981b6cc536033d3690.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/f/f6f9421834cfd2b724fc51981b6cc536033d3690.png" width="690"></a></div><br>
+基本就识别出来了，<code>function names</code>对应的函数名也会相应的显示出来<br>
+类似的项目还有
+<pre><code>https://github.com/strazzere/golang_loader_assist
+
+https://github.com/0xjiayu/go_parser
+</code></pre>
+<h2>Go程序是怎么运行起来的</h2>
+<p>当我们开始之前，我们先看一个图<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/971d03b9d4d862c1049d1d0e480c9712c0b1d76f.jpeg" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/9/971d03b9d4d862c1049d1d0e480c9712c0b1d76f.jpeg" width="452"></a></div><br>
+因为golang最关键的就是<code>runtime</code>，有点类似<code>java</code>的虚拟机，不过<code>runtime</code>不是虚拟机，把它理解成标准库更贴切，这张图目的就是让我们更好的了解，当样本被执行的时候，究竟都发生了什么，有一个整体分析的思路<br>
+我们这里通过一个小的样本来说明，当我们直接把样本投入到<code>IDA</code>进行调试<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/de740e8d9471ac889f058a88820ec10ea2c0fd5b.jpeg" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/d/de740e8d9471ac889f058a88820ec10ea2c0fd5b.jpeg" width="690"></a></div>
+<pre><code>.text:0000000000465CC0 ; [00000005 BYTES: COLLAPSED FUNCTION _rt0_amd64_windows. PRESS CTRL-NUMPAD+ TO EXPAN
+</code></pre>
+<p>直接停在了<code>_rt0_amd64_windows</code>，那为什么会停在这个函数？<br>
+这里就不得不提一下程序的执行过程中的<code>编译过程</code>和<code>链接过程</code></p>
+<p>编译过程是把预处理完的文件进行一系列词法分析，语法分析，语义分析，优化后生成相应的汇编代码文件。</p>
+<p>链接过程是把源代码模块独立的编译，然后按照需要将他们“组装”起来，这其中包括地址和空间分配，符号，重定位等等</p>
+<p><code>go</code>也不例外，<code>go</code>需要使用链接器将单个的文件进行链接组装，我们来简单看一下代码</p>
+<blockquote>
+<p><a href="https://tip.golang.org/src/cmd/link/internal/ld/lib.go" rel="noopener noreferrer nofollow ugc">https://tip.golang.org/src/cmd/link/internal/ld/lib.go</a></p>
+</blockquote>
+<pre><code>//linux build
+if *flagEntrySymbol == "" {
+  switch ctxt.BuildMode {
+  case BuildModeCShared, BuildModeCArchive:
+    *flagEntrySymbol = fmt.Sprintf("_rt0_%s_%s_lib", buildcfg.GOARCH, buildcfg.GOOS)
+  case BuildModeExe, BuildModePIE:
+    *flagEntrySymbol = fmt.Sprintf("_rt0_%s_%s", buildcfg.GOARCH, buildcfg.GOOS)
+  case BuildModeShared, BuildModePlugin:
+    // No *flagEntrySymbol for -buildmode=shared and plugin
+  default:
+    Errorf(nil, "unknown *flagEntrySymbol for buildmode %v", ctxt.BuildMode)
+  }
+}
+</code></pre>
+<pre><code>//windows build
+if(INITENTRY == nil) {
+		INITENTRY = mal(strlen(goarch)+strlen(goos)+20);
+		if(!flag_shared) {
+			sprint(INITENTRY, "_rt0_%s_%s", goarch, goos);
+		} else {
+			sprint(INITENTRY, "_rt0_%s_%s_lib", goarch, goos);
+		}
+	}
+	lookup(INITENTRY, 0)-&gt;type = SXREF;
+</code></pre>
+<p>我们综合代码分析出，如果用户没有指定用户地址，那么在<code>x84_64</code>下生成的<code>exe</code>程序默认入口地址就是<code>_rt0_amd64_windows</code>，这时候你分析样本时候，样本在<code>ida</code>一打开，如果是<code>PE</code>的就会自动跳转到<code>_rt0_amd64_windows</code>，如果是<code>ELF</code>就会自动跳转到<code>_rt0_amd64_linux</code><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d5810a6745bb0bf1d07291edf1be740aade73348.jpeg" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/d/d5810a6745bb0bf1d07291edf1be740aade73348.jpeg" width="690"></a></div><br>
+然后我们<code>F8</code>继续调试，程序进行一系列的调用
+<pre><code>.text:000000000046271E loc_46271E:                             ; CODE XREF: _rt0_amd64+A1↑j
+.text:000000000046271E lea     rdi, qword_570438
+.text:0000000000462725 call    runtime_settls
+.text:000000000046272A mov     rbx, gs:28h
+.text:0000000000462733 mov     qword ptr [rbx+0], 123h
+.text:000000000046273E mov     rax, cs:qword_570438
+.text:0000000000462745 cmp     rax, 123h
+.text:000000000046274B jz      short loc_462752
+.text:000000000046274D call    runtime_abort                   ; 设置线程本地存储
+.text:0000000000462752 ; ---------------------------------------------------------------------------
+.text:0000000000462752
+.text:0000000000462752 loc_462752:                             ; CODE XREF: _rt0_amd64+10B↑j
+.text:0000000000462752 mov     rbx, gs:28h
+.text:000000000046275B lea     rcx, unk_570260                  
+.text:0000000000462762 mov     [rbx+0], rcx
+.text:0000000000462769 lea     rax, unk_5703E0                  
+.text:0000000000462770 mov     [rax], rcx
+.text:0000000000462773 mov     [rcx+30h], rax
+.text:0000000000462777 cld                                       
+.text:0000000000462778 call    runtime_check                   
+.text:000000000046277D mov     eax, dword ptr [rsp+28h+var_18]
+.text:0000000000462781 mov     [rsp+28h+var_28], eax
+.text:0000000000462784 mov     rax, [rsp+28h+var_10]
+.text:0000000000462789 mov     [rsp+28h+var_20], rax
+.text:000000000046278E call    runtime_args                    ; 初始化执行文件绝对路径
+.text:0000000000462793 call    runtime_osinit                  ; 初始化cpu核数以及内存
+.text:0000000000462798 call    runtime_schedinit               ; 初始化命令行参数、环境变量、gc、栈空间等等
+.text:000000000046279D lea     rax, off_4EEB20                 ;
+.text:00000000004627A4 push    rax
+.text:00000000004627A5 push    0
+.text:00000000004627A7 call    runtime_newproc                 ; 创建新的goroutine，只是获取参数的起始地址与相关寄存器，真正干活的是newproc1()
+.text:00000000004627AC pop     rax
+.text:00000000004627AD pop     rax
+.text:00000000004627AE call    runtime_mstart                  ; 启动线程M
+.text:00000000004627B3 call    runtime_abort                   ; 初始化，内存管理，调用用户自己开发的main_xxx
+.text:00000000004627B3 _rt0_amd64 endp
+</code></pre>
+<p>go bootstarp的流程就是首先，检查<code>cpu</code>是否符合，配置好样本运行相关的参数，然后，进行tls初始化(具体看第三个链接)，然后调用<code>runtime.args</code>、<code>runtime.osinit</code>、<code>runtime.schedinit</code>配置好样本加载时候的各种变量以及调度器，总结如下<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/cbd583eed7acedec1cb6d022b5f1c567a5fae862.png" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/c/cbd583eed7acedec1cb6d022b5f1c567a5fae862.png" width="690"></a></div><br>
+然后执行到<code>main</code>这，这块基本就执行攻击者自己实现的恶意代码了，就是以<code>main_xxxx</code>开头的基本都是攻击者自己实现的，我们分析的时候主要分析这块就可以<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/856a4d03f87c1ba035a25063c5691d2ce4f5a15e.jpeg" title="7" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/8/856a4d03f87c1ba035a25063c5691d2ce4f5a15e.jpeg" width="597"></a></div><br>
+那么，我们了解完以上，如果攻击者自己实现了一个包或者模块时候，会在<code>main_main</code>之前启动，比如说<code>init_xxx()</code>,<code>xxxx_init</code>,<code>xxx_initx</code>等等，常用来运行前的注册，比如说decoder，parser的注册，运行时只需计算一次的模块，比如<code>sync.once </code>或者全局数据库连接句柄的初始化等等<br>
+我们怎么判断是不是，<code>init()</code>函数具有以下特点
+<ol>
+<li>不能被其他函数调用，这里我们可以按<code>x</code>，查看交叉引用情况</li>
+<li>该函数没有输入参数和返回值</li>
+<li>每个包可能有多个<code>init</code>函数</li>
+<li>包的每个源文件可以有多个<code>init</code>函数</li>
+<li>简单理解就是，导入包依赖关系决定<code>init</code>函数执行顺序(官方解释，不同包的<code>init</code>函数，按照导入包的依赖关系决定<code>init</code>函数的执行顺序)</li>
+<li>
+<code>init</code>函数在<code>main</code>执行之前，会由<code>runtime</code>来调用</li>
+</ol>
+<h2>参考链接</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://jiayu0x.com/2020/09/28/go-binary-reverse-engineering-tips-and-example/" rel="noopener noreferrer nofollow ugc">JiaYu's Blog</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://jiayu0x.com/2020/09/28/go-binary-reverse-engineering-tips-and-example/" rel="noopener noreferrer nofollow ugc">Go二进制文件逆向分析从基础到进阶(完结篇)——Tips与实战案例</a></h3>
+<p>本文首发于安全客: https://www.anquanke.com/post/id/218674
+书接前文，本文介绍 Go 语言二进制文件逆向的几个 Tips，最后用实际案例演示一个 Go 二进制文件逆向分析的进阶玩法——还原复杂数据结构的 Go 语言定义。
+
+传送门：
+
+Go二进制文件逆向分析从基础到进阶——综述
+Go二进制文件逆向分析从基础到进阶——MetaInfo、函数符号和源码文件路径</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://www.cnblogs.com/qcrao-2018/p/11124360.html" rel="noopener noreferrer nofollow ugc">cnblogs.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.cnblogs.com/qcrao-2018/p/11124360.html" rel="noopener noreferrer nofollow ugc">Go 程序是怎样跑起来的 - Stefno - 博客园</a></h3>
+<p>Go程序是怎样跑起来的？本文从编码、编译、汇编、链接、运行、退出这些环节一一探索。</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://www.cnblogs.com/flhs/p/12657348.html" rel="noopener noreferrer nofollow ugc">cnblogs.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.cnblogs.com/flhs/p/12657348.html" rel="noopener noreferrer nofollow ugc">Golang源码学习：调度逻辑（一）初始化 - 虾敏四把刀 - 博客园</a></h3>
+<p>本文所使用的Golang为1.14，dlv为1.4.0。 源代码 开始调试 可以看到最开始是从_rt0_amd64_linux执行，然后直接跳转到_rt0_amd64。执行si进入_rt0_amd64</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://jiayu0x.com/2020/09/28/go-binary-reverse-engineering-tips-and-example/" rel="noopener noreferrer nofollow ugc">JiaYu's Blog</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://jiayu0x.com/2020/09/28/go-binary-reverse-engineering-tips-and-example/" rel="noopener noreferrer nofollow ugc">Go二进制文件逆向分析从基础到进阶(完结篇)——Tips与实战案例</a></h3>
+<p>本文首发于安全客: https://www.anquanke.com/post/id/218674
+书接前文，本文介绍 Go 语言二进制文件逆向的几个 Tips，最后用实际案例演示一个 Go 二进制文件逆向分析的进阶玩法——还原复杂数据结构的 Go 语言定义。
+
+传送门：
+
+Go二进制文件逆向分析从基础到进阶——综述
+Go二进制文件逆向分析从基础到进阶——MetaInfo、函数符号和源码文件路径</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+<a href="https://blog.iceinto.com/posts/go/start/" rel="noopener noreferrer nofollow ugc">blog.iceinto.com</a>
+</header>
+<article>
+
+<h3><a href="https://blog.iceinto.com/posts/go/start/" rel="noopener noreferrer nofollow ugc">Golang 启动流程-流程分析版</a></h3>
+<p>还记得当时我们学习 TP(ThinkPHP)时候想搞清楚框架运行流程，然后就进行各种断点和代码阅读，现在就想搞清楚Go程序的启动流程是什么？
+启动流程分析 请注意这篇博客中会有很多汇编代码，你需要提前了解一下这方面的知识（Go 汇编器快速入门请参考这里）。让我们开始吧！
+当前的Go版本为：go1.11.5 darwin/amd64
+package main import "fmt" func main() { fmt.Println("Hell asm!") }  然后，编译并链接：
+go...</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://zhuanlan.zhihu.com/p/111370792" rel="noopener noreferrer nofollow ugc">知乎专栏</a>
+</header>
+<article>
+
+<h3><a href="https://zhuanlan.zhihu.com/p/111370792" rel="noopener noreferrer nofollow ugc">go runtime 简析</a></h3>
+<p>golang 为什么效率高，goroutine 的是怎么执行的？golang runtime 是什么？本文将会对 golang runtime 进行简析.Go Runtime 的总览golang 的 runtime 在 golang 中的地位类似于 Java 的虚拟机，不过 go runtime …</p>
+</article>
+
+<div></div>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2021-06-24 17:33</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>好东西</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

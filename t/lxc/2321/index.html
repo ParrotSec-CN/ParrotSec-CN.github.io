@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>lxc容器的简单使用 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>lxc容器的简单使用</h1>
+<div class="summary">2018-12-17　·　0 条回复　·　3,034 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-12-17 13:09</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>安装</h1>
+<pre><code># apt install lxc
+</code></pre>
+<h1>设置</h1>
+<pre><code># service start lxc     # 测试lxc是否可以初始化
+
+# systemctl enable lxc   # 加入开机启动项
+</code></pre>
+<h1>创建容器</h1>
+<pre><code># lxc-create -n 容器名 -t 模板名 
+</code></pre>
+<ul>
+<li>模板目录 /usr/share/lxc/templates/</li>
+</ul>
+<p>比如创建一个Debian容器</p>
+<pre><code># apt install debootstrap    # 创建容器内系统需要的工具
+
+# lxc-create -n debian00 -t debian
+</code></pre>
+<p>等待创建完成</p>
+<h1>配置容器</h1>
+<pre><code># cd /var/lib/lxc/容器名/rootfs
+
+# vim ./etc/ssh/sshd_config     # 修改ssh默认端口和允许root登录
+</code></pre>
+<p>加入或修改</p>
+<pre><code>#Port 22
+Port 3322   # 修改默认监听端口为3322
+
+#PermitRootLogin prohibit-password
+PermitRootLogin yes
+</code></pre>
+<pre><code># lxc-exectue -n 容器名 passwd    # 设置容器内root密码
+</code></pre>
+<h2>配置网络连接方式</h2>
+<pre><code># vim /var/lib/lxc/容器名/config
+</code></pre>
+<p>加入或修改</p>
+<pre><code>#lxc.network.type = empty
+lxc.network.type = none    # 与外部共享网络命名空间
+</code></pre>
+<h1>启动</h1>
+<pre><code># lxc-start -n 容器名
+</code></pre>
+<h1>连接</h1>
+<pre><code># ssh -p 3322 root@localhost    # 通过ssh连接
+</code></pre>
+<h1>启动失败</h1>
+<p>一些解决方案</p>
+<ul>
+<li>
+<p>使用htop追踪启动过程 查看无法启动的服务, 尝试禁用或修复</p>
+</li>
+<li>
+<p>移除或修改容器内与外部服务(共用网络命名空间) 端口冲突的项</p>
+</li>
+</ul>
+<h1>用途</h1>
+<p>可以在任意发行上在lxc里面运行另一个linux发行</p>
+<p>可以模拟一个环境而不污染外部系统</p>
+<p>可以在各个容器中运行服务</p>
+<p>易于搬迁</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Parrort中添加ppa源的问题 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>Parrort中添加ppa源的问题</h1>
+<div class="summary">2017-08-26　·　10 条回复　·　3,905 次浏览　问题求助</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(77 45% 37%)">N</span><a class="author" href="../../../archive.html?author=nothing_sec">nothing_sec</a><time class="stamp">2017-08-26 17:34</time><a href="#p1" class="number">#1</a></div><div class="text"><p>parrort自带php版本过高，卸载后想装php5.6版本的，可是无法添加ppa源，求解决方案</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-26 20:27</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>注意</strong></p>
+<p>把ppa源添加到<code>/etc/sources.list</code> 而不是<code>/etc/apt/sources.list.d/parrot.list</code></p>
+<p>然后</p>
+<pre><code>apt-get update
+apt-get install xxxx
+</code></pre>
+<p>中间会因为没有添加公钥的原因提示安全错误，忽视即可</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(77 45% 37%)">N</span><a class="author" href="../../../archive.html?author=nothing_sec">nothing_sec</a><time class="stamp">2017-08-27 17:51</time><a href="#p3" class="number">#3</a></div><div class="text"><p>这个无法像ubuntu或者debian那样直接使用add添加ppa源是么，提示模板错误</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(77 45% 37%)">N</span><a class="author" href="../../../archive.html?author=nothing_sec">nothing_sec</a><time class="stamp">2017-08-27 18:04</time><a href="#p4" class="number">#4</a></div><div class="text"><p>在/etc/sources.list中是添加ppa:ondrej/php5-5.6这样的形式还是直接ondrej/php5-5.6，两种情况都试了。都无法使用！</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-27 18:33</time><a href="#p5" class="number">#5</a></div><div class="text"><p>是我理解错误，我以为你说的ppa源是类似这样的</p>
+<pre><code>deb http://ppa.launchpad.net/hzwhuang/ss-qt5/ubuntu devel main 
+</code></pre>
+<p>抱歉没有在parrot中添加过你说的ppa源</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(77 45% 37%)">N</span><a class="author" href="../../../archive.html?author=nothing_sec">nothing_sec</a><time class="stamp">2017-08-27 19:26</time><a href="#p6" class="number">#6</a></div><div class="text"><p>感谢，我已经找到了，就是这个linux内置的东西版本太高了，还有很多东西不兼容。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-08-31 11:21</time><a href="#p7" class="number">#7</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrort-ppa/289/index.html#p2" rel="noopener noreferrer nofollow ugc">Akira:</a></div>
+<blockquote>
+<p>把ppa源添加到/etc/sources.list 而不是/etc/apt/sources.list.d/parrot.list</p>
+</blockquote>
+</aside>
+<p>忘了在哪个帖子里看到，应该保持sources.list是空的，源应该写在sources.list.d/parrot.list中，<br>
+这里的结论却相反，这是为什么呢？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-31 20:56</time><a href="#p8" class="number">#8</a></div><div class="text"><p><code>sources.list</code>可用来添加<code>custom</code>源</p>
+<pre><code># This file is empty, feel free to
+# add here your custom APT repositories
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-24 14:38</time><a href="#p9" class="number">#9</a></div><div class="text"><p>也可以的。<br>
+要安装software-properties-common和apt-file 然后自己编辑修改下add-apt-repository<br>
+就可以添加ppa源了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-11-30 14:25</time><a href="#p11" class="number">#11</a></div><div class="text"><p>今天在安装Pycharm的时候想用源来安装，百度查到了一种ppa源安装的方式如下:</p>
+<pre><code>sudo add-apt-repository ppa:mystic-mirage/pycharm
+sudo apt-get update
+sudo apt-get install pycharm
+</code></pre>
+<p>我执行了上面的命令</p>
+<pre><code>apt install software-properties-common apt-file
+</code></pre>
+<p>然后执行ppa添加的命令时候出现错误</p>
+<pre><code>└──╼ #add-apt-repository ppa:mystic-mirage/pycharm
+Traceback (most recent call last):
+  File "/usr/bin/add-apt-repository", line 95, in &lt;module&gt;
+    sp = SoftwareProperties(options=options)
+  File "/usr/lib/python3/dist-packages/softwareproperties/SoftwareProperties.py", line 109, in __init__
+    self.reload_sourceslist()
+  File "/usr/lib/python3/dist-packages/softwareproperties/SoftwareProperties.py", line 599, in reload_sourceslist
+    self.distro.get_sources(self.sourceslist)    
+  File "/usr/lib/python3/dist-packages/aptsources/distro.py", line 93, in get_sources
+    (self.id, self.codename))
+aptsources.distro.NoDistroTemplateException: Error: could not find a distribution template for Parrot/JollyRoger
+
+
+</code></pre>
+<p>看到你回复中的这句话:</p>
+<aside class="quote">
+<div class="title"><a href="../../../t/parrort-ppa/289/index.html#p9" rel="noopener noreferrer nofollow ugc">yagami:</a></div>
+<blockquote>
+<p>编辑修改下add-apt-repository</p>
+</blockquote>
+</aside>
+<p>是不是指要修改软件的配置文件？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article><article id="p15" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-30 14:56</time><a href="#p15" class="number">#15</a></div><div class="text"><p>我是用一个比较老的办法。具体可以参考 <a href="https://blog.anantshri.info/howto-add-ppa-in-debian/" rel="noopener noreferrer nofollow ugc">https://blog.anantshri.info/howto-add-ppa-in-debian/</a><br>
+我之前在kali里是这样做的。<br>
+apt-get install software-properties-common<br>
+apt-get install apt-file<br>
+apt-file update<br>
+apt-file search add-apt-repository<br>
+wget <a href="http://blog.anantshri.info/content/uploads/2010/09/add-apt-repository.sh.txt" rel="noopener noreferrer nofollow ugc">http://blog.anantshri.info/content/uploads/2010/09/add-apt-repository.sh.txt</a><br>
+mv add-apt-repository.sh.txt /usr/sbin/add-apt-repository<br>
+修改<br>
+<a href="http://ppa.launchpad.net/%24ppa_name/ubuntu" rel="noopener noreferrer nofollow ugc">http://ppa.launchpad.net/$ppa_name/ubuntu</a> lucid main<br>
+成<br>
+<a href="http://ppa.launchpad.net/%24ppa_name/ubuntu" rel="noopener noreferrer nofollow ugc">http://ppa.launchpad.net/$ppa_name/ubuntu</a> xenial main</p>
+<p>chmod +x /usr/sbin/add-apt-repository<br>
+chown root:root /usr/sbin/add-apt-repository</p>
+<p>然后比如要添加ppa源就运行  /usr/sbin/add-apt-repository ppa:mystic-mirage/pycharm</p>
+<p>如果运行apt-get  update这里会提示由于没有公钥，无法验证下列签名： NO_PUBKEY XXXXXXXXXXXXXXXX<br>
+只要截取key的后八位手动运行下apt-key adv --keyserver <a href="http://keyserver.ubuntu.com" rel="noopener noreferrer nofollow ugc">keyserver.ubuntu.com</a> --recv XXXXXXXX<br>
+然后再apt-get update 就可以了。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span><a class="navlink" href="#p11">↩ 回复 #11</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

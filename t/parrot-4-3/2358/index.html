@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Parrot 4.3发行说明 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>Parrot 4.3发行说明</h1>
+<div class="summary">2018-12-26　·　0 条回复　·　2,171 次浏览　发布说明</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2018-12-26 14:58</time><a href="#p1" class="number">#1</a></div><div class="text"><p><em>使用Chrome自动翻译，机器翻译未必可靠，如有条件，请访问<a href="https://blog.parrotsec.org/parrot-4-3-release-notes" rel="noopener noreferrer nofollow ugc">原版链接</a>获取更多信息</em></p>
+<p>POSTED <a href="https://blog.parrotsec.org/parrot-4-3-release-notes/" rel="noopener noreferrer nofollow ugc">03/11/2018</a> <a href="https://blog.parrotsec.org/author/palinuro/" rel="noopener noreferrer nofollow ugc">PALINURO</a></p>
+<p><strong>Parrot 4.3现在可供下载。</strong></p>
+<p>此版本提供安全性和稳定性更新，是我们开发LTS版Parrot的计划的起点。</p>
+<h3>我们的Parrot LTS计划</h3>
+<p>我们正在开发Parrot LTS分支，这是一个长期支持，基于发布的分发，为我们的所有架构的用户提供长期可靠性。<br>
+我们的计划是将它发布到下一个Debian稳定版本，计划在明年推出。<br>
+我们将继续为x86_64架构提供滚动版本分支，其中包括我们工具的所有主要版本更新并测试我们的所有新功能。</p>
+<p>在我们的愿景中，LTS并不意味着过时。我们认为我们的LTS分支应遵循我们包含的所有工具和系统组件的本机发布过程，并且我们不会在repo中保留过时和不受支持的软件包版本，但我们正在开发新的构建节点以提供更新的后端端口所有支持的软件。</p>
+<p>当然Parrot 4.3还不是LTS，但它是我们计划在明年夏天达到的最终目标的中间步骤。</p>
+<h3>Linux 4.18</h3>
+<p>Linux更新到4.18.10版本，linux 4.19即将发布。</p>
+<h3>Firefox 63</h3>
+<p>Firefox 63提供了显着的安全和隐私功能，但它已不再适用于32位系统，因此我们在所有不支持的体系结构上切换到firefox-esr。</p>
+<h3>Wine 菜单</h3>
+<p>我们修复了鹦鹉菜单配置中的一个错误，该错误导致几个菜单类别无法显示。<br>
+这修复了一个再次出现的Wine菜单消失的bug。</p>
+<h3>Bashrc更新</h3>
+<p>Parrot .bashrc文件已更新，现在它提供了更好的快照支持， <em>ll</em> 别名现在以人类可读格式显示大小，并且它不再像之前那样覆盖某些全局设置。</p>
+<h3>Java 11</h3>
+<p>OpenJDK 11现在是默认的java提供程序。</p>
+<h3>Anonsurf</h3>
+<p>Anonsurf获得了重要的稳定性升级，现在它并没有弄乱dns配置。</p>
+<h3>新鹦鹉图标</h3>
+<p>MAIA图标主题的Parrot版本已更新。<br>
+我们删除了许多旧的未使用的图标，并用更新的图标替换它们。</p>
+<h3>核心更新</h3>
+<p>Parrot 4.3提供了Debian测试的最新更新以及对沙盒系统的许多改进，实际上firejail和apparmor都获得了重大更新，现在整个系统更加流畅，更安全，更可靠。</p>
+<h2>下载</h2>
+<p><a href="https://www.parrotsec.org/download.php" rel="noopener noreferrer nofollow ugc">下载Parrot 4.3</a></p>
+<h2>从以前的版本升级</h2>
+<blockquote>
+<p>sudo full-upgrade</p>
+</blockquote>
+<p>要么</p>
+<blockquote>
+<p>sudo apt update<br>
+sudo apt full-upgrade</p>
+</blockquote>
+<h3>实验性KDE编辑</h3>
+<p>我们发布了一个以KDE Plasma桌面环境为特色的实验家庭版。</p>
+<p>一旦足够可靠，我们将在下载页面中加入。</p>
+<p>同时，您可以从<a href="https://archive.parrotsec.org/parrot/iso/4.3" rel="noopener noreferrer nofollow ugc">https://archive.parrotsec.org/parrot/iso/4.3</a>手动下载</p>
+<p><strong>以下是我们在此版本中包含的一些最相关的工具更新的简短列表：</strong></p>
+<ul>
+<li>aircrack 1.3 - &gt; 1.4</li>
+<li>airgeddon 8.11 - &gt; 8.12</li>
+<li>anonsurf 2.8.1</li>
+<li>armitage 2015-08-13 - &gt; 2016-07-09 * bettercap<br>
+2.8 - &gt; 2.10</li>
+<li>dradis 3.9 - &gt; 3.10</li>
+<li>fern-wifi-cracker 2.6 - &gt; 2.7</li>
+<li>fping 4.0 - &gt; 4.1</li>
+<li>netsniff-ng 0.6.4 - &gt; 0.6.5</li>
+<li>faraday ide 3.0.1 - &gt; 3.2</li>
+<li>radare2 2.8.0 - &gt; 3.0.1</li>
+<li>sqlmap 1.2.8 - &gt; 1.2.10</li>
+<li>sslscan 1.11.11 - &gt; 1.11.12</li>
+<li>stunnel4 5.48 - &gt; 5.49</li>
+<li>t50 5.7.1 - &gt; 5.8.2</li>
+<li>theharvester 2.7.2 - &gt; 3.0</li>
+<li>tor 0.3.3 - &gt; 0.3.4</li>
+<li>tshark 2.6.3 - &gt; 2.6.4</li>
+<li>wapiti 2.3.0 - &gt; 3.0.1</li>
+<li>weevely 3.6.2 - &gt; 3.7.0</li>
+<li>wireshark 2.6.3 - &gt; 2.6.4</li>
+<li>wpscan 2.9.4 - &gt; 3.3。2</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

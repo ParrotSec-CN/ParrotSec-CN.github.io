@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>笔记本鹦鹉怎么装NVDIA驱动uhd630&amp;gtx1050[sloved] · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>笔记本鹦鹉怎么装NVDIA驱动uhd630&amp;gtx1050[sloved]</h1>
+<div class="summary">2019-10-02　·　3 条回复　·　2,787 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-10-02 05:14</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>笔记本鹦鹉怎么装NVDIA驱动？以uhd630&amp;gtx1050双显卡为例[sloved]</h1>
+<h2>简述</h2>
+<p>值夜班偶然按照官方文档折腾了一下，成功驱动了自己的gtx1050驱动</p>
+<h2>参考了官方的文档</h2>
+<p><a class="" href="https://docs.parrotlinux.org/info/gpu-drivers/" rel="noopener noreferrer nofollow ugc">https://docs.parrotlinux.org/info/gpu-drivers/</a></p>
+<h2>物理硬件</h2>
+<pre><code>`:oho/-`
+`mMMMMMMMMMMMNmmdhy-                      hacker@parrot 
+dMMMMMMMMMMMMMMMMMMs`                    ------------- 
++MMsohNMMMMMMMMMMMMMm/                   OS: Parrot GNU/Linux 4.7 x86_64 
+.My   .+dMMMMMMMMMMMMMh.                 Host: 911 
++       :NMMMMMMMMMMMMNo                Kernel: 5.2.0-2parrot1-amd64 
+         `yMMMMMMMMMMMMMm:              Uptime: 30 mins 
+           /NMMMMMMMMMMMMMy`            Packages: 4266 (dpkg), 3 (snap) 
+            .hMMMMMMMMMMMMMN+           Shell: bash 5.0.3 
+                ``-NMMMMMMMMMd-         Resolution: 1920x1080, 1920x1080 
+                   /MMMMMMMMMMMs`       DE: MATE 
+                    mMMMMMMMsyNMN/      WM: Metacity (Marco) 
+                    +MMMMMMMo  :sNh.    WM Theme: ARK-Dark 
+                    `NMMMMMMm     -o/   Theme: ARK-Dark [GTK2/3] 
+                     oMMMMMMM.          Icons: maia [GTK2/3] 
+                     `NMMMMMM+          Terminal: mate-terminal 
+                      +MMd/NMh          Terminal Font: Monospace 13 
+                       mMm -mN`         CPU: Intel i7-8750H (12) @ 4.100GHz 
+                       /MM  `h:         GPU: Intel UHD Graphics 630 
+                        dM`   .         GPU: NVIDIA GeForce GTX 1050 Mobile 
+                        :M-             Memory: 4793MiB / 23890MiB 
+                         d:
+                         -+                                     
+                          -
+
+
+</code></pre>
+<h2>NVIDA驱动安装</h2>
+<p>将Nouveau驱动程序加入黑名单</p>
+<pre><code>sudo vim /etc/modprobe.d/blacklist-nouveau.conf
+</code></pre>
+<p>写入</p>
+<pre><code>blacklist nouveau
+blacklist lbm-nouveau
+options nouveau modeset=0
+alias nouveau off 
+alias lbm-nouveau off
+</code></pre>
+<p>重启</p>
+<pre><code>reboot
+</code></pre>
+<p>安装Nvidia驱动程序：</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt install nvidia-driver
+</code></pre>
+<p>安装Bumblebee和Primus：</p>
+<pre><code>sudo apt install bumblebee-nvidia primus
+</code></pre>
+<p>要测试您的配置，您可以运行以下命令：</p>
+<pre><code>optirun glxgears
+</code></pre>
+<p>如果想使用Nvidia gpu运行程序：</p>
+<pre><code>optirun yourprogram
+</code></pre>
+<p>修复使用Intel卡出现屏幕撕裂件：</p>
+<pre><code>sudo vim /usr/share/X11/xorg.conf.d/20-intel.conf
+</code></pre>
+<p>加入以下内容:</p>
+<pre><code>Section "Device"
+    Identifier "Intel Graphics"
+    Driver "intel"
+    Option "TearFree" "true"
+EndSection
+</code></pre>
+<pre><code>sudo vim /etc/bumblebee/xorg.conf.nvidia
+</code></pre>
+<p>在此文件末尾添加以下内容：</p>
+<pre><code>Section "Screen"
+    Identifier "Default Screen"
+    Device "DiscreteNvidia"
+EndSection
+</code></pre>
+<p>安装OpenCL驱动程序：</p>
+<pre><code>sudo apt install -y ocl-icd-libopencl1 nvidia-cuda-toolkit
+</code></pre>
+<p>重启，然后我们就可以看到系统设置里出现NVIDIA X 服务器设置了，不过没办法点进去设置不知道什么情况，但不影响我们使用optirun启动程序<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1f889ee763a2e94afd3e40b60badb4796ea519a0.jpeg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/1/1f889ee763a2e94afd3e40b60badb4796ea519a0.jpeg" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-12-15 23:40</time><a href="#p2" class="number">#2</a></div><div class="text"><p>刚刚在折腾NVIDIA显卡，虽然显示rev a1独显已启动<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/5/53a163e0dadb603cc472c63574c4140b9a609a5b.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/5/53a163e0dadb603cc472c63574c4140b9a609a5b.png" width="690"></a></div><br>
+但是，在<strong>optirun glxgears</strong>时候发现，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a5225178ac272fe8ece0f818abd45f403ec6373d.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/a/a5225178ac272fe8ece0f818abd45f403ec6373d.png" width="690"></a></div><br>
+报了一个这样错误，emmmm，google得知，原来没有装virtualgl<br>
+这里补充一下
+<blockquote>
+<p>VirtualGL是一个开源程序包，它使得Unix和Linux远程显示软件在运行OpenGL应用程序时具有完全的3D加速。一些远程显示软件根本运行不了OpenGL应用程序，另外一些远程软件强制OpenGL应用程序运行在速度较慢的、基于软件的OpenGL渲染器上，损害了性能的同时也损害了兼容性。传统方法将OpenGL应用程序重定向到远程X server 来支持3D硬件加速，然而，这个方法需要将OpenGL 命令和3D数据通过网络传输到客户端。这个方案难以接受，除非数据相对较小且为静态的，网络非常快，OpenGL应用程序为远程 X-Windows环境进行了定制。</p>
+</blockquote>
+<p>简单是说就是3D加速的，下载下面的deb安装</p>
+<p><a class="" href="https://sourceforge.net/projects/virtualgl/files/2.6.3/virtualgl_2.6.3_amd64.deb" rel="noopener noreferrer nofollow ugc">https://sourceforge.net/projects/virtualgl/files/2.6.3/virtualgl_2.6.3_amd64.deb</a><br>
+在去<strong>optirun glxgears</strong><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3061ad91a720bd49f097881a806ee53ee0766f4e.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/3/3061ad91a720bd49f097881a806ee53ee0766f4e.png" width="690"></a></div><br>
+已经成功可以大黄蜂来启动。
+<hr>
+<p>之前说nvidia-settings无法启动</p>
+<pre><code>┌─[✗]─[lazy@parrot]─[~/Downloads]
+└──╼ $nvidia-settings 
+
+ERROR: Unable to load info from any available system
+
+</code></pre>
+<p>其实可以用<strong>optirun nvidia-settings -c :8</strong>来配置nvidia<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/cea4c299062ab7fcb3fbe305db4ef289f4226746.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/c/cea4c299062ab7fcb3fbe305db4ef289f4226746.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-12-16 23:55</time><a href="#p3" class="number">#3</a></div><div class="text"><p><strong>稳，看来可以用来跑 wifi包了</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-12-17 19:19</time><a href="#p4" class="number">#4</a></div><div class="text"><p>哈哈，没想到我这本子还能折腾上独显驱动</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

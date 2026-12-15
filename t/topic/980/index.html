@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>一句话爆破工具cheetah · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>一句话爆破工具cheetah</h1>
+<div class="summary">2018-03-09　·　0 条回复　·　4,136 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-03-09 15:27</time><a href="#p1" class="number">#1</a></div><div class="text"><p>刚刚御剑扫到一个有意思的文件<code>123.asp</code></p>
+<p>这一看就是个webshell…然后下了个k8一句话木马爆破工具发现tm的有毒，然后找到了这款开源的爆破工具，结果真把密码爆出来了。。</p>
+<hr>
+<h1>0x00 介绍</h1>
+<p>Cheetah是一款基于字典的webshell密码爆破工具，Cheetah的工作原理是能根据自动探测出的web服务设置相关参数一次性提交大量的探测密码进行爆破，爆破效率是其他普通webshell密码暴力破解工具上千倍。</p>
+<p>项目地址：<a href="https://github.com/sunnyelf/cheetah" rel="noopener noreferrer nofollow ugc">https://github.com/sunnyelf/cheetah</a></p>
+<h1>0x01 特点</h1>
+<ul>
+<li>速度极快</li>
+<li>支持批量爆破</li>
+<li>自动伪造请求</li>
+<li>自动探测web服务设置相关参数</li>
+<li>支持读取和去重超大密码字典文件</li>
+<li>支持python 2.x和3.x</li>
+<li>目前支持php、jsp、asp、aspx webshell</li>
+</ul>
+<h1>0x02 参数说明</h1>
+<pre><code>_________________________________________________
+       ______              _____         ______
+__________  /_ _____ _____ __  /_______ ____  /_
+_  ___/__  __ \_  _ \_  _ \_  __/_  __ \ __  __ \
+/ /__  _  / / //  __//  __// /_  / /_/ / _  / / /
+\___/  / / /_/ \___/ \___/ \__/  \____/  / / /_/
+      /_/                               /_/
+
+a very fast brute force webshell password tool.
+</code></pre>
+<pre><code>usage: cheetah.py [-h] [-i] [-v] [-c] [-up] [-r] [-w] [-s] [-n] [-u] [-b]
+                   [-p [file [file ...]]]
+
+可选参数:
+  -h, --help            显示帮助信息并退出
+  -i, --info            显示程序信息并退出
+  -v, --verbose         启用详细输出模式(默认禁用)
+  -c, --clear           去重字典文件(默认禁用)
+  -up, --update         更新cheetah
+  -r , --request        指定请求方式(默认POST方式)
+  -t , --time           指定请求间隔时间(默认0秒)
+  -w , --webshell       指定webshell类型(默认自动探测)
+  -s , --server         指定web服务器名称(默认自动探测)
+  -n , --number         指定一次请求参数数量(默认自动设置)
+  -u , --url            指定webshell url地址
+  -b , --url-file       指定批量webshell urls文件
+  -p   file [file ...]  指定多个字典文件(默认使用data/pwd.list)
+</code></pre>
+<p><strong>使用示例</strong>:</p>
+<pre><code>  python cheetah.py -u http://orz/orz.php
+  python cheetah.py -u http://orz/orz.jsp -r post -n 1000 -v
+  python cheetah.py -u http://orz/orz.asp -r get -c -p pwd.list
+  python cheetah.py -u http://orz/orz -w aspx -s apache -n 1000
+  python cheetah.py -b url.list -c -p pwd1.list pwd2.list -v
+</code></pre>
+<h1>0x03 下载使用</h1>
+<pre><code>git clone https://github.com/sunnyelf/cheetah.git
+python cheetah.py 
+</code></pre>
+<h1>0x04 文件说明</h1>
+<pre><code>cheetah:
+│  .codeclimate.yml
+│  .gitignore
+│  .travis.yml
+│  cheetah.py             主程序
+│  LICENSE
+│  README.md
+│  README_zh.md
+│  update.py              更新模块
+│
+├─data
+│      big_shell_pwd.7z   高效shell大字典
+│      pwd.list           默认指定字典文件
+│      url.list           默认指定批量webshell url文件
+│      user-agent.list    用户代理文件
+│
+└─images
+        1.png
+        2.png
+        3.png
+        4.png
+        logo.jpg
+</code></pre>
+<h1>0x05 截图</h1>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/b59bb7c23d0c40005f8804f6af95f277ed1e56f8.png" title="RSTMXZH}2LMQEM@BV`(TDNQ.png" rel="noopener noreferrer nofollow ugc"><img alt="RSTMXZH}2LMQEM@BV`(TDNQ" loading="lazy" src="../../../uploads/default/original/1X/b59bb7c23d0c40005f8804f6af95f277ed1e56f8.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

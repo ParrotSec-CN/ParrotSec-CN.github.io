@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Virtualbox 开机进入UEFI shell · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>Virtualbox 开机进入UEFI shell</h1>
+<div class="summary">2018-05-28　·　0 条回复　·　13,903 次浏览　问题解决</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/b8962f60d05277a37362a69aa7844e48497b598c.jpg" alt=""><a class="author" href="../../../archive.html?author=Sephiroth">Sephiroth</a><time class="stamp">2018-05-28 22:20</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>背景</h2>
+<ul>
+<li>好久之前在虚拟机里面装的 parrot 发现启动之后没有进入引导界面，而是到了下面的奇怪界面。按英文就是也就是 UEFI shell 界面  。<br>
+一直想修复一下又比较懒，用实机比较多，毕竟虚拟机性能还是差点，刚好今天有空。<br>
+PS：当时装的好像是是 parrot 3.7 ，而且其他小伙伴貌似也没翻车。。<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/b2e3d64eb7947045dfd508789b8af6e9a8b0097c.png" title="uefi_shell.png" rel="noopener noreferrer nofollow ugc"><img alt="uefii_shell界面" loading="lazy" src="../../../uploads/default/original/1X/b2e3d64eb7947045dfd508789b8af6e9a8b0097c.png" width="690"></a></div>
+</li>
+</ul>
+<h2>原因分析</h2>
+<ul>
+<li>貌似 Virtualbox  用 EFI 引导方式安装的系统 有时候就会识别不到 系统EFI启动项 即grubx64.efi 这个文件没有成功载入。</li>
+</ul>
+<h2>简单启动</h2>
+<ul>
+<li>在 UEFI shell 下直接输入如下命令就可以回到正常的引导步骤，不过治标不治本，再次重启还是会识别不到。下面提供两种方案<br>
+PS:<br>
+1.之前我都是一点点 <code>cd</code>  到 efi文件的位置的 (￣_,￣ ) 因为要找在<code>FS0:</code> 还是 <code>FS1:</code> ,下面这个命令就直接不用找了 -_-<br>
+2.斜杠别弄反 是 <code>\</code>
+</li>
+</ul>
+<pre><code>\EFI\parrot\grubx64.efi
+</code></pre>
+<h2>方案一</h2>
+<ul>
+<li>按照 简单启动 进入系统之后输入如下两条命令</li>
+</ul>
+<pre><code>sudo mkdir /boot/efi/EFI/boot
+sudo cp /boot/efi/EFI/parrot/grubx64.efi /boot/efi/EFI/boot/bootx64.efi
+</code></pre>
+<p>PS：/boot 文件夹再往里就需要root用户才能看了，不过上面的两步操作可以正常操作，如果想确定有没有修改成功，请切换到root用户</p>
+<h2>方案二</h2>
+<ul>
+<li>直接在 UEFI shell 界面进行操作，省去了进去系统的步骤。<br>
+这里有个前提，需要知道自己EFI文件夹在 <code>FS0:</code> 还是 <code>FS1:</code>，emmm一个个试吧，没有找到合适的命令一下子显示。<br>
+具体参照下图，找到之后执行如下命令<br>
+<a class="photo" href="../../../uploads/default/original/1X/02ffb8d6bfcc813900492d02b512dbc1d582d389.png" rel="noopener noreferrer nofollow ugc"><img alt="成功引导" loading="lazy" src="../../../uploads/default/original/1X/02ffb8d6bfcc813900492d02b512dbc1d582d389.png" width="674"></a>
+</li>
+</ul>
+<pre><code>mkdir \EFI\boot
+cp \EFI\parrot\grubx64.efi \EFI\boot\bootx64.efi
+</code></pre>
+<ul>
+<li>执行成功如下图，再输入 <code>exit</code> 回车再回车就正常引导啦。(｡･∀･)ﾉﾞ<br>
+<a class="photo" href="../../../uploads/default/original/1X/8021910192aa00547661d12ca25854db63d3c945.png" rel="noopener noreferrer nofollow ugc"><img alt="修改成功" loading="lazy" src="../../../uploads/default/original/1X/8021910192aa00547661d12ca25854db63d3c945.png" width="617"></a>
+</li>
+</ul>
+<h2>结果分析</h2>
+<ul>
+<li>可以看到其实只是做了个文件复制而已， EFI/boot/bootx64.efi 这个文件夹是 VirtualBox 的默认文件夹，如果正常启动没有找到或者识别，就会自动选用这个。<br>
+最后附上成功引导的截图<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/d078aeb50103e1c5b576857ad539e2f7cf8d03bb.jpg" title="end_uefi.jpg" rel="noopener noreferrer nofollow ugc"><img alt="end_uefi" loading="lazy" src="../../../uploads/default/original/1X/d078aeb50103e1c5b576857ad539e2f7cf8d03bb.jpg" width="690"></a></div>
+</li>
+</ul>
+<h2>参考链接</h2>
+<p><a href="https://askubuntu.com/questions/428789/uefi-boot-in-virtualbox-ubuntu-12-04" rel="noopener noreferrer nofollow ugc"> UEFI boot in virtualbox</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

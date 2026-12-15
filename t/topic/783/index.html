@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>更改GRUB背景图片 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>更改GRUB背景图片</h1>
+<div class="summary">2018-01-17　·　3 条回复　·　3,180 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-01-17 18:40</time><a href="#p1" class="number">#1</a></div><div class="text"><p>最近系统连续故障，一直在处理系统启动问题，顺便劳逸结合娱乐一下，把GRUB中的背景图片修改了，主要配置是在 /etc/default/grub 增加一行GRUB_BACKGROUND配置指定图片位置，然后执行一次upgrade-grub：</p>
+<pre><code>└──╼ $cat /etc/default/grub 
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+# For full documentation of the options in this file, see:
+#   info -f grub -n 'Simple configuration'
+
+GRUB_DEFAULT=0
+GRUB_HIDDEN_TIMEOUT=3
+GRUB_HIDDEN_TIMEOUT_QUIET=true
+#GRUB_TIMEOUT=8
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2&gt; /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX="noautomount"
+
+# add a background picture
+GRUB_BACKGROUND=/boot/grub/grub_a.jpg
+
+#...... ...... ......
+#...... ...... ......
+#...... ...... ......
+
+
+└──╼ #update-grub
+
+</code></pre>
+<p>效果还不错：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/971cc464adc2d1158d0da4a7288fbe18d8f869c4.jpg" title="872872911.jpg" rel="noopener noreferrer nofollow ugc"><img alt="872872911" loading="lazy" src="../../../uploads/default/original/1X/971cc464adc2d1158d0da4a7288fbe18d8f869c4.jpg" width="666"></a></div>
+<p>在parrot里面默认的grub背景是在grub_background.sh里面定义的，个别要求可参考以下，实际上还是要看grub的脚本里面的设置执行顺序，这个并未实测是否准确：</p>
+<p>GRUB 启动图像搜索顺序<br>
+在 grub-2.02 中，对基于 Debian 的系统来说，它将按照以下顺序搜索启动背景：<br>
+/etc/default/grub 里的 GRUB_BACKGROUND 行<br>
+在 /boot/grub/ 里找到的第一个图像（如果发现多张，将以字母顺序排序）<br>
+在 /usr/share/desktop-base/grub_background.sh 中指定的<br>
+在 /etc/grub.d/05_debian_theme 里 WALLPAPER 行列出的</p>
+<p>GRUB 背景图像属性<br>
+可以使用 PNG, JPG/JPEG 以及 TGA 类型的图像文件作为 GRUB 2 的背景。必须符合以下规范：<br>
+JPG/JPEG 图像必须是 8-bit (256 色)<br>
+图像应该是非索引的，RGB</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-17 19:06</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这个挺有意思</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2018-01-18 11:49</time><a href="#p3" class="number">#3</a></div><div class="text"><p>学习了。</p>
+<p>kali里我是直接替换/usr/share/desktop-base/kali-theme/grub/grub-4x3.png 文件</p>
+<p>一般推荐的方式是使用update-alternatives 命令来设置</p>
+<p>grub_background.sh的话还能设置字体的颜色和选中字体的颜色和背景颜色</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-01-18 14:02</time><a href="#p4" class="number">#4</a></div><div class="text"><p>我也先研究和熟悉下update-alternatives这个命令，GET个新技能  🤩<br>
+看了一下关于顺序的配置脚本就是如下这段了，之前网上有人总结的也很到位<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/00d020b37d07844fcf743f4e6ea638e0a8ec1fad.png" title="Screenshot at 2018-01-18 13-54-44.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2018-01-18 13-54-44" loading="lazy" src="../../../uploads/default/original/1X/00d020b37d07844fcf743f4e6ea638e0a8ec1fad.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

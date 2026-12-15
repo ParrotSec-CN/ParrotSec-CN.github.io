@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>命令行发送邮件设置参考 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>命令行发送邮件设置参考</h1>
+<div class="summary">2017-12-04　·　1 条回复　·　2,271 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2017-12-04 18:35</time><a href="#p1" class="number">#1</a></div><div class="text"><p>描述命令行发送邮件相关设置，如有需求让任务在后台运行并在结束后发送通知，可参考</p>
+<p><strong>1. 安装软件</strong></p>
+<p>如下命令安装 heirloom-mailx, 安装过程自动安装s-nail</p>
+<hr>
+<pre><code>apt install heirloom-mailx
+</code></pre>
+<pre><code>Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following additional packages will be installed:
+  s-nail
+Suggested packages:
+  exim4 | mail-transport-agent
+The following NEW packages will be installed:
+  heirloom-mailx s-nail
+0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+Need to get 508 kB of archives.
+After this operation, 1,064 kB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 https://mirrors.ustc.edu.cn/parrot parrot/main i386 s-nail i386 14.9.5-1 [498 kB]
+Get:2 https://mirrors.ustc.edu.cn/parrot parrot/main i386 heirloom-mailx all 14.8.16-1 [9,640 B]
+Fetched 508 kB in 10s (48.4 kB/s)
+Selecting previously unselected package s-nail.
+(Reading database ... 198935 files and directories currently installed.)
+Preparing to unpack .../s-nail_14.9.5-1_i386.deb ...
+Unpacking s-nail (14.9.5-1) ...
+Selecting previously unselected package heirloom-mailx.
+Preparing to unpack .../heirloom-mailx_14.8.16-1_all.deb ...
+Unpacking heirloom-mailx (14.8.16-1) ...
+Setting up s-nail (14.9.5-1) ...
+Processing triggers for menu (2.1.47+b1) ...
+Processing triggers for man-db (2.7.6.1-2) ...
+Setting up heirloom-mailx (14.8.16-1) ...
+Configuring sandbox profiles....
+Sandbox profiles updated!
+</code></pre>
+<hr>
+<p><strong>2. 配置软件</strong><br>
+在 /etc/s-nail.rc的末尾增加配置邮箱参数</p>
+<hr>
+<pre><code>set imap-use-starttls
+set pop3-use-starttls
+set smtp-use-starttls
+
+set from=self@mymail.com
+set smtp=smtp.mymail.com
+set smtp-auth-user=self@mymail.com
+set smtp-auth-password=MyPassword
+set smtp-auth=login
+</code></pre>
+<hr>
+<p>前面三行关于tls的根据各自情况配置，后几行配置邮箱的发送地址、smtp、帐号密码等信息。</p>
+<p><strong>3. 发送邮件</strong></p>
+<p>发送邮件使用  heirloom-mailx 命令，具体参数参考man，样例：</p>
+<hr>
+<pre><code>echo "a test mail from console" | heirloom-mailx -s "test console mail"  somebody@somewhere.com
+</code></pre>
+<hr>
+<p><strong>4. 参考脚本</strong></p>
+<p>涉及自动发送时，可包装至简单脚本中供调用，脚本主要优化处理message中多行情况。</p>
+<pre><code> cat /path/autosendmail.sh
+</code></pre>
+<hr>
+<pre><code>#!/bin/sh
+messages=`echo $3 | tr '\r\n' '\n'`
+subject=`echo $2 | tr '\r\n' '\n'`
+echo "${messages}" | heirloom-mailx -s "${subject}" $1 &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+echo $1 &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+echo $2 &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+echo $3 &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+echo `date` &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+echo "" &gt;&gt;/tmp/sendmail.log 2&gt;&amp;1
+</code></pre>
+<hr>
+<p>调用方法：</p>
+<pre><code>./autosendmail.sh somebody@somewhere  "this is a test subject"  "this is Message"</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-20 00:12</time><a href="#p2" class="number">#2</a></div><div class="text"><p>发送邮件的话<code>sendmail</code>这个软件也可以，好像还可以伪造发件人来着</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

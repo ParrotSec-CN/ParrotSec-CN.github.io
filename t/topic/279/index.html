@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>安装网易云音乐 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>安装网易云音乐</h1>
+<div class="summary">2017-08-23　·　13 条回复　·　5,651 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-23 11:22</time><a href="#p1" class="number">#1</a></div><div class="text"><p><em>最新版本的网易云音乐可以直接安装在Parrot上，不需要再去修改deb包</em></p>
+<p>1 下载网易云音乐for Linux <a href="http://music.163.com/#/download" rel="noopener noreferrer nofollow ugc">Download</a> 选择Deepin版本，对应自己的系统架构即可</p>
+<p>2 下载完成后双击deb包，会打开package installer<br>
+<a class="photo" href="../../../uploads/default/original/1X/9ca53ce1f18921ca8193926591646137ff9968a8.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/9ca53ce1f18921ca8193926591646137ff9968a8.png" width="553"></a><br>
+点击Install即可，会自动安装所需依赖</p>
+<p>3 安装完成，可选择重装/卸载 等其他操作<br>
+<a class="photo" href="../../../uploads/default/original/1X/fa7f6f0de20faa123d388feb97e1a8486c27426e.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/fa7f6f0de20faa123d388feb97e1a8486c27426e.png" width="550"></a></p>
+<p>4 网易云音乐会在<code>应用-&gt;影音</code>选单中<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/67754ec0ea0b6708299c491b12d2ffcafd882893.png" title="%E`BIR71)T2FA6E55FE_JO6.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/67754ec0ea0b6708299c491b12d2ffcafd882893.png" width="690"></a></div>
+<hr>
+<p><em>People should never log in as root !</em><br>
+如果你一定要使用root运行</p>
+<pre><code>vim /usr/share/applications/netease-cloud-music.desktop
+</code></pre>
+<p>找到</p>
+<pre><code>Exec=netease-cloud-music %U
+</code></pre>
+<p>修改为</p>
+<pre><code>Exec=netease-cloud-music %U --no-sandbox</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-23 11:35</time><a href="#p2" class="number">#2</a></div><div class="text"><p>网易云真的良心</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6f47bc724bef864abe464392cb610d52c1aa2712.jpg" alt=""><a class="author" href="../../../archive.html?author=AbaoFromCUG">AbaoFromCUG</a><time class="stamp">2017-09-29 21:38</time><a href="#p4" class="number">#4</a></div><div class="text"><p>请问你是怎么解决桌面歌词乱码的问题?</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-09-30 11:39</time><a href="#p5" class="number">#5</a></div><div class="text"><p>没注意这个问题，你修改一下系统编码试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(247 45% 37%)">C</span><a class="author" href="../../../archive.html?author=Cian">Cian</a><time class="stamp">2017-11-25 15:29</time><a href="#p6" class="number">#6</a></div><div class="text"><p>Thank you , it bring me fun 🙂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-29 15:38</time><a href="#p7" class="number">#7</a></div><div class="text"><p>现在1.10版本了。换了QCEF框架。有个libqcef1的依赖搞不定。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-11-29 15:52</time><a href="#p8" class="number">#8</a></div><div class="text"><p>还取消了32位版本，我自己32位的没法测试。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-11-29 15:55</time><a href="#p9" class="number">#9</a></div><div class="text"><p>是的 只有64位的了。我用https://www.deepin.org/cooperative/netease-cloud-music/ 网易云二进制的那个包里的lib文件全都复制出来。也还是有报错。回头空了我再试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p8">↩ 回复 #8</a></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6f47bc724bef864abe464392cb610d52c1aa2712.jpg" alt=""><a class="author" href="../../../archive.html?author=AbaoFromCUG">AbaoFromCUG</a><time class="stamp">2017-12-04 19:03</time><a href="#p10" class="number">#10</a></div><div class="text"><p>前排出售旧版本网易云音乐安装包。。。。。。😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-04 19:08</time><a href="#p11" class="number">#11</a></div><div class="text"><p>我好像还有i386的旧版安装包…</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p10">↩ 回复 #10</a></div></article><article id="p12" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-12-06 11:51</time><a href="#p12" class="number">#12</a></div><div class="text"><p>旧版我装了下好像不能登录了。听歌还是可以的。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p10">↩ 回复 #10</a></div></article><article id="p13" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-12-06 11:53</time><a href="#p13" class="number">#13</a></div><div class="text"><p>之前一直用 musicbox 挺不错的。推荐下。<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/darknessomi/musicbox" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/darknessomi/musicbox" rel="noopener noreferrer nofollow ugc">darknessomi/musicbox</a></h3>
+<p>网易云音乐命令行版本. Contribute to darknessomi/musicbox development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p14" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-06 11:54</time><a href="#p14" class="number">#14</a></div><div class="text"><p>我也推荐一个。。</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/trazyn/ieaseMusic" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/trazyn/ieaseMusic" rel="noopener noreferrer nofollow ugc">trazyn/ieaseMusic</a></h3>
+<p>网易云音乐第三方. Contribute to trazyn/ieaseMusic development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p13">↩ 回复 #13</a></div></article><article id="p15" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(296 45% 37%)">Y</span><a class="author" href="../../../archive.html?author=yagami">yagami</a><time class="stamp">2017-12-06 11:56</time><a href="#p15" class="number">#15</a></div><div class="text"><p>回头等我空了试试。thx</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p14">↩ 回复 #14</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

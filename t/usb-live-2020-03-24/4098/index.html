@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>加密usb持久live制作（2020-03-24） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>加密usb持久live制作（2020-03-24）</h1>
+<div class="summary">2020-03-24　·　0 条回复　·　2,015 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2020-03-24 21:31</time><a href="#p1" class="number">#1</a></div><div class="text"><p>我的公众号上也有，bluepio。有兴趣可以关注一下</p>
+<p>旧版的亲测行不通了，我自己做了一下。把教程分享给大家。</p>
+<p>这些都是我在live模式下复制的命令。</p>
+<h1>开机</h1>
+<p>下载镜像和用rufus刻录我就不啰嗦了。</p>
+<p>进入u盘启动</p>
+<p>选定<code> encryted persistence</code></p>
+<p>如果无法进入就断电重启</p>
+<p>再次进入后调到 encryted persistence上按e</p>
+<p>会进入一个文本，在<code>quiet slash</code>前输入<code>nouveau.modeset=0·</code>和两边的内容保持一个空格的距离。</p>
+<p><code>ctrl+x</code>就可进入系统</p>
+<p>进去后打开个终端，输入<code>sudo -i</code>执行下面的命令</p>
+<p>如果中途锁屏了，解锁密码是<code>toor</code></p>
+<p>先用<code>sudo fdisk -l</code>查一下你的u盘是<code>/dev/sd?</code></p>
+<h1>打开parted</h1>
+<pre><code>┌─[✗]─[user@parrot]─[~]
+└──╼ $sudo parted
+GNU Parted 3.3
+Using /dev/sda
+Welcome to GNU Parted! Type 'help' to view a list of commands.
+(parted) print devices                                                    
+/dev/sda (128GB)
+/dev/sdb (1000GB)
+/dev/sdc (127GB)
+(parted) select /dev/sdb                                                  
+Using /dev/sdb
+(parted) print /dev/sdb                                                        
+Model: ATA HGST HTS541010B7 (scsi)
+Disk /dev/sdb: 1000GB
+Sector size (logical/physical): 512B/4096B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system  Name                          Flags
+ 1      1049kB  17.8MB  16.8MB               Microsoft reserved partition  msftres
+ 2      17.8MB  947GB   947GB   ntfs         Basic data partition          msftdata
+ 3      947GB   1000GB  53.2GB  ext4
+</code></pre>
+<h2>具体分区</h2>
+<pre><code>(parted) select /dev/sdc                                                   
+Using /dev/sdc
+</code></pre>
+<p>显示出的信息</p>
+<pre><code>(parted) print /dev/sdc                                                   
+Model: SanDisk Extreme (scsi)
+Disk /dev/sdc: 127GB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      32.8kB  4169MB  4169MB  primary               boot, hidden
+ 2      4169MB  4170MB  754kB   primary
+</code></pre>
+<p>请用<code>mkpart primary "开始节点" "结束节点"</code> 来创建分区</p>
+<p>建议用第二个分区的“结束节点＋5MB”作为开始节点</p>
+<p>结束节点参考你的u盘大小建议用<code>sudo fdisk -l </code>查询一下，再把GB换算成MB</p>
+<p><strong>单位是MB，1GB=1024MB</strong></p>
+<pre><code>(parted) mkpart primary 4175 81920                                        
+(parted) quit            
+</code></pre>
+<h1>encryted加密</h1>
+<p>加密你的分区。请注意<code>/dev/sd"x"3</code>.如果你不知道x是哪个，请用 <code>sudo fidisk -l</code> 查一下你的u盘是哪个。</p>
+<pre><code>┌─[✗]─[root@parrot]─[~]
+└──╼ #cryptsetup --verbose --verify-passphrase luksFormat /dev/sdc3
+
+WARNING!
+========
+This will overwrite data on /dev/sdc3 irrevocably.
+
+Are you sure? (Type uppercase yes): YES
+Enter passphrase for /dev/sdc3: 
+Verify passphrase: 
+Key slot 0 created.
+Command successful.
+</code></pre>
+<p>注意: 不是 yes, 是 YES.</p>
+<p>现在你可以参考我的教程，不过别忘了 <code>sd"x"</code></p>
+<pre><code>┌─[root@parrot]─[~]
+└──╼ #cryptsetup luksOpen /dev/sdc3 my_usb
+Enter passphrase for /dev/sdc3: 
+┌─[root@parrot]─[~]
+└──╼ #ls /dev/mapper/
+control  my_usb   
+┌─[root@parrot]─[~]
+└──╼ #ls /dev/mapper/my_usb 
+┌─[✗]─[root@parrot]─[~]
+└──╼ #mkfs.ext4 /dev/mapper/my_usb 
+mke2fs 1.45.5 (07-Jan-2020)
+Creating filesystem with 18976512 4k blocks and 4751360 inodes
+Filesystem UUID: 64f1f3cc-fe68-419b-a920-413f2b413dc2
+Superblock backups stored on blocks: 
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+        4096000, 7962624, 11239424
+
+Allocating group tables: done                            
+Writing inode tables: done                            
+Creating journal (131072 blocks): 
+done
+Writing superblocks and filesystem accounting information: done  ┌─[✗]─[root@parrot]─[~]
+└──╼ #mkfs.ext4 /dev/mapper/my_usb 
+mke2fs 1.45.5 (07-Jan-2020)
+Creating filesystem with 18976512 4k blocks and 4751360 inodes
+Filesystem UUID: 64f1f3cc-fe68-419b-a920-413f2b413dc2
+Superblock backups stored on blocks: 
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+        4096000, 7962624, 11239424
+
+Allocating group tables: done                            
+Writing inode tables: done                            
+Creating journal (131072 blocks): 
+done
+Writing superblocks and filesystem accounting information: done  
+┌─[root@parrot]─[~]
+└──╼ #e2label /dev/mapper/my_usb persistence
+┌─[root@parrot]─[~]
+└──╼ #mount /dev/mapper/my_usb /mnt/my_usb  
+mount: /mnt/my_usb: mount point does not exist.
+┌─[✗]─[root@parrot]─[~]
+└──╼ #mount /dev/mapper/my_usb /mnt/my_usb
+mount: /mnt/my_usb: mount point does not exist.
+┌─[✗]─[root@parrot]─[~]
+└──╼ #mkdir /mnt/my_usb
+┌─[root@parrot]─[~]
+└──╼ #mount /dev/mapper/my_usb /mnt/my_usb
+┌─[root@parrot]─[~]
+└──╼ #echo "/ union" &gt; /mnt/my_usb/persistence.conf
+┌─[root@parrot]─[~]
+└──╼ #umount /dev/mapper/my_usb
+
+</code></pre>
+<p>好了，大功告成，可以重启了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

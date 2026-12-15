@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>使用酷Q机器人实现Discourse论坛动态推送 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=12"><i class="dot" style="background:#B3B5B4"></i>闲聊</a></nav><h1>使用酷Q机器人实现Discourse论坛动态推送</h1>
+<div class="summary">2018-02-21　·　1 条回复　·　3,927 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-02-21 12:17</time><a href="#p1" class="number">#1</a></div><div class="text"><p>smartqq协议下的bot最麻烦的就是经常要扫二维码。。。<br>
+换了酷q on Docker</p>
+<h1>安装</h1>
+<p>安装docker</p>
+<pre><code>wget -qO- https://get.docker.io/ | sh
+</code></pre>
+<p>pull 酷q</p>
+<pre><code>docker pull coolq/wine-coolq
+</code></pre>
+<p>在任意目录创建一个空文件夹，用于持久化存放 酷Q 数据</p>
+<pre><code>mkdir /root/coolq-data # 任意路径均可
+
+</code></pre>
+<h1>启动</h1>
+<p>先执行一次</p>
+<pre><code>docker run --name=coolq --rm -p 8080:9000 -v /root/coolq-data:/home/user/coolq -e VNC_PASSWD=12345678 -e COOLQ_ACCOUNT=10000 coolq/wine-coolq
+</code></pre>
+<p>当你看到 [CQDaemon] Started CoolQ . 时，说明已启动成功。</p>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>参数含义</th>
+<th>参数示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>远程监听端口</td>
+<td>8080</td>
+</tr>
+<tr>
+<td>数据存放位置</td>
+<td>/root/coolq-data</td>
+</tr>
+<tr>
+<td>远程访问密码</td>
+<td>12345678</td>
+</tr>
+<tr>
+<td>机器人 QQ 帐号</td>
+<td>10000</td>
+</tr>
+</tbody>
+</table>
+</div><h1>安装API</h1>
+<p>终止进程，<code>cd /root/coolq-data/app</code></p>
+<pre><code>wget https://github.com/richardchien/coolq-http-api/releases/download/v3.4.0/io.github.richardchien.coolqhttpapi.cpk
+</code></pre>
+<h2>启用api</h2>
+<p>再次启动:</p>
+<pre><code>docker run --name=coolq --rm -p 8080:9000 -p 127.0.0.1:5700:5700 -v /root/coolq-data:/home/user/coolq -e VNC_PASSWD=12345678 -e COOLQ_ACCOUNT=10000 coolq/wine-coolq
+
+</code></pre>
+<p><em>为了避免别有用心的大佬调戏机器人发送奇怪的东西，建议将外部5700只监听本地ip</em></p>
+<p>访问 <a href="http://ip:8080" rel="noopener noreferrer nofollow ugc">http://ip:8080</a> 连接vnc 密码看上面参数含义中的介绍</p>
+<p>然后右键悬浮窗启用HTTP API插件</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/363a468c4ba753012545c43b7a05e7123ca89e03.png" rel="noopener noreferrer nofollow ugc"><img alt="~5E293x206" loading="lazy" src="../../../uploads/default/original/1X/363a468c4ba753012545c43b7a05e7123ca89e03.png" width="293"></a></p>
+<p><a class="photo" href="../../../uploads/default/original/1X/700bda8f3ffe1c3cd8eb113f8c4705cdf51e5eda.png" rel="noopener noreferrer nofollow ugc"><img alt="F{N67`GQFFWJ{O6U2K478VB" loading="lazy" src="../../../uploads/default/original/1X/700bda8f3ffe1c3cd8eb113f8c4705cdf51e5eda.png" width="610"></a></p>
+<hr>
+<p>启用http api插件之后在<code>coolq-data/app/io.github.richardchien.coolqhttpapi/</code>目录下会有一个<code>config.cfg</code>的配置文件,根据需求修改</p>
+<pre><code>host=0.0.0.0
+port=5700
+use_http=yes
+ws_host=0.0.0.0
+ws_port=6700
+use_ws=no
+post_url=
+access_token=
+secret=
+post_message_format=string
+serve_data_files=no
+update_source=https://raw.githubusercontent.com/richardchien/coolq-http-api-release/master/
+update_channel=stable
+auto_check_update=no
+auto_perform_update=no
+thread_pool_size=4
+server_thread_pool_size=1
+</code></pre>
+<p><a href="https://cqhttp.cc/docs/3.4/#/Configuration" rel="noopener noreferrer nofollow ugc">配置文件描述</a></p>
+<p><strong>后台运行</strong></p>
+<p>把上面代码中的 <code>--rm</code> 改成 <code>-d</code>就行</p>
+<pre><code>docker run --name=coolq -d -p 8080:9000 -p 127.0.0.1:5700:5700 -v /root/coolq-data:/home/user/coolq -e VNC_PASSWD=12345678 -e COOLQ_ACCOUNT=10000 coolq/wine-coolq
+</code></pre>
+<h1>API描述</h1>
+<p>参考文档:<a href="https://cqhttp.cc/docs/3.4/#/API" rel="noopener noreferrer nofollow ugc">https://cqhttp.cc/docs/3.4/#/API</a></p>
+<h1>服务器推送代码</h1>
+<p><strong>需要配置webhook,参考</strong><a class="" href="../../../t/topic/898/index.html" rel="noopener noreferrer nofollow ugc">关于使用Discourse的Webhook和QQbot实现论坛动态推送的记录</a></p>
+<p>没什么太大的变化</p>
+<pre><code>from flask import Flask,request,Response
+import json,urllib,requests
+
+
+headers = {'Content-Type': 'application/json'}
+url='http://127.0.0.1:5700/send_group_msg'
+group=1234567
+
+def send(msg):
+    data={'message':msg,'group_id': group}
+    rsg=requests.post(url,headers=headers,data=json.dumps(data)).text
+    print (rsg)
+    return rsg
+
+#n = bot.List('group','NotFound')[0]
+
+app = Flask(__name__)
+
+
+@app.route('/')
+def hello_world():
+    return 'hello world'
+
+
+@app.route('/json',methods = ['POST'])
+def my_json():
+    headers = request.headers
+    event = (headers['X-Discourse-Event'])
+    content = request.json
+    res={'msg':handle(event,content)}
+    return Response(json.dumps(res),mimetype='application/json')
+
+
+
+def new_topic(topic):
+    content = topic
+    topicName = str(content['topic']['title'])
+    topicSlug = str(content['topic']['slug'])
+    topicId = str(content['topic']['id'])
+    userName = str(content['topic']['details']['created_by']['username'])
+    url = 'https://parrotsec-cn.org/t/' + topicSlug + '/' + topicId
+    msg='%s 发表了新主题: "%s" \n %s'%(userName,topicName,url)
+    print (msg)
+    return send(msg)
+
+
+def new_post(post):
+    content = post
+    name = str(content['post']['name'])
+    title = str(content['post']['topic_title'])
+    topicSlug = str(content['post']['topic_slug'])
+    topicId = str(content['post']['topic_id'])
+    postNumber = str(content['post']['post_number'])
+    url = 'https://parrotsec-cn.org/t/' + topicSlug + '/' + topicId + '/' + postNumber
+    if 'reply_to_user' in content['post']:
+        postTo = str(content['post']['reply_to_user']['username'])
+        msg='%s 在主题 "%s" 中回复了 %s \n %s'%(name,title,postTo,url)
+        return send(msg)
+    else:
+        msg='%s 在主题 "%s" 中发表了回复 \n %s'% (name,title,url)
+        return send(msg)
+
+
+
+def handle(event,myjson):
+    if event == 'topic_created':
+        if myjson['topic']['user_id']==-1:
+            pass
+        else:
+            return new_topic(myjson)
+    elif event == 'post_created':
+        if myjson['post']['post_number'] &gt; 1:
+            return new_post(myjson)
+    else:
+        pass
+
+
+if __name__ == '__main__':
+    app.run(host = '0.0.0.0',port = 8000,debug = True)
+
+</code></pre>
+<hr>
+<p>*<em>转载请注明来自<a href="../../../archive.html" rel="noopener noreferrer nofollow ugc">ParrotSec中文社区</a> <a href="../../../archive.html" rel="noopener noreferrer nofollow ugc">https://parrotsec-cn.org</a></em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-02-25 00:29</time><a href="#p2" class="number">#2</a></div><div class="text"><p>给机器人加了一些有意思的功能</p>
+<p>api和功能代码是大佬 <a class="" href="../../../archive.html?author=hexman" rel="noopener noreferrer nofollow ugc">@hexman</a> 提供的</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/f545e0d6742f1988be4a6e580163f6f58179bbce.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f545e0d6742f1988be4a6e580163f6f58179bbce.png" width="690"></a></div>
+<p>源码在:<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/ParrotSec-CN/ParrotSecCN_Community_QQbot" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/ParrotSec-CN/ParrotSecCN_Community_QQbot" rel="noopener noreferrer nofollow ugc">ParrotSec-CN/ParrotSecCN_Community_QQbot</a></h3>
+<p>ParrotSec中文社区qq机器人,实现Discourse动态推送QQ群和常用漏洞端口扫描功能. Contribute to ParrotSec-CN/ParrotSecCN_Community_QQbot development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=12">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

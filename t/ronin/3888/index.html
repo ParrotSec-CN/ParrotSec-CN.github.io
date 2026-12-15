@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>利用树莓派来监听任务目标(上)【转自Ronin】 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>利用树莓派来监听任务目标(上)【转自Ronin】</h1>
+<div class="summary">2019-12-28　·　1 条回复　·　2,483 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2019-12-28 19:35</time><a href="#p1" class="number">#1</a></div><div class="text"><p><strong>严正声明：本文仅用于技术探讨，严禁用于其他非法途径。</strong></p>
+<blockquote>
+<p>前言</p>
+</blockquote>
+<p>"黑客"注重的是隐蔽高效的攻陷目标，那么前期的信息收集，以及踩点就是非常重要的了，如何使用树莓派来"监控"目标对象？</p>
+<p>当你想知道某个地方的他在做什么？想要知道家里面是否进了小偷？</p>
+<p>家里的那个她是否给你带了绿帽子？（写到这里我哭了出来，为什么我没有女朋友！哇~）</p>
+<p><a class="photo" href="../../../remote/a55994dca612906633ea967b872ae9f3c3b08fe4d5122bf8717b2717e62510a0.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="1576908846645" loading="lazy" src="../../../remote/a55994dca612906633ea967b872ae9f3c3b08fe4d5122bf8717b2717e62510a0.jpeg" width="360"></a></p>
+<blockquote>
+<p>硬件清单</p>
+</blockquote>
+<ul>
+<li>读卡器以及 SD 卡</li>
+<li>摄像头一枚</li>
+<li>SSH连接工具</li>
+<li>域名一个</li>
+<li>带公网服务器一台</li>
+<li>电源(实际场景需要装个充电宝或者使用定制的电源)</li>
+<li>监听模块(如果想要带上声音可以装个)</li>
+</ul>
+<p>成品图是这样的</p>
+<p></p><div class=""><a class="photo" href="../../../remote/ff529c0702162bf676263aa9528edb89360084fe1b05db4043c8e5f0ad0da010.png" title="23.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1576908846645" loading="lazy" src="../../../remote/ff529c0702162bf676263aa9528edb89360084fe1b05db4043c8e5f0ad0da010.png" width="424"></a></div>
+<p>刷系统以及换源之类的可以看我<a href="https://www.ascotbe.com/2019/06/29/raspberry/" rel="noopener noreferrer nofollow ugc">另一篇文章</a>，这里就不做其他概述了！</p>
+<blockquote>
+<p>开启摄像头模块</p>
+</blockquote>
+<p>进入配置中</p>
+<pre><code>sudo raspi-config
+</code></pre>
+<p>选择<code>Interfacing Options</code></p>
+<p></p><div class=""><a class="photo" href="../../../remote/aadfeceec1587874706129df747dd4f224a9c52d89a7ffce60a9cfb48cea0e10.png" title="8.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1576908846645" loading="lazy" src="../../../remote/aadfeceec1587874706129df747dd4f224a9c52d89a7ffce60a9cfb48cea0e10.png" width="670"></a></div>
+<p>接着选择<code>Camera</code></p>
+<p></p><div class=""><a class="photo" href="../../../remote/aa0e0617e9234cec290e1e12a39a7ce6459fda6f8e1d2c4d032cb9d13d8176ff.png" title="9.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1576908909388" loading="lazy" src="../../../remote/aa0e0617e9234cec290e1e12a39a7ce6459fda6f8e1d2c4d032cb9d13d8176ff.png" width="667"></a></div>
+<p>然后他问会问你是否同意使用<code>pi camera</code>，选择是重启就好了</p>
+<p>重启后查看监控模块是否开启了，如何和乡土一样就表示没问题了</p>
+<pre><code>ls -al /dev/ | grep video
+</code></pre>
+<p><a class="photo" href="../../../remote/ca976620f4a69c2d00cf97e180f9a648e5be1314375cf992b2fa6e2492fee62e.png" rel="noopener noreferrer nofollow ugc"><img alt="1576909313751" loading="lazy" src="../../../remote/ca976620f4a69c2d00cf97e180f9a648e5be1314375cf992b2fa6e2492fee62e.png" width="423"></a></p>
+<p>简单的测试下是否启动成功，由于我装了夜视模块所以是偏紫色</p>
+<pre><code>raspistill -o text.jpg
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../remote/eb91aadd51dfba2fef40669bc2a5bec719d4ffe349a822fd3afcacad42e42490.png" title="11.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1576909671541" loading="lazy" src="../../../remote/eb91aadd51dfba2fef40669bc2a5bec719d4ffe349a822fd3afcacad42e42490.png" width="690"></a></div>
+<blockquote>
+<p>搭载视频监控</p>
+</blockquote>
+<p>先安装依赖</p>
+<pre><code>sudo apt-get install libjpeg8-dev cmake
+</code></pre>
+<p>从<code>Github</code>拉取项目<code>mjpg-streamer</code></p>
+<pre><code>wget http://github.com/jacksonliam/mjpg-streamer/archive/master.zip
+unzip master.zip
+cd mjpg-streamer-master/mjpg-streamer-experimental
+# 编辑配置文件
+vim plugins/input_raspicam/input_raspicam.c
+</code></pre>
+<p>进去后按下<code>/</code>键搜索fps值以及修改后面的高度宽度，具体如下</p>
+<p><a class="photo" href="../../../remote/c17475fe01c672f1fff29f8a7bdb07305f1bff8d60169f2ed12e59091e82761b.png" rel="noopener noreferrer nofollow ugc"><img alt="1576907772827" loading="lazy" src="../../../remote/c17475fe01c672f1fff29f8a7bdb07305f1bff8d60169f2ed12e59091e82761b.png" width="313"></a></p>
+<p>然后对代码进行编译</p>
+<pre><code>sudo make clean all
+</code></pre>
+<p>启动摄像头</p>
+<pre><code>#无密码启动
+./mjpg_streamer -i "./input_uvc.so -r 640x480 -f 10 -n" -o "./output_http.so -p 8080 --w ./www"
+#使用密码启动，username:passwd填你的账号密码
+sudo ./mjpg_streamer -i "./input_uvc.so -r 640x480 -f 10 -n" -o "./output_http.so -p 8080 --w ./www -c username:passwd"
+#后台运行的话请自行使用nohup命令
+</code></pre>
+<p>浏览器打开</p>
+<pre><code>http://&lt;raspberry_IP&gt;:8080
+http://&lt;raspberry_IP&gt;:8080/?action=stream
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../remote/41f9c66a5fdfbdfa62b5e03f08ece2693865ae527df77499d8f2b97e6da18228.png" title="13.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1576910061286" loading="lazy" src="../../../remote/41f9c66a5fdfbdfa62b5e03f08ece2693865ae527df77499d8f2b97e6da18228.png" width="690"></a></div>
+<blockquote>
+<p>搭建内网穿透</p>
+</blockquote>
+<p>特别注意点</p>
+<ul>
+<li>将 <strong>frps</strong> 及 <strong>frps.ini</strong> 放到具有公网 <code>IP</code> 的机器上。</li>
+<li>将 <strong>frpc</strong> 及 <strong>frpc.ini</strong> 放到处于内网环境的机器上。</li>
+</ul>
+<p>首先查看机器是什么架构的</p>
+<pre><code>arch
+</code></pre>
+<ul>
+<li>
+<p>阿里云服务器为<code>x86_64</code>下载<code>linux_amd64</code>的那个版本的压缩包</p>
+<p><a class="photo" href="../../../remote/c19ddeb2f894bdccffade7197aee3e884293c8d595222f414d0850554ded823b.png" rel="noopener noreferrer nofollow ugc"><img alt="1577413823057" loading="lazy" src="../../../remote/c19ddeb2f894bdccffade7197aee3e884293c8d595222f414d0850554ded823b.png" width="307"></a></p>
+</li>
+<li>
+<p>树莓派为<code>armv6l</code>下载<code>linux_arm</code>的那个版本压缩包</p>
+<p><a class="photo" href="../../../remote/0c66762486ec644a46d422a038932aeb5c5adb55a571154001d404284bc15a7d.png" rel="noopener noreferrer nofollow ugc"><img alt="1577413857601" loading="lazy" src="../../../remote/0c66762486ec644a46d422a038932aeb5c5adb55a571154001d404284bc15a7d.png" width="223"></a></p>
+</li>
+</ul>
+<p>用<code>wget</code>去官网下载个安装包，这里相同步骤都用阿里云服务器做演示</p>
+<pre><code>#下载
+wget  https://github.com/fatedier/frp/releases/download/v0.30.0/frp_0.30.0_linux_amd64.tar.gz
+# 解压
+tar -xzvf frp_0.30.0_linux_amd64.tar.gz
+# 文件夹名改成 frp
+mv frp_0.30.0_linux_amd64.tar.gz
+cd frp
+# 确保 frps 程序具有可执行权限
+chmod +x frps
+</code></pre>
+<p>测试一下是否能够运行</p>
+<pre><code>./frps --help
+</code></pre>
+<p>如果正常的话会返回一长串帮助信息，如果返回<code>-bash: ./frps: cannot execute binary file: Exec format error</code>就表示你的系统版本和你下的文件版本不相同</p>
+<p></p><div class=""><a class="photo" href="../../../remote/9baff420ac3c3297ccef6ea25cc72700cfcec041f8a64ecca008cdf0ff89cb76.png" title="16.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577412912591" loading="lazy" src="../../../remote/9baff420ac3c3297ccef6ea25cc72700cfcec041f8a64ecca008cdf0ff89cb76.png" width="690"></a></div>
+<p>设置服务器的配置文件</p>
+<ul>
+<li>
+<p>修改<code>frps.ini</code> 文件，设置 <code>http</code> 访问端口为 <code>9012</code>：</p>
+<pre><code># frps.ini
+[common]
+bind_port = 7000
+#这个是你访问公网访问的端口
+vhost_http_port = 9012
+</code></pre>
+</li>
+<li>
+<p>启动 <code>frps</code></p>
+<pre><code>./frps -c ./frps.ini
+</code></pre>
+<p><a class="photo" href="../../../remote/5c2b658fa6ff067c7d4b6c6496a1e46e8fbe08f887337129ee6a0bf6b231d0ab.png" rel="noopener noreferrer nofollow ugc"><img alt="1577414111036" loading="lazy" src="../../../remote/5c2b658fa6ff067c7d4b6c6496a1e46e8fbe08f887337129ee6a0bf6b231d0ab.png" width="577"></a></p>
+</li>
+</ul>
+<p>设置内网的配置文件</p>
+<ul>
+<li>
+<p>修改 <code>frpc.ini</code> 文件，假设<code>frps</code>所在的服务器的<code>IP</code> 为<code>x.x.x.x</code>，<code>local_port</code> 为本地机器上 <code>web</code> 服务对应的端口, 绑定自定义域名</p>
+<pre><code># frpc.ini
+[common]
+server_addr = x.x.x.x
+server_port = 7000
+
+[web]
+type = http
+#这个是你监控服务的端口
+local_port = 8080
+#这个是你要绑定的域名
+custom_domains = www.ascotbe.com
+</code></pre>
+</li>
+<li>
+<p>启动 <code>frpc</code>：</p>
+<pre><code>./frpc -c ./frpc.ini
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../remote/5b365c5a23117859676a7427dd6378e2ab0cf42c43028df575e21a593b2bfb69.png" title="18.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577414241350" loading="lazy" src="../../../remote/5b365c5a23117859676a7427dd6378e2ab0cf42c43028df575e21a593b2bfb69.png" width="690"></a></div>
+</li>
+</ul>
+<blockquote>
+<p>后台运行</p>
+</blockquote>
+<p>当你使用ssh连接服务器的时候，如果退出ssh的时候当前启动的程序都会被关闭,所以要使用<code>nohup</code>来让他保持运行，详细的用法请百度，这边给出该程序的用法</p>
+<ul>
+<li>
+<p>启动</p>
+<pre><code>nohup /root/frp/frps -c /root/frp/frps.ini &amp;
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../remote/8174a40c50854c882200844549bf4a21d9e28a663c46ab3f3c072666612f2c40.png" title="19.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577414606658" loading="lazy" src="../../../remote/8174a40c50854c882200844549bf4a21d9e28a663c46ab3f3c072666612f2c40.png" width="690"></a></div>
+</li>
+<li>
+<p>停止</p>
+<pre><code>kill frps
+</code></pre>
+</li>
+</ul>
+<blockquote>
+<p>最终效果图</p>
+</blockquote>
+<p></p><div class=""><a class="photo" href="../../../remote/f6bc84daf9c690ec190ced73c7e4fdeebd800e02065abcf515cb5abf5fa12384.png" title="20.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577417227336" loading="lazy" src="../../../remote/f6bc84daf9c690ec190ced73c7e4fdeebd800e02065abcf515cb5abf5fa12384.png" width="690"></a></div>
+<p><strong>夜晚模式</strong></p>
+<p></p><div class=""><a class="photo" href="../../../remote/1614c341e7d3e57b74c8f1e2ee6a21f89938370590d0c0eb1e61001dd240055d.png" title="21.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577417379962" loading="lazy" src="../../../remote/1614c341e7d3e57b74c8f1e2ee6a21f89938370590d0c0eb1e61001dd240055d.png" width="690"></a></div><strong>白天模式</strong>
+<p></p><div class=""><a class="photo" href="../../../remote/020933d88314d325d83dafc5bcda87d898dfad7293774b1c7d4e8b0582e46331.png" title="22.png?raw=true" rel="noopener noreferrer nofollow ugc"><img alt="1577417453836" loading="lazy" src="../../../remote/020933d88314d325d83dafc5bcda87d898dfad7293774b1c7d4e8b0582e46331.png" width="690"></a></div>
+<p>以为这样就完了？还有下篇哦~ 大概内容是如何使用人工智障来提醒是否有人来，来的是谁。</p>
+<p>树莓派<code>zero W</code>实际使用起来 有点卡顿，下篇换成树莓派4搭建</p>
+<p>我得改下我的人工智障.jpg</p>
+<blockquote>
+<p>参考文章</p>
+</blockquote>
+<pre><code>https://github.com/fatedier/frp
+https://www.cnblogs.com/uestc-mm/p/7587783.html
+https://lihtao.com/2019/raspberry-frp/3d482ba8.html
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(124 45% 37%)">F</span><a class="author" href="../../../archive.html?author=fujuling">fujuling</a><time class="stamp">2021-05-09 23:12</time><a href="#p2" class="number">#2</a></div><div class="text"><h2>骚气监听</h2>
+<h2>睿智的眼神</h2>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8507e85d9d4c1b5e26dc5364330c90d93c7999e4.webp" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/8/8507e85d9d4c1b5e26dc5364330c90d93c7999e4.webp" width="490"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

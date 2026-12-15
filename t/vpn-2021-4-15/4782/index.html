@@ -1,0 +1,250 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>VPN客户端访问日志_内部访问出错_2021年4月15日样本分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>VPN客户端访问日志_内部访问出错_2021年4月15日样本分析</h1>
+<div class="summary">2021-07-15　·　0 条回复　·　1,850 次浏览　sample</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-07-15 15:01</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>VPN客户端访问日志_内部访问出错_2021年4月15日样本分析</h1>
+<h2>基本信息</h2>
+<h3>样本概述</h3>
+<p>cs的远控，钓鱼…</p>
+<h3>样本发现日期</h3>
+<p>2021.04.06</p>
+<h3>样本类型</h3>
+<p>远控程序/钓鱼邮件</p>
+<h3>样本文件大小/被感染文件变化长度</h3>
+<p>file-size,2112512 (bytes)</p>
+<h3>样本文件MD5校验值</h3>
+<p>md5,53C72DBF6E0528433C9E890DC497DFBB</p>
+<h3>样本文件SHA1校验值</h3>
+<p>sha1,5F848B2B7E59BFD99AB4FCF956873791B95D46A5</p>
+<h3>样本文件SHA256校验值</h3>
+<p>sha256,5573858C4FE763251C116FE85F7F661CA45C5E4A61AE593D6FA88BA1B624AAB8</p>
+<h3>壳信息</h3>
+<p>简单查壳</p>
+<p><a class="photo" href="../../../uploads/default/original/2X/9/9c065bcc26c62e4ffe865348279c501992ee4ff7.png" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/9/9c065bcc26c62e4ffe865348279c501992ee4ff7.png" width="690"></a><br>
+<a class="photo" href="../../../uploads/default/original/2X/d/de244b763df9388ad256192414511cc03426703a.png" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/d/de244b763df9388ad256192414511cc03426703a.png" width="521"></a></p>
+<p>在exeinfo看出，这个样本是go语言写的，没有加壳的</p>
+<h3>可能受到的威胁的系统</h3>
+<p>x64</p>
+<h3>相关漏洞</h3>
+<p>未涉及</p>
+<h3>已知检测名称</h3>
+<p>VPN客户端访问日志_内部访问出错_2021年4月15日</p>
+<h2>被感染系统及网络症状</h2>
+<h3>文件系统变化</h3>
+<p><a class="photo" href="../../../uploads/default/original/2X/6/6b8ced5086eb7a0f7b3a7af5c46083b691de5c8a.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/6/6b8ced5086eb7a0f7b3a7af5c46083b691de5c8a.png" width="690"></a></p>
+<h3>注册表变化</h3>
+<p>从火绒剑记录跟踪的变化发现，样本只执行了两个操作<code>REG_openkey</code>,<code>REG_getval</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/a/ae1a1ae644cc7bc5b8aac1ffc3f1c10ed743e395.png" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/a/ae1a1ae644cc7bc5b8aac1ffc3f1c10ed743e395.png" width="565"></a></p>
+<h3>网络症状</h3>
+<p>抓包分析，发现样本访问地址<code>8.136.207.146</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/2/24f78ce09a2050eda576856ebb59518bd097524c.png" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/2/24f78ce09a2050eda576856ebb59518bd097524c.png" width="690"></a></p>
+<h2>详细分析/功能介绍</h2>
+<h3>静态分析</h3>
+<p>样本执行流程<br>
+<a class="photo" href="../../../uploads/default/original/2X/6/67ddeb32ac7cf1e30191e215325cd6b26bcfe020.png" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/6/67ddeb32ac7cf1e30191e215325cd6b26bcfe020.png" width="690"></a><br>
+在分析之前先对样本进行基地址固定<br>
+<a class="photo" href="../../../uploads/default/original/2X/e/e2b148533b46b13d31d16a679db5122413bc63ad.png" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/e/e2b148533b46b13d31d16a679db5122413bc63ad.png" width="596"></a><br>
+010editor检测固定是否成功<br>
+<a class="photo" href="../../../uploads/default/original/2X/1/10b27932afde67b18ecff49b72c27b54b567f976.png" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/1/10b27932afde67b18ecff49b72c27b54b567f976.png" width="690"></a><br>
+根据壳信息，我们知道该样本是go写的，我们借助<code>IDAGolangHelper</code>来识别函数名<br>
+<a class="photo" href="../../../uploads/default/original/2X/5/51ebd29b562783de8e6c34fe0b1b87966171df86.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/5/51ebd29b562783de8e6c34fe0b1b87966171df86.jpeg" width="690"></a><br>
+过滤<code>main</code>相关的函数,看到了入口函数<code>main_main</code>函数，函数地址是<code>4DC7A0</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a5d8f75fef22ef718ff69a4faeac8d4668ebdc35.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/a/a5d8f75fef22ef718ff69a4faeac8d4668ebdc35.jpeg" width="690"></a><br>
+首先调用了函数<code>main_DE</code>,跟进<br>
+<a class="photo" href="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" width="562"></a><br>
+初步分析，上面这几个函数应该起这样本的反调试作用，我们分别看一下这几个函数</p>
+<p>首先，调用了<code>main_checkNic</code>，我们这里看关键代码<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a4a19699e68e9612f22112e54560e1735e067815.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/a/a4a19699e68e9612f22112e54560e1735e067815.jpeg" width="528"></a><br>
+通过汇编代码分析，通过<code>net_Interfaces</code>获取本地IP地址，然后通过<code>net_HardwareAddr_Strings</code>获取MAC地址<br>
+继续回到<code>main_DE</code>函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" width="562"></a><br>
+然后调用了一个<code>main_checkResource</code>，我们通过看go的源码<br>
+<a class="photo" href="../../../uploads/default/original/2X/7/767a6a729b1168b383c5e476909ef69129f3718b.png" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/7/767a6a729b1168b383c5e476909ef69129f3718b.png" width="690"></a><br>
+这个函数应该是Golang的<code>HTTP Client</code>的一个参数，用来检测http超时状态的<br>
+我们将样本放入微步沙箱中，网络行为发现<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/abac191b0b0ceee2ae818cc3791bde679807e03b.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/a/abac191b0b0ceee2ae818cc3791bde679807e03b.jpeg" width="690"></a><br>
+发起了一系列的http请求，目前猜测应该就是与这个<code>HTTP Client</code>有关,我们可以在动态分析的时候调试一下看看是什么情况<br>
+回到<code>main_DE</code>函数，继续分析<br>
+<a class="photo" href="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/c/c207d46dd50dfc23615d69a7894f5eb369a64040.jpeg" width="562"></a><br>
+这块调用<code>main_detectDBG</code>函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/9/9ef0850baa7d6637eaa0fe48a1c3688396d2c672.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/9/9ef0850baa7d6637eaa0fe48a1c3688396d2c672.jpeg" width="690"></a><br>
+调用了<code>syscall_CreateToolhelp32Snapshot</code>函数进行进程枚举，这块根据经验应该是在查找是否有调试器进程<br>
+继续，又调用了<code>syscall_Process32First</code>函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/1/172d7a8971f130dee0046908b5b2f224dbc94c28.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/1/172d7a8971f130dee0046908b5b2f224dbc94c28.jpeg" width="690"></a><br>
+下面又调用了<code>Process32Next</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/b/b4377ab18c2f5137ae29062bd745ce8da6973b24.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/b/b4377ab18c2f5137ae29062bd745ce8da6973b24.jpeg" width="690"></a><br>
+，熟悉<code>CreateToolhelp32Snapshot</code>函数的应该清楚，<code>Process32First</code>是<code>CreateToolhelp32Snapshot</code>的一个获取进程的函数，作用就是获取当前运行进程的快照后的第一个进程，<code>Process32Next</code>就是获取下一个线程<br>
+有关<code>CreateToolhelp32Snapshot</code>用法参考</p>
+<pre><code>// https://docs.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot
+HANDLE CreateToolhelp32Snapshot(
+  DWORD dwFlags,
+  DWORD th32ProcessID
+);
+</code></pre>
+<p>到这<code>main_DE</code>就分析完了，总结就是这个函数主要就是反调试检测<br>
+继续分析<code>main_H</code><br>
+获取并判断样本执行完的结果，如果为0则执行删除操作，然后继续比较，如果返回的值小于2，则执行解码<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/31f356d0e640743fdf404ba8ed14d13c71360ac9.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="33" loading="lazy" src="../../../uploads/default/original/2X/3/31f356d0e640743fdf404ba8ed14d13c71360ac9.jpeg" width="690"></a><br>
+如果样本执行完的结果不为0，则执行<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/35660808878e691d9bbe16d45450fd1080d8d93a.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/3/35660808878e691d9bbe16d45450fd1080d8d93a.jpeg" width="690"></a><br>
+看到这，熟悉的函数就来了，这应该就是样本主要程序,用了一系列函数</p>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>functions</th>
+<th>descrition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>os_exec_LookPath</td>
+<td>获取当前文件执行的路径</td>
+</tr>
+<tr>
+<td>path_filepath_abs</td>
+<td>获取完整路径</td>
+</tr>
+<tr>
+<td>io_ioutil_ReadFile</td>
+<td>读取文件</td>
+</tr>
+<tr>
+<td>io_ioutil_WriteFile</td>
+<td>写文件</td>
+</tr>
+<tr>
+<td>time_Sleep</td>
+<td>睡眠延时定时任务</td>
+</tr>
+</tbody>
+</table>
+</div><p>这块主要，样本本体是一个壳子，而此处的作用就是在<code>C:\\ProgramData</code>释放真正的样本，释放完之后在删除本体程序<br>
+其中<code>io_ioutil_WriteFile</code>这个函数写了文件，从汇编看看不出什么东西，但是一般readfile之后应该是os_exec，分析的暂时先这么理解，因为在上边文件系统变化时候，我们发现样本释放了<code>services.exe</code>文件，然后执行了os_exec这个函数，所以我看到这块会有想法，具体我们可以下面动态调试的过程中继续深究</p>
+<p>然后下边的根据经验就应该是CS的shellcode</p>
+<pre><code>VT9WEv0mzmWAJ/ah0Yl7mU/T1fRsynYD7iweZBPKUS2c47hEHVL2mAp0trGW6N/+G9zTgDxZvlvdz8rgPQ3fGnVBiuhgHFts+BNxwBs3++l5dNa2ehN8e4rVwpcl3rtaY3tzb0FgdxgavHGoV63zmOTiIHL+KOHldgfklnSc14cqUIjdDmuN07pfYbxyPK5ub9cDwXo35gaBTmtEpmi04UuaEezx8bU/2cADisff7a7yUxBR0IsBWNNRG4yZdt2dYpTHhVqFVvqDgtDA3gOFx/mymLLPMG/e3E0PhXLZw8XeQcS928/oMW+iADfEP7U5c9jrDK6+XWm69EFDkP3q2ls24reeE+H2HwL/u8drqm3uv/RTVgk5QwNQv+60dJnRbFJGe5NxauNNopmiKmYWorNd8CFhryYUuc5qFTq9YpBFOWAIbEahyR2ocHe3/HnfPjSjDEK55ePaflTOgsCORRNOp6WDyJ721nu0ySzBVSHKwG2O8wZArhXa/SJAGI/dJOhjwU0qeeyiSJd9ZT7YdRCUEWAeYNqF14+edIBOo0HOwIwkEDTHsTne5usfOEmPzzw5wTqjQxUvEzWddNsH6XbLBONe+sl9Y9XfGP6cy69Qc1JBHwlVUBL+xvevAEgvpfDKQPAfIyhtcbpBihUH5ZtdyHDdT/cyK12Aj62gTl+KbVhnUxOgF+A2paPh8z3Ay9k2uJRTS7p5NJlEY3+cRp1W7VsI/k4J7hVWdD2sBPkzx+OltrVQaN9xiKB52ykY1pgYoDQctQBReWZpAq/4id0qjkBCbl3EIUIU+ZU/2Ao804yb9gCfB72GcWaivFG1pQ00AYqrMG6DaZHrbEkOxrrERW4Rev3hP22r7hNQs2935CrHK+YaacI89WHH6mbveJIVNd+qlJlsvf7Jc8wFUArDe/lFVs8VBQy7OoZNxToWYh0COZyieWZkVL/dTBA2K03FUsos5SE+COzsxkdin7rCKzjYSxt6F/9eSZ1ngbCLeUh50sL9ir/IoBWsZtpOTd07BkZHiPgwDH22icaNr8kvxFJAiq+phVnnFJD5D4yR7IPArjg8J9zlw9poQLKc5XIIio51e3D9i+8hgvUwYxqYFkA+sbqTixgMWdReKI6QQwcw2Cjhqxu71VeFETWNcSfAoY7YhVsh2CFP+cdm31C8XaeZauS0pZiyXrkjaiouAYh4PWraQ4Lny+Y=
+</code></pre>
+<p>然后我们继续分析函数<code>main_D</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/c/c08be1cd870fdcef95c301244a49ee88ae664d6d.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/c/c08be1cd870fdcef95c301244a49ee88ae664d6d.jpeg" width="690"></a><br>
+这个<code>main_D</code>应该就是<code>base64</code>进行解码<br>
+然后继续分析<code>main_L</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/8/8715833cd36ee3da37a9e454718d270dfc7e57ab.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/8/8715833cd36ee3da37a9e454718d270dfc7e57ab.jpeg" width="663"></a><br>
+<code>main_L</code>函数分析就没有意义了，基本就是准备程序运行的环境等等</p>
+<h3>动态分析</h3>
+<p>我们根据上面的分析，分别在<code>write_file</code>、<code>read_file</code>、<code>Process32Next</code>、<code>Process32First</code>、<code>VirtualAlloc</code>、<code>CreatePipe</code>处下断<br>
+静态分析知道<code>main_DE</code>函数地址是<code>4DB6E0</code>，所以x64dbg直接跳转到<code>4DB6E0</code>,然后在此下断，运行到此断点，F8单步<br>
+单步过程中，没有发现有关获取地址的操作，而是直接跳转到了<code>CreateToolhelp32Snapshot</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/1/195557ad6fb4500eba39612c660c61895723ff6d.png" rel="noopener noreferrer nofollow ugc"><img alt="24" loading="lazy" src="../../../uploads/default/original/2X/1/195557ad6fb4500eba39612c660c61895723ff6d.png" width="690"></a><br>
+想了一下，我们应该现在<code>main_main</code>处下断，肯定是判断我虚拟机里边到网卡以及获取到的IP所以直接跳转到判断调试进程了</p>
+<p>我们直接在<code>main_main</code>函数，函数地址<code>4DC7A0</code>处下断，然后运行到此断点，F8单步，经过一天调试和研究,发现并没有发现样本去执行<code>main_DE</code>，而是执行了一个叫做<code>sync Preemp</code>的参数，通过google，发现他其实是<code>preempt</code>函数的一个参数<br>
+go的源码在参考链接第一个，有时间去分析一下，再来补充</p>
+<p>根据大佬分析完的，这个函数应该是起这异步抢占的作用，我第一次执行完，第二次不用在运行前边的程序，直接继续运行，参考链接第二个</p>
+<p>由于样本逻辑我们基本弄清楚了，关键操作在shellcode，所以就不纠结这了</p>
+<p>因为我们在文件系统变化分析到，该样本释放了一个<code>services.exe</code>的程序，所以我们就从这着手，直接在<code>write_file</code>下断,命中之后，在内存中发现<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3b48cd44903c1879d2e22dc3ad02d4e1aaea1b1f.png" rel="noopener noreferrer nofollow ugc"><img alt="27" loading="lazy" src="../../../uploads/default/original/2X/3/3b48cd44903c1879d2e22dc3ad02d4e1aaea1b1f.png" width="690"></a><br>
+样本在<code>C:\ProgramData\services.exe</code>释放了一个程序，然后在往下看<br>
+<a class="photo" href="../../../uploads/default/original/2X/e/e1f25c5d064a3c6e80f658064f0e364b43005edc.png" rel="noopener noreferrer nofollow ugc"><img alt="28" loading="lazy" src="../../../uploads/default/original/2X/e/e1f25c5d064a3c6e80f658064f0e364b43005edc.png" width="690"></a><br>
+发现是我们从静态中的shellcode，然后开始解密shellcode</p>
+<p>程序命中了<code>Process32Next</code>断点,我们转到内存，看到有获取物理地址的操作<br>
+<a class="photo" href="../../../uploads/default/original/2X/0/0ad47ac7f32a900e9d94dcc0798054feec4effdb.png" rel="noopener noreferrer nofollow ugc"><img alt="29" loading="lazy" src="../../../uploads/default/original/2X/0/0ad47ac7f32a900e9d94dcc0798054feec4effdb.png" width="600"></a></p>
+<p>继续执行，命中<code>CreateFileW</code>断点<br>
+<a class="photo" href="../../../uploads/default/original/2X/8/801c9d68d6b21717ab47dd758559d2fd4b7afc2c.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="32" loading="lazy" src="../../../uploads/default/original/2X/8/801c9d68d6b21717ab47dd758559d2fd4b7afc2c.jpeg" width="690"></a></p>
+<pre><code>000000000083FE10  000000C00013A480  L"C:\\ProgramData\\services.exe"
+</code></pre>
+<p>释放<code>services.exe</code><br>
+继续执行，当断点命中<code>os_exec_Command</code>，函数地址为<code>4DC320</code>时，样本开始启动<code>services.exe</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3512b7ea537621bcfb706606473da9e3cb70e7e8.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="30" loading="lazy" src="../../../uploads/default/original/2X/3/3512b7ea537621bcfb706606473da9e3cb70e7e8.jpeg" width="690"></a><br>
+到这基本能和我们静态分析的对得上了，所以即使我们调试本体程序也不会有什么结果，所以直接调试<code>services.exe</code><br>
+我们进行下断<code>VirtualAlloc</code>、<code>CreatePipe</code>、<code>CreateFileW</code>、<code>Write_file</code>等函数下断,但当我们运行到当前程序开始调试时候，程序直接调试结束了，我们猜测这里边可能有反调试，然后我们在<code>FatalExit</code>函数下断，程序运行<br>
+<a class="photo" href="../../../uploads/default/original/2X/6/6c35db0a52ab914a7e4577c5cfaf733bc057f394.png" rel="noopener noreferrer nofollow ugc"><img alt="34" loading="lazy" src="../../../uploads/default/original/2X/6/6c35db0a52ab914a7e4577c5cfaf733bc057f394.png" width="690"></a><br>
+我们发现在退出之前貌似又创建了一个进程启动了<code>services.exe</code><br>
+然后我们在<code>CreateProcessW</code>下断,然后重新运行程序<br>
+<a class="photo" href="../../../uploads/default/original/2X/8/80823bc729cd8c7798bf2ba8ba84f4d41f41a208.png" rel="noopener noreferrer nofollow ugc"><img alt="35" loading="lazy" src="../../../uploads/default/original/2X/8/80823bc729cd8c7798bf2ba8ba84f4d41f41a208.png" width="690"></a><br>
+当我们运行到<code>CreateProcessInternalW</code>这个函数的时候调试器的<code>services.exe</code>又创建了一个进程ID为<code>4068</code>的<code>services.exe</code><br>
+关于<code>CreateProcessInternalW()</code>的用法</p>
+<pre><code>//https://doxygen.reactos.org/d9/dd7/dll_2win32_2kernel32_2client_2proc_8c.html#a13a0f94b43874ed5a678909bc39cc1ab
+CreateProcessInternalW()
+BOOL WINAPI CreateProcessInternalW	(	IN HANDLE 	hUserToken,
+IN LPCWSTR 	lpApplicationName,
+IN LPWSTR 	lpCommandLine,
+IN LPSECURITY_ATTRIBUTES 	lpProcessAttributes,
+IN LPSECURITY_ATTRIBUTES 	lpThreadAttributes,
+IN BOOL 	bInheritHandles,
+IN DWORD 	dwCreationFlags,
+IN LPVOID 	lpEnvironment,
+IN LPCWSTR 	lpCurrentDirectory,
+IN LPSTARTUPINFOW 	lpStartupInfo,
+IN LPPROCESS_INFORMATION 	lpProcessInformation,
+OUT PHANDLE 	hNewToken
+)
+</code></pre>
+<p>大概作用就是创建远程线程这么个意思<br>
+既然它创建了新的线程，那我们在调试这个<code>services.exe</code>肯定就调试不出来啥东西了，然后我们直接<code>attach</code>新的线程<br>
+连接目标主机并请求指定地址<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3f06a9ab624c7da8e799b169d9ee324b97fe175d.png" rel="noopener noreferrer nofollow ugc"><img alt="37" loading="lazy" src="../../../uploads/default/original/2X/3/3f06a9ab624c7da8e799b169d9ee324b97fe175d.png" width="690"></a><br>
+发起请求<br>
+<a class="photo" href="../../../uploads/default/original/2X/4/40e616f1f6b44629e5875b7b8284143bef7b3929.png" rel="noopener noreferrer nofollow ugc"><img alt="36" loading="lazy" src="../../../uploads/default/original/2X/4/40e616f1f6b44629e5875b7b8284143bef7b3929.png" width="690"></a></p>
+<h2>相关服务器信息分析</h2>
+<p><a class="" href="http://8.136.207.146:8443/kIHa" rel="noopener noreferrer nofollow ugc">http://8.136.207.146:8443/kIHa</a></p>
+<h2>参考链接</h2>
+<p></p><aside class="onebox">
+<header>
+<a href="https://golang.org/src/runtime/preempt.go" rel="noopener noreferrer nofollow ugc">golang.org</a>
+</header>
+<article>
+
+<h3><a href="https://golang.org/src/runtime/preempt.go" rel="noopener noreferrer nofollow ugc">src/runtime/preempt.go - The Go Programming Language</a></h3>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://zhuanlan.zhihu.com/p/216118842" rel="noopener noreferrer nofollow ugc">知乎专栏</a>
+</header>
+<article>
+
+<h3><a href="https://zhuanlan.zhihu.com/p/216118842" rel="noopener noreferrer nofollow ugc">golang 异步抢占例子</a></h3>
+<p>golang 异步抢占例子，继上篇文章《 golang 非协作式抢占》添加一些手操事例一定要go1.14以后的版本，本文版本 go version go1.15.1 linux/amd64源码 cat main.gopackage main import ( "fmt" "golang…</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<a class="" href="https://s.threatbook.cn/report/file/5573858c4fe763251c116fe85f7f661ca45c5e4a61ae593d6fa88ba1b624aab8" rel="noopener noreferrer nofollow ugc">https://s.threatbook.cn/report/file/5573858c4fe763251c116fe85f7f661ca45c5e4a61ae593d6fa88ba1b624aab8</a><br>
+<aside class="onebox">
+<header>
+
+<a href="https://www.hybrid-analysis.com/sample/423ac0e900132082c1ce0614459ae2074667f6bbc6851e04dc953ac4d67e0b4a/60ecfd13029ee46b041cd2f4" rel="noopener noreferrer nofollow ugc">hybrid-analysis.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.hybrid-analysis.com/sample/423ac0e900132082c1ce0614459ae2074667f6bbc6851e04dc953ac4d67e0b4a/60ecfd13029ee46b041cd2f4" rel="noopener noreferrer nofollow ugc">Free Automated Malware Analysis Service - powered by Falcon Sandbox - Viewing...</a></h3>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+<a href="https://doxygen.reactos.org/d9/dd7/dll_2win32_2kernel32_2client_2proc_8c.html#a13a0f94b43874ed5a678909bc39cc1ab" rel="noopener noreferrer nofollow ugc">doxygen.reactos.org</a>
+</header>
+<article>
+
+<h3><a href="https://doxygen.reactos.org/d9/dd7/dll_2win32_2kernel32_2client_2proc_8c.html#a13a0f94b43874ed5a678909bc39cc1ab" rel="noopener noreferrer nofollow ugc">ReactOS: dll/win32/kernel32/client/proc.c File Reference</a></h3>
+</article>
+
+<div></div>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,362 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>UmbreallSecEmergencyResponseTools · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>UmbreallSecEmergencyResponseTools</h1>
+<div class="summary">2019-06-05　·　2 条回复　·　2,220 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-06-05 16:13</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>UmbreallSecEmergencyResponseTools</h2>
+<h2>项目地址</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/HexChristmas/UmbreallSec" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/HexChristmas/UmbreallSec" rel="noopener noreferrer nofollow ugc">HexChristmas/UmbreallSec</a></h3>
+<p>Self-use tools, do not like to spray. . Contribute to HexChristmas/UmbreallSec development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<h2>使用及生产环境</h2>
+<pre><code>git clone https://github.com/CooChristmas/UmbreallSec.git
+</code></pre>
+<pre><code>➜  python UbSec.py                                            127 ↵  16:08:14
+
+  _    _           _                      _   _    _____
+ | |  | |         | |                    | | | |  / ____|
+ | |  | |_ __ ___ | |__  _ __ ___  __ _  | | | | | (___   ___  ___
+ | |  | | '_ ` _ \| '_ \| '__/ _ \/ _` | | | | |  \___ \ / _ \/ __|
+ | |__| | | | | | | |_) | | |  __/ (_| | | | | |  ____) |  __/ (__
+  \____/|_| |_| |_|_.__/|_|  \___|\__,_| |_| |_| |_____/ \___|\___|
+
+
+
+    {version:v0.1}
+    {author:圣诞}
+
+# 开始扫描当前系统安全状态...
+
+## 实例信息获取
+主机名：shengdans-MacBook-Air.local
+ 实例IP：192.168.8.113
+系统版本：Darwin-18.6.0-x86_64-i386-64bit
+扫描时间：2019-06-05 16:08:20
+
+检测系统初始化扫描
+
+ [1]alias检查                          [ OK  ]
+
+开始文件类安全扫描
+
+ [1]系统重要文件hash对比               [ OK  ]
+
+  [2]系统可执行文件安全扫描            [ OK  ]
+
+  [3]系统临时目录安全扫描              [ OK  ]
+
+  [4]各用户目录安全扫描                [ OK  ]
+
+  [5]可疑隐藏文件扫描                  [ OK  ]
+
+## 开始主机历史操作类安全扫描
+  [1]所有历史操作的可疑记录             [ OK  ]
+
+## 开始进程类安全扫描
+
+ [1]CUP和内存类异常进程排查            [ OK  ]
+
+ [2]隐藏进程安全扫描                   [ OK  ]
+
+ [3]反弹shell类进程扫描                [ OK  ]
+
+ [4]恶意进程信息安全扫描               [ OK  ]
+
+ [5]exe程序安全扫描                    [ OK  ]
+
+## 开始网络链接类安全扫描
+
+ [1]当前网络对外连接扫描               [ OK  ]
+
+ [2]恶意特征类链接扫描                 [ OK  ]
+ [3]网卡混杂模式扫描                    [ 警告  ]
+
+开始恶意后门类安全扫描
+
+ [1]LD_PRELOAD 后门检测                [ OK  ]
+
+  [2]LD_AOUT_PRELOAD 后门检测          [ OK  ]
+
+  [3]LD_ELF_PRELOAD 后门检测           [ OK  ]
+
+  [4]LD_LIBRARY_PATH 后门检测          [ OK  ]
+
+  [5]ld.so.preload 后门检测            [ OK  ]
+
+  [6]PROMPT_COMMAND 后门检测           [ OK  ]
+
+  [7]cron定时任务后门检测              [ OK  ]
+
+  [8]未知环境变量 后门检测             [ OK  ]
+
+  [9]ssh 后门检测                      [ OK  ]
+
+  [10]SSH wrapper 后门检测             [ OK  ]
+
+  [11]inetd.conf 后门检测              [ OK  ]
+
+  [12]xinetd.conf 后门检测             [ OK  ]
+
+  [13]setuid 后门检测                  [ 警告  ]
+
+  [14]系统启动项后门检测               [ OK  ]
+
+开始账户类安全扫描
+
+ [1]root权限账户安全扫描               [ OK  ]
+
+ [2]空口令账户安全扫描                 [ OK  ]
+
+ [3]sudoers权限安全扫描                [ OK  ]
+
+ [4]账户免密码证书安全扫描             [ OK  ]
+
+ [5]账户密码文件扫描                   [ OK  ]
+
+开始日志类安全扫描
+
+ [1]secure日志安全扫描                 [ OK  ]
+
+ [2]wtmp日志日志安全扫描               [ OK  ]
+
+ [3]utmp日志日志安全扫描               [ OK  ]
+
+ [4]lastlog日志日志安全扫描            [ OK  ]
+
+开始配置类安全扫描
+
+ [1]DNS设置扫描                        [ 警告  ]
+
+ [2]防火墙设置扫描                     [ OK  ]
+
+ [3]hosts设置扫描                      [ OK  ]
+
+开始Rootkit类安全扫描
+
+  [1]55808 Variant A                   [ OK  ]
+
+  [2]Adore Rootkit                     [ OK  ]
+
+  [3]AjaKit Rootkit                    [ OK  ]
+
+  [4]aPa Kit Rootkit                   [ OK  ]
+
+  [5]Apache Worm                       [ OK  ]
+
+  [6]Ambient Rootkit                   [ OK  ]
+
+  [7]Balaur Rootkit                    [ OK  ]
+
+  [8]Beastkit Rootkit                  [ OK  ]
+
+  [9]beX2 Rootkit                      [ OK  ]
+
+  [10]BOBkit Rootkit                   [ OK  ]
+
+  [11]OSX Boonana-A Trojan             [ OK  ]
+
+  [12]cb Rootkit                       [ OK  ]
+
+  [13]CiNIK Worm                       [ OK  ]
+
+  [14]CX Rootkit                       [ OK  ]
+
+  [15]Abuse Kit                        [ OK  ]
+
+  [16]Devil Rootkit                    [ OK  ]
+
+  [17]Diamorphine LKM                  [ OK  ]
+
+  [18]Dica-Kit Rootkit                 [ OK  ]
+
+  [19]Dreams Rootkit                   [ OK  ]
+
+  [20]Duarawkz Rootkit                 [ OK  ]
+
+  [21]Ebury sshd backdoor              [ OK  ]
+
+  [22]ENYE LKM                         [ OK  ]
+
+  [23]Flea Rootkit                     [ OK  ]
+
+  [24]FreeBSD Rootkit                  [ OK  ]
+
+  [25]Fu Rootkit                       [ OK  ]
+
+  [26]Fuckit Rootkit                   [ OK  ]
+
+  [27]GasKit Rootkit                   [ OK  ]
+
+  [28]Heroin LKM                       [ OK  ]
+
+  [29]HjC Kit Rootkit                  [ OK  ]
+
+  [30]ignoKit Rootkit                  [ OK  ]
+
+  [31]iLLogiC Rootkit                  [ OK  ]
+
+  [32]OSX Inqtana Variant A            [ OK  ]
+
+  [33]OSX Inqtana Variant B            [ OK  ]
+
+  [34]OSX Inqtana Variant C            [ OK  ]
+
+  [35]IntoXonia-NG Rootkit             [ OK  ]
+
+  [36]Irix Rootkit                     [ OK  ]
+
+  [37]Jynx Rootkit                     [ OK  ]
+
+  [38]Jynx2 Rootkit                    [ OK  ]
+
+  [39]KBeast Rootkit                   [ OK  ]
+
+  [40]OSX Keydnap backdoor             [ OK  ]
+
+  [41]Kitko Rootkit                    [ OK  ]
+
+  [42]Knark Rootkit                    [ OK  ]
+
+  [43]OSX Komplex Trojan               [ OK  ]
+
+  [44]ld-linuxv rootkit                [ OK  ]
+
+  [45]Lion Worm                        [ OK  ]
+
+  [46]Lockit Rootkit                   [ OK  ]
+
+  [47]Mokes backdoor                   [ OK  ]
+
+  [48]MRK RootKit                      [ OK  ]
+
+  [49]Mood-NT Rootkit                  [ OK  ]
+
+  [50]Ni0 Rootkit                      [ OK  ]
+
+  [51]Ohhara Rootkit                   [ OK  ]
+
+  [52]Optic Kit Rootkit                [ OK  ]
+
+  [53]OSXRK                            [ OK  ]
+
+  [54]Oz Rootkit                       [ OK  ]
+
+  [55]Phalanx Rootkit                  [ OK  ]
+
+  [56]Phalanx2 Rootkit                 [ OK  ]
+
+  [57]Portacelo Rootkit                [ OK  ]
+
+  [58]OSX Proton backdoor              [ OK  ]
+
+  [59]R3dstorm Toolkit                 [ OK  ]
+
+  [60]RH-Sharpe Rootkit                [ OK  ]
+
+  [61]RSHA Rootkit                     [ OK  ]
+
+  [62]Shutdown Rootkit                 [ OK  ]
+
+  [63]Scalper Worm                     [ OK  ]
+
+  [64]SHV4 Rootkit                     [ OK  ]
+
+  [65]SHV5 Rootkit                     [ OK  ]
+
+  [66]Sin Rootkit                      [ OK  ]
+
+  [67]Slapper Worm                     [ OK  ]
+
+  [68]Sneakin Rootkit                  [ OK  ]
+
+  [69]Solaris Wanuk backdoor           [ OK  ]
+
+  [70]Solaris Wanuk Worm               [ OK  ]
+
+  [71]Spanish Rootkit                  [ OK  ]
+
+  [72]Suckit Rootkit                   [ OK  ]
+
+  [73]NSDAP Rootkit                    [ OK  ]
+
+  [74]SunOS Rootkit                    [ OK  ]
+
+  [75]Superkit Rootkit                 [ OK  ]
+
+  [76]TBD(Telnet Backdoor)             [ OK  ]
+
+  [77]TeLeKiT Rootkit                  [ OK  ]
+
+  [78]OSX Togroot Rootkit              [ OK  ]
+
+  [79]T0rn Rootkit                     [ OK  ]
+
+  [80]trNkit Rootkit                   [ OK  ]
+
+  [81]Trojanit Kit Rootkit             [ OK  ]
+
+  [82]Turtle Rootkit                   [ OK  ]
+
+  [83]Tuxtendo Rootkit                 [ OK  ]
+
+  [84]Universal Rootkit                [ OK  ]
+
+  [85]VcKit Rootkit                    [ OK  ]
+
+  [86]Vampire Rootkit                  [ OK  ]
+
+  [87]Volc Rootkit                     [ OK  ]
+
+  [88]weaponX                          [ OK  ]
+
+  [89]Xzibit Rootkit                   [ OK  ]
+
+  [90]X-Org SunOS Rootkit              [ OK  ]
+
+  [91]zaRwT.KiT Rootkit                [ OK  ]
+
+  [92]ZK Rootkit                       [ OK  ]
+
+  [93]Miscellaneous login backdoors    [ OK  ]
+
+  [94]Sniffer log                      [ OK  ]
+
+  [95]Suspicious dir                   [ OK  ]
+
+  [96]Apache backdoor                  [ OK  ]
+
+ [97]检测LKM内核模块                   [ OK  ]
+ 开始Webshell安全扫描
+
+#### [1]Webshell安全扫描               [ 跳过  ]
+------------------------------
+## 根据系统分析的情况，溯源后的攻击行动轨迹为：
+[2][风险] 黑客在2019-05-04 13:28:56时间，进行了setuid 后门植入,文件/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/MacOS/ARDAgent 被设置setuid属性，通常此类被设置权限的文件执行后会给予普通用户root权限
+
+------------------------------
+扫描完毕，扫描结果已记入到 /Volumes/Data/EmergencyResponseTools/Linux/Ubsec/srp/UbSec.md 文件中，请及时查看
+</code></pre>
+<p>报告输出路径，报告格式为Markdown</p>
+<pre><code>/srp/UbSec.md
+</code></pre>
+<h2>生产环境下，检测状况</h2>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a32df9437cda347cad99657d8372b363049921d3.jpeg" title="151559626958_.pic_hd.jpg" rel="noopener noreferrer nofollow ugc"><img alt="pic_hd" loading="lazy" src="../../../uploads/default/original/2X/a/a32df9437cda347cad99657d8372b363049921d3.jpeg" width="376"></a></div>
+<h2>自用工具，不喜勿喷</h2></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2019-06-06 15:00</time><a href="#p2" class="number">#2</a></div><div class="text"><p><strong>好东西，mark一下</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(21 45% 37%)">P</span><a class="author" href="../../../archive.html?author=pluhuxc">pluhuxc</a><time class="stamp">2019-06-14 13:15</time><a href="#p3" class="number">#3</a></div><div class="text"><p>看起来很强，改天试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

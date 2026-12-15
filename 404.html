@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>查找原帖 · ParrotSec 中文社区</title><body style="background:#050d19;color:#edf4fb;font:17px/1.9 sans-serif;margin:12vh 8%"><h1>ParrotSec 中文社区</h1><p>这个链接没有对应的公开存档。</p><a style="color:#55e3d2" href="/archive.html">回到社区存档 →</a>
+<script>
+const segments=location.pathname.split('/').filter(Boolean)
+if(segments[0]==='c'){
+ const category=segments.at(-1)
+ location.replace('/archive.html'+(/^\d+$/.test(category)?'?cat='+category:''))
+}else if(segments[0]==='t'){
+ const [id,n]=segments.slice(/^\d+$/.test(segments[1])?1:2)
+ if(/^\d+$/.test(id)){
+  const s=document.createElement('script')
+  s.src='/routes.js'
+  s.onload=()=>{
+   if(routes[id])location.replace('/'+routes[id]+(/^\d+$/.test(n)?'#p'+n:location.hash))
+  }
+  document.body.append(s)
+ }
+}
+</script></body></html>

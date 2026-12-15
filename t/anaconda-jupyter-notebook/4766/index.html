@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Anaconda与jupyter notebook配置 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>Anaconda与jupyter notebook配置</h1>
+<div class="summary">2021-06-24　·　0 条回复　·　1,624 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-24 17:12</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>Anaconda与jupyter notebook配置</h1>
+<p>阿里云服务器开放<code>jupyter notebook</code>的<code>8888</code>端口<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9d100955e75f089b01a2a6c21151d655900e4f75.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/9/9d100955e75f089b01a2a6c21151d655900e4f75.png" width="690"></a></div>
+<p><code>wget</code>下载<code>anaconda</code>安装程序<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/cd7c2320578310db59400ff16544f0f258959d49.png" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/c/cd7c2320578310db59400ff16544f0f258959d49.png" width="690"></a></div><br>
+<code>chmod</code>对<code>anaconda</code>安装程序具有可执行权限<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/bd29497641c6ce0b0d7f859cb4dbf27d1487114c.png" title="3" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/b/bd29497641c6ce0b0d7f859cb4dbf27d1487114c.png" width="690"></a></div><br>
+<code>./</code>执行<code>anaconda</code>执行程序进行安装<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9e0fa580fda3964d21ac2606ab54f44d80fd620b.png" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/9/9e0fa580fda3964d21ac2606ab54f44d80fd620b.png" width="690"></a></div><br>
+这里提示我们，按回车键入回车<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1a48ac30cd4827ecc20e01f6fdea113cf8d4705c.png" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/1/1a48ac30cd4827ecc20e01f6fdea113cf8d4705c.png" width="667"></a></div><br>
+回车之后，这里提示我们的是<code>anaconda</code>用户使用协议，我们直接按<code>q</code>离开<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3d361b882c1917c637c155bdb114b5910cf8d7e4.png" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/3/3d361b882c1917c637c155bdb114b5910cf8d7e4.png" width="683"></a></div><br>
+然后我们键入<code>yes</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f24c4ec8e255f160cae7976ebfe6143788aef799.png" title="7" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/f/f24c4ec8e255f160cae7976ebfe6143788aef799.png" width="690"></a></div><br>
+这里让我们确认安装位置，如果没有特殊要求配置我们直接选择默认即可<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d8e4e54f74bda31616d511d4f26c15b6c1edda7a.png" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/d/d8e4e54f74bda31616d511d4f26c15b6c1edda7a.png" width="690"></a></div><br>
+进入安装程序进行<code>anaconda</code>安装，稍等<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5bb6b74acc18a6adb1e1c3725c7f5a73e126e551.png" title="9" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/5/5bb6b74acc18a6adb1e1c3725c7f5a73e126e551.png" width="651"></a></div><br>
+这里英文的大概意思就是添加<code>anaconda</code>环境变量到<code>/root/.bashrc</code> 中，这里我们选择<code>yes</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5a1e86a7d9afecb011557388e3db74582d7b8463.png" title="10" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/5/5a1e86a7d9afecb011557388e3db74582d7b8463.png" width="690"></a></div><br>
+我们可以<code>cat .bashrc</code>查看<code>anaconda3</code>的环境变量<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/52026bae0a818883ec5ea964b9ce7d64306706e2.png" title="11" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/5/52026bae0a818883ec5ea964b9ce7d64306706e2.png" width="656"></a></div><br>
+然后我们执行<code>source ~/.bashrc</code>使我们添加的环境变量生效<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6e05c10e71b85e15a591b89697ccb951b222caf8.png" title="12" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/6/6e05c10e71b85e15a591b89697ccb951b222caf8.png" width="651"></a></div><br>
+然后我们测试<code>anaconda</code>安装是否成功<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/bb80369d47fbdb98f77bc86df1b2f59fe8aed04d.png" title="13" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/b/bb80369d47fbdb98f77bc86df1b2f59fe8aed04d.png" width="651"></a></div><br>
+配置<code>anaconda</code>的更新源<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6da1e6bf1381c8f98382e33242c3cf4fa0254a02.png" title="14" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/6/6da1e6bf1381c8f98382e33242c3cf4fa0254a02.png" width="628"></a></div><br>
+拉取更新源
+<p>至此<code>anaconda</code>安装完成<br>
+然后，创建<code>jupyter notebook</code>运行环境<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8073d14d494a3a06271ada0a95f9e706c089989f.png" title="15" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/8/8073d14d494a3a06271ada0a95f9e706c089989f.png" width="628"></a></div><br>
+激活环境<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/51cc0b1e71e2d2c3a48d20324005d2d67d4c81fb.png" title="16" rel="noopener noreferrer nofollow ugc"><img alt="16" loading="lazy" src="../../../uploads/default/original/2X/5/51cc0b1e71e2d2c3a48d20324005d2d67d4c81fb.png" width="628"></a></div><br>
+安装深度学习的依赖环境<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/21bc920a5d4ce286dc4d598dce53bd303180ce8e.png" title="17" rel="noopener noreferrer nofollow ugc"><img alt="17" loading="lazy" src="../../../uploads/default/original/2X/2/21bc920a5d4ce286dc4d598dce53bd303180ce8e.png" width="628"></a></div><br>
+安装<code>jupyter notebook</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/802bbffc25a0a3032503c4267cc8d8fa123e6b08.png" title="18" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/8/802bbffc25a0a3032503c4267cc8d8fa123e6b08.png" width="628"></a></div><br>
+测试是否输出正常<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d61cf34282d05835049ec72b46302ca935394dc0.png" title="19" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/d/d61cf34282d05835049ec72b46302ca935394dc0.png" width="628"></a></div><br>
+允许<code>root</code>进行配置<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/ffa84ff4facf6408952970549bbf71acad2d4cc1.png" title="20" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/f/ffa84ff4facf6408952970549bbf71acad2d4cc1.png" width="628"></a></div><br>
+更改配置文件允许所有地址访问<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6bc7f18e0833eee54932458aa250ef9107b98b6c.png" title="21" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/6/6bc7f18e0833eee54932458aa250ef9107b98b6c.png" width="628"></a></div><br>
+使用<code>ipython</code>交换调用<code>from notebook.auth import passwd</code>， 生成密钥<br>
+‘sha1:9caa8’<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/29c87472a2a4b0b5d76c9ace7dc1bddbc2a57639.png" title="22" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/2/29c87472a2a4b0b5d76c9ace7dc1bddbc2a57639.png" width="628"></a></div><br>
+添加配置如下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/099b9b0d67ddd71318e0f0cce2e760e6ac9645bd.png" title="23" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/0/099b9b0d67ddd71318e0f0cce2e760e6ac9645bd.png" width="628"></a></div><br>
+使配置生效<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d73179f4289b933e2f8565fdb59fdfaf27b2e16c.png" title="24" rel="noopener noreferrer nofollow ugc"><img alt="24" loading="lazy" src="../../../uploads/default/original/2X/d/d73179f4289b933e2f8565fdb59fdfaf27b2e16c.png" width="628"></a></div><br>
+访问<code>http://8.1471:8888/tree?</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9f11fbc054c0170005c1ea16111fb93cf71e7d59.jpeg" title="25" rel="noopener noreferrer nofollow ugc"><img alt="25" loading="lazy" src="../../../uploads/default/original/2X/9/9f11fbc054c0170005c1ea16111fb93cf71e7d59.jpeg" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

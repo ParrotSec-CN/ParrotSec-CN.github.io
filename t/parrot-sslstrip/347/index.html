@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>简单说说利用parrot进行SSLstrip · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>简单说说利用parrot进行SSLstrip</h1>
+<div class="summary">2017-09-16　·　3 条回复　·　4,996 次浏览　无线攻击</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2017-09-16 23:00</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>简单说说利用parrot进行SSLstrip</h1>
+<p>[TOC]</p>
+<h2>0x00前记</h2>
+<p>今天看了个视频,学习到了如何进行 <strong>SSLstrip</strong>.我们ParrotSec作为一个渗透测试系统,在论坛里竟然没有看到这个的教程,我就来补一个缺,顺便作为学习笔记.由于刚刚学会,只知道如何操作,不懂原理.如果有知道的大神可以在评论区为大家补充.</p>
+<p>在这里我演示会使用到 **<em>ParrotSec</em>**和虚拟机 <strong><em>Windows7</em></strong>.</p>
+<h2>0x01介绍</h2>
+<blockquote>
+<p>我们的目标是尝试访问使用 <strong>https</strong> 网站的用户. 路由器(网关)会把受害者的访问请求发送给我们,而攻击者会把 <strong>https</strong> 转换成 <strong>http</strong> 协议,然后扣下报文中的 <strong>用户名</strong>和 <strong>密码</strong>. 攻击者会把请求报文发回给路由器(网关). 然后路由器会把这个新的请求发送给网站,这就是大概的攻击机制.</p>
+</blockquote>
+<p>----以上来自视频字幕</p>
+<h2>0x02具体步骤</h2>
+<p>实施攻击的时候我们需要和目标机在同一局域网,也需要获取到目标主机的ip地址.</p>
+<p>首先我们需要打开终端,输入 <code>ifconfig</code> 来查看我们的网卡</p>
+<pre><code>ifconfig
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/7d01b0594cebb1bc09ebebc413fb2c7a1b2ed568.png" title="ifconfig.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7d01b0594cebb1bc09ebebc413fb2c7a1b2ed568.png" width="665"></a></div>
+<p><code>eth0</code>代表有线网卡,<code>wlan0</code>代表无线网卡. 我使用到的是WiFi无线连接,所以查看<code>wlan0</code>这里,记住自己的ip地址后面需要使用.</p>
+<p>接下来我们需要输入一条命令</p>
+<pre><code> echo 1 &gt; /proc/sys/net/ipv4/ip_forward
+</code></pre>
+<p>这条命令具体什么意思我也不是很清楚,好像是把输出重定向到<code>ip_forward</code>这个文件</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/56ab0d7caa3d05d43939e8ccf683c47c215b6861.png" title="2.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/56ab0d7caa3d05d43939e8ccf683c47c215b6861.png" width="665"></a></div>
+<p>他这里显示Permission denied(拒绝访问),我们进入root用户,再执行一次,成功了.</p>
+<p>接下来配置路由表(iptables),把80端口的数据传送到8080端口,也就是SSL欺骗需要监听的端口</p>
+<pre><code>iptables -t nat -A PREROUTING -p tcp --destination-port 80 -j REDIRECT --to-port 8080
+</code></pre>
+<p>现在我们需要找到网关的IP地址,输入 <code>route -n</code>, <em><strong>GateWay</strong></em> 显示的就是网关地址了</p>
+<pre><code>route -n
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0b712cebdca085e33def8fa7fcf33766e7e5e540.png" title="3.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0b712cebdca085e33def8fa7fcf33766e7e5e540.png" width="665"></a></div>
+<p>这里是<code>192.168.1.1</code>,这个要记下来</p>
+<p>现在使用<code>nmap</code>获取目标主机的地址,在终端输入</p>
+<pre><code>nmap -sP [网关地址]/24
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/7c7a07b8565e616c922ea56db294a66e70c5fad4.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7c7a07b8565e616c922ea56db294a66e70c5fad4.png" width="658"></a></p>
+<blockquote>
+<p>我也不知道为什么好像只查到了网关的ip,而目标机的ip没有<code>nmap</code>出来, <strong>请大佬指教</strong><br>
+现在作个小小的弊,直接在目标机上查到了ip,为<code>192.168.1.100</code> (⊙﹏⊙)b</p>
+</blockquote>
+<p>接下来我们进行欺骗</p>
+<pre><code>arpspoof -i [网卡] -t [目标ip] [网关ip]
+</code></pre>
+<pre><code>arpspoof -i wlan0 -t 192.168.1.100 192.168.1.1
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/67c79ca796920593fbc5b9f9b7b53acefaccbe65.png" title="5.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/67c79ca796920593fbc5b9f9b7b53acefaccbe65.png" width="665"></a></div>
+<p>然后新开一个终端开始监听</p>
+<pre><code>sslstrip -l 8080
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/8ca86b53e8236d87864ed5293b449a43b2f65049.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/8ca86b53e8236d87864ed5293b449a43b2f65049.png" width="656"></a></p>
+<p>好这样就准备完成了,只需要等待目标机进行登录操作我们就可以截取到报文</p>
+<p>现在我们做一个测试,用目标机打开jd,可以看到 <strong>https</strong>变成了 <strong>http</strong></p>
+<p><a class="photo" href="../../../uploads/default/original/1X/40f97fa97ba08a545c3a9d22ecc11fe31158d970.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/40f97fa97ba08a545c3a9d22ecc11fe31158d970.png" width="630"></a></p>
+<p>我们尝试着输入账户密码, <strong>登录成功</strong></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/e152ba09c6304be7c5ab4d4f95194661a5b058cb.png" title="6.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/e152ba09c6304be7c5ab4d4f95194661a5b058cb.png" width="690"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/c978c7c296de4b2b132ebc186c8f4782dcfe36d7.png" title="8.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c978c7c296de4b2b132ebc186c8f4782dcfe36d7.png" width="690"></a></div>
+<p>打开终端,输入<code>cat sslstrip.log</code></p>
+<pre><code>cat sslstrip.log
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/8e296c9f5b18a2db2b150631be93aa2e3f0195e8.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/8e296c9f5b18a2db2b150631be93aa2e3f0195e8.png" width="656"></a></p>
+<p>可以看到报文最后一条是jd的,里面明文显示这我的账号和密码.</p>
+<p><strong>所以</strong> <strong>成功了</strong> <strong>就这样</strong></p>
+<h2>0x03后记</h2>
+<p>其实大家生活中要注意一点不要随意连接不明WiFi,账户密码很容易泄露. 我还测试了一下taobao的密码是加密的,jd没有加密就这样明文发送</p>
+<p>小小萌新露个脸,大佬轻喷</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-09-17 00:22</time><a href="#p3" class="number">#3</a></div><div class="text"><h2>补充个小Tip：</h2>
+<p>在使用arpspoof进行流量转发的时候</p>
+<p>如果目标机器是使用无线连接的网络,则需要反向转发，即先网关，后ip</p>
+<p>命令应该为:<code>arpspoof -i eth0 -t 192.168.1.1(网关) 192.168.1.*(ip)</code></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-09-17 00:25</time><a href="#p4" class="number">#4</a></div><div class="text"><p>另外:</p>
+<p>在启动arp欺骗后，可以使用</p>
+<pre><code>driftnet -i eth0
+</code></pre>
+<p>截获经过本地网卡的图片</p>
+<p>和使用</p>
+<pre><code>ettercap -Tq -i eth0
+</code></pre>
+<p>实时截获受害者http明文传输的密码</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(268 45% 37%)">J</span><a class="author" href="../../../archive.html?author=Jessup747">Jessup747</a><time class="stamp">2018-01-06 20:27</time><a href="#p5" class="number">#5</a></div><div class="text"><p>echo 1 &gt; /proc/sys/net/ipv4/ip_forward  命令是打开linux的IP转发功能，默认状态是禁止的<br>
+内网中间人攻击的话，我比较喜欢ettercap，用ettercap -G 来启动图形界面</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

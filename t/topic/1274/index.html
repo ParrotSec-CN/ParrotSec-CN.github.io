@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>记录一次升级报错和解决过程 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>记录一次升级报错和解决过程</h1>
+<div class="summary">2018-05-05　·　3 条回复　·　2,774 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-05-05 18:29</time><a href="#p1" class="number">#1</a></div><div class="text"><p>最近升级一直出现如下报错：</p>
+<pre><code>└──╼ #apt install gconf2
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+gconf2 is already the newest version (3.2.6-4.1).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+1 not fully installed or removed.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Setting up gconf2 (3.2.6-4.1) ...
+Traceback (most recent call last):
+  File "/usr/bin/update-gconf-defaults", line 180, in &lt;module&gt;
+    read_entries(realname)
+  File "/usr/bin/update-gconf-defaults", line 139, in read_entries
+    for line in file(filename):
+NameError: name 'file' is not defined
+dpkg: error processing package gconf2 (--configure):
+ installed gconf2 package post-installation script subprocess returned error exit status 1
+Errors were encountered while processing:
+ gconf2
+Configuring sandbox profiles....
+Sandbox profiles updated!
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+
+</code></pre>
+<p>前几次没太在意，以为再遇到几次升级就会好的，然而并未随我的愿望，多次升级以后还是在最后抛出这个gconf2错误，并且gcon2还导致了atom升级也跟着失败了。<br>
+想来想去问题已经得寸进尺引入新的报错了，有必要多花心思看一下原因了，几轮网上搜索报错关键字也没升到什么线索，再仔细看错误的/usr/bin/update-gconf-defaults脚本，打开后一看是python写的，文件开头指定是python但并未指定python的大版本号。<br>
+至此就感觉到原因差不多要找到了，因为回想近期做测试用的python3，有过改动系统的python版本从默认的2配置到了3，研究一下出错行的内容发现python3与2在file函数上还是有一定区别的，版本3为open(…)，果断切换回2.7再执行一次升级，问题解决。</p>
+<pre><code>└──╼ #update-alternatives --config python
+There are 2 choices for the alternative python (providing /usr/bin/python).
+
+  Selection    Path              Priority   Status
+------------------------------------------------------------
+* 0            /usr/bin/python3   3         auto mode
+  1            /usr/bin/python2   2         manual mode
+  2            /usr/bin/python3   3         manual mode
+
+Press &lt;enter&gt; to keep the current choice[*], or type selection number: 1
+update-alternatives: using /usr/bin/python2 to provide /usr/bin/python (python) in manual mode
+
+#重新安装和更新
+┌─[root@johnson]─[/home/lee]
+└──╼ #apt install gconf2
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+gconf2 is already the newest version (3.2.6-4.1).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+1 not fully installed or removed.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Setting up gconf2 (3.2.6-4.1) ...
+Configuring sandbox profiles....
+Sandbox profiles updated!
+W: APT had planned for dpkg to do more than it reported back (0 vs 4).
+   Affected packages: gconf2:amd64
+┌─[root@xxx]─[/home/xxx]
+└──╼ #apt full-upgrade -y
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+Calculating upgrade... Done
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+┌─[root@xxx]─[/home/xxx]
+└──╼ #apt install atom
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following NEW packages will be installed:
+  atom
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 0 B/86.7 MB of archives.
+After this operation, 86.7 MB of additional disk space will be used.
+Selecting previously unselected package atom.
+(Reading database ... 499068 files and directories currently installed.)
+Preparing to unpack .../atom_1.26.1-1~webupd8~0_amd64.deb ...
+Unpacking atom (1.26.1-1~webupd8~0) ...
+Setting up atom (1.26.1-1~webupd8~0) ...
+Processing triggers for mime-support (3.60) ...
+Processing triggers for desktop-file-utils (0.23-3) ...
+Processing triggers for bamfdaemon (0.5.3-2+b1) ...
+Rebuilding /usr/share/applications/bamf-2.index...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Configuring sandbox profiles....
+Sandbox profiles updated!
+
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-05-05 18:43</time><a href="#p2" class="number">#2</a></div><div class="text"><p>Python2与Python3的区别可参考前人整理的内容，详见链接<br>
+<a href="https://www.cnblogs.com/hanggegege/p/5840005.html" rel="noopener noreferrer nofollow ugc">Python2与3的区别整理</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-05-05 23:27</time><a href="#p3" class="number">#3</a></div><div class="text"><p>py2和3对我来说的区别就是py3更麻烦。。习惯了py2 <code>print xxx</code>这种简洁的方法，py3 print变成了函数。。。必须要加括号</p>
+<p>不过用了py3很少遇见py2的<code>unicode error</code>了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-05-06 22:25</time><a href="#p4" class="number">#4</a></div><div class="text"><p>其实我对这些细节像脸盲一样没多少概念，自从不做程序员之后就成了遇到什么语言就搞什么语言，遇到什么版本的就搞什么版本，用到什么算法就各种找类库或包引用，遇到啥错误baidu不行就bing再不行就爱国google，算是跳出专职程序员的坑又进入大杂烩的苦逼运维境遇，人生就是这般如此又那么难以琢磨  🤨🤨🤨</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

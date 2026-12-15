@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>如何在parrot系统中改用jdk7 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>如何在parrot系统中改用jdk7</h1>
+<div class="summary">2018-08-21　·　9 条回复　·　2,372 次浏览　问题求助</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-21 17:18</time><a href="#p1" class="number">#1</a></div><div class="text"><p>由于近期编译android6源码，发现其依赖于jdk7，（parrot已经用上了最新的10），不知能否改用jdk7？<br>
+此外对于i386相关的依赖是否有办法在parrot上安装。（ubuntu下可以使用）</p>
+<p>当前parrot版本：4.2 64位</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-08-21 17:21</time><a href="#p2" class="number">#2</a></div><div class="text"><pre><code>dpkg --add-architecture i386    
+</code></pre>
+<p>可以开启i386的支持</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-21 17:36</time><a href="#p3" class="number">#3</a></div><div class="text"><p>恩，之前开启过了，但相关依赖却无法定位<br>
+比如libreadline6-dev:i386</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-21 17:45</time><a href="#p4" class="number">#4</a></div><div class="text"><p>知道了，之前忘了update了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-08-21 18:33</time><a href="#p5" class="number">#5</a></div><div class="text"><p>现在解决了吗</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-21 19:01</time><a href="#p6" class="number">#6</a></div><div class="text"><p>i386依赖没问题了，但jdk7还有问题</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-08-22 09:07</time><a href="#p7" class="number">#7</a></div><div class="text"><p>下载个jdk7安装后找到路径， 或者是解压版本的自己自定义路径，我这个是jdk8的配置。</p>
+<p>先用命令新增加一项： <code>update-alternatives --install</code>，然后配置选择新配置的即可，<br>
+命令可用–help看下简要帮助。或者网上参考一下其它用法</p>
+<pre><code>$sudo update-alternatives --config java
+There are 4 choices for the alternative java (providing /usr/bin/java).
+
+  Selection    Path                                            Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/jvm/java-10-openjdk-amd64/bin/java      1101      auto mode
+  1            /usr/lib/jvm/java-10-openjdk-amd64/bin/java      1101      manual mode
+  2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
+  3            /usr/lib/jvm/java-9-openjdk-amd64/bin/java       1091      manual mode
+* 4            /usr/lib/jvm/jdk18/bin/java                      1100      manual mode
+
+Press &lt;enter&gt; to keep the current choice[*], or type selection number: 
+
+</code></pre>
+<p>以及</p>
+<pre><code>$sudo update-alternatives --config javac
+There are 4 choices for the alternative javac (providing /usr/bin/javac).
+
+  Selection    Path                                          Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/jvm/java-10-openjdk-amd64/bin/javac   1101      auto mode
+  1            /usr/lib/jvm/java-10-openjdk-amd64/bin/javac   1101      manual mode
+  2            /usr/lib/jvm/java-8-openjdk-amd64/bin/javac    1081      manual mode
+  3            /usr/lib/jvm/java-9-openjdk-amd64/bin/javac    1091      manual mode
+* 4            /usr/lib/jvm/jdk18/bin/javac                   1100      manual mode
+
+Press &lt;enter&gt; to keep the current choice[*], or type selection number: 
+</code></pre>
+<p>我只配置了这两个，查看所有 <code>update-alternatives --get-selections</code> 找JAVA开头的，不一定都需要。</p>
+<p>后期如果打开某些JAVA程序出异常用不了，就是全恢复到包管理器安装的最高版本再试试。别问我这个坑我跨了多久，更不用问我是怎么知道的这个坑 😂😂😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-22 09:36</time><a href="#p8" class="number">#8</a></div><div class="text"><p>我是卡在了安装上；<br>
+本来打算安装openjdk-7-jdk，但它需要openjdk-7-jre支持，<br>
+然后在下载jre安装，结果需要jre-headless支持。<br>
+安装jre-headless时需要tzdata-java相对应的低版本，于是先降了版本（实际上只有低版本的tzdata才有tzdata-java）；<br>
+然后其又于本地系统自带的jre8-headless相冲突；<br>
+于是想到卸载jre8-headless,又出现这个情况：</p>
+<blockquote>
+<p>正在读取软件包列表… 完成<br>
+正在分析软件包的依赖关系树<br>
+正在读取状态信息… 完成<br>
+有一些软件包无法被安装。如果您用的是 unstable 发行版，这也许是<br>
+因为系统无法达到您要求的状态造成的。该版本中可能会有一些您需要的软件<br>
+包尚未被创建或是它们已被从新到(Incoming)目录移出。<br>
+下列信息可能会对解决问题有所帮助：</p>
+<p>下列软件包有未满足的依赖关系：<br>
+maltego-teeth : 依赖: maltegoce 或<br>
+maltego 但是它将不会被安装<br>
+E: 错误，pkgProblemResolver::Resolve 发生故障，这可能是有软件包被要求保持现状的缘故。</p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-08-22 10:23</time><a href="#p9" class="number">#9</a></div><div class="text"><p>那就直接找ORACLE的JDK压缩包吧，解压直接使用，即使不配置到系统环境里面也可以单独做为WEB中间件的引用目录。 在你的工具启动脚本启动时调用JAVA前的某个必需经过的脚本里面EXPORT一下JAVA_HOME就好了，可以参考TOMCAT的解压部署方法.</p>
+<p><a href="https://blog.csdn.net/eifjgoergfgrgr/article/details/7556882" rel="noopener noreferrer nofollow ugc">参考这个链接里面红色的两行自定义路径</a></p>
+<pre><code>export JAVA_HOME=/usr/lib/jvm/java-6-sun 
+export JRE_HOME=/usr/lib/jvm/java-6-sun/jre 
+</code></pre>
+<p>另外，你的方法可以再尝试下在 <code>dpkg -i 已有的软件包.deb</code>   之后再用 <code>apt-get -f install</code> 命令来补全依赖包。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p8">↩ 回复 #8</a></div></article><article id="p10" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-08-22 11:58</time><a href="#p10" class="number">#10</a></div><div class="text"><p>总结一下：<br>
+首先是对i386的支持：</p>
+<blockquote>
+<p>sudo dpkg --add-architecture i386<br>
+sudo apt update</p>
+</blockquote>
+<p>然后是jdk7的安装与配置：<br>
+<a href="http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html" rel="noopener noreferrer nofollow ugc">在这里下载Oracle jdk包</a><br>
+然后解压拷贝到自己的路径（如：/usr/lib/jvm/jdk7）</p>
+<blockquote>
+<p>sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk7/bin/java 300<br>
+sudo update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk7/bin/javac 300<br>
+sudo update-alternatives --install /usr/bin/javah javah /usr/lib/jvm/jdk7/bin/javah 300<br>
+sudo update-alternatives --install /usr/bin/jar jar /usr/lib/jvm/jdk7/bin/jar 300</p>
+</blockquote>
+<p>然后就是配置本地jdk使用版本了</p>
+<blockquote>
+<p>sudo update-alternatives --config java<br>
+There are 3 choices for the alternative java (providing /usr/bin/java).</p>
+<h2>Selection    Path                                            Priority   Status</h2>
+<ul>
+<li>0            /usr/lib/jvm/java-10-openjdk-amd64/bin/java      1101      auto mode<br>
+1            /usr/lib/jvm/java-10-openjdk-amd64/bin/java      1101      manual mode<br>
+2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode<br>
+3            /usr/lib/jvm/jdk7/bin/java                       300       manual mode</li>
+</ul>
+<p>Press  to keep the current choice[*], or type selection number: 3<br>
+update-alternatives: using /usr/lib/jvm/jdk7/bin/java to provide /usr/bin/java (java) in manual mode</p>
+</blockquote>
+<p>和javac</p>
+<blockquote>
+<p>sudo update-alternatives --config javac<br>
+There are 2 choices for the alternative javac (providing /usr/bin/javac).</p>
+<h2>Selection    Path                                          Priority   Status</h2>
+<ul>
+<li>0            /usr/lib/jvm/java-10-openjdk-amd64/bin/javac   1101      auto mode<br>
+1            /usr/lib/jvm/java-10-openjdk-amd64/bin/javac   1101      manual mode<br>
+2            /usr/lib/jvm/jdk7/bin/javac                    300       manual mode</li>
+</ul>
+<p>Press  to keep the current choice[*], or type selection number: 2<br>
+update-alternatives: using /usr/lib/jvm/jdk7/bin/javac to provide /usr/bin/javac (javac) in manual mode</p>
+</blockquote>
+<p>结果：</p>
+<blockquote>
+<p>java -version<br>
+java version “1.7.0_80”<br>
+Java™ SE Runtime Environment (build 1.7.0_80-b15)<br>
+Java HotSpot™ 64-Bit Server VM (build 24.80-b11, mixed mode)<br>
+javac -version<br>
+javac 1.7.0_80</p>
+</blockquote>
+<p>至于openjdk-7的话，暂时就只有放一放了。<br>
+这是我根据@Akira和@lee配置的方法，谢谢指导<br>
+其它参考文档：<br>
+<a class="" href="https://blog.csdn.net/jiuyueguang/article/details/9350857" rel="noopener noreferrer nofollow ugc">https://blog.csdn.net/jiuyueguang/article/details/9350857</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,719 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>window学习笔记（待整理） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>window学习笔记（待整理）</h1>
+<div class="summary">2020-12-03　·　1 条回复　·　2,987 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2020-12-03 22:56</time><a href="#p1" class="number">#1</a></div><div class="text"><p>在看一个视频，感觉还不错，打算整理一下笔记，视频地址：<a href="https://www.bilibili.com/video/BV1os411a7Qp?from=search&amp;seid=18289649720909629459" rel="noopener noreferrer nofollow ugc"> 深入研究windows内部原理</a><br>
+笔记先丢这，随着学习慢慢整理，等有了时间再慢慢调整格式补充内容。<br>
+<a href="https://www.bilibili.com/video/BV1os411a7Qp?from=search&amp;seid=18289649720909629459" rel="noopener noreferrer nofollow ugc"> 深入研究windows内部原理</a></p>
+<h2>
+<span id="section-1-0"></span>关键系统文件</h2>
+<ul>
+<li>Ntoskrnl.exe  执行体和内核
+<ul>
+<li>执行体功能
+<ul>
+<li>进程和线程管理器</li>
+<li>虚拟内存管理器</li>
+<li>安全引用监视器</li>
+<li>I/O管理器</li>
+<li>即插即用管理器</li>
+<li>电源管理器</li>
+<li>缓存管理器</li>
+<li>其他服务组件</li>
+</ul>
+</li>
+<li>内核功能
+<ul>
+<li>供其他组件使用的底层原语</li>
+<li>线程调度</li>
+<li>中断处理</li>
+<li>多处理器同步</li>
+</ul>
+</li>
+<li>以dll的方式输出函数给hal和其他内核模块</li>
+</ul>
+</li>
+<li>Ntoskrnlpa.exe 支持PAE的执行体和内核</li>
+<li>Hal.dll       硬件抽象层  对硬件平台的细节进行了抽象， 包括I/O接口，中断控制器等，使得NT可以在各种硬件环境下保持可移植性</li>
+<li>Windows子系统
+<ul>
+<li>环境子系统csrss.exe (Client\Server Runtime Server Subsystem)
+<ul>
+<li>WINSRV.dll控制台窗口</li>
+<li>SCRSRV.dll创建或者删除进程或线程以及调试</li>
+<li>BASESRV.dll 安全,登陆</li>
+<li>对16位虚拟DOS机的支持</li>
+</ul>
+</li>
+<li>内核模式驱动程序Win32k.sys
+<ul>
+<li>窗口管理器
+<ul>
+<li>控制窗口显示</li>
+<li>管理屏幕输出</li>
+<li>收集输入设备的输入</li>
+<li>将用户消息传递给应用程序</li>
+</ul>
+</li>
+<li>图形设备接口GDI
+<ul>
+<li>针对图形输出设备的函数库</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>子系统DLL
+<ul>
+<li>Kernel32.dll</li>
+<li>Advapi.dll</li>
+<li>User32.dll</li>
+<li>Gdi32.dll</li>
+</ul>
+</li>
+<li>图形设备驱动程序
+<ul>
+<li>硬件相关的图形显示器驱动程序</li>
+<li>打印机驱动程序</li>
+<li>视频微端口驱动程序</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Ntdll.dll     内部支持函数和执行体函数的存根函数
+<ul>
+<li>将用户模式的请求转义为内核模式的服务</li>
+</ul>
+</li>
+</ul>
+<h3>
+<span id="section-1-1"></span>I/O管理器</h3>
+<p>I/O管理器实际为传递IRP（I/O请求包）的一个框架<br>
+IRP控制了所有I/O操作的处理过程，其中快速I/O不使用IRP<br>
++ I/O管理器<br>
++ 为每一个I/O操作创建一个IRP<br>
++ 将IRP传递给正确的驱动程序<br>
++ 当I/O操作完成时删除IRP<br>
++ 驱动程序<br>
++ 向I/O管理器登记必要的信息<br>
++ 接受IRP<br>
++ 执行IRP指定的操作<br>
++ 把IRP传回给I/O管理器，或者通过I/O管理器传递给另一个驱动程序以便进一步处理</p>
+<h2>
+<span id="section-1-2"></span>常用工具</h2>
+<ul>
+<li>
+<p>TaskManager  查看进程和线程</p>
+</li>
+<li>
+<p>Performance Monitor 对系统所有资源的访问进行记录</p>
+</li>
+<li>
+<p>Regedit   查看注册表</p>
+</li>
+<li>
+<p>Netmon    查看网络结构</p>
+</li>
+<li>
+<p>Dependency Walker from  VS   查看dll依赖</p>
+</li>
+<li>
+<p>spy++ from VS       查看窗口消息和进程线程（杀弹窗很好用）</p>
+</li>
+<li>
+<p>windbg</p>
+</li>
+<li>
+<p>Filemon             文件监视软件</p>
+</li>
+<li>
+<p>Regmon              注册表监视程序</p>
+</li>
+<li>
+<p>Process Explorer    增强型任务管理器</p>
+</li>
+</ul>
+<h2>
+<span id="section-1-3"></span>windows体系结构</h2>
+<h3>
+<span id="section-1-4"></span>操作系统角度</h3>
+<h4>
+<span id="section-1-5"></span>X86的工作模式</h4>
+<h5>
+<span id="section-1-6"></span>实模式</h5>
+<p>实地址模式，段地址+ 偏移=物理地址</p>
+<h5>
+<span id="section-1-7"></span>保护模式</h5>
+<p>现代cpu的native模式，多任务和虚拟地址支持</p>
+<ul>
+<li>用户程序不可以执行特权指令</li>
+<li>用户程序不可以直接访问I/O端口和硬件寄存器</li>
+<li>高特权级代码可以执行和访问低特权级别代码和数据，低特权级不能直接访问搞特权级的代码和数据</li>
+<li>正在执行的代码所在的代码段的特权级别就是该代码的特权级别</li>
+</ul>
+<h6>
+<span id="section-1-8"></span>段式内存管理</h6>
+<p>逻辑地址logical address = selector+offset   其中，selector是cs寄存器的值，offset为eip寄存器的值。<br>
+如果selector去GDT表里（全局描述符表）拿到segment base address （段基址）然后加上offset（段内偏移），这就得到了linear address 。<br>
+整个过程叫做段式内存管理。<br>
+（仅限于在intel32下，因为64-bit long mode 下分段被直接禁用了）</p>
+<h6>
+<span id="section-1-9"></span>页式内存管理</h6>
+<p>把linear address 切成四段，用前三段分别索引去PGD、PMD、Page Table里查表，最终会得到一个页表项（Page Table Entry），那里面的值就是一页物理内存的起始地址。<br>
+把该值加上linear address 切分后的第四段的内容（又叫业内偏移），就得到最终的physical address 。<br>
+整个过程叫做页式内存管理</p>
+<p>virtual address和linear address实际上是同一个东西.</p>
+<h6>
+<span id="section-1-10"></span>CR3寄存器</h6>
+<p>用来存放当前页目录表的物理基地址的寄存器,简称PDBR(Page Directory Base Register)<br>
+切换任务时,系统会将包括CR3在内的上下文信息保存起来.<br>
+切换CR3意味着切换地址空间.<br>
+不同的进程拥有不同的CR3内容.</p>
+<h5>
+<span id="section-1-11"></span>系统管理模式</h5>
+<p>系统固件（BIOS）执行电源管理、安全检查或者平台相关的特定任务</p>
+<h4>
+<span id="section-1-12"></span>Session</h4>
+<p>每个会话有自己的桌面\输入设备和显示输出设备</p>
+<p>系统服务运行在一个session中<br>
+本地登录使用,运行在另一个session中.<br>
+远程登录使用,运行在第三个session中.</p>
+<h4>
+<span id="section-1-13"></span>中断和异常</h4>
+<p>中断源于CPU外,异常源于CPU内</p>
+<p>IDT(Interrupt Descriptor Table)中断向量表</p>
+<h3>
+<span id="section-1-14"></span>应用程序的角度</h3>
+<h4>
+<span id="section-1-15"></span>进程</h4>
+<p>进程是一个程序的实例，是一个静态的概念。<br>
+进程本身不会运行，是线程的容器。</p>
+<h5>
+<span id="section-1-16"></span>组成部分</h5>
+<ul>
+<li>一个核心态的对象，操作系统用来保存进程的信息</li>
+<li>地址空间，包含可执行文件和所有动态链接库的代码和数据，以及动态分配的内存。</li>
+</ul>
+<h5>
+<span id="section-1-17"></span>进程的终止</h5>
+<p>进程终止之后，Windows会释放掉进程所使用的所有资源，包括内存和句柄等。<br>
+进程终止的方式：<br>
++ 主线程的入口函数返回<br>
++ 进程主动退出：一个线程调用了exitprocess<br>
++ 进程被动退出，一个其他进程调用了terminateprocess<br>
++ 进程中所有线程都终止。</p>
+<h5>
+<span id="section-1-18"></span>进程的虚拟地址空间</h5>
+<ul>
+<li>32位系统上，进程的虚拟地址为4GB</li>
+<li>默认状态下，用户态和核心态虚拟地址空间各占2GB</li>
+<li>各个进程的用户态地址空间是相互独立的。</li>
+<li>各个进程的核心态地址空间是相互共享的。</li>
+</ul>
+<h4>
+<span id="section-1-19"></span>线程</h4>
+<p>创建于一个进程的上下文中，在进程的地址空间中运行。<br>
+线程是动态的，一个进程至少要有一个线程。<br>
+进程中所有线程共享进程的地址空间。</p>
+<h5>
+<span id="section-1-20"></span>组成部分</h5>
+<ul>
+<li>一个核心态的对象，操作系统用来保存线程信息。</li>
+<li>线程堆栈，用于存放线程运行时的函数参数以及局部变量等。</li>
+</ul>
+<h5>
+<span id="section-1-21"></span>线程的运行</h5>
+<ul>
+<li>当进程初始化时，系统会创建这个进程的主线程。</li>
+</ul>
+<h5>
+<span id="section-1-22"></span>线程的终止</h5>
+<ul>
+<li>线程函数返回</li>
+<li>线程调用exitthread</li>
+<li>其他线程调用terminalthread</li>
+<li>该线程所在的进程终止。</li>
+</ul>
+<h5>
+<span id="section-1-23"></span>context switch</h5>
+<ul>
+<li>保存当前线程的上下文（context）</li>
+<li>把当前线程放在同一优先级的线程队列最后。</li>
+<li>找到最高优先级的ready线程</li>
+<li>把它从所在的线程队列中移出，装载它的上下文，开始执行该线程。</li>
+</ul>
+<h5>
+<span id="section-1-24"></span>线程上下文的内容</h5>
+<ul>
+<li>instruction pointer（EIP）</li>
+<li>用户和核心态堆栈指针</li>
+<li>指向这个线程所在的地址空间的指针（page table directory）</li>
+</ul>
+<h4>
+<span id="section-1-25"></span>动态链接库</h4>
+<p>DLL不能直接运行，必须装载到一个进程中。</p>
+<p>进程装载DLL，触发dll_process_attach<br>
+进程卸载dll,触发dll_process_detach<br>
+dll装载后创建新线程dll_thread_attach<br>
+dll装载后一个线程被终止dll_thread_detach</p>
+<h5>
+<span id="section-1-26"></span>DLL搜索顺序</h5>
+<p>HKLM\System\CurrentControlSet\Control\Session Manager \SafeDllSearchMode决定dll搜索顺序<br>
+safe的搜索顺序：</p>
+<ol>
+<li>可执行文件所在目录</li>
+<li>系统目录%systemroot%system32</li>
+<li>16位系统目录</li>
+<li>windows目录%systemroot%</li>
+<li>进程的当前目录</li>
+<li>环境变量Path的目录</li>
+</ol>
+<p>HEKY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager \KnownDLLs   保证装载系统dll时只在指定目录下装载</p>
+<h4>
+<span id="section-1-27"></span>异常处理</h4>
+<p>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AeDebug指定默认异常的调试程序。</p>
+<h3>
+<span id="section-1-28"></span>windows sysinternals工具集的介绍</h3>
+<h4>
+<span id="section-1-29"></span>进程信息查看</h4>
+<h5>
+<span id="section-1-30"></span>Process Explorer</h5>
+<h5>
+<span id="section-1-31"></span>Process Monitor</h5>
+<h4>
+<span id="section-1-32"></span>安全信息查看</h4>
+<h5>
+<span id="section-1-33"></span>PsExec</h5>
+<h4>
+<span id="section-1-34"></span>网络信息查看</h4>
+<h5>
+<span id="section-1-35"></span>TCPView</h5>
+<h4>
+<span id="section-1-36"></span>磁盘和文件</h4>
+<h5>
+<span id="section-1-37"></span>PageDefrag</h5>
+<h3>
+<span id="section-1-38"></span>用户账户控制</h3>
+<h4>
+<span id="section-1-39"></span>两种访问令牌</h4>
+<h5>
+<span id="section-1-40"></span>SID组</h5>
+<p>标准权限运行的进程，管理员组SID标记为Deny。<br>
+提升权限运行的进程，包含管理员账户SID</p>
+<h5>
+<span id="section-1-41"></span>特权</h5>
+<p>标准权限运行的进程，只有5个特权。<br>
+提升权限运行的进程，包括23个特权。</p>
+<h4>
+<span id="section-1-42"></span>虚拟重定向</h4>
+<h4>
+<span id="section-1-43"></span>进程隔离</h4>
+<h5>
+<span id="section-1-44"></span>强制完整性级别控制（MIC）</h5>
+<h5>
+<span id="section-1-45"></span>UI特权隔离（UIPI）</h5>
+<p>默认禁止低级别进程向高级别进程发送Windows消息。</p>
+<h4>
+<span id="section-1-46"></span>Windows启动过程</h4>
+<h5>
+<span id="section-1-47"></span>参与启动过程的软硬件</h5>
+<ul>
+<li>ROM中POST（Power On Self-Test）代码</li>
+<li>BIOS/EFI(Extended Firmware Interface)</li>
+<li>MBR(Main Boot Record)</li>
+<li>引导扇区（Boot sector）</li>
+<li>NTLDR /WinLoad</li>
+<li>NTOSKRNL/HAL/BOOTVID/KDCON</li>
+<li>SMSS.exe</li>
+<li>CSRSS.exe</li>
+<li>WINLogon.exe</li>
+</ul>
+<h5>
+<span id="section-1-48"></span>启动过程</h5>
+<ol>
+<li>CPU复位</li>
+</ol>
+<h6>
+<span id="section-1-49"></span>EFI</h6>
+<ol start="2">
+<li>EFI</li>
+<li>BootMgr</li>
+<li>WinLoad</li>
+</ol>
+<h6>
+<span id="section-1-50"></span>MBR</h6>
+<ol start="2">
+<li>
+<p>传统Bios</p>
+</li>
+<li>
+<p>MBR → 引导扇区</p>
+</li>
+<li>
+<p>NTLDR</p>
+</li>
+<li>
+<p>NTOS</p>
+</li>
+<li>
+<p>SMSS</p>
+</li>
+<li>
+<p>CSRSS</p>
+</li>
+<li>
+<p>WINLogon</p>
+</li>
+</ol>
+<h5>
+<span id="section-1-51"></span>重要文件</h5>
+<h6>
+<span id="section-1-52"></span>NTLDR</h6>
+<p>系统加载器，windows系统的加载程序，位于windows系统的根目录。<br>
+工作过程：<br>
+1. 使CPU从16位的实模式进入到32位的保护模式。<br>
+2. 启用CPU页机制。<br>
+3. 如果是SCSI硬盘，则加载BtBootDD.sys用于访问磁盘，否则使用int 13<br>
+4. 如果发现有效的hiberfil.sys，则加载并恢复Hibernate<br>
+5. 打开boot.ini文件，读取其中的设置，如果有多个选项，则显示菜单。<br>
+6. 如果用户按过F8，则显示相应选项。<br>
+7. 加载并执行，<a href="http://ntdetect.com" rel="noopener noreferrer nofollow ugc">ntdetect.com</a>,调用BIOS收集系统的基本信息（时间，总线类型，磁盘，输入设备，端口，显卡等）并保存到注册表中HKLM\Hardware\Description<br>
+8. 显示启动进度条（win2k）或者启动splash<br>
+9. 加载系统目录（\system32）下的ntoskrnl.exe和hal.dll以及它所依赖的模块。<br>
+10. 加载注册表的SytemHive，并加载其中定义的boot类型（service_boot_start(0)）的驱动程序。<br>
+11. 执行ntoskrnl.exe的入口函数。</p>
+<h6>
+<span id="section-1-53"></span>Ntoskrnl</h6>
+<p>windows 内核和执行体的PE（Portable Executable）映像文件。<br>
+内容：<br>
+1. 内核<br>
+2. 执行体<br>
+3. 以dll的方式输出函数给hal和其他内核模块<br>
+4. 内核服务的实现<br>
+5. 系统初始化和启动<br>
+1. 分两个阶段初始化OS内核<br>
+2. I/O管理器启动boot类型的驱动，然后启动system_start类型的驱动程序<br>
+3. 创建SMSS.exe进程</p>
+<ol start="6">
+<li>
+<p>KeStartAllProcessors函数<br>
+1. 对于每个CPU.<br>
+1. 设置其GPT(Global Descriptor Table)、IDT(Interrupt Descriptor Table)、TSS(Task State Segment)<br>
+2. 分配用于处理Double Fault异常的TSS和栈<br>
+3. 分配用于处理NMI中断(不可屏蔽中断)的TSS和栈<br>
+4. 分配DPC栈（延迟过程调用）<br>
+5. 将ProcessorState的ContextFrame结构的EIP字段指向KiSystemStartup函数。<br>
+6. 调用KilnitializePcr()初始化PCR(Process Control Region)和PRCB(Process Control Block)<br>
+7. 调用HalStartNextProcessor()</p>
+</li>
+<li>
+<p>KiSystemStartup</p>
+<ol>
+<li>递增全局变量KeNumberProcessors</li>
+<li>HalInitializeProcessor()</li>
+<li>执行KdInitSystem()初始化内核调试引擎。</li>
+<li>调用KiInitialzeKernel()初始化内核数据结构，创建IDLE线程（即当前线程），启动初始化执行体。</li>
+<li>将IRQL降到DISPATCH_LEVEL,然后跳转到KildleLoop(),退化到Idle进程。</li>
+</ol>
+</li>
+<li>
+<p>KiInitialzeKernel</p>
+<ol>
+<li>如果是bootstrap的cpu（0号），则初始化公共的数据结构，并调用KiInitSystem()</li>
+<li>调用KeInitializeThread()初始化Idle进程。</li>
+<li>调用ExpInitializeExecutive(),以初始化执行体，只有启动CPU做真正的所谓Phase 0初始化工作。</li>
+</ol>
+</li>
+<li>
+<p>初始化执行体两个阶段</p>
+<ol>
+<li>阶段0
+<ol>
+<li>由KilnitializeKernel函数调用ExpInitializeExecutive而发起</li>
+<li>在初始的单线程环境中执行各个执行体的Phase 0 初始化</li>
+</ol>
+</li>
+<li>阶段1
+<ol>
+<li>在系统进程的初始线程（Phase1Initialization)中执行。</li>
+<li>创建多个线程，但是大多数只有初始线程工作。</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>ExpInitializeExecutive 调用执行体的各个组件的Phase 0 初始化函数。</p>
+<ol>
+<li>内存管理器 - 构建页表和内部数据结构。</li>
+<li>对象管理器 - ObInitSystem ,建立命名空间。</li>
+<li>安全- SeInitSystem, 初始化token模型。</li>
+<li>进程管理器 - PsInitSystem（0，LoaderParaBlock)
+<ol>
+<li>定义进程和线程对象类型。</li>
+<li>建立用于记录活动进程和线程的链表结构（PsActiveProcessHead,此后!process 0 0命令才能工作）</li>
+<li>为初始的进程建立一个进程对象（PsIdleProcess）,并命名为Idle；</li>
+<li>创建系统进程（全局变量PsInitialSystemProcess）和线程，起始地址指向Phase1Initialization函数。</li>
+<li>PnP管理器 - 初始化executive类型的资源，用于同步。</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(0~5%)</p>
+<ol>
+<li>HalInitSystem()
+<ul>
+<li>HalpInitReservedPages</li>
+<li>HalpInitNonBusHandler</li>
+<li>HalpGetFeatureBits</li>
+<li>HalpEnableIniterruptHandler</li>
+</ul>
+</li>
+<li>InbvEnableBootDriver</li>
+<li>InbvDriverInitialize</li>
+<li>InbvEnableDisplayString(0)            禁止输出字符</li>
+<li>DisplayBootBitmap                     显示微软logo</li>
+<li>PoInitSystem</li>
+<li>Hal!HalQueryRealTimeClock</li>
+<li>KeSetSystemTime</li>
+<li>PoNotifySystemTimeSet</li>
+<li>nt!InbvUpdateProgressBar(5)         更新启动进度条</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(5~10%)</p>
+<ol>
+<li>ObInitSystem</li>
+<li>ExInitSystem</li>
+<li>KeInitSystem</li>
+<li>KdInitSystem</li>
+<li>SeInitSystem</li>
+<li>InbvUpdateProgressBar(0xa)<br>
+此时系统进程内有两个进程，另一个为InbvRotateGuiBootDisplay,用于显示启动logo</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(10~15%)</p>
+<ol>
+<li>MmInitSystem(1,PsInitSystem（0，LoaderParaBlock,x)  创建Section对象和内存管理的系统工作线程。</li>
+<li>CcInitializeCacheManager       初始化文件系统缓存数据结构和工作线程。</li>
+<li>CmInitSystem1                  配置管理器（Configuration Manager) 创建\Registry对象</li>
+<li>CcPfInitializePrefetcher       Prefetch 初始化</li>
+<li>InbvUpdateProgressBar(0xf)<br>
+此时系统内已经创建了很多线程，但是除了Phase1Initialization线程外，其他线程大多数都处于排队（WrQueue)等待状态，因为Phase1Initialization线程的优先级被设置为31</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(15~20%)</p>
+<ol>
+<li>ExpRefreshTimeZoneInformation</li>
+<li>FsRtlInitSystem                  文件系统初始化</li>
+<li>KdDebuggerInitialize1</li>
+<li>PpInitSystem  → Pnp管理器初始化，即即插即用管理器</li>
+<li>InbvUpdateProgressBar(0x14)</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(20~25%)</p>
+<ol>
+<li>LpcInitSystem → Local Procedure Call子系统初始化LPC端口对象类型。</li>
+<li>如果启用了boot logging, 则创建日志，位置在\Ntbtlog.txt</li>
+<li>InbvUpdateProgressBar(0x19)</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(25~75%)</p>
+<ol>
+<li>I/O管理器初始化并枚举设备加载设备驱动</li>
+<li>系统启动过程中最复杂，占用时间最多，也经常出问题的一个阶段。</li>
+<li>lolnitSystem</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(75~80%)</p>
+<ol>
+<li>MmInitSystem(2,LoaderParaBlock) 释放启动过程中所使用的内存。如果是以安全模式启动，则此信息写入注册表</li>
+<li>InbvUpdateProgressBar(0x50)</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(80~85%)</p>
+<ol>
+<li>Kel386VdmInitialize   Dos虚拟机初始化</li>
+<li>KiLogMcaErrors        检查和记录MCA（Machine Check Architecture）</li>
+<li>PoInitSystem(1)       电源管理器阶段1初始化</li>
+<li>PsInitSystem(1,LoaderParaBlock)    进程管理器阶段1初始化，调用PsInitializeSystemDll初始化系统DLL，即NTDLL.DLL，将其映射到用户空间（PspMapSystemDll)</li>
+<li>InbvUpdateProgressBar(0x55)</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(85~90%)</p>
+<ol>
+<li>MmFreeLoaderBlock 加载即将结束，释放加载参数块（LOADER_PARAMETER_BLOCK结构）</li>
+<li>SeRmInitPhase1  Security Referenc Monitor阶段1初始化，创建用于与LSASS进程通信的Command Server Thread线程。</li>
+<li>InbvUpdateProgressBar(0x5a)</li>
+</ol>
+</li>
+<li>
+<p>Phase1 Initialization(90~100%)</p>
+<ol>
+<li>RtlCreateUserProcess  创建SMSS进程</li>
+<li>FinalizeBootLogo</li>
+<li>ZwResumeThread</li>
+<li>InbvUpdateProgressBar(0x64)</li>
+<li>InbvEnableDisplayString(1)</li>
+<li>ZwWaitForSingleOject   等待5分钟，如果5分钟内SMSS进程退出，则蓝屏终止系统</li>
+<li>此后该线程转变为zero page用途</li>
+</ol>
+</li>
+<li>
+<p>Session Manager Subsystem  第一个用户态进程，是执行体在初始化的最后一步创建的。</p>
+<ol>
+<li>执行BootExecute表键中定义的程序</li>
+<li>执行PendingFileRenameOperations表键中定义的延迟改名操作</li>
+<li>初始化Paging file 和未完成的注册表初始化</li>
+<li>加载和初始化Win32子系统的内核模块Win32K.sys</li>
+<li>创建Win32子系统服务器进程，CSRSS</li>
+<li>创建WinLogon进程</li>
+</ol>
+</li>
+<li>
+<p>WINLogon</p>
+<ol>
+<li>启动LSASS（Local Scurity Authority Subsystem Service)进程 。</li>
+<li>（WinXp）启动LogonUI进程。</li>
+<li>加载GINA模块，（缺省为MSGINA.dll）,显示登录对话框（视情况）</li>
+<li>启动Services.exe，启动系统服务</li>
+</ol>
+</li>
+<li>
+<p>登录过程</p>
+<ol>
+<li>WinLogon(GINA DLL)将用户名和密码发给LSASS</li>
+<li>LSASS调用验证模块对用户名和密码进行验证，如果通过，则创建一个访问令牌对象。</li>
+<li>WinLogon启动，HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon的Userinit表键下指定的程序（缺省为userinit.exe）</li>
+<li>UserInit进程执行登录和初始化脚本，然后启动Shell表键中定义的Shell程序。</li>
+<li>UserInit 完成工作后退出。</li>
+</ol>
+</li>
+</ol>
+<ul>
+<li>boot.ini 启动配置文件，现在已经转移至注册表</li>
+<li>hiberfil.sys 休眠模式下内存内容保存位置</li>
+<li>io.sys</li>
+<li>msdos.sys</li>
+<li><a href="http://ntdetect.com" rel="noopener noreferrer nofollow ugc">ntdetect.com</a></li>
+<li>pagefile.sys虚拟内存交换文件</li>
+</ul>
+<h3>
+<span id="section-1-54"></span>内存管理揭秘</h3>
+<h4>
+<span id="section-1-55"></span>内存管理理论</h4>
+<ul>
+<li>内存是现代计算机系统操作的核心</li>
+<li>内存是由大量的“字节”组成</li>
+<li>CPU从内存中读取指令和数据</li>
+<li>不同的指令可能造成额外的内存读写操作</li>
+</ul>
+<h5>
+<span id="section-1-56"></span>地址绑定</h5>
+<ul>
+<li>地址在程序中以符号的形式存在</li>
+<li>编译器将符号绑定到可重定位的内存地址</li>
+<li>链接器将可重定位的内存地址绑定到绝对地址</li>
+</ul>
+<h4>
+<span id="section-1-57"></span>逻辑和物理内存</h4>
+<ul>
+<li>
+<p>逻辑地址由CPU产生</p>
+</li>
+<li>
+<p>Memory Unit 负责逻辑地址到物理地址的转换</p>
+</li>
+<li>
+<p>运行时地址绑定</p>
+<ul>
+<li>逻辑地址和物理地址不一致</li>
+<li>逻辑地址被称为虚拟地址</li>
+<li>实时的地址映射由硬件MMU完成</li>
+</ul>
+</li>
+<li>
+<p>内存管理的核心任务就是管理虚拟内存和物理内存的对应关系。</p>
+</li>
+</ul>
+<h4>
+<span id="section-1-58"></span>交换</h4>
+<ul>
+<li>一个多任务环境</li>
+<li>进程可以被交换到存储介质上以便其他程序运行</li>
+<li>对于物理地址：<br>
+进程将被交换到相同的位置</li>
+<li>对于逻辑地址<br>
+进程将被交换到固定的物理地址</li>
+</ul>
+<h4>
+<span id="section-1-59"></span>分页</h4>
+<ul>
+<li>程序运行时，它的Page将被加载到任何可用的Frame中。</li>
+<li>硬件通过PageTable 支持分页</li>
+<li>逻辑地址记录页号和它的偏移值</li>
+</ul>
+<h4>
+<span id="section-1-60"></span>内存管理功能和组件</h4>
+<ul>
+<li>传统虚拟内存管理
+<ul>
+<li>连续的寻址空间</li>
+<li>每个进程拥有独立的寻址空间</li>
+<li>全局系统地址空间</li>
+<li>每个会话的寻址空间</li>
+</ul>
+</li>
+<li>基于对象的
+<ul>
+<li>如ACLs</li>
+</ul>
+</li>
+<li>即时内存管理
+<ul>
+<li>页面在需要的时候读入和写出</li>
+</ul>
+</li>
+<li>连续的虚拟寻址空间
+<ul>
+<li>32-bit:4GB</li>
+<li>64-bit:16 Exabytes</li>
+</ul>
+</li>
+</ul>
+<h5>
+<span id="section-1-61"></span>内存管理组件</h5>
+<ul>
+<li>系统服务分配和管理内存</li>
+<li>6个系统线程
+<ul>
+<li>Working set manager(priority 16)  决定所有内存管理的策略</li>
+<li>Process/Stack swapper(priority 23)  实现所有进程和核心态线程的堆栈的交换</li>
+<li>Modified page writer(priority 17)   把脏的page记录到页面文件的列表中去，该列表保存了所有修改的页面。</li>
+<li>Mapper page writer(priority 17)     把已经写过的内存的page从映射文件写入磁盘</li>
+<li>Dereference segment thread (priority 18)</li>
+<li>zero page thread (priority 0)       把不用的页面清零</li>
+</ul>
+</li>
+</ul>
+<h2>
+<span id="section-1-62"></span>tip</h2>
+<ul>
+<li>NT其实是new technology的缩写</li>
+</ul>
+<p>未完待续。。。。。（格式啥的以后再说）</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-12-08 10:09</time><a href="#p2" class="number">#2</a></div><div class="text"><p>牛逼牛逼，虽然看不懂 /滑稽</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

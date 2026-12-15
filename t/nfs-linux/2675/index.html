@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>使用nfs无盘启动一个Linux 系统 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>使用nfs无盘启动一个Linux 系统</h1>
+<div class="summary">2019-03-02　·　1 条回复　·　2,445 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2019-03-02 09:40</time><a href="#p1" class="number">#1</a></div><div class="text"><p>linux是一个网络操作系统。</p>
+<p>环境:</p>
+<p>树莓派3b有线连接路由器<br>
+电脑有线连接路由器</p>
+<p>环境配置:</p>
+<h1>为树莓派和本机设置静态ip</h1>
+<p>比如:</p>
+<p>pc   192.168.30.40<br>
+pi    192.168.30.50</p>
+<h1>电脑指定nfs共享目录:</h1>
+<p>创建nfs共享目录:</p>
+<pre><code> # mkdir -p /var/nfs/raspberrypi3b_armv7a_parrotsec_armhf
+</code></pre>
+<p>将目标可以用的rootfs同布到 /var/nfs/raspberrypi3b_armv7a_parrotsec_armhf</p>
+<p>编辑/etc/exports</p>
+<pre><code># vim /etc/exports
+</code></pre>
+<p>增加:</p>
+<pre><code>/var/nfs/raspberrypi3b_armv7a_parrotsec_armhf      你树莓派准备分配的ip(rw,async,no_root_squash)
+</code></pre>
+<ul>
+<li>‘你为树莓派分配的ip’ 是指允许访问当前nfs的ip</li>
+<li>rw 为允许客户端进行写操作.</li>
+<li>async 是允许异步 (可以提高性能)</li>
+<li>no_root_squash 对客户端保留文件的权限用户组和附加权限</li>
+</ul>
+<h1>树莓派指定内核参数从网络nfs启动:</h1>
+<p>编辑树莓派sd卡第一分区的 cmdline.txt</p>
+<p>更改为:</p>
+<pre><code>root=/dev/nfs rootfstype=nfs rootwait rw nfsroot=电脑ip:/var/nfs/raspberrypi3b_armv7a_parrotsec_armhf ip=dhcp
+</code></pre>
+<ul>
+<li>root= 指定从nfs启动</li>
+<li>rootwait 等待root挂载后再启动</li>
+<li>rw 以可读写的方式挂载</li>
+<li>nfsroot= 指定服务器ip和服务器共享目录</li>
+<li>ip= 指定ip的连接方式，这里使用dhcp</li>
+</ul>
+<h1>启动</h1>
+<p>电脑:</p>
+<pre><code># service nfs-server start
+</code></pre>
+<p>树莓派:</p>
+<p>连接网线<br>
+插电启动</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2019-03-02 09:45</time><a href="#p2" class="number">#2</a></div><div class="text"><p>nfs 的读写速度：</p>
+<p>两台机器之间的最大连接速度，实际数值会因为目标cpu的性能减小</p>
+<p>可以使用iperf 测试</p>
+<p>电脑:</p>
+<pre><code># iperf -s
+</code></pre>
+<p>pi:</p>
+<pre><code># iperf -c 电脑ip</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

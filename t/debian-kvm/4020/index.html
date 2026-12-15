@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>debian 安装kvm · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>debian 安装kvm</h1>
+<div class="summary">2020-02-29　·　2 条回复　·　3,435 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-02-29 00:03</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>debian 安装kvm</h1>
+<p>因为公司项目要求，所以在鸟上部署了kvm，但是当时部署的没截图，所以只写一下部署过程，大概率不会遇到什么错误。</p>
+<h2>安装</h2>
+<pre><code>egrep '(vmx|svm)' --color=always /proc/cpuinfo /*检查是否开启虚拟化*/
+</code></pre>
+<p>安装QEMU和KVM及其他组建libvirt什么什么的</p>
+<pre><code>sudo apt-get install qemu qemu-kvm qemu-system qemu-utils libvirt-clients libvirt-daemon-system virtinst virt-manager bridge-utils libguestfs-tools libosinfo-bin
+</code></pre>
+<p>将当前用户添加到libvirt libvirt-qume组中</p>
+<pre><code>sudo usermod -a -G libvirt user
+sudo usermod -a -G libvirt-qume
+</code></pre>
+<p>到这其实已经部署完成。</p>
+<h2>常用的命令</h2>
+<pre><code>virsh list  /*在线VM*/
+virsh list --all  /*所有VM*/
+virsh start /*开机*/
+virsh shutdown  /*软关机*/
+virsh destroy /*强制关机*/
+virsh dnmpxml vm_name &gt; name.xml  /*配置备份，xml配置文件路径  /etc/libvirt/qemu */
+virsh undefine  /*删除vm，只是删除配置文件*/
+virsh define name.xml /*导入备份的xml配置*/
+virsh edit vm_name  /*修改配置文件，带语法检查*/
+virsh domrename oldname newname   /*重命名，在关机状态修改*/
+virsh suspend   /*挂起，状态paused*/
+virsh resume    /*解除挂起*/
+virsh vncdisplayer    /*查看vnc端口号*/
+virsh autostart name    /*开机自启动，原理配置软连接实现*/
+virsh autostart --disable name    /*取消开机启动*/
+virsh console name    /*#ctrl + ] 切换退出，可不通过网络，底层console连接*/
+brctl show    /*查看桥接网路*/
+virsh domiflist VM1   /*查看VM1网卡*/
+qemu-img info   /*查看磁盘信息*/
+qemu-img convert -f raw -O qcow2 name.raw name.qcow   /*转换格式,支持vmdk*/
+virsh snapshot-create   /*快照*/
+virsh snapshot-list   /*快照列表,快照直接放在虚拟磁盘中*/
+virsh snapshot-delete vmname --snapshotname   /*删除快照，删除快照文件不会变小*/
+virsh snapshot-revert vmname    /*还原快照*/
+</code></pre>
+<h2>如何创建一个虚拟机？</h2>
+<h3>直接用命令创建</h3>
+<p>创建磁盘映像：</p>
+<pre><code>qemu-img create -f qcow2 -o size=35G,preallocation="metadata" /kvm/windows7\ test1/wintest1.qcow2
+</code></pre>
+<pre><code>virt-install -n wintest1 \
+&gt; -r 1536 --vcpus=1 \
+&gt; -c /kvm/iso/cn_windows_7_professional_with_sp1_vl_build_x86_dvd_u_677939.iso \
+&gt; --os-type=windows \ #设定操作系统标签
+&gt; --disk path=/kvm/windows7 \ test1/wintest1.qcow2,device=disk,bus=sata,size=35,format=qcow2 \
+&gt; --network network=default 
+</code></pre>
+<p>这里边参数大概是这样：<br>
+-n 虚拟机名称<br>
+-r 向外映射的端口<br>
+-c 镜像端口<br>
+–os-type 你安装的镜像类型和vmware类似<br>
+–disk path 你的磁盘位置<br>
+–network network=default 网络，默认是nat<br>
+这里还涉及到一些很细节的参数，安装想不起来了，想起来再来补充，这是安装win7的，安装linux的也一样，举一反三，懂吧？</p>
+<h3>用virt-manager</h3>
+<p>用图形化就比较简单了，点点点，你们自己去发掘。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/ffa9ed6e092b8e3344531432b8e4f79514f10d86.png" title="kvm-qemu.png" rel="noopener noreferrer nofollow ugc"><img alt="kvm-qemu" loading="lazy" src="../../../uploads/default/original/2X/f/ffa9ed6e092b8e3344531432b8e4f79514f10d86.png" width="626"></a></div>
+<hr>
+<p>用命令创建需要啪啦啪啦敲一堆命令，推荐图形化简单一点。<br>
+其实这里还涉及到了kvm的网络配置，那块我还没研究，后续再来补充。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-03-05 15:37</time><a href="#p2" class="number">#2</a></div><div class="text"><h1>今天建kvm时候发现了一个很傻比的问题，</h1>
+<h2>error:</h2>
+<pre><code>KVM cannot access storage file (as uid:107, gid:107)permission denied
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/2X/9/97068443629532eb973c1b14f16a9e60ba4fd9c7.png" rel="noopener noreferrer nofollow ugc"><img alt="2020-03-05_15-32" loading="lazy" src="../../../uploads/default/original/2X/9/97068443629532eb973c1b14f16a9e60ba4fd9c7.png" width="509"></a></p>
+<h2>slove</h2>
+<pre><code>sudo vim /etc/libvirt/qemu.conf
+</code></pre>
+<p>将<code>448</code>行和<code>452</code>行注释掉<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/a/ad4cfe03f970e811e870e4b9fab230d3e96b35b7.jpeg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/a/ad4cfe03f970e811e870e4b9fab230d3e96b35b7.jpeg" width="548"></a></div>
+<pre><code>sudo systemctl restart libvirt
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/78a5dc30d63a6214b20db8d5934dc725f3bb7192.png" title="2020-03-05_15-32_1.png" rel="noopener noreferrer nofollow ugc"><img alt="2020-03-05_15-32_1" loading="lazy" src="../../../uploads/default/original/2X/7/78a5dc30d63a6214b20db8d5934dc725f3bb7192.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-03-05 16:30</time><a href="#p3" class="number">#3</a></div><div class="text"><h1>如何将vmdk转qcow2？</h1>
+<pre><code>qemu-img convert -f vmdk -O qcow2  xxx.vmdk xxx.qcow2
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

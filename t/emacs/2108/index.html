@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>开始配置一个emacs工作环境 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>开始配置一个emacs工作环境</h1>
+<div class="summary">2018-10-29　·　4 条回复　·　2,755 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-10-29 09:28</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>emacs 是一个拥有 包管理器以及丰富的外部接口的一个 编辑器</h1>
+<ol>
+<li>安装emacs</li>
+<li>配置elpa源</li>
+<li>安装插件</li>
+<li>配置插件</li>
+<li>配置编辑器细节</li>
+</ol>
+<h1>安装emacs</h1>
+<p>在Parrot源和Debian sid源里目前能找到的是emacs25</p>
+<pre><code># apt-get install emacs25
+</code></pre>
+<h1>配置elpa源</h1>
+<p>在默认情况下 emacs 启动时会读取~/.emacs 文件并执行来初始化</p>
+<pre><code>$ touch .emacs     # 创建.emacs文件
+</code></pre>
+<h2>加入mepla源:</h2>
+<p>复制粘贴内容到.emacs</p>
+<pre><code>(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
+(package-initialize)
+</code></pre>
+<h2>初始化包管理器</h2></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-10-29 09:35</time><a href="#p2" class="number">#2</a></div><div class="text"><pre><code>$ emacs 
+</code></pre>
+<p>启动emacs后执行按键:</p>
+<p>M-x package-refresh-contents RET</p>
+<p>M 是指 ALT键<br>
+M-x 指 按下M再按下x</p>
+<p>M-x 会在emacs底部启动一个输入区来输入命令<br>
+输入 package-refresh-contents   (刷新包目录缓存 类似apt update)</p>
+<p>RET为Return  (回车)的缩写</p>
+<p>执行这个命令后会使emacs卡住几分钟<br>
+等待命令执行完毕<br>
+如果命令卡死则:</p>
+<p>C-g</p>
+<p>C代表 Ctrl<br>
+C-g 代表 按下Ctrl再按g</p>
+<p>重新执行即可<br>
+由于源在国外，所以有时会很慢</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-10-29 09:49</time><a href="#p3" class="number">#3</a></div><div class="text"><h1>安装插件</h1>
+<p>在初始化elpa源完毕后就可以使用它的包管理器</p>
+<p>常用包管理器命令:</p>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-x package-install RET 包名 RET</td>
+<td>安装一个包</td>
+</tr>
+<tr>
+<td>M-x package-delete RET 包名 RET</td>
+<td>删除一个包</td>
+</tr>
+<tr>
+<td>M-x package-refresh-contents RET</td>
+<td>刷新包目录缓存</td>
+</tr>
+</tbody>
+</table>
+</div><p>安装一个主题包:</p>
+<p>M-x package-install RET base16-theme RET</p>
+<p>这里安装了base16-theme 这个包并安装了它的依赖</p>
+<p>切换主题:</p>
+<p>M-x load-theme RET base16-子主题名 RET</p>
+<ul>
+<li>load-theme 是emacs的主题装载命令</li>
+</ul>
+<p>如果要主题永久生效，请在初始化文件中写：</p>
+<pre><code>(load-theme '主题名)
+</code></pre>
+<p>这里的 单引号 ’  是 lisp 中的一种语法<br>
+意思为将单引号后的内容引用</p>
+<p>安装一个company补全:</p>
+<p>M-x package-install RET company RET</p>
+<p>安装了一个emacs中常用的补全插件 company</p>
+<p>安装插件后需要配置才能使用:</p>
+<p>看company的github上的readme和blog一般可以找到配置方法<br>
+这里我写一个基础配置:<br>
+写入.emacs</p>
+<pre><code>(global-company-mode)
+;; 全局开启company补全
+</code></pre>
+<p>在lisp中 两个双分号 ;; 到行尾为注释</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-10-29 09:53</time><a href="#p4" class="number">#4</a></div><div class="text"><h1>有一些非必须配置的编辑器细节</h1>
+<ol>
+<li>没用的启动页面</li>
+<li>菜单栏</li>
+<li>滚动条</li>
+<li>工具栏</li>
+</ol>
+<pre><code>;; display-screen
+(setq inhibit-startup-screen t)
+(setq inhibit-splash-screen t)
+
+;; no bar
+(menu-bar-mode -1)
+(scroll-bar-mode -1)
+(tool-bar-mode -1)
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-10-29 09:56</time><a href="#p5" class="number">#5</a></div><div class="text"><p>emacs 的快捷键入门可以看 emacs启动页的 Tutorial</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a10d91a6dcd595e5a73dc22048d3559e56e4f726.png" title="2018-10-29-095505_1440x900_scrot.png" rel="noopener noreferrer nofollow ugc"><img alt="2018-10-29-095505_1440x900_scrot" loading="lazy" src="../../../uploads/default/original/2X/a/a10d91a6dcd595e5a73dc22048d3559e56e4f726.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

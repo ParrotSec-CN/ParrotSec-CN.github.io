@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>使用 Linux 的一些安全建议 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>使用 Linux 的一些安全建议</h1>
+<div class="summary">2020-02-24　·　10 条回复　·　4,714 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(358 45% 37%)">L</span><a class="author" href="../../../archive.html?author=luhuxsla">luhuxsla</a><time class="stamp">2020-02-24 09:12</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>使用Linux系统的一些安全建议</h1>
+<ol>
+<li>在启动startx后启动vlock托管tty.</li>
+<li>在xinitrc设置定时密码锁屏</li>
+<li>使用root账户的终端时候使用tmux托管会话，并在tmux 设置定时密码锁</li>
+<li>对分区提供luks加密</li>
+<li>设置比较严格的默认权限</li>
+</ol>
+<h1>下面是一些示例:</h1>
+<h2>编写一个 startxwithvlock 用来安全使用 startx</h2>
+<pre><code>#!/bin/sh
+
+startx &amp;
+vlock
+</code></pre>
+<h2>在xinitrc 加入 xautolock 和 slock 用来定时锁定会话</h2>
+<pre><code>xautolock -time 10 -lock slock &amp;  # 在无操作十分种后锁定会话
+</code></pre>
+<h2>在root的home下的.tmux.conf加入定时锁定</h2>
+<pre><code># use vlock
+set -g lock-after-time 1200
+set -g lock-command vlock
+</code></pre>
+<h1>对分区提供luks加密</h1>
+<p>对分区使用:</p>
+<pre><code>cryptsetup luksFormat /dev/sdXx  # 对 sdXx 进行磁盘加密
+cryptsetup luksOpen /dev/sdXx cryptdisk  # 打开已经加密的磁盘并把解密的节点命名为 cryptdisk    解密后的节点为 /dev/mapper/cryptdisk
+mkfs.ext4 /dev/mapper/cryptdisk  # 对cryptdisk进行格式化
+mount -t ext4 /dev/mapper/cryptdisk /mnt # 挂载 /dev/mapper/cryptdisk
+umount /dev/mapper/cryptdisk  # 卸载
+cryptsetup luksClose cryptdisk  # 关闭加密磁盘解密后的节点
+</code></pre>
+<h1>设置比较严格的默认权限</h1>
+<p>在shell 启动加载的文件中加入:</p>
+<pre><code>umask 066  # 默认使用 0600 的权限
+</code></pre>
+<p>0600 权限也就是只有用户可以读写<br>
+组和其他人都不可以读写</p>
+<p>这里可能有点难以理解,请看下面的例子</p>
+<pre><code>$ umask 066
+$ touch a
+$ ls -lh a
+-rw------- 1 tom jack 0 Feb 27 08:45 a
+</code></pre>
+<h1>待补充</h1>
+<h1>用到的命令:</h1>
+<ul>
+<li>vlock 在 util-linux 中提供 # 用来锁住终端</li>
+<li>tmux 在 tmux 中提供        # 终端复用器</li>
+<li>xautolock 在 xautolock 中提供 # 定时锁住X会话</li>
+<li>slock 在 slock 中提供    # 一个简洁的X锁屏</li>
+<li>cryptsetup 在 cryptsetup 中提供   # 提供操作加密磁盘的用户空间工具</li>
+<li>mkfs.ext4 在 e2fsprogs 中提供    # 提供操作ext分区的用户空间工具</li>
+<li>mount 在 util-linux 中提供  # 提供挂载卸载文件系统的操作</li>
+<li>umask 是 shell 内置的一个命令   # 用来设置默认权限</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-02-24 22:30</time><a href="#p2" class="number">#2</a></div><div class="text"><p>有一个有趣的事情，同事之前开玩笑嘛，哪位同事出去不锁屏，就会偷偷给植入个后门，或者克隆账号，或者留个计划任务自动反弹shell那种，哈哈<br>
+都是比较熟的，所以密码打的次数多了，就都知道了，所以后来我的密码都是30多位的密码 哈哈哈</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-03-01 16:20</time><a href="#p3" class="number">#3</a></div><div class="text"><p>这也太溜了，要是经常输入手指都要废。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-03-01 16:21</time><a href="#p4" class="number">#4</a></div><div class="text"><p>我后来都在想，笔记本能不能来个二步认证，但是想来想去只能加指纹</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-03-01 16:22</time><a href="#p5" class="number">#5</a></div><div class="text"><p>你你你你住这吗？！（惊了）🤣</p>
+<p>好像有硬盘锁和Bios锁？这不知道能不能增加一层防护？😅</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-03-01 16:24</time><a href="#p6" class="number">#6</a></div><div class="text"><p>macbook不是有applewatch联动解锁吗，这个可以的，linux估计够呛</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(358 45% 37%)">L</span><a class="author" href="../../../archive.html?author=luhuxsla">luhuxsla</a><time class="stamp">2020-03-01 16:24</time><a href="#p7" class="number">#7</a></div><div class="text"><p>我觉得bios锁的安全性微乎其微了，当然在别人拆开你电脑情况下</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-03-01 16:33</time><a href="#p8" class="number">#8</a></div><div class="text"><p>BISO锁心理上增加一点作用，实际上也有一点作用。<br>
+不过要真要保障数据安全，还得使用磁盘加密，像我就懒了，每次都输入密码就不愿意 😛</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-03-01 16:34</time><a href="#p9" class="number">#9</a></div><div class="text"><p>这个我就不知道了 😅</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/3/35ad5a33ed058981321ba9f77f544b5e2cd403b6.jpeg" alt=""><a class="author" href="../../../archive.html?author=Ccooper">Ccooper</a><time class="stamp">2021-01-09 12:02</time><a href="#p10" class="number">#10</a></div><div class="text"><p>是啊，bios锁丝毫没有使用的必要</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/d/df45b4d20107a35ec9cc64a725bf6e9b0e701f88.jpeg" alt=""><a class="author" href="../../../archive.html?author=Thaoeu">Thaoeu</a><time class="stamp">2021-01-19 20:15</time><a href="#p11" class="number">#11</a></div><div class="text"><p>学习了，注解部分好评</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

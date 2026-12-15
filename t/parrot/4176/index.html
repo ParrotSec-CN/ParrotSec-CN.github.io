@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>parrot安装后的小问题。 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>parrot安装后的小问题。</h1>
+<div class="summary">2020-04-21　·　20 条回复　·　5,114 次浏览　问题求助　<a class="navlink" href="#p4">✓ 查看已采纳回复</a></div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 02:09</time><a href="#p1" class="number">#1</a></div><div class="text"><p>自上一篇帖子发表后，我自己又捣鼓了一下发现是win8的安全启动没禁用。</p>
+<p>删除密钥后，我又用parrot4.5的那个以ISO文件刻录进U盘，这才引导成功。</p>
+<p>不过还是出了点问题。。</p>
+<p>我在磁盘分区的时候，没有选择加密的选项，而是选了手动的。。。</p>
+<p>我知道这很蠢，但是我只是想看一下手动的选项里有没有更适合我电脑的配置，就算没有不也还可以返回嘛。。。但关键的我按的两下子，返回不去了！返回不了之前磁盘分区的页了！</p>
+<p>不过这倒无伤大雅，我看了看手动的页面，感觉问题不大，自己应该能搞定。<br>
+还有就是它说【向导-使用整个磁盘并配置加密的LVM】,我还以为它要把我C,D,E,G全加密了呢。。</p>
+<p>其他的我还选了【交换分区】（现在才知道这玩意没用，想办法删掉。。）<br>
+以及【将所有文件放在同一个分区中】，<br>
+不过它没有这两个选项<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/edaa8b75d5dcde4c044c69fa72647e7f111feb4e.png" title="100-5" rel="noopener noreferrer nofollow ugc"><img alt="100-5" loading="lazy" src="../../../uploads/default/original/2X/e/edaa8b75d5dcde4c044c69fa72647e7f111feb4e.png" width="678"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/05c18e423e907d6582500ed9fa273aa8d3e9a670.png" title="200-5" rel="noopener noreferrer nofollow ugc"><img alt="200-5" loading="lazy" src="../../../uploads/default/original/2X/0/05c18e423e907d6582500ed9fa273aa8d3e9a670.png" width="663"></a></div><br>
+问题应该不大吧？？<br>
+还有一个坑爹的是，我下载的是parrot4.5的，结果安装的时候就安装的是4.1的！！<br>
+配置的时候也是那种蓝底白字，传统的BISO环境。。<br>
+所以我在安装完以后，就升级系统了
+<p>问题来了。</p>
+<p>1.那个网速慢的要命，我家平时都是1MB/S左右的，结果下载就变成了几十KB/S。用火狐也慢。这怎么搞？</p>
+<p>2.亮度怎么调？好刺眼啊</p>
+<p>3.为什么找不到源啊（/etc/apt/sources.list.parrot）这个好理解，应该是系统版本低的缘故。</p>
+<p>4.怎么加密啊？或者说怎么样把这系统删了，我重新在安装一遍啊？UEFI里的引导文件好像是删不掉的，只能更改启动顺序的吧？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2020-04-21 02:34</time><a href="#p2" class="number">#2</a></div><div class="text"><blockquote>
+<p><strong>1、网速慢的话，我是修改dns解析</strong></p>
+</blockquote>
+<pre><code>sudo vi /etc/resolv.conf
+
+nameserver 114.114.114.114
+nameserver 8.8.4.4
+</code></pre>
+<blockquote>
+<p><strong>2、亮度这个事儿涉及显卡驱动了，你得翻翻之前的帖子和debian相关的文章</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>3、源文件在/etc/apt/source.list.d/parrot.list，而不是像kali一样</strong></p>
+</blockquote>
+<pre><code># 根据所在地区修改网速快的更新源
+
+# 清华
+deb http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+#deb-src http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+
+# 中科大
+deb http://mirrors.ustc.edu.cn/parrot/ parrot main contrib non-free
+#deb-src http://mirrors.ustc.edu.cn/parrot/ parrot main contrib non-free
+
+# 上海交大
+deb https://mirrors.sjtug.sjtu.edu.cn/parrot/ parrot main contrib non-free
+#deb-src https://mirrors.sjtug.sjtu.edu.cn/parrot/ parrot main contrib non-free
+</code></pre>
+<blockquote>
+<p><strong>4、关于安装时候返回上一级，直接点返回，然后看到菜单项，直接选择上级就可以；删系统和改引导项可以去QQ群里问一哈</strong></p>
+</blockquote>
+<p><em>可以翻翻社区里面的帖子，有些帖子里面，些许问题都会有提及</em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 02:39</time><a href="#p3" class="number">#3</a></div><div class="text"><p>1.源文件都打不开啊</p>
+<p>3.抱歉，是我写错了。我打开的路径就是你发的这个。。。</p>
+<ol start="4">
+<li>我不用qq的。。。能方便直接说一下吗。</li>
+</ol></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2020-04-21 02:41</time><span class="solved">✓ 已采纳</span><a href="#p4" class="number">#4</a></div><div class="text"><p><strong>普通用户：</strong> <code>sudo vi /etc/apt/source.list.d/parrot.list</code></p>
+<p><strong>vi/vim/nano 总有一款适合你。。。</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/ec8d4161a35a4861273b739725cf314b901d7677.png" alt=""><a class="author" href="../../../archive.html?author=TrojanAZhen">TrojanAZhen</a><time class="stamp">2020-04-21 02:42</time><a href="#p5" class="number">#5</a></div><div class="text"><p><strong>对于删系统和改引导的话，你等明天有大佬回你吧，我都是搞在虚拟机。。。没怎么用物理机</strong></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 02:44</time><a href="#p6" class="number">#6</a></div><div class="text"><p>哈哈哈，我就是因为用虚拟机老是卡死，才放弃的（我之前还发帖子求助过）。但用物理机就很顺畅。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/2/27f893e48a65c77a20bcee8214c3e8216d36b33c.jpeg" alt=""><a class="author" href="../../../archive.html?author=LKviper">LKviper</a><time class="stamp">2020-04-21 16:42</time><a href="#p7" class="number">#7</a></div><div class="text"><p>加个emacs，小心eamcs党来跟你对线 🧐</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-04-21 19:31</time><a href="#p8" class="number">#8</a></div><div class="text"><p>我来对线了（滑稽</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p7">↩ 回复 #7</a></div></article><article id="p9" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-04-21 19:38</time><a href="#p9" class="number">#9</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html" rel="noopener noreferrer nofollow ugc">huapiao:</a></div>
+<blockquote>
+<p>4.怎么加密啊？或者说怎么样把这系统删了，我重新在安装一遍啊？UEFI里的引导文件好像是删不掉的，只能更改启动顺序的吧？</p>
+</blockquote>
+</aside>
+<p>加密的话可以用lusk（好像是这样叫），网上有很多教程的。<br>
+如果是把系统删了话就简单了，直接格式化磁盘，然后和上次一样重新安装应该就好了，反正我就是这样干滴。<br>
+UEFI的引导文件我不会，好像重新安装之后引导文件会自己更新（？），要知道更多的详情信息还得等大佬啊。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 19:50</time><a href="#p10" class="number">#10</a></div><div class="text"><p>啊啊啊啊啊兄弟啊！！！删linux不能直接格式化磁盘啊！！</p>
+<p>我今天就是把之前那个4.5的给删了，因为我在给它扩容磁盘完了以后。。。</p>
+<p>又TM打不开了！！！！我真的服了，出现了个grub。说什么 error：unknown filesystem</p>
+<p>然后我又从清华的源下载好了4.8的镜像（这次就是3.多G了）。</p>
+<p>于是我又用Rufus刻录进U盘（DD刻录还是出现未格式化。。。）</p>
+<p>一如既往，安装还是出问题了。。</p>
+<p>看来我又要发新帖子了。</p>
+<p>FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p9">↩ 回复 #9</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/976711ead4454911ed982a9c4e11db072fe70b8b.png" alt=""><a class="author" href="../../../archive.html?author=nananna">nananna</a><time class="stamp">2020-04-21 19:57</time><a href="#p11" class="number">#11</a></div><div class="text"><p>显示未格式化是正常的，你Windows又识别不了linux的文件系统。Windows多个分区都识别不了。</p>
+<p>unknown filesystem是因为你破坏了文件系统</p>
+<p>还有Linux扩容别拿WinPE。Windows连ext4支持都没得正常，不用说扩展ext文件系统的分区什么的</p>
+<p>在Linux 就安心拿livecd里面的Linux 程序操作，别想着Windows操作，不存在的。</p>
+<p>下载完镜像先校验一下看看是不是完整的镜像</p>
+<p>对小白来讲比起rufs还是etcher简单</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p10">↩ 回复 #10</a></div></article><article id="p12" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-04-21 20:08</time><a href="#p12" class="number">#12</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html#p10" rel="noopener noreferrer nofollow ugc">huapiao:</a></div>
+<blockquote>
+<p>啊啊啊啊啊兄弟啊！！！删linux不能直接格式化磁盘啊！！</p>
+</blockquote>
+</aside>
+<p>嘿嘿，谁说不能的，我一直都这么干。而且我潜意识里行成了：反正Linux的引导nb，到时候自动给老子修复！其实安装系统的最后他就是在更新引导，并会自动找出硬盘中其他引导文件，所以我从来都不担心。</p>
+<aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html#p10" rel="noopener noreferrer nofollow ugc">huapiao:</a></div>
+<blockquote>
+<p>我真的服了，出现了个grub。说什么 error：unknown filesystem</p>
+</blockquote>
+</aside>
+<p>这个问题的话是错误文件系统，跟格式化没有关系，唯一的可能就是你格式化的磁盘文件系统不一样，Linux，我推荐ext4，你可以找一些资料看看它支持什么文件系统，而不是自己以身试法，那样你会崩溃的（相信我，我以前经常干）。</p>
+<aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html#p10" rel="noopener noreferrer nofollow ugc">huapiao:</a></div>
+<blockquote>
+<p>然后我又从清华的源下载好了4.8的镜像（这次就是3.多G了）。</p>
+<p>于是我又用Rufus刻录进U盘（DD刻录还是出现未格式化。。。）</p>
+<p>一如既往，安装还是出问题了。。</p>
+</blockquote>
+</aside>
+<p>看了你的几个帖子，镜像记得一定要校验，所谓：</p>
+<h1>镜像不校验，亲人两行泪</h1>
+<p>如果你用Rufus刻录Linux，一定要使用DD，千万别用什么ISO啥的，那不是为Linux准备的。</p>
+<h1><em>囧（又手贱按了回车）！！等等，我还没打完！</em></h1>
+<p>最后，请确认你的磁盘文件系统正确，如果没有特殊的需求，最好是ext4，祝你好运！</p>
+<p><em>放心，这次打完了</em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p10">↩ 回复 #10</a></div></article><article id="p13" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 20:16</time><a href="#p13" class="number">#13</a></div><div class="text"><p>显示未格式化那就没有引导啊，所以无法安装。</p>
+<p>破坏文件系统应该是我扩容磁盘导致的。。</p>
+<p>我没用国winPE，我用的是Diskgenius.</p>
+<aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html#p11" rel="noopener noreferrer nofollow ugc">nananna:</a></div>
+<blockquote>
+<p>在Linux 就安心拿livecd里面的Linux 程序操作，别想着Windows操作，不存在的。</p>
+</blockquote>
+</aside>
+<p>啥，啥意思啊，恕俺愚昧，俺不懂。。</p>
+<p>这样是完整的吗<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b318c2ca398ae5296eded3db6c589efec5a6a9c7.png" title="捕获" rel="noopener noreferrer nofollow ugc"><img alt="捕获" loading="lazy" src="../../../uploads/default/original/2X/b/b318c2ca398ae5296eded3db6c589efec5a6a9c7.png" width="601"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p11">↩ 回复 #11</a></div></article><article id="p14" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/976711ead4454911ed982a9c4e11db072fe70b8b.png" alt=""><a class="author" href="../../../archive.html?author=nananna">nananna</a><time class="stamp">2020-04-21 20:18</time><a href="#p14" class="number">#14</a></div><div class="text"><p>在安装镜像的下载页你会找到类似:</p>
+<p>SHA512SUM : xxxxxxxxxxxxxx<br>
+SHA256SUM : xxxxxxxxxxxxxx<br>
+MD5SUM: xxxxxxxx<br>
+或者<br>
+文件名.sha512<br>
+文件名.sha256<br>
+文件名.md5sum<br>
+的内容，你将这个和网页上的内容对比一下，如果不一样的话你镜像就是不完整的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p13">↩ 回复 #13</a></div></article><article id="p15" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 20:29</time><a href="#p15" class="number">#15</a></div><div class="text"><p>在哪啊，我怎么找不到啊<br>
+<a href="https://mirrors.tuna.tsinghua.edu.cn/parrot/iso/4.8/" rel="noopener noreferrer nofollow ugc">https://mirrors.tuna.tsinghua.edu.cn/parrot/iso/4.8/</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p14">↩ 回复 #14</a></div></article><article id="p16" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/976711ead4454911ed982a9c4e11db072fe70b8b.png" alt=""><a class="author" href="../../../archive.html?author=nananna">nananna</a><time class="stamp">2020-04-21 20:31</time><a href="#p16" class="number">#16</a></div><div class="text"><p><a class="photo" href="../../../uploads/default/original/2X/7/75e84494954b36905c6a2559809eb942a3d6dfca.png" rel="noopener noreferrer nofollow ugc"><img alt="2020-04-21-203029_299x174_scrot" loading="lazy" src="../../../uploads/default/original/2X/7/75e84494954b36905c6a2559809eb942a3d6dfca.png" width="299"></a><br>
+好吧，parrot的命名是有点随便</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p15">↩ 回复 #15</a></div></article><article id="p17" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 20:31</time><a href="#p17" class="number">#17</a></div><div class="text"><p>ohhhhhhhhhhhhhhhhh<br>
+我眼瞎了 😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p16">↩ 回复 #16</a></div></article><article id="p18" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 20:36</time><a href="#p18" class="number">#18</a></div><div class="text"><p>已校验，是完整的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p14">↩ 回复 #14</a></div></article><article id="p19" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-21 21:11</time><a href="#p19" class="number">#19</a></div><div class="text"><p>fat32可以吗</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p12">↩ 回复 #12</a></div></article><article id="p20" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(144 45% 37%)">I</span><a class="author" href="../../../archive.html?author=iRe">iRe</a><time class="stamp">2020-04-21 21:19</time><a href="#p20" class="number">#20</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrot/4176/index.html#p19" rel="noopener noreferrer nofollow ugc">huapiao:</a></div>
+<blockquote>
+<p>fat32</p>
+</blockquote>
+</aside>
+<p>没特殊需求你整这个干啥？让Windows可以打开？好像有类似的工具可以让Windows支持。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p19">↩ 回复 #19</a></div></article><article id="p21" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/976711ead4454911ed982a9c4e11db072fe70b8b.png" alt=""><a class="author" href="../../../archive.html?author=nananna">nananna</a><time class="stamp">2020-04-22 11:16</time><a href="#p21" class="number">#21</a></div><div class="text"><p>已知grub 可以支持 fat fat32 ext4/3/2 f2fs</p>
+<p>一般grub存放的/boot分成fat32 或者 ext2 就行</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p19">↩ 回复 #19</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

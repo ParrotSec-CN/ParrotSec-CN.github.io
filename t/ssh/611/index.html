@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>SSH反向代理 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>SSH反向代理</h1>
+<div class="summary">2017-12-09　·　2 条回复　·　2,061 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2017-12-09 21:01</time><a href="#p1" class="number">#1</a></div><div class="text"><p>一、我的使用场景：<br>
+家里有个常开终端设备运行一些任务或用来做临时连接查看和测试的环境，然而想在离开之后再连接就要找办法了，因为家里的播号网络没有固定IP，就连播号得到的IP地址也不是公网上可访问的固定IP地址，相当于经过了层层代理或NAT之后才到了公网出口，并且中间路径不详。因此就需要找个公网某固定IP设备借用个端口用来映射或中转到自己这个无固定IP的终端上的SSH端口上。幸好原生的ssh本来就带有这个隧道反向代理的功能，不需要额外再找其它相关功能的软件。</p>
+<p>二、相关命令设置：<br>
+从根本上讲，主要就是用ssh的-R参数映射到远程固定IP主机本机的29922端口。</p>
+<pre><code>ssh -CNR 29922:localhost:22  remote.fix.ip.address -p22 -lremote_user
+</code></pre>
+<p>这样在有固定IP的主机上访问它自己的29922端口即相当于访问家里的22端口，以上命令写到脚本里面，并且套个简单的死循环使其在连接中断后可自动重连，不需要再次执行</p>
+<pre><code>cat sshagent.sh 
+while true ; do /usr/bin/ssh -CNR 29922:localhost:22  remote.fix.ip.address -p22 -lremote_user ; /bin/sleep 5;  done;
+</code></pre>
+<p>然而我已经懒癌晚期，懒到了一次都不想执行的程度，加到了rc.local自动启动了 😂</p>
+<pre><code>└──╼ #cat /etc/rc.local | grep ssh
+/path/to/sshagent.sh &amp;
+</code></pre>
+<p>三、还可以继续做的事<br>
+以上是把无固定IP的ssh入口附着到了有固定IP的主机上，如果有需求可以再贪心一点，再让远程主机的IP上开个端口用-L参数代理一下，就可以公网上面ssh remote.fix.ip.address -pSshProxyPort去抓住这个隐藏在云云众生中的一个平凡小主机的小辫子了。<br>
+补充固定IP主机上执行的命令：</p>
+<pre><code>ssh -fNTL remote.fix.ip.address:SshProxyPort:localhost:RPort29922 user@fix.ip.Host
+</code></pre>
+<p>以后命令执行后，连接到固定IP主机的SshProxyPort端口即是连接到无固定IP主机的22端口。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-10 00:46</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这个还是很实用的…<br>
+甚至可以用来做Linux的后门…</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2017-12-11 10:41</time><a href="#p3" class="number">#3</a></div><div class="text"><p>WIN下可以试试  <a href="http://www.powershellserver.com/" rel="noopener noreferrer nofollow ugc">Win下PowerShellServer的ssh接口</a>  ，支持ssh隧道也可以sftp，功能基本上都全了，只是这个软件不够隐蔽。</p>
+<pre><code>└──╼ $ssh administrator@a.b.c.d
+Warning: Permanently added 'a.b.c.d' (RSA) to the list of known hosts.
+administrator@a.b.c.d's password: 
+X11 forwarding request failed on channel 0
+PowerShell Server: SSH-Enabled PowerShell Access for Windows (powershellserver.c
+om)
+
+PS C:\Users\Administrator\Documents&gt; dir
+PS C:\Users\Administrator\Documents&gt; cd ..
+PS C:\Users\Administrator&gt; dir
+
+
+    ??: C:\Users\Administrator
+
+
+Mode                LastWriteTime     Length Name                              
+----                -------------     ------ ----                              
+d-r--         2017/4/21     21:23            Contacts                          
+d-r--         2017/11/6      9:54            Desktop                           
+d-r--         2017/4/21     21:23            Documents                         
+d-r--        2017/12/11     13:25            Downloads                         
+d-r--         2017/4/21     21:23            Favorites                         
+d-r--         2017/4/21     21:23            Links                             
+d-r--         2017/4/21     21:23            Music                             
+d-r--         2017/4/21     21:23            Pictures                          
+d-r--         2017/4/21     21:23            Saved Games                       
+d-r--         2017/4/21     21:23            Searches                          
+d-r--         2017/4/21     21:23            Videos                            
+
+
+PS C:\Users\Administrator&gt; 
+
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

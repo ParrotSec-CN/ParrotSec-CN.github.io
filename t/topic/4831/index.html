@@ -1,0 +1,443 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>某传奇游戏登录器劫持分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>某传奇游戏登录器劫持分析</h1>
+<div class="summary">2021-08-26　·　2 条回复　·　4,019 次浏览　sample</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-08-26 16:20</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>某传奇游戏登录器劫持分析</h1>
+<h2>一些乱七八糟的话</h2>
+<p>某天接到一个样本，说游戏运行之后，在浏览器访问某游戏官方的网站会定向跳转到另一个网站，而且在浏览器搜索该网址关键词也会进行跳转，由于技术比较菜，前前后后看了近一个月，于是就有了这篇文章<br>
+有的时候截图中的PID可能不对，还请见谅，因为调这调这程序就跑飞了</p>
+<h2>基本信息</h2>
+<h3>样本概述</h3>
+<p>该样本属于供应链劫持，传奇登录器应用下发服务器被入侵，导致软件包被捆绑恶意程序，进行网站劫持。</p>
+<h3>样本发现日期</h3>
+<p>2021年7月8号</p>
+<h3>样本类型</h3>
+<p>流氓推广，恶意捆绑</p>
+<h3>样本文件大小</h3>
+<p>file-size,38185984 (bytes)</p>
+<h3>样本文件MD5校验值</h3>
+<p>md5,9621681916E9D27BAE71B84FBBA96015</p>
+<h3>样本文件SHA1校验值</h3>
+<p>sha1,78C3E5C75838F9F414072E31E71103BB44F97663</p>
+<h3>样本文件SHA256校验值</h3>
+<p>sha256,9F7EE5BECBE18E944195841EAFBB26E213353F7530092D4194E9DD59F8130753</p>
+<h3>可能受到的威胁的系统</h3>
+<p>Windows x86</p>
+<h3>相关漏洞</h3>
+<p>未涉及</p>
+<h2>被感染系统及网络症状</h2>
+<h3>文件系统变化</h3>
+<p>样本主体向服务器获取数据并释放<code>msg_xxxx.jpg</code>、<code>rar_xxxx.exe</code>、<code>rar_xxxx.exe</code><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b523c03774b59965689e7ccfb3fd4e8cf586e431.png" title="64" rel="noopener noreferrer nofollow ugc"><img alt="64" loading="lazy" src="../../../uploads/default/original/2X/b/b523c03774b59965689e7ccfb3fd4e8cf586e431.png" width="690"></a></div><br>
+<code>rar_xxxx.exe</code>程序释放驱动程序<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4f36a7700b085adf9efaa450b9295248d3ea4d5d.png" title="65" rel="noopener noreferrer nofollow ugc"><img alt="65" loading="lazy" src="../../../uploads/default/original/2X/4/4f36a7700b085adf9efaa450b9295248d3ea4d5d.png" width="690"></a></div>
+<h3>注册表变化</h3>
+<p>释放的其他程序对注册表的变化没有什么可疑的，驱动对注册表进行了操作<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4f36a7700b085adf9efaa450b9295248d3ea4d5d.png" title="65" rel="noopener noreferrer nofollow ugc"><img alt="65" loading="lazy" src="../../../uploads/default/original/2X/4/4f36a7700b085adf9efaa450b9295248d3ea4d5d.png" width="690"></a></div>
+<h3>网络症状</h3>
+<p>网络行为中发现样本的异常<br>
+样本执行之后，发起TCP连接<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/23b0507a34f90fb282add4a2f081d3b62bbf2122.png" title="51" rel="noopener noreferrer nofollow ugc"><img alt="51" loading="lazy" src="../../../uploads/default/original/2X/2/23b0507a34f90fb282add4a2f081d3b62bbf2122.png" width="690"></a></div><br>
+我们启动登录器并配置抓包，发现某个地址被重定向到<code>https://www.aoskal.com</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/aba68a364bd64353a4eec6a0a0e0e7d771f31808.jpeg" title="66" rel="noopener noreferrer nofollow ugc"><img alt="66" loading="lazy" src="../../../uploads/default/original/2X/a/aba68a364bd64353a4eec6a0a0e0e7d771f31808.jpeg" width="690"></a></div><br>
+样本会访问
+<pre><code>https://pz.520found.com:86/dll.txt
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/968609c5312895a95cfdfb328caf564a9d543199.jpeg" title="67" rel="noopener noreferrer nofollow ugc"><img alt="67" loading="lazy" src="../../../uploads/default/original/2X/9/968609c5312895a95cfdfb328caf564a9d543199.jpeg" width="690"></a></div><br>
+下载完访问<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1317b0dd13419b16884c8c9f4399a8fc1218997a.png" title="68" rel="noopener noreferrer nofollow ugc"><img alt="68" loading="lazy" src="../../../uploads/default/original/2X/1/1317b0dd13419b16884c8c9f4399a8fc1218997a.png" width="690"></a></div>
+<h2>详细分析</h2>
+<h3>静态分析</h3>
+<p>由于是游戏登录器，我们区分哪些是游戏行为，哪些是恶意软件行为，哪些是外挂行为，这实际上给我们分析带来很大的难度<br>
+我们分析字符串的时候发现有调用<code>wininet.dll</code>,发起网络请求<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/7d004416d3291bb097050486a7d6d1e700e00864.jpeg" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/7/7d004416d3291bb097050486a7d6d1e700e00864.jpeg" width="690"></a></div><br>
+跟进，看到不仅调了<code>wininet.dll</code>还调了<code>wsocks32.dll</code>也是提供网络的请求的<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/27ed9b44ee4d0c100cecbe3928c3c523fea5fb2f.jpeg" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/2/27ed9b44ee4d0c100cecbe3928c3c523fea5fb2f.jpeg" width="279"></a></div><br>
+我们跟进<code>sub_49AD2C</code>这个函数，往上分析<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1a54b959b8c1a3b565028a29ddd96e97d1d8a2c1.jpeg" title="3" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/1/1a54b959b8c1a3b565028a29ddd96e97d1d8a2c1.jpeg" width="430"></a></div><br>
+我们获取了一段创建任务栏提示<code>TaskbarCreated</code>，这样的一段字符串，我们推测应该是登录器先创建一个任务栏提示，然后当我们鼠标点击时，触发条件并加载<code>wininet.dll</code>以及<code>wsocks32.dll</code>发起网络请求<br>
+，事实上我们的样本也的确会在任务栏触发这样的一个请求，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/61274028372cdef13cf0b7e718d256159d12dbd2.jpeg" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/6/61274028372cdef13cf0b7e718d256159d12dbd2.jpeg" width="690"></a></div><br>
+而且会弹出一个框<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b0d3674ec99294d1b9a8ad69cc401d39a1edc1ff.jpeg" title="5" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/b/b0d3674ec99294d1b9a8ad69cc401d39a1edc1ff.jpeg" width="690"></a></div><br>
+经过我们多次尝试，当我们点击<code>是</code>的时候劫持就会发生劫持，点击否的时候不会发生劫持，分析到这的时候，让我想起来技术手段可能是<code>APC注入</code><br>
+继续往下分析<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b08a319882a2d0d6bd138c56a83c8d5d27455dc6.jpeg" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/b/b08a319882a2d0d6bd138c56a83c8d5d27455dc6.jpeg" width="690"></a></div><br>
+调了<code>kernel32.dll</code>库，大致看了下，有获取进程快照的，有获取进程第一个堆的，有查找进程的，有查找模块的<br>
+看到这，对于我们上边推测的劫持是由<code>APC注入</code>导致的肯定又多加了一分概率，但也可能是游戏行为，因为也可能是利用查找进程进程和堆进行一些功能性的判断也说不定<br>
+然后我们继续分析他调了<code>kernel32.dll</code>库都干了什么，要实现什么<br>
+来到反汇编,代码顶部函数名<code>sub_49F438</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6caad50ee637c5997dcf1070205a93c84d8fb36e.jpeg" title="7" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/6/6caad50ee637c5997dcf1070205a93c84d8fb36e.jpeg" width="374"></a></div><br>
+查看交叉引用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/c92f63fb5d12cee204f4d6d74a24e9552af3480b.jpeg" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/c/c92f63fb5d12cee204f4d6d74a24e9552af3480b.jpeg" width="690"></a></div><br>
+往上翻，翻到<code>sub_4BFC98</code>这个函数<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/dd2b163ace53aeb8e20e86aa6fff0b320ebbb370.jpeg" title="9" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/d/dd2b163ace53aeb8e20e86aa6fff0b320ebbb370.jpeg" width="250"></a></div><br>
+这块主要功能就是查找进程然后打开，然后在往上翻，查看交叉引用，到了<code>sub_4E6B00</code>函数<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e7c041cabd268df7f8b4815629831735213677c6.jpeg" title="10" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/e/e7c041cabd268df7f8b4815629831735213677c6.jpeg" width="287"></a></div><br>
+注意我标记的这几个地方，然后我们看流程图<br>
+分析到<code>sub_4C0AEC</code>这个函数，我们跟进<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0dfe12398ec662b5f8dbda09617a77c2af3fe3e4.jpeg" title="11" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/0/0dfe12398ec662b5f8dbda09617a77c2af3fe3e4.jpeg" width="222"></a></div> <div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3626876e8ea4a82619bbf325a2f302734c34d393.jpeg" title="12" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/3/3626876e8ea4a82619bbf325a2f302734c34d393.jpeg" width="394"></a></div><br>
+然后看到这，我们就明白了，上边的流程是干嘛的了，意思就是样本获取进程线程ID，然后去寻某个进程，如果找到了，就执行<code>sub_4C0AEC</code>这个函数，执行<code>delme.bat</code>，然后<code>start</code>什么什么，然后执行<code>ExitProcess</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/cf960d9463124eac9eafc0ba24235947c7936307.jpeg" title="13" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/c/cf960d9463124eac9eafc0ba24235947c7936307.jpeg" width="690"></a></div><br>
+我们把它引用的所有交叉流程分析了一遍流程都差不多，那就意味这，这三个交叉引用的函数，可能是查了三次不同的进程，具体查了什么我们可以动态去调出来<br>
+我们在分析导入函数，在<code>kernel32.dll</code>中发现了引起我们注意的函数<code>WaitForMultipleObjectsEx</code>以及<code>WaitForSingleObject</code><br>
+我们定位到<code>WaitForSingleObject</code>所在函数，查看其交叉引用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d30efb4237d5a16c7fd84340151def8c7755f9ff.jpeg" title="15" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/d/d30efb4237d5a16c7fd84340151def8c7755f9ff.jpeg" width="690"></a></div><br>
+我们随便跟进一个函数，比如说<code>sub_4120C0</code>这个函数，查看其交叉引用<code>sub_41226C</code>函数如下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/93a740a8b4f4353c233fdb909fcb8f2e2d3db201.jpeg" title="14" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/9/93a740a8b4f4353c233fdb909fcb8f2e2d3db201.jpeg" width="233"></a></div><br>
+作用就是获取线程ID然后执行<code>sub_4120C0</code>等待线程挂起关闭，然后进入<code>Sleep</code>进行延时<br>
+查看交叉引用跟进函数<code>sub_4CC2AC</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b713950cb233cc1ed2d7fb3131763f0a3daea740.png" title="19" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/b/b713950cb233cc1ed2d7fb3131763f0a3daea740.png" width="464"></a></div>
+<p>看到分析出来字符串<code>Set-cookie</code>设置cookie，推测似乎是和网络请求有关<br>
+然后继续在往上追到函数<code>sub_4CBD88</code><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d966c78dc39c246a3c227c1b980903aacf3b3d3d.jpeg" title="17" rel="noopener noreferrer nofollow ugc"><img alt="17" loading="lazy" src="../../../uploads/default/original/2X/d/d966c78dc39c246a3c227c1b980903aacf3b3d3d.jpeg" width="690"></a></div><br>
+很明显是在构造http的请求头<br>
+<code>WaitForSingleObject</code>函数调用关系分析完了但是没啥关联性，我们继续看<code>WaitForMultipleObjectsEx</code>，跟进其所在的函数顶部<code>sub_43AF88</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1c85b569c4208dbda302b3da323255133f86f704.jpeg" title="18" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/1/1c85b569c4208dbda302b3da323255133f86f704.jpeg" width="690"></a></div><br>
+这里利用一个循环来处理传过来的消息，传过来什么消息，开头获取了<code>sub_43AF88</code>的句柄，我们看看<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b713950cb233cc1ed2d7fb3131763f0a3daea740.png" title="19" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/b/b713950cb233cc1ed2d7fb3131763f0a3daea740.png" width="464"></a></div><br>
+这里调里<code>FindWindowExA </code>
+<blockquote>
+<p>FindWindowExA是Windows API的一个函数，该函数获得一个窗口的句柄，该窗口的类名和窗口名与给定的字符串相匹配。</p>
+</blockquote>
+<p>我们先来看看<code>FindWindowExA </code>定义，也就是说获取窗口句柄与给定定字符串比对，和谁进行比对，往下看<code>sub_407BE0</code>函数<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/4/4b792211f9395320015553bfe1bc6e857687d3d4.png" title="20" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/4/4b792211f9395320015553bfe1bc6e857687d3d4.png" width="491"></a></div>
+<p>这里传里一段数据进行tls的解密，并获取线程ID返回传给<code>hWnd</code><br>
+在往上追到<code>sub_43B06C</code>函数<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/701caf307fedecfab9f06666f5f9e213b4dfa294.png" title="21" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/7/701caf307fedecfab9f06666f5f9e213b4dfa294.png" width="457"></a></div><br>
+这里边用了一个泵式等待的函数<code>CoWaitForMultipleHandles</code>，具体用法如下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/59b67d11e43b42f4f20a6c9946d4ab02b8adf2a7.png" title="22" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/5/59b67d11e43b42f4f20a6c9946d4ab02b8adf2a7.png" width="445"></a></div><br>
+在分析的时候琢磨好长时间用它干啥，让我想起样本如果很长时间没有人点击<code>是</code>就会默认按照<code>是</code>的条件运行，或者说我们调试器遇到<code>MessageBox</code>不去管他，程序跑过去一直步过超过等待时间就会自动加载，我推测<code>sub_43AF88</code>就应该起了这样一个作用，至于具体传了什么数据，我们得动态<br>
+交叉引用，继续往上追<code>sub_43B17C</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/284d6994c8f3bc23eb4bb5a14a76eb7b902ca28e.png" title="23" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/2/284d6994c8f3bc23eb4bb5a14a76eb7b902ca28e.png" width="690"></a></div><br>
+没啥好分析的<br>
+<code>sub_43B17C</code>再往上就没有引用了，但是我们空格切换汇编代码<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f3423588016155f7e8c4dc601ba5f778f47ae778.png" title="24" rel="noopener noreferrer nofollow ugc"><img alt="24" loading="lazy" src="../../../uploads/default/original/2X/f/f3423588016155f7e8c4dc601ba5f778f47ae778.png" width="690"></a></div>
+<p>IDA把这段代码识别成文本了，但是我们通过偏移地址发现<code>off_43AE44</code>这段数据涉及函数是<code>sub_49E71C</code>，跟进其中<code>call</code>了一个<code>sub_42B40C</code>函数</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2bec7067c7ba678cc169a2d544a3470d877ef31c.png" title="25" rel="noopener noreferrer nofollow ugc"><img alt="25" loading="lazy" src="../../../uploads/default/original/2X/2/2bec7067c7ba678cc169a2d544a3470d877ef31c.png" width="513"></a></div>
+<p>这里我们看到调用了一个<code>ResumeThread</code>函数，这个函数的意义是恢复函数线程，看到这懂得都懂 /滑稽<br>
+我们继续查看交叉引用，往上追<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2101a8e58693c2ed1a8180f37205b28db8fd327b.jpeg" title="26" rel="noopener noreferrer nofollow ugc"><img alt="26" loading="lazy" src="../../../uploads/default/original/2X/2/2101a8e58693c2ed1a8180f37205b28db8fd327b.jpeg" width="325"></a></div><br>
+将字符串交给<code>sub_4BCE68</code>去解密，这里调了<code>LoadLibaryA</code>，去加载dll，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/22bb7417d3f6e4d77bb63768afe9dd299203f4a7.jpeg" title="27" rel="noopener noreferrer nofollow ugc"><img alt="27" loading="lazy" src="../../../uploads/default/original/2X/2/22bb7417d3f6e4d77bb63768afe9dd299203f4a7.jpeg" width="437"></a></div><br>
+函数<code>sub_4BCE68</code>执行过程<br>
+我们在前面分析到，样本运行会弹一个框，所以我们通过查看交叉引用<code>sub_40FA28</code>为有关<code>MessageBox</code>的最外层的函数，<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/eff8d1c8f37194087b203d7f8d4c63d5b77eb5ad.jpeg" title="29" rel="noopener noreferrer nofollow ugc"><img alt="29" loading="lazy" src="../../../uploads/default/original/2X/e/eff8d1c8f37194087b203d7f8d4c63d5b77eb5ad.jpeg" width="386"></a></div><br>
+首先<code>sub_40FA28</code>会进入<code>sub_40F8A0</code>函数<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f78d671cf53cd500044ff78d13dccfef98e25a6a.jpeg" title="30" rel="noopener noreferrer nofollow ugc"><img alt="30" loading="lazy" src="../../../uploads/default/original/2X/f/f78d671cf53cd500044ff78d13dccfef98e25a6a.jpeg" width="574"></a></div><br>
+调用<code>GetModuleFileName</code>这个参数，去获取当前进程已加载模块的文件路径，进行读取数据，解密数据<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/dab4eaf551b7b853e7c2386c3835c27f7a8a799f.jpeg" title="31" rel="noopener noreferrer nofollow ugc"><img alt="31" loading="lazy" src="../../../uploads/default/original/2X/d/dab4eaf551b7b853e7c2386c3835c27f7a8a799f.jpeg" width="540"></a></div><br>
+这是退出时<code>sub_4050EC</code>函数最后一个调用，关键就是判断<code>sub_404FCC();</code> <code> sub_405060();</code><br>
+最后执行<code>sub_40C144</code>函数退出进程，至于后边一堆函数调用就是判断数据以及上边的调用，有没有执行完，执行完调用<code>ExitProcess</code>结束<br>
+然后，进入一个JZ判断，结果不等于0，获取字符串，在桌面重新生成一个程序，然后返回<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d138dedde0b7e1b07400deee46fc84f9ca38e620.jpeg" title="32" rel="noopener noreferrer nofollow ugc"><img alt="32" loading="lazy" src="../../../uploads/default/original/2X/d/d138dedde0b7e1b07400deee46fc84f9ca38e620.jpeg" width="375"></a></div><br>
+如果等于0，然后弹窗显示，<code>LoadStringA_0</code>的作用根据运行结果推断是加载<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/70f2ee05480928e2682a65ccb8ccdc3e279cdaf2.png" title="33" rel="noopener noreferrer nofollow ugc"><img alt="33" loading="lazy" src="../../../uploads/default/original/2X/7/70f2ee05480928e2682a65ccb8ccdc3e279cdaf2.png" width="690"></a></div><br>
+这样的一个弹框，打完补丁之后，也会进行一系列的判断，会执行退出<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d5c2f0f3cc17db0eef94559726ac8ff8f1694e61.jpeg" title="34" rel="noopener noreferrer nofollow ugc"><img alt="34" loading="lazy" src="../../../uploads/default/original/2X/d/d5c2f0f3cc17db0eef94559726ac8ff8f1694e61.jpeg" width="488"></a></div><br>
+在分析过程中，发现<code>sub_49234C</code>这个函数也调用了<code>MessageBoxA</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/ebc5e85d6c525dc5cac9abdb167d7317e4546ffd.jpeg" title="35" rel="noopener noreferrer nofollow ugc"><img alt="35" loading="lazy" src="../../../uploads/default/original/2X/e/ebc5e85d6c525dc5cac9abdb167d7317e4546ffd.jpeg" width="313"></a></div><br>
+调用了关键函数<code>sub_487054</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0ec6f12f585ce559cc4475b9a7ad6c5b99d58cf2.jpeg" title="36" rel="noopener noreferrer nofollow ugc"><img alt="36" loading="lazy" src="../../../uploads/default/original/2X/0/0ec6f12f585ce559cc4475b9a7ad6c5b99d58cf2.jpeg" width="504"></a></div><br>
+主要调用GetCurrentThreadId和EnumThreadWindows，目的就是获取线程ID并进行枚举<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0aae3b8bbeca036888e51def08abd012611a7ce2.jpeg" title="37" rel="noopener noreferrer nofollow ugc"><img alt="37" loading="lazy" src="../../../uploads/default/original/2X/0/0aae3b8bbeca036888e51def08abd012611a7ce2.jpeg" width="296"></a></div>
+<h3>动态分析</h3>
+<h4>行为分析</h4>
+<p>样本运行之后会释放<code>msg_xxxx.jpg</code>文件，msg后边的命名是随机的<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/b/bf49d48a72e1bad7891a1a4852550f251755cdde.jpeg" title="39" rel="noopener noreferrer nofollow ugc"><img alt="39" loading="lazy" src="../../../uploads/default/original/2X/b/bf49d48a72e1bad7891a1a4852550f251755cdde.jpeg" width="690"></a></div><br>
+然后在<code>C:\Users\jhon\AppData\Local\Temp</code>释放<code>rar_xxxx.exe</code>文件，rar后边的命名也是随机的<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1ff29fe7e066c81efca39f39454f597029f25aed.jpeg" title="38" rel="noopener noreferrer nofollow ugc"><img alt="38" loading="lazy" src="../../../uploads/default/original/2X/1/1ff29fe7e066c81efca39f39454f597029f25aed.jpeg" width="690"></a></div><br>
+<code>rar_xxxx.exe</code>程序进行映像劫持，但是在我的Windows10的机器上并未劫持成功<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/49116086782f853a7e82302082c40e95ba9c11cd.png" title="44" rel="noopener noreferrer nofollow ugc"><img alt="44" loading="lazy" src="../../../uploads/default/original/2X/4/49116086782f853a7e82302082c40e95ba9c11cd.png" width="690"></a></div><br>
+然后<code>rar_xxxx.exe</code>，释放并加载驱动程序到<code>C:\Windows\System32\drivers</code>目录下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/748d9137a461b394f563494b9c953f9c6223b9ad.png" title="42" rel="noopener noreferrer nofollow ugc"><img alt="42" loading="lazy" src="../../../uploads/default/original/2X/7/748d9137a461b394f563494b9c953f9c6223b9ad.png" width="690"></a></div><br>
+然后样本执行两次销毁<code>rar_xxxx.exe</code>程序<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3adf2f6de15200fe36b3e3d0aa5780af918b27f7.png" title="43" rel="noopener noreferrer nofollow ugc"><img alt="43" loading="lazy" src="../../../uploads/default/original/2X/3/3adf2f6de15200fe36b3e3d0aa5780af918b27f7.png" width="690"></a></div>
+<h5>对<code>msg_oetjdg.jpg</code>的分析</h5>
+<p><code>file</code>看一下是<code>data</code>类型<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/f/ffe02150678dc0c616400af150890975419d2955.png" title="56" rel="noopener noreferrer nofollow ugc"><img alt="56" loading="lazy" src="../../../uploads/default/original/2X/f/ffe02150678dc0c616400af150890975419d2955.png" width="690"></a></div><br>
+将它投入ida，看起来是加密的<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a49ed28089a717b1b611c23251d1b22c21b95568.jpeg" title="57" rel="noopener noreferrer nofollow ugc"><img alt="57" loading="lazy" src="../../../uploads/default/original/2X/a/a49ed28089a717b1b611c23251d1b22c21b95568.jpeg" width="690"></a></div>
+<h5>对释放对驱动程序分析</h5>
+<p>我们首先看一下子字符串能不能发现什么信息，提取了一些比较关键的信息</p>
+<pre><code>/?t=1
+[ENDBASE64]
+[BASE64]
+&lt;![CDATA[
+&lt;description&gt;
+&lt;item&gt;
+/?a=1&amp;t=1&amp;s1=%u&amp;s2=%d&amp;s3=%d
+\SystemRoot\System32\
+/?t=2&amp;c=
+mo.cn
+hk.cn
+tw.cn
+xj.cn
+nx.cn
+qh.cn
+gs.cn
+sn.cn
+xz.cn
+yn.cn
+gz.cn
+sc.cn
+hi.cn
+gx.cn
+gd.cn
+hn.cn
+hb.cn
+ha.cn
+sd.cn
+jx.cn
+fj.cn
+ah.cn
+zj.cn
+js.cn
+hl.cn
+jl.cn
+ln.cn
+nm.cn
+sx.cn
+he.cn
+cq.cn
+tj.cn
+sh.cn
+bj.cn
+ac.cn
+net.ru
+com.ru
+edu.cn
+gov.cn
+org.cn
+cn.com
+net.cn
+com.cn
+</code></pre>
+<p>其中发现了，样本用的签名</p>
+<pre><code>151222010803Z
+161222010803Z0l1
+Henan1
+Jiaozuo1#0!
+feifan7892@gmail.com
+Zhang Zhengqi0
+</code></pre>
+<p>拿到这么一些信息，真实与否不做验证<br>
+这里边对以上的关键信息进行分析，放入ida看了一下子，没啥头绪，对驱动程序分析少，后续研究驱动程序再来补充。</p>
+<h4>动态调试</h4>
+<p>动态调了几次，然后就跑飞了，并未发现样本主进程有释放文件的迹象，然后我们打开<code>Process Hacker</code>以及<code>Process Monitor</code>监控一下子<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/961d5cf66d014a528c5496f325d38fbc986938d7.png" title="46" rel="noopener noreferrer nofollow ugc"><img alt="46" loading="lazy" src="../../../uploads/default/original/2X/9/961d5cf66d014a528c5496f325d38fbc986938d7.png" width="690"></a></div><br>
+由于我们在<code>rar_xxxx.exe</code>释放之前停掉了<code>Process Monitor</code>抓取，所以导致<code>rar_xxxx.exe</code>没有抓去到，但好在火绒剑抓取到了，但是pid记录的不太一样<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3fb8c81d599566c36843b1084eee47b22dab09a4.png" title="47" rel="noopener noreferrer nofollow ugc"><img alt="47" loading="lazy" src="../../../uploads/default/original/2X/3/3fb8c81d599566c36843b1084eee47b22dab09a4.png" width="690"></a></div><br>
+这里边释放了两个程序，一个<code>rar_gqmpjn.exe</code>,一个是<code>rar_uyditq.exe</code><br>
+我们知道这个了，我们再回到调试器，进行单步，在<code>ZwCreateUserProcess</code>处下断，经过以上推断以及调试基本确定是APC注入导致的劫持，然后我们单步看到主进程创建了一个<code>7984</code>的线程
+<p>我们在<code>ResumeThread</code>处下断，样本跑到此处pid为<code>2802</code>，然后我们再已管理员打开一个<code>x32dbg</code>进行进程附加<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6609fe244ccde0508cc091de561cc681dc594830.png" title="48" rel="noopener noreferrer nofollow ugc"><img alt="48" loading="lazy" src="../../../uploads/default/original/2X/6/6609fe244ccde0508cc091de561cc681dc594830.png" width="690"></a></div><br>
+新的进程pid为<code>7416</code><br>
+然后我们主进程的<code>x32dbg</code>单步<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8b578f20b7a85b23e38a9a3286a1594d8466cdce.png" title="49" rel="noopener noreferrer nofollow ugc"><img alt="49" loading="lazy" src="../../../uploads/default/original/2X/8/8b578f20b7a85b23e38a9a3286a1594d8466cdce.png" width="690"></a></div><br>
+然后我们通过<code>Process Monitor</code>发现样本在<code>7416</code>基础上又创建了个线程<code>9128</code>,草，真tm恶心啊<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/73b988609911cda1b7acfdf60d1c274b484ab832.png" title="50" rel="noopener noreferrer nofollow ugc"><img alt="50" loading="lazy" src="../../../uploads/default/original/2X/7/73b988609911cda1b7acfdf60d1c274b484ab832.png" width="690"></a></div><br>
+也就是说我们得断在创建<code>9128</code>线程之前，才能捕获到释放的文件<br>
+恢复快照之后，在跑到<code>ResumeThread</code>停下，对<code>3064</code>进行attach<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/5481fa17f95baf686032866a3aa6098e91b914d1.jpeg" title="52" rel="noopener noreferrer nofollow ugc"><img alt="52" loading="lazy" src="../../../uploads/default/original/2X/5/5481fa17f95baf686032866a3aa6098e91b914d1.jpeg" width="690"></a></div><br>
+在<code>Writefile</code>处下断，然后我们单步<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0f331fd1341dd17539d5fe83fef5258a8a961daa.png" title="54" rel="noopener noreferrer nofollow ugc"><img alt="54" loading="lazy" src="../../../uploads/default/original/2X/0/0f331fd1341dd17539d5fe83fef5258a8a961daa.png" width="690"></a></div><br>
+我们在单步过程中发现，样本的数据基本都是远程获取，动态解密的，所以就很狗<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9b95f1399ff7612b3eb9bcf6eac107bc2a265dcd.jpeg" title="53" rel="noopener noreferrer nofollow ugc"><img alt="53" loading="lazy" src="../../../uploads/default/original/2X/9/9b95f1399ff7612b3eb9bcf6eac107bc2a265dcd.jpeg" width="690"></a></div><br>
+在<code>Writefile</code>处停下，获取到释放的文件<br>
+在<code>Deletefile</code>处下断，运行停下之后<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3bf5926157c229dd9520e65281a3f360f79f9fa5.jpeg" title="55" rel="noopener noreferrer nofollow ugc"><img alt="55" loading="lazy" src="../../../uploads/default/original/2X/3/3bf5926157c229dd9520e65281a3f360f79f9fa5.jpeg" width="690"></a></div><br>
+样本解密释放执行之后会进行自动删除，但是我们从这里看到从百度贴吧获取图片，然后到本地进行重命名，<code>rar_xxxx.exe</code>会从图片进行解密
+<h4>恶意代码行为</h4>
+<p><code>rar_xxxx.exe</code>从图片进行解密之后，会在释放驱动文件</p>
+<pre><code>C:\Windows\System32\drivers\puhsvgvhhu.sys
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/886ceaca824d161b6356e1f26dd16f797c661831.png" title="58" rel="noopener noreferrer nofollow ugc"><img alt="58" loading="lazy" src="../../../uploads/default/original/2X/8/886ceaca824d161b6356e1f26dd16f797c661831.png" width="690"></a></div><br>
+既然得到了释放的样本我们简单分析一下子，我们把样本单独放在虚拟机运行了一下子，发现<code>Process Monitor</code>并没有记录太多有用的东西，于是又重新跑了一边程序，<code>Process Monitor</code>没有记录加载驱动的过程，但是火绒剑记录到了
+<div class="">
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>名称</th>
+<th>进程号</th>
+<th>操作</th>
+<th>路径</th>
+<th>执行结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16:53:55:800</td>
+<td>rar_qlessd.exe</td>
+<td>3364</td>
+<td>EXEC_create</td>
+<td>C:\Users\mac\AppData\Local\Temp\rar_qlessd.exe</td>
+<td>parent_pid:7000 cmdline:‘C:\Users\mac\AppData\Local\Temp\rar_qlessd.exe msg_kucxcf.jpg’ image_base:0x00007FF60A790000 image_size:0x00034000</td>
+</tr>
+<tr>
+<td>16:53:55:815</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>FILE_open</td>
+<td>C:\Users\mac\AppData\Local\Temp\rar_miirmz.exe</td>
+<td>access:0x00000080 alloc_size:0 attrib:0x00000000 share_access:0x00000007 disposition:0x00000001 options:0x00200000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>FILE_open</td>
+<td>C:\Users\mac\AppData\Local\Temp\rar_miirmz.exe</td>
+<td>access:0x00000080 alloc_size:0 attrib:0x00000000 share_access:0x00000007 disposition:0x00000001 options:0x00200000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>REG_openkey</td>
+<td>HKEY_CURRENT_USER\Console\C:_Users_mac_AppData_Local_Temp_rar_miirmz.exe</td>
+<td>access:0x02000000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>REG_openkey</td>
+<td>HKEY_CURRENT_USER\Console\C:\Users\mac\AppData\Local\Temp\rar_miirmz.exe</td>
+<td>access:0x02000000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>FILE_open</td>
+<td>C:\Users\mac\AppData\Local\Temp\rar_qlessd.exe</td>
+<td>access:0x00000080 alloc_size:0 attrib:0x00000000 share_access:0x00000007 disposition:0x00000001 options:0x00200000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>FILE_open</td>
+<td>C:\Users\mac\AppData\Local\Temp\rar_qlessd.exe</td>
+<td>access:0x00000080 alloc_size:0 attrib:0x00000000 share_access:0x00000007 disposition:0x00000001 options:0x00200000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>REG_openkey</td>
+<td>HKEY_CURRENT_USER\Console\C:_Users_mac_AppData_Local_Temp_rar_qlessd.exe</td>
+<td>access:0x02000000</td>
+</tr>
+<tr>
+<td>16:53:55:831</td>
+<td>conhost.exe</td>
+<td>3364</td>
+<td>REG_openkey</td>
+<td>HKEY_CURRENT_USER\Console\C:\Users\mac\AppData\Local\Temp\rar_qlessd.exe</td>
+<td>access:0x02000000</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>FILE_touch</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>access:0x00100002 alloc_size:0 attrib:0x00000080 share_access:0x00000000 disposition:0x00000005 options:0x00000060</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>FILE_truncate</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>eof:0x00000000</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>FILE_write</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>offset:0x00000000 datalen:0x0007AF30</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>FILE_open</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>access:0x00120089 alloc_size:0 attrib:0x00000080 share_access:0x00000003 disposition:0x00000001 options:0x00000060</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>FILE_modified</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>0x00000000 [操作成功完成。  ]</td>
+</tr>
+<tr>
+<td>16:53:55:893</td>
+<td>rar_miirmz.exe</td>
+<td>3364</td>
+<td>BA_extract_pe</td>
+<td>C:\Windows\System32\drivers\puhsvgvhhu.sys</td>
+<td>0x00000000 [操作成功完成。  ]</td>
+</tr>
+</tbody>
+</table>
+</div><p>从上面记录我们注意到，<code>rar_qlessd.exe</code>执行了个命令</p>
+<pre><code>rar_qlessd.exe msg_kucxcf.jpg
+</code></pre>
+<p>然后我们把这两个文件，拖入到一个新的机器，在终端执行一下子<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/5/586bd964cf6b38d1e285f96de0ccfae13da6de66.jpeg" title="59" rel="noopener noreferrer nofollow ugc"><img alt="59" loading="lazy" src="../../../uploads/default/original/2X/5/586bd964cf6b38d1e285f96de0ccfae13da6de66.jpeg" width="690"></a></div><br>
+可以看到直接就能释放驱动，说明这就是关键地方了，哈哈哈，草到这莫名的开心了一下子<br>
+接下来就是分析这两个东西了，我们刚刚分析<code>msg_kucxcf.jpg</code>里边是data，肯定是<code>rar_qlessd.exe</code>去<code>msg_kucxcf.jpg</code>里边解密<br>
+我们先分析<code>rar_qlessd.exe</code>，投入ida之后发现都是乱七八糟的函数，没啥头绪，直接动态调<br>
+终端管理员方式打开，检测一下子，发现程序是x64的，然后启<code>x64dbg</code>，进行进程附加<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/0bde9cbfddd2638a5f0d80860e905cafc16c9f71.png" title="60" rel="noopener noreferrer nofollow ugc"><img alt="60" loading="lazy" src="../../../uploads/default/original/2X/0/0bde9cbfddd2638a5f0d80860e905cafc16c9f71.png" width="690"></a></div><br>
+通过调试我们发现，样本会在<code>NtResumeThread</code>，生成驱动并注入<br>
+我们查看调用栈<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3e5c2625e26f40b16b1bbaf4ce04e3c5873fe4c2.png" title="61" rel="noopener noreferrer nofollow ugc"><img alt="61" loading="lazy" src="../../../uploads/default/original/2X/3/3e5c2625e26f40b16b1bbaf4ce04e3c5873fe4c2.png" width="690"></a></div> <div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d8841e5f5e2bf0645d66f8294b6029f463f902ba.png" title="62" rel="noopener noreferrer nofollow ugc"><img alt="62" loading="lazy" src="../../../uploads/default/original/2X/d/d8841e5f5e2bf0645d66f8294b6029f463f902ba.png" width="690"></a></div><br>
+发现调用的是<code>ntdll.dll</code>的函数，<code>NtCreatefile</code>、<code>ZwClose</code>、<code>NtWritefile</code>这些
+<h2>IOCs</h2>
+<p>42.81.34.35</p>
+<h2>相关链接</h2>
+<aside class="onebox">
+<header>
+<a href="https://docs.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultiplehandles" rel="noopener noreferrer nofollow ugc">docs.microsoft.com</a>
+</header>
+<article>
+
+<h3><a href="https://docs.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultiplehandles" rel="noopener noreferrer nofollow ugc">CoWaitForMultipleHandles function (combaseapi.h) - Win32 apps</a></h3>
+<p>Waits for specified handles to be signaled or for a specified timeout period to elapse.</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://www.hybrid-analysis.com/sample/0815a68dfeb1aaa1027f9201111907d2d87efe3826ba6318a7699c702e84fff9/6125f92a7b1ce839115a7476" rel="noopener noreferrer nofollow ugc">hybrid-analysis.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.hybrid-analysis.com/sample/0815a68dfeb1aaa1027f9201111907d2d87efe3826ba6318a7699c702e84fff9/6125f92a7b1ce839115a7476" rel="noopener noreferrer nofollow ugc">Free Automated Malware Analysis Service - powered by Falcon Sandbox - Viewing...</a></h3>
+</article>
+
+<div></div>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-08-30 17:20</time><a href="#p2" class="number">#2</a></div><div class="text"><p>补充：在后续分析过程中，发现利用方式不像是<code>应用下发服务器被入侵，导致软件包被捆绑恶意程序</code>，样本最外层是一层upx的壳，想来是用来压缩的，里边是vmp的壳，因为最开始没有一股脑的去拖vmp，因为拖vmp还是很麻烦的，选择的直接调试，所以该样本还有一种可能就是私服开发者有意而为之</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/98fbed9a6fe14c5651f6e3fd4667a1dc024f7911.png" alt=""><a class="author" href="../../../archive.html?author=wkingnet">wkingnet</a><time class="stamp">2021-09-19 16:12</time><a href="#p3" class="number">#3</a></div><div class="text"><p>这个程序会拦截tap-windows的安装。tap-windows是一个虚拟网卡驱动，游戏加速器用的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

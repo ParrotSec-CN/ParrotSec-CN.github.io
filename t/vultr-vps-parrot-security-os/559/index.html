@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>使用Vultr的VPS安装Parrot Security OS · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>使用Vultr的VPS安装Parrot Security OS</h1>
+<div class="summary">2017-12-03　·　0 条回复　·　3,145 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-03 00:21</time><a href="#p1" class="number">#1</a></div><div class="text"><p>使用国外VPS安装渗透测试环境的优点:</p>
+<ul>
+<li>免翻墙安装各类软件、更新系统</li>
+<li>VPS服务器编译代码、安装软件速度快</li>
+<li>系统安装速度快，VPS厂商提供的系统重装只需要几分钟（自定义ISO文件安装速度比较慢）</li>
+<li>具有公网地址，方便进行需要公网地址的测试</li>
+</ul>
+<p>注册Vultr(<a href="https://www.vultr.com" rel="noopener noreferrer nofollow ugc">https://www.vultr.com</a>)账号登陆后，进入<code>Servers</code>页面<br>
+<a class="photo" href="../../../remote/ae4dbdc1ae1ec451f111a9b90a49a885dff6cda3cb09fc46c80bac4e3df99f41.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/ae4dbdc1ae1ec451f111a9b90a49a885dff6cda3cb09fc46c80bac4e3df99f41.webp"></a><br>
+1.添加Parrot系统ISO文件<br>
+①在ISO管理页面，选的Add ISO添加新的ISO文件，<br>
+<a class="photo" href="../../../remote/c5e9e94d24a8e1eaf20d3aa4fcd44976f5a9abb23582e912e86faef6fa44f09b.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/c5e9e94d24a8e1eaf20d3aa4fcd44976f5a9abb23582e912e86faef6fa44f09b.webp"></a></p>
+<p>②复制Parrot(<a href="https://www.parrotsec.org/download.fx" rel="noopener noreferrer nofollow ugc">https://www.parrotsec.org/download.fx</a>)的ISO文件链接地址（日本机房，选择亚洲的节点下载速度也许能快点）</p>
+<p><a class="photo" href="../../../remote/fbe65959904006b3f30b52e17e7b51e14da1c632079ebb35334cf67a70342cfc.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/fbe65959904006b3f30b52e17e7b51e14da1c632079ebb35334cf67a70342cfc.webp"></a></p>
+<p>③填写ISO文件链接地址，进行下载。</p>
+<p><a class="photo" href="../../../remote/e77e300a6798875415695a998a99b6ce3ed147865a704b1264f71f6e6ed3cfaf.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/e77e300a6798875415695a998a99b6ce3ed147865a704b1264f71f6e6ed3cfaf.webp"></a></p>
+<p>Paste_Image.png<br>
+2.服务器部署<br>
+点击右下角的圆圈加号，<code>Deploy New Server</code>，进入服务器部署界面，选择Vultr Cloud Compute(VC2)。<br>
+①Server Location —— 机房位置选择，选择日本东京(Tokyo)或新加波(Singapore)的机房，国内的网络访问速度较快。</p>
+<p><a class="photo" href="../../../remote/df945c556d145bad3f222714f54c1780eb49b35acacd494714d0a71a87e12235.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/df945c556d145bad3f222714f54c1780eb49b35acacd494714d0a71a87e12235.webp"></a><br>
+Paste_Image.png<br>
+②Server Type —— 操作系统选择，选择自定义ISO文件(Custom ISO)，选择刚才添加的Parrot<br>
+<a class="photo" href="../../../remote/47772ef77346929cd03121e0ccff305144f70cbe2cb11062ed6b8be38be6c294.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/47772ef77346929cd03121e0ccff305144f70cbe2cb11062ed6b8be38be6c294.webp"></a></p>
+<p>③Server Size —— 虚拟机配置，选择最便宜每月5美元的，足够完成一些简单测试；<br>
+④Additional Features —— 附加特性，可以全部留空；<br>
+⑤Server Hostname &amp; Label —— 服务器名称、标签，可随意指定。</p>
+<p>3.系统安装<br>
+①<code>Servers</code> → <code>Instances</code>，点击新建立的VPS，进入VPS管理界面，可看到服务器当前的运行状态、IP、资源使用情况等；<br>
+②在VPS管理界面，点击<code>Settings</code> →<code>Custom ISO</code>，点击Kali文件后的<code>Attach ISO and Reboot</code>，挂在ISO文件并重启系统；</p>
+<p><a class="photo" href="../../../remote/0817d8ee222bca42804d82b8b43a654b3821c3239db6010121d011f85c3019df.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/0817d8ee222bca42804d82b8b43a654b3821c3239db6010121d011f85c3019df.webp"></a><br>
+③点击右上角的电脑图标View Console，进入图形界面控制台，进行正常的系统安装了。（如果鼠标不能操作，换成IE内核浏览器）<br>
+<a class="photo" href="../../../remote/7fe18ccc6e3a91dd496b4b04007e4da4c0be37ddd6bc7a1152f5bee8cd3849f1.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/7fe18ccc6e3a91dd496b4b04007e4da4c0be37ddd6bc7a1152f5bee8cd3849f1.webp"></a></p>
+<p>④进入安装过程<br>
+系统选择English，各种软件的兼容性更好。其它的按默认选择即可。记住安装过程中设置的root口令等。</p>
+<p><a class="photo" href="../../../remote/e2ff094a009fbcdf47ba9f9b4cc48fc01a02d1e39fa216702f2d3999a0334c5c.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/e2ff094a009fbcdf47ba9f9b4cc48fc01a02d1e39fa216702f2d3999a0334c5c.webp"></a></p>
+<p>没进入这个画面的话，多重启几次，重启后立即打开Console。Console出现disconnect的话，重新开一次Console。</p>
+<p>之后</p>
+<p>Install with GTK GUI <span class="">#使用图形界面安装</span><br>
+选择English 其它默认 <span class="">#安装English版本</span><br>
+设置root口令 <span class="">#一定记住</span> （可以先设置个简单的，安装完成后SSH登录改成复杂口令）<br>
+添加一个普通用户<br>
+Time Zone —— Eastern <span class="">#时区选择</span>，Parrot会根据地区配置sourcelist<br>
+Partition disks —— 磁盘分区，选择第一个 use entire disk，使用整个磁盘，后面几步均默认<br>
+Write the changes to disks？ —— 确认磁盘分区修改，选择YES<br>
+Install the GRUP boot loader to the master boot record? —— 安装Grup引导，选择<code>Yes</code> → <code>/dev/vda</code><br>
+安装ing…</p>
+<p><a class="photo" href="../../../remote/57ab4f65ab9ca21826aa8b2eb9ead4f0fe437e61136eb42a52607a9842b47d58.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/57ab4f65ab9ca21826aa8b2eb9ead4f0fe437e61136eb42a52607a9842b47d58.webp"></a></p>
+<p>⑤系统安装完成后，移除ISO文件，避免再次从光盘启动。</p>
+<p><a class="photo" href="../../../remote/29a4d560de7a68a24b273f944d1188ef215e31ddc010c802f200475ca49250ec.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/29a4d560de7a68a24b273f944d1188ef215e31ddc010c802f200475ca49250ec.webp"></a><br>
+在这里移动ISO文件，提示<code>ISO removed from machine</code>后，返回虚拟机远程界面确认重启系统。</p>
+<p>移除ISO后可能会自动重启，断开Console，重新开Console就行了。<br>
+<a class="photo" href="../../../remote/f97d5591ebd91aa5e54f2a3f8dafdf79376a1fcd89700ee7fd57600a9af83728.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/f97d5591ebd91aa5e54f2a3f8dafdf79376a1fcd89700ee7fd57600a9af83728.webp"></a><br>
+3.系统配置<br>
+系统安装完成后，为方便使用，进行以下操作：</p>
+<p><a class="photo" href="../../../remote/a7ac747f92db83596ebddaea1dec40c4a13190b267a7936980ce2e925026438f.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/a7ac747f92db83596ebddaea1dec40c4a13190b267a7936980ce2e925026438f.webp"></a><br>
+①开启SSH，设置SSH服务开机自动启动，改端口，允许root远程登陆(仅限于测试服务器无重要内容时，否则不要允许root直接登录)，添加普通用保护等</p>
+<pre><code>service ssh start    #开启SSH服务后，可使用Xshell远程登陆 
+update-rc.d ssh enable    #设置SSH服务开启自启
+vi /etc/ssh/sshd_config    #PermitRootLogin yes     #Port   22332(端口自己指定，改高点，用于SSH登陆)
+service ssh restart    #修改配置重启SSH服务，使配置生效
+</code></pre>
+<p>之后可以使用SSH登录进行其它配置修改了（开放在公网，ROOT口令设置强口令，最好禁用root直接登陆）<br>
+<a class="photo" href="../../../remote/099ef913e0cc36c8b1d55313408222f29edf05a8265d7ccaa874e2523c116580.webp" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/099ef913e0cc36c8b1d55313408222f29edf05a8265d7ccaa874e2523c116580.webp"></a><br>
+②安装Oh My Zsh 好用的Shell，支持命令参数补全</p>
+<pre><code>sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
+</code></pre>
+<p>zsh主题设置参照这里：</p>
+<p><a href="https://github.com/robbyrussell/oh-my-zsh/wiki/Themes" rel="noopener noreferrer nofollow ugc">https://github.com/robbyrussell/oh-my-zsh/wiki/Themes</a></p>
+<pre><code>vi .zhsrc
+ZSH_THEME="gnzh"
+</code></pre>
+<p>③系统更新</p>
+<pre><code>apt-get update
+apt-get upgrade
+apt-get dist-upgrade
+apt-get clean
+</code></pre>
+<p>④翻墙</p>
+<p>Shadowsocks Server：<a href="https://github.com/shadowsocks/shadowsocks/tree/master" rel="noopener noreferrer nofollow ugc">https://github.com/shadowsocks/shadowsocks/tree/master</a><br>
+Shadowsocks Client：<a href="https://github.com/shadowsocks/shadowsocks-windows/releases" rel="noopener noreferrer nofollow ugc">https://github.com/shadowsocks/shadowsocks-windows/releases</a><br>
+or<br>
+ShadowsocksR：<a href="https://github.com/breakwa11/shadowsocks" rel="noopener noreferrer nofollow ugc">https://github.com/breakwa11/shadowsocks</a></p>
+<p>KCP<br>
+Kcutun： <a href="https://github.com/xtaci/kcptun" rel="noopener noreferrer nofollow ugc">https://github.com/xtaci/kcptun</a> Kcptun图形界面：<a href="https://github.com/dfdragon/kcptun_gclient/releases" rel="noopener noreferrer nofollow ugc">https://github.com/dfdragon/kcptun_gclient/releases</a></p>
+<p>⑤VNC</p>
+<pre><code>apt-get install tightvncserver
+启动： /usr/bin/tightvncserver   按提示输入访问密码
+配置保存在~/.vnc目录中
+Windows客户端可使用UltraVNC viewer
+</code></pre>
+<p>*<em>来源参考(<a href="http://www.itwendao.com/article/detail/219996.html" rel="noopener noreferrer nofollow ugc">http://www.itwendao.com/article/detail/219996.html</a>)</em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

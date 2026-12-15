@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>升级内核到4.16开机BIOS过后打印i915模块加载失败以及卡在plymouth阶段问题 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>升级内核到4.16开机BIOS过后打印i915模块加载失败以及卡在plymouth阶段问题</h1>
+<div class="summary">2018-05-14　·　3 条回复　·　5,096 次浏览　问题解决 · 问题求助</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-05-14 13:19</time><a href="#p1" class="number">#1</a></div><div class="text"><p>早晨升级一下，升级完成了但系统重起发现起不来了，卡在i915板载显卡这块，屏幕上打印<code>firmware: Failed to load i915/kbl_dmc_ver1_04.bin</code>，重新启动选用升级之前的内核，在系统的升级日志里面看到升了内核到4.16.0，并且记了这么一段WARNING的日志：</p>
+<pre><code>Processing triggers for initramfs-tools (0.130) ...
+update-initramfs: Generating /boot/initrd.img-4.16.0-parrot5-amd64
+WARNING: Setting CRYPTSETUP in /etc/initramfs-tools/initramfs.conf is deprecated and will stop working in the future. Use /etc/cryptsetup-initramfs/conf-hook instead.
+W: Possible missing firmware /lib/firmware/i915/skl_dmc_ver1_27.bin for module i915
+W: Possible missing firmware /lib/firmware/i915/kbl_dmc_ver1_04.bin for module i915
+W: Possible missing firmware /lib/firmware/i915/kbl_guc_ver9_39.bin for module i915
+W: Possible missing firmware /lib/firmware/i915/bxt_guc_ver9_29.bin for module i915
+W: Possible missing firmware /lib/firmware/i915/skl_guc_ver9_33.bin for module i915
+Processing triggers for libc-bin (2.27-3) ...
+</code></pre>
+<p>电脑没有独立显卡也会遇到这样的问题很意外，找了下各种参考：</p>
+<p><a class="" href="https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1611124" rel="noopener noreferrer nofollow ugc">https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1611124</a></p>
+<p>到https://01.org/找git.kernel.org的下载链接去GIT下来最新的固件放到对应目录，然后</p>
+<pre><code>    update-initramfs -k  4.16.0-parrot5-amd64  -u
+
+</code></pre>
+<p>（带zh的链接是空的，<a href="https://01.org/zh/%E6%89%93%E4%B8%8D%E5%BC%80%EF%BC%8C%E5%B0%8F%E5%9D%91%E5%85%88%E8%B7%A8%E4%B8%80%E4%B8%8B%EF%BC%89" rel="noopener noreferrer nofollow ugc">https://01.org/zh/打不开，小坑先跨一下）</a></p>
+<p>更新后重起系统，虽然可正常启动，但又来问题了。。。<br>
+启动过程有点慢，GRUB后的黑屏只有一个光标在闪，要按一按键盘才能触发进入启动界面。<br>
+看dmesg如下：</p>
+<pre><code>[    3.649320] async_tx: api initialized (async)
+[    3.836437] random: plymouthd: uninitialized urandom read (8 bytes read)
+[    3.836525] random: plymouthd: uninitialized urandom read (8 bytes read)
+[   65.725210] random: crng init done
+[   65.986912] EXT4-fs ...
+
+</code></pre>
+<p>等待在了random: crng init done这段时间里面，后面再慢慢研究补充了  😯😯😯</p>
+<p>升级遇到i915这个问题猜测是4.16的内核更新需要依赖firmware-linux的更新，官网已经有此更新但parrot的更新包未包含，<br>
+坐等发布firmware的更新或寻找其它解决办法。</p>
+<hr>
+<p>晚上回家，另一台电脑也升级了一下，AMD的上网本，不存在i915问题，但另一个卡在random: crng init done之前不动的问题仍然出现，要按几下ctrl或ctrl+alt或ctrl+alt+F?它才继续，晕菜，不晓得是个人配置习惯导致的还是什么原因</p>
+<pre><code>[    5.973339] xor: using function: prefetch64-sse (3952.800 MB/sec)
+[    6.040793] Btrfs loaded, crc32c=crc32c-generic
+[    6.611405] random: plymouthd: uninitialized urandom read (8 bytes read)
+[    6.611708] random: plymouthd: uninitialized urandom read (8 bytes read)
+[   54.891308] random: crng init done
+[   55.816904] PM: Starting manual resume from disk
+
+</code></pre>
+<p>继续查资料，万能的搜索。。。<br>
+参考 ：<br>
+<a class="" href="https://ubuntuforums.org/showthread.php?t=1526436" rel="noopener noreferrer nofollow ugc">https://ubuntuforums.org/showthread.php?t=1526436</a><br>
+以及<br>
+<a class="" href="https://www.oschina.net/question/12_61995" rel="noopener noreferrer nofollow ugc">https://www.oschina.net/question/12_61995</a><br>
+提到的一些早期版本的内容，做了以下操作，去掉了启动画面，算是恢复了正常的不用干预的系统启动：</p>
+<pre><code>执行命令进行一下配置
+ plymouth-set-default-theme -R text //设置成没有画面的文本模式
+ plymouth quit   
+ plymouth deactivate  // 大概是枪毙掉的意思，然而仍然有它的存在。
+
+或者从源头上解决问题，加载过程中不启动动画界面
+
+在grub.cfg里把4.16内核相应启动命令中splash参数给去掉就回到从前的一串打印后进入登陆界面的过程了
+
+└──╼ #cat  /etc/default/grub.d/parrot.cfg 
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2&gt; /dev/null || echo Parrot`
+GRUB_CMDLINE_LINUX="quiet noautomount nouveau.modeset=0"   //此段默认quiet后有个splash,已经去掉
+#GRUB_GFXMODE=640x480
+然后再update-grub
+</code></pre>
+<p>至此算是升级4.16内核之后电脑恢复正常运转了。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2018-05-27 19:35</time><a href="#p2" class="number">#2</a></div><div class="text"><p>系統更新過之後就沒有i915這個問題了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-05-28 08:51</time><a href="#p3" class="number">#3</a></div><div class="text"><p>你之前也遇到过同样的问题么？手动加载固件后再就没注意i915是否会再自动更新了。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2018-05-28 08:57</time><a href="#p4" class="number">#4</a></div><div class="text"><p>嗯，也是915这个东西。之前装arch也这样，没想到更新这么快</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

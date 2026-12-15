@@ -1,0 +1,884 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Unable to use fcitx · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>Unable to use fcitx</h1>
+<div class="summary">2017-10-24　·　1 条回复　·　2,757 次浏览　系统配置 · 问题求助</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(78 45% 37%)">E</span><a class="author" href="../../../archive.html?author=Eddie123e">Eddie123e</a><time class="stamp">2017-10-24 23:17</time><a href="#p1" class="number">#1</a></div><div class="text"><p>fcitx-diagnose</p>
+<h1>System Info:</h1>
+<ol>
+<li>
+<p><code>uname -a</code>:</p>
+<pre><code>Linux parrot 4.9.0-parrot13-686-pae #1 SMP Parrot 4.9.13-1parrot1 (2017-03-02) i686 GNU/Linux
+</code></pre>
+</li>
+<li>
+<p><code>lsb_release -a</code>:</p>
+<pre><code>No LSB modules are available.
+Distributor ID:	Parrot
+Description:	Parrot 3.9 - Intruder
+Release:	3.9
+Codename:	intruder
+</code></pre>
+</li>
+<li>
+<p><code>lsb_release -d</code>:</p>
+<pre><code>Description:	Parrot 3.9 - Intruder
+</code></pre>
+</li>
+<li>
+<p><code>/etc/lsb-release</code>:</p>
+<pre><code>DISTRIB_ID=Parrot
+DISTRIB_RELEASE=3.9
+DISTRIB_CODENAME=intruder
+DISTRIB_DESCRIPTION="Parrot 3.9 - Intruder"
+</code></pre>
+</li>
+<li>
+<p><code>/etc/os-release</code>:</p>
+<pre><code>PRETTY_NAME="Parrot GNU/Linux 3.9 Intruder"
+NAME="Parrot GNU/Linux"
+ID=parrot
+VERSION="3.9 (Intruder)"
+VERSION_ID="3.9"
+ID_LIKE=debian
+ANSI_COLOR="1;31"
+HOME_URL="https://www.parrotsec.org/"
+SUPPORT_URL="https://community.parrotsec.org/"
+BUG_REPORT_URL="https://dev.parrotsec.org/"
+</code></pre>
+</li>
+<li>
+<p>Desktop Environment:</p>
+<p>Desktop environment is <code>mate</code>.</p>
+</li>
+<li>
+<p>Bash Version:</p>
+<pre><code>BASH_VERSION='4.4.12(1)-release'
+</code></pre>
+</li>
+</ol>
+<h1>Environment:</h1>
+<ol>
+<li>
+<p>DISPLAY:</p>
+<pre><code>DISPLAY=':0'
+</code></pre>
+</li>
+<li>
+<p>Keyboard Layout:</p>
+<ol>
+<li>
+<p><code>setxkbmap</code>:</p>
+<pre><code>xkb_keymap {
+	xkb_keycodes  { include "evdev+aliases(qwerty)"	};
+	xkb_types     { include "complete"	};
+	xkb_compat    { include "complete"	};
+	xkb_symbols   { include "pc+us+it:2+es:3+inet(evdev)"	};
+	xkb_geometry  { include "pc(pc105)"	};
+};
+</code></pre>
+</li>
+<li>
+<p><code>xprop</code>:</p>
+<pre><code>_XKB_RULES_NAMES(STRING) = "evdev", "pc105", "us,it,es", "", ""
+</code></pre>
+</li>
+</ol>
+</li>
+<li>
+<p>Locale:</p>
+<ol>
+<li>
+<p>All locale:</p>
+<pre><code>aa_DJ
+aa_DJ.utf8
+aa_ER
+aa_ER@saaho
+aa_ET
+af_ZA
+af_ZA.utf8
+ak_GH
+am_ET
+an_ES
+an_ES.utf8
+anp_IN
+ar_AE
+ar_AE.utf8
+ar_BH
+ar_BH.utf8
+ar_DZ
+ar_DZ.utf8
+ar_EG
+ar_EG.utf8
+ar_IN
+ar_IQ
+ar_IQ.utf8
+ar_JO
+ar_JO.utf8
+ar_KW
+ar_KW.utf8
+ar_LB
+ar_LB.utf8
+ar_LY
+ar_LY.utf8
+ar_MA
+ar_MA.utf8
+ar_OM
+ar_OM.utf8
+ar_QA
+ar_QA.utf8
+ar_SA
+ar_SA.utf8
+ar_SD
+ar_SD.utf8
+ar_SS
+ar_SY
+ar_SY.utf8
+ar_TN
+ar_TN.utf8
+ar_YE
+ar_YE.utf8
+as_IN
+ast_ES
+ast_ES.utf8
+ayc_PE
+az_AZ
+be_BY
+be_BY@latin
+be_BY.utf8
+bem_ZM
+ber_DZ
+ber_MA
+bg_BG
+bg_BG.utf8
+bhb_IN.utf8
+bho_IN
+bn_BD
+bn_IN
+bo_CN
+bo_IN
+br_FR
+br_FR@euro
+br_FR.utf8
+brx_IN
+bs_BA
+bs_BA.utf8
+byn_ER
+C
+ca_AD
+ca_AD.utf8
+ca_ES
+ca_ES@euro
+ca_ES.utf8
+ca_ES.utf8@valencia
+ca_ES@valencia
+ca_FR
+ca_FR.utf8
+ca_IT
+ca_IT.utf8
+ce_RU
+chr_US
+cmn_TW
+crh_UA
+csb_PL
+cs_CZ
+cs_CZ.utf8
+C.UTF-8
+cv_RU
+cy_GB
+cy_GB.utf8
+da_DK
+da_DK.utf8
+de_AT
+de_AT@euro
+de_AT.utf8
+de_BE
+de_BE@euro
+de_BE.utf8
+de_CH
+de_CH.utf8
+de_DE
+de_DE@euro
+de_DE.utf8
+de_IT
+de_IT.utf8
+de_LI.utf8
+de_LU
+de_LU@euro
+de_LU.utf8
+doi_IN
+dv_MV
+dz_BT
+el_CY
+el_CY.utf8
+el_GR
+el_GR.utf8
+en_AG
+en_AU
+en_AU.utf8
+en_BW
+en_BW.utf8
+en_CA
+en_CA.utf8
+en_DK
+en_DK.iso885915
+en_DK.utf8
+en_GB
+en_GB.iso885915
+en_GB.utf8
+en_HK
+en_HK.utf8
+en_IE
+en_IE@euro
+en_IE.utf8
+en_IL
+en_IN
+en_NG
+en_NZ
+en_NZ.utf8
+en_PH
+en_PH.utf8
+en_SG
+en_SG.utf8
+en_US
+en_US.iso885915
+en_US.utf8
+en_ZA
+en_ZA.utf8
+en_ZM
+en_ZW
+en_ZW.utf8
+eo
+es_AR
+es_AR.utf8
+es_BO
+es_BO.utf8
+es_CL
+es_CL.utf8
+es_CO
+es_CO.utf8
+es_CR
+es_CR.utf8
+es_CU
+es_DO
+es_DO.utf8
+es_EC
+es_EC.utf8
+es_ES
+es_ES@euro
+es_ES.utf8
+es_GT
+es_GT.utf8
+es_HN
+es_HN.utf8
+es_MX
+es_MX.utf8
+es_NI
+es_NI.utf8
+es_PA
+es_PA.utf8
+es_PE
+es_PE.utf8
+es_PR
+es_PR.utf8
+es_PY
+es_PY.utf8
+es_SV
+es_SV.utf8
+es_US
+es_US.utf8
+es_UY
+es_UY.utf8
+es_VE
+es_VE.utf8
+et_EE
+et_EE.iso885915
+et_EE.utf8
+eu_ES
+eu_ES@euro
+eu_ES.utf8
+eu_FR
+eu_FR@euro
+eu_FR.utf8
+fa_IR
+ff_SN
+fi_FI
+fi_FI@euro
+fi_FI.utf8
+fil_PH
+fo_FO
+fo_FO.utf8
+fr_BE
+fr_BE@euro
+fr_BE.utf8
+fr_CA
+fr_CA.utf8
+fr_CH
+fr_CH.utf8
+fr_FR
+fr_FR@euro
+fr_FR.utf8
+fr_LU
+fr_LU@euro
+fr_LU.utf8
+fur_IT
+fy_DE
+fy_NL
+ga_IE
+ga_IE@euro
+ga_IE.utf8
+gd_GB
+gd_GB.utf8
+gez_ER
+gez_ER@abegede
+gez_ET
+gez_ET@abegede
+gl_ES
+gl_ES@euro
+gl_ES.utf8
+gu_IN
+gv_GB
+gv_GB.utf8
+hak_TW
+ha_NG
+he_IL
+he_IL.utf8
+hi_IN
+hne_IN
+hr_HR
+hr_HR.utf8
+hsb_DE
+hsb_DE.utf8
+ht_HT
+hu_HU
+hu_HU.utf8
+hy_AM
+hy_AM.armscii8
+ia_FR
+id_ID
+id_ID.utf8
+ig_NG
+ik_CA
+is_IS
+is_IS.utf8
+it_CH
+it_CH.utf8
+it_IT
+it_IT@euro
+it_IT.utf8
+iu_CA
+ja_JP.eucjp
+ja_JP.utf8
+ka_GE
+ka_GE.utf8
+kk_KZ
+kk_KZ.rk1048
+kk_KZ.utf8
+kl_GL
+kl_GL.utf8
+km_KH
+kn_IN
+kok_IN
+ko_KR.euckr
+ko_KR.utf8
+ks_IN
+ks_IN@devanagari
+ku_TR
+ku_TR.utf8
+kw_GB
+kw_GB.utf8
+ky_KG
+lb_LU
+lg_UG
+lg_UG.utf8
+li_BE
+lij_IT
+li_NL
+ln_CD
+lo_LA
+lt_LT
+lt_LT.utf8
+lv_LV
+lv_LV.utf8
+lzh_TW
+mag_IN
+mai_IN
+mg_MG
+mg_MG.utf8
+mhr_RU
+mi_NZ
+mi_NZ.utf8
+mk_MK
+mk_MK.utf8
+ml_IN
+mni_IN
+mn_MN
+mr_IN
+ms_MY
+ms_MY.utf8
+mt_MT
+mt_MT.utf8
+my_MM
+nan_TW
+nan_TW@latin
+nb_NO
+nb_NO.utf8
+nds_DE
+nds_NL
+ne_NP
+nhn_MX
+niu_NU
+niu_NZ
+nl_AW
+nl_BE
+nl_BE@euro
+nl_BE.utf8
+nl_NL
+nl_NL@euro
+nl_NL.utf8
+nn_NO
+nn_NO.utf8
+nr_ZA
+nso_ZA
+oc_FR
+oc_FR.utf8
+om_ET
+om_KE
+om_KE.utf8
+or_IN
+os_RU
+pa_IN
+pap_AW
+pap_CW
+pa_PK
+pl_PL
+pl_PL.utf8
+POSIX
+ps_AF
+pt_BR
+pt_BR.utf8
+pt_PT
+pt_PT@euro
+pt_PT.utf8
+quz_PE
+raj_IN
+ro_RO
+ro_RO.utf8
+ru_RU
+ru_RU.cp1251
+ru_RU.koi8r
+ru_RU.utf8
+ru_UA
+ru_UA.utf8
+rw_RW
+sa_IN
+sat_IN
+sc_IT
+sd_IN
+sd_IN@devanagari
+se_NO
+sgs_LT
+shs_CA
+sid_ET
+si_LK
+sk_SK
+sk_SK.utf8
+sl_SI
+sl_SI.utf8
+so_DJ
+so_DJ.utf8
+so_ET
+so_KE
+so_KE.utf8
+so_SO
+so_SO.utf8
+sq_AL
+sq_AL.utf8
+sq_MK
+sr_ME
+sr_RS
+sr_RS@latin
+ss_ZA
+st_ZA
+st_ZA.utf8
+sv_FI
+sv_FI@euro
+sv_FI.utf8
+sv_SE
+sv_SE.iso885915
+sv_SE.utf8
+sw_KE
+sw_TZ
+szl_PL
+ta_IN
+ta_LK
+tcy_IN.utf8
+te_IN
+tg_TJ
+tg_TJ.utf8
+the_NP
+th_TH
+th_TH.utf8
+ti_ER
+ti_ET
+tig_ER
+tk_TM
+tl_PH
+tl_PH.utf8
+tn_ZA
+tr_CY
+tr_CY.utf8
+tr_TR
+tr_TR.utf8
+ts_ZA
+tt_RU
+tt_RU@iqtelif
+ug_CN
+uk_UA
+uk_UA.utf8
+unm_US
+ur_IN
+ur_PK
+uz_UZ
+uz_UZ@cyrillic
+uz_UZ.utf8
+ve_ZA
+vi_VN
+wa_BE
+wa_BE@euro
+wa_BE.utf8
+wae_CH
+wal_ET
+wo_SN
+xh_ZA
+xh_ZA.utf8
+yi_US
+yi_US.utf8
+yo_NG
+yue_HK
+zh_CN
+zh_CN.gb18030
+zh_CN.gbk
+zh_CN.utf8
+zh_HK
+zh_HK.utf8
+zh_SG
+zh_SG.gbk
+zh_SG.utf8
+zh_TW
+zh_TW.euctw
+zh_TW.utf8
+zu_ZA
+zu_ZA.utf8
+</code></pre>
+</li>
+<li>
+<p>Current locale:</p>
+<pre><code>LANG=en_HK.UTF-8
+LANGUAGE=en_HK:en
+LC_CTYPE="en_HK.UTF-8"
+LC_NUMERIC="en_HK.UTF-8"
+LC_TIME="en_HK.UTF-8"
+LC_COLLATE="en_HK.UTF-8"
+LC_MONETARY="en_HK.UTF-8"
+LC_MESSAGES="en_HK.UTF-8"
+LC_PAPER="en_HK.UTF-8"
+LC_NAME="en_HK.UTF-8"
+LC_ADDRESS="en_HK.UTF-8"
+LC_TELEPHONE="en_HK.UTF-8"
+LC_MEASUREMENT="en_HK.UTF-8"
+LC_IDENTIFICATION="en_HK.UTF-8"
+LC_ALL=
+</code></pre>
+</li>
+</ol>
+</li>
+<li>
+<p>Directories:</p>
+<ol>
+<li>
+<p>Home:</p>
+<pre><code>/home/eddie
+</code></pre>
+</li>
+<li>
+<p><code>${XDG_CONFIG_HOME}</code>:</p>
+<p>Environment variable <code>XDG_CONFIG_HOME</code> is not set.</p>
+<p>Current value of <code>XDG_CONFIG_HOME</code> is <code>~/.config</code> (<code>/home/eddie/.config</code>).</p>
+</li>
+<li>
+<p>Fcitx Settings Directory:</p>
+<p>Current fcitx settings directory is <code>~/.config/fcitx</code> (<code>/home/eddie/.config/fcitx</code>).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Current user:</p>
+<p>The script is run as eddie (1000).</p>
+</li>
+</ol>
+<h1>Fcitx State:</h1>
+<ol>
+<li>
+<p>executable:</p>
+<p>Found fcitx at <code>/usr/bin/fcitx</code>.</p>
+</li>
+<li>
+<p>version:</p>
+<p>Fcitx version: <code>4.2.9.4</code></p>
+</li>
+<li>
+<p>process:</p>
+<p>Found 2 fcitx processes:</p>
+<pre><code> 3134 fcitx
+ 3145 fcitx-dbus-watc
+</code></pre>
+</li>
+<li>
+<p><code>fcitx-remote</code>:</p>
+<p><code>fcitx-remote</code> works properly.</p>
+</li>
+<li>
+<p>DBus interface:</p>
+<p>Using <code>dbus-send</code> to check dbus.</p>
+<p>Owner of DBus name <code>org.fcitx.Fcitx</code> is <code>:1.79</code>.</p>
+<p>PID of DBus name <code>org.fcitx.Fcitx</code> owner is <code>3134</code>.</p>
+</li>
+</ol>
+<h1>Fcitx Configure UI:</h1>
+<ol>
+<li>
+<p>Config Tool Wrapper:</p>
+<p>Found fcitx-configtool at <code>/usr/bin/fcitx-configtool</code>.</p>
+</li>
+<li>
+<p>Config GUI for gtk2:</p>
+<p><strong>Config GUI for gtk2 not found.</strong></p>
+</li>
+<li>
+<p>Config GUI for gtk3:</p>
+<p>Found <code>fcitx-config-gtk3</code> at <code>/usr/bin/fcitx-config-gtk3</code>.</p>
+</li>
+<li>
+<p>Config GUI for kde:</p>
+<p><strong><code>kcmshell4</code> not found.</strong></p>
+</li>
+</ol>
+<h1>Frontends setup:</h1>
+<h2>Xim:</h2>
+<ol>
+<li>
+<p><code>${XMODIFIERS}</code>:</p>
+<p><strong>Environment variable XMODIFIERS is “@im=ibus” instead of “@im=fcitx”. Please check if you have exported it incorrectly in any of your init files.</strong></p>
+<p><strong>Please set environment variable XMODIFIERS to “@im=fcitx” using the tool your distribution provides or add <code>export XMODIFIERS=@im=fcitx</code> to your <code>~/.xprofile</code>. See <a href="http://fcitx-im.org/wiki/Input_method_related_environment_variables#XMODIFIERS" rel="noopener noreferrer nofollow ugc">Input Method Related Environment Variables: XMODIFIERS</a>.</strong></p>
+<p>Xim Server Name from Environment variable is ibus.</p>
+</li>
+<li>
+<p>XIM_SERVERS on root window:</p>
+<p>Xim server name is the same with that set in the environment variable.</p>
+</li>
+</ol>
+<h2>Qt:</h2>
+<ol>
+<li>
+<p>qt4 - <code>${QT4_IM_MODULE}</code>:</p>
+<p><strong>Environment variable QT4_IM_MODULE is “xim” instead of “fcitx”. Please check if you have exported it incorrectly in any of your init files.</strong><br>
+<strong>You are using xim in qt4 programs.</strong></p>
+<p><strong>To see some application specific problems you may have when using xim, check <a href="http://fcitx-im.org/wiki/Hall_of_Shame_for_Linux_IME_Support" rel="noopener noreferrer nofollow ugc">Hall of Shame for Linux IME Support</a>. For other more general problems of using XIM including application freezing, see <a href="http://fcitx-im.org/wiki/XIM" rel="noopener noreferrer nofollow ugc">here</a>.</strong></p>
+<p><strong>Please set environment variable QT4_IM_MODULE to “fcitx” using the tool your distribution provides or add <code>export QT4_IM_MODULE=fcitx</code> to your <code>~/.xprofile</code>. See <a href="http://fcitx-im.org/wiki/Input_method_related_environment_variables#QT4_IM_MODULE" rel="noopener noreferrer nofollow ugc">Input Method Related Environment Variables: QT4_IM_MODULE</a>.</strong></p>
+</li>
+<li>
+<p>qt5 - <code>${QT_IM_MODULE}</code>:</p>
+<p><strong>Environment variable QT_IM_MODULE is “ibus” instead of “fcitx”. Please check if you have exported it incorrectly in any of your init files.</strong><br>
+<strong>You may have trouble using fcitx in qt5 programs.</strong></p>
+<p><strong>Please set environment variable QT_IM_MODULE to “fcitx” using the tool your distribution provides or add <code>export QT_IM_MODULE=fcitx</code> to your <code>~/.xprofile</code>. See <a href="http://fcitx-im.org/wiki/Input_method_related_environment_variables#QT_IM_MODULE" rel="noopener noreferrer nofollow ugc">Input Method Related Environment Variables: QT_IM_MODULE</a>.</strong></p>
+</li>
+<li>
+<p>Qt IM module files:</p>
+<p>Found fcitx im module for Qt5: <code>/usr/lib/i386-linux-gnu/qt5/plugins/platforminputcontexts/libfcitxplatforminputcontextplugin.so</code>.<br>
+Found fcitx qt module: <code>/usr/lib/i386-linux-gnu/fcitx/qt/libfcitx-libpinyin-dictmanager.so</code>.<br>
+Found fcitx im module for Qt4: <code>/usr/lib/i386-linux-gnu/qt4/plugins/inputmethods/qtim-fcitx.so</code>.</p>
+</li>
+</ol>
+<h2>Gtk:</h2>
+<ol>
+<li>
+<p>gtk - <code>${GTK_IM_MODULE}</code>:</p>
+<p><strong>Environment variable GTK_IM_MODULE is “xim” instead of “fcitx”. Please check if you have exported it incorrectly in any of your init files.</strong><br>
+<strong>You are using xim in gtk programs.</strong></p>
+<p><strong>To see some application specific problems you may have when using xim, check <a href="http://fcitx-im.org/wiki/Hall_of_Shame_for_Linux_IME_Support" rel="noopener noreferrer nofollow ugc">Hall of Shame for Linux IME Support</a>. For other more general problems of using XIM including application freezing, see <a href="http://fcitx-im.org/wiki/XIM" rel="noopener noreferrer nofollow ugc">here</a>.</strong></p>
+<p><strong>Please set environment variable GTK_IM_MODULE to “fcitx” using the tool your distribution provides or add <code>export GTK_IM_MODULE=fcitx</code> to your <code>~/.xprofile</code>. See <a href="http://fcitx-im.org/wiki/Input_method_related_environment_variables#GTK_IM_MODULE" rel="noopener noreferrer nofollow ugc">Input Method Related Environment Variables: GTK_IM_MODULE</a>.</strong></p>
+</li>
+<li>
+<p><code>gtk-query-immodules</code>:</p>
+<ol>
+<li>
+<p>gtk 2:</p>
+<p><strong>Cannot find <code>gtk-query-immodules</code> for gtk 2</strong></p>
+<p><strong>Cannot find fcitx im module for gtk 2.</strong></p>
+</li>
+<li>
+<p>gtk 3:</p>
+<p><strong>Cannot find <code>gtk-query-immodules</code> for gtk 3</strong></p>
+<p><strong>Cannot find fcitx im module for gtk 3.</strong></p>
+</li>
+</ol>
+</li>
+<li>
+<p>Gtk IM module cache:</p>
+<ol>
+<li>
+<p>gtk 2:</p>
+<p>Found immodules cache for gtk <code>2.24.31</code> at <code>/usr/lib/i386-linux-gnu/gtk-2.0/2.10.0/immodules.cache</code>.<br>
+Version Line:</p>
+<pre><code># Created by /usr/lib/i386-linux-gnu/libgtk2.0-0/gtk-query-immodules-2.0 from gtk+-2.24.31
+</code></pre>
+<p>Found fcitx im modules for gtk <code>2.24.31</code>.</p>
+<pre><code>"/usr/lib/i386-linux-gnu/gtk-2.0/2.10.0/immodules/im-fcitx.so" 
+"fcitx" "Fcitx (Flexible Input Method Framework)" "fcitx" "/usr/share/locale" "ja:ko:zh:*" 
+</code></pre>
+</li>
+<li>
+<p>gtk 3:</p>
+<p>Found immodules cache for gtk <code>3.22.24</code> at <code>/usr/lib/i386-linux-gnu/gtk-3.0/3.0.0/immodules.cache</code>.<br>
+Version Line:</p>
+<pre><code># Created by /usr/lib/i386-linux-gnu/libgtk-3-0/gtk-query-immodules-3.0 from gtk+-3.22.24
+</code></pre>
+<p>Found fcitx im modules for gtk <code>3.22.24</code>.</p>
+<pre><code>"/usr/lib/i386-linux-gnu/gtk-3.0/3.0.0/immodules/im-fcitx.so" 
+"fcitx" "Fcitx (Flexible Input Method Framework)" "fcitx" "/usr/share/locale" "ja:ko:zh:*" 
+</code></pre>
+</li>
+</ol>
+</li>
+<li>
+<p>Gtk IM module files:</p>
+<ol>
+<li>
+<p>gtk 2:</p>
+<p>All found Gtk 2 immodule files exist.</p>
+</li>
+<li>
+<p>gtk 3:</p>
+<p>All found Gtk 3 immodule files exist.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h1>Configuration:</h1>
+<h2>Fcitx Addons:</h2>
+<ol>
+<li>
+<p>Addon Config Dir:</p>
+<p>Found fcitx addon config directory: <code>/usr/share/fcitx/addon</code>.</p>
+</li>
+<li>
+<p>Addon List:</p>
+<ol>
+<li>
+<p>Found 25 enabled addons:</p>
+<pre><code>fcitx-autoeng
+fcitx-chttrans
+fcitx-classic-ui
+fcitx-clipboard
+fcitx-dbus
+fcitx-freedesktop-notify
+fcitx-fullwidth-char
+fcitx-imselector
+fcitx-ipc
+fcitx-keyboard
+fcitx-kimpanel-ui
+fcitx-libpinyin
+fcitx-lua
+fcitx-notificationitem
+fcitx-punc
+fcitx-quickphrase
+fcitx-remote
+fcitx-rime
+fcitx-spell
+fcitx-unicode
+fcitx-vk
+fcitx-x11
+fcitx-xim
+fcitx-xkb
+fcitx-xkbdbus
+</code></pre>
+</li>
+<li>
+<p>Found 0 disabled addons:</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Addon Libraries:</p>
+<p>All libraries for all addons are found.</p>
+</li>
+<li>
+<p>User Interface:</p>
+<p>Found 2 enabled user interface addons:</p>
+<pre><code>fcitx-classic-ui
+fcitx-kimpanel-ui
+</code></pre>
+</li>
+</ol>
+<h2>Input Methods:</h2>
+<ol>
+<li>
+<p>Found 5 enabled input methods:</p>
+<pre><code>fcitx-keyboard-us
+rime
+pinyin-libpinyin
+shuangpin-libpinyin
+zhuyin-libpinyin
+</code></pre>
+</li>
+<li>
+<p>Default input methods:</p>
+<p>You have a keyboard input method “fcitx-keyboard-us” correctly added as your default input method.</p>
+</li>
+</ol>
+<h1>Log:</h1>
+<ol>
+<li>
+<p><code>date</code>:</p>
+<pre><code>Tue Oct 24 22:55:50 CST 2017
+</code></pre>
+</li>
+<li>
+<p><code>~/.config/fcitx/log/</code>:</p>
+<pre><code>total 4
+-rw-r--r-- 1 eddie eddie 898 Oct 24 22:19 crash.log
+</code></pre>
+</li>
+<li>
+<p><code>~/.config/fcitx/log/crash.log</code>:</p>
+<pre><code>=========================
+FCITX 4.2.9.4 -- Get Signal No.: 11
+Date: try "date -d @1508854772" if you are using GNU date ***
+ProcessID: 3094
+fcitx(+0x134d)[0x800ec34d]
+linux-gate.so.1(__kernel_sigreturn+0x0)[0xb77b5d04]
+/usr/lib/i386-linux-gnu/libfcitx-core.so.0(FcitxInstanceReloadConfig+0x13f)[0xb776fb0f]
+/usr/lib/i386-linux-gnu/fcitx/fcitx-ipc.so(+0x2fb3)[0xb4140fb3]
+/lib/i386-linux-gnu/libdbus-1.so.3(+0x240e0)[0xb73580e0]
+/lib/i386-linux-gnu/libdbus-1.so.3(dbus_connection_dispatch+0x4d5)[0xb7348675]
+/usr/lib/i386-linux-gnu/fcitx/fcitx-dbus.so(+0x19e1)[0xb779a9e1]
+/usr/lib/i386-linux-gnu/fcitx/fcitx-dbus.so(+0x1b27)[0xb779ab27]
+/usr/lib/i386-linux-gnu/libfcitx-core.so.0(+0x7fb2)[0xb7767fb2]
+/usr/lib/i386-linux-gnu/libfcitx-core.so.0(FcitxInstanceRun+0x226)[0xb7768966]
+fcitx(+0xc91)[0x800ebc91]
+/lib/i386-linux-gnu/libc.so.6(__libc_start_main+0xf6)[0xb7573286]
+fcitx(+0xd14)[0x800ebd14]</code></pre>
+</li>
+</ol></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-10-25 22:48</time><a href="#p2" class="number">#2</a></div><div class="text"><p>最新版的系统更新了fcitx框架，搜狗输入法无法使用，可用谷歌输入法代替,安装后需要重启或尝试手动添加输入法</p>
+<blockquote>
+<p><a href="../../../t/fcitx-libs/428/index.html#p6" rel="noopener noreferrer nofollow ugc">搜狗输入法不能用，重装提示不能安装fcitx-libs</a></p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

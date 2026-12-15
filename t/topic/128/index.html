@@ -1,0 +1,244 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Conky搭建Parrot的硬件资源实时监控 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>Conky搭建Parrot的硬件资源实时监控</h1>
+<div class="summary">2017-07-10　·　5 条回复　·　6,701 次浏览　高级定制</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-07-10 20:04</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>Conky搭建属于Parrot的硬件资源实时监控</h1>
+<p>新版本的Parrot Security OS 没有配置这个高大上的硬件资源实时监控,超喜欢这个富有强大的科幻风的硬件资 源实时监控系统呢！</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/85fefed8d1a1f77163e8fd1a9223a2868ae35d39.jpg" title="Screenshot at 2017-07-10 19-09-56.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/85fefed8d1a1f77163e8fd1a9223a2868ae35d39.jpg" width="690"></a></div>
+<p>Conky 是一个应用于桌面环境的系统监视软件，可以在桌面上监控系统运行状态、它可显示范围广泛的系统参数，不限于 CPU，内存，swap 分区 ，温度，进程，磁盘使用情况，网络状态，电池电量，邮件收发，系统消息，音乐播放器的控制，天气信息，最新新闻，升级信息等等，同时拥有简洁的用户界面，高度可配置，低资源消耗等特点，它既可使用内置的部件(超过 300 多个) 也可使用外部脚本，来在桌面或其自有容器中展示系统的状态。</p>
+<h3>首先你需要安装Conky</h3>
+<pre><code>    sudo apt-get update
+</code></pre>
+<pre><code>    sudo apt-get install conky
+</code></pre>
+<p>除此之外，还需要安装额外的软件hddtemp，hddtemp这款工具可以通过S.M.A.R.T.数值，测量硬盘的温度。</p>
+<pre><code>    sudo apt-get install aptitude python-keyring python-statgrab ttf-ubuntu-font-family hddtemp curl lm-sensors conky-all
+    sudo chmod u+s /usr/sbin/hddtemp
+    sudo sensors-detect
+</code></pre>
+<p>那，在安装和配置的过程中，遇到提示时，全部回答yes。</p>
+<p>然后重启图形界面（注销重新登录，或者重启电脑）。</p>
+<p>接下来，亲，还需要下载conkycolors并编译安装</p>
+<pre><code>Download Adress : http://helmuthdu.deviantart.com/art/CONKY-COLORS-244793180
+</code></pre>
+<p>点击右边的 Download File 即可下载最新版本的CONKY-colors呢！</p>
+<p>下载后，将文件放在用户主目录下，解压缩，得到conky_colors目录，打开终端敲入以下命令编译并安装：</p>
+<pre><code>    cd conky_colors
+</code></pre>
+<pre><code>    make
+</code></pre>
+<pre><code>    sudo make install
+</code></pre>
+<p>接下来，亲，将要亲手配置生成conkyrc文件，Ctrl＋Alt＋T 打开一个终端运行以下命令查看帮助</p>
+<pre><code>conky-colors help
+</code></pre>
+<p>按自己需要实现的功能选择相应参数，然后运行conky-colors生成.conkycolors目录和相关文件。<br>
+亲，你至少需要运行一次这个命令！否则没有.conkycolors这个目录，或者缺少某些程序文件。<br>
+例如：</p>
+<pre><code> conky-colors 
+ --theme=custom 
+--default-color=orange
+--color0=yellow 
+--color1=green 
+--color2=orange 
+--color3=green 
+--color4=red 
+--ubuntu --cpu=2 
+--updates --proc=3 
+--clock=lucky --calendar
+--photo --photord 
+--network 
+--unit=C 
+--side=right 
+</code></pre>
+<p>在这里列出部份conky-colors命令参数选项介绍：</p>
+<pre><code>lang 语言，5.1.2 版没有cn 中文选项，只能用默认的en 英语。
+theme 面板主题，有17项可选，gnome开头的是透明面板，shiki开头的是颜色面板
+gnome-brave，gnome-carbonite， gnome-human（默认），gnome-noble，gnome-tribute，
+gnome-wine，gnome-wise，shiki-brave，shiki-human， shiki-noble，shiki-wine，
+shiki-wise，shiki-dust，dust， radiance，ambiance，elementary
+side 面板在桌面的位置 left 左， right 右（默认）
+ubuntu 显示LOGO，有9个LOGO可选，还可以在配置文件里自定义更多的LOGO Fedora，
+ --openSUSE，--debian，--arch，--gentoo，--pardus，--xfce，--gnome
+--cpu 显示CPU信息，双核CPU用2，四核用4，单核用1
+--cputemp 显示CPU温度
+--swap 显示swap缓存分区的信息
+--updates 显示系统需要升级的软件包信息
+--proc 显示资源占用情况排在前列的进程，3 显示3个进程（最多为10）
+--clock 显示时钟和日期，有7种形式可选default，classic，slim，modern，lucky，digital，off
+--calendar 显示月历
+--nvidia 显示Nidia显卡信息，抱歉没有ATI 的选项
+--hd 显示硬盘信息，有4中形式可选default，meerkat，mix，simple
+--hdtemp1 显示第一个硬盘的温度，第2个sata硬盘为 --hdtemp2=sdb
+--photord 随机显示幻灯片相册，默认使用的是系统桌面背景图片文件夹，可以在脚本 ~/.conkycolors/bin/conkyPhotoRandom 中把 source="/usr/share/backgrounds/" 修改为自定义的图片目录
+--photo 仅固定显示一张图片，放在 /usr/share/backgrounds/ 内
+--network 显示网络信息，可以指定使用 --eth 网卡设备，--wlan 无线设备，--ppp 拨号设备 （默认都是0）
+--battery 显示电池信息
+--unit 温度单位 C 摄氏 或 F 华氏 
+--rhythmbox 在多媒体栏显示Ubuntu自带的rhythmbox播放器的曲目信息。
+</code></pre>
+<p>有7中形式可选：default，cd，case，glassy，vinyl，oldvinyl，simple<br>
+还支持其他播放器：–covergloobus，–banshee，–exaile --pidgin 可显示pidgin在线的聊天好友<br>
+由于Conky十分强大，还有好多功能有待发掘。然后生成conkyrc配置文件，存放在 /home/Username/.conkycolors 目录下,如果没有.conkycolors这个目录，可以自己创建。在Linux中，凡是名称以点号开头的文件或文件夹，默认都是隐藏不见的。在窗口中，按下 Ctrl H 键即可显示隐藏文件。在终端下，可以用 ls -a 命令查看隐藏文件。</p>
+<p>根据您所使用的是不是Ubuntu系统或Debian系统，选择y或n 。<br>
+也可以直接回车，又出现一个提示：</p>
+<pre><code>    Ubuntu/Debian distro? [y][n]:
+    [u]nity or [g]nome-shell:
+</code></pre>
+<p>根据您所使用的是Unity桌面还是Gnome桌面，选择u或g 。如果安装了新的字体，可以在终端运行以下命令更新系统的字体缓存</p>
+<pre><code>    sudo fc-cache -v -f
+</code></pre>
+<p>那，现在开始测试，Ctrl＋Alt＋T 打开一个终端，运行以下命令测试conkyrc配置文件，按 Ctrl C 可以结束进程。</p>
+<pre><code>conky -c ~/.conkycolors/conkyrc
+</code></pre>
+<p>亲。您可以一边运行着conky一边修改编辑conkyrc配置文件，保存2次就能触发conky刷新，就能看到修改后的效果呢！那，我在这里列出配置文件代码：<br>
+（仅供参考，由于配置不一样，需要对各个参数进行调试）</p>
+<pre><code>######################
+# - Conky settings - #
+######################
+update_interval 1
+total_run_times 0
+net_avg_samples 1
+cpu_avg_samples 1
+if_up_strictness link
+imlib_cache_size 0
+double_buffer yes
+no_buffers yes
+format_human_readable
+background            yes   
+override_utf8_locale  yes   
+out_to_console         no   
+#####################
+# - Text settings - #
+#####################
+use_xft yes
+xftfont Liberation Sans:size=8
+override_utf8_locale yes
+text_buffer_size 2048
+default_color  orange
+#############################
+# - Window specifications - #
+#############################
+own_window              yes  
+own_window_transparent  yes  
+own_window_type    override  
+own_window_hints undecorated,below,sticky,skip_taskbar,skip_pager  
+alignment top_right
+gap_x 5
+gap_y 40
+minimum_size 290 500
+maximum_width 500
+default_bar_size 160 120
+#############################
+# - Window specifications - #
+#############################
+draw_borders            no     
+draw_graph_borders      no       
+draw_shades             yes   
+draw_outline            yes   
+#########################
+# - Graphics settings - #
+#########################
+draw_shades yes
+color0 yellow
+color1 green
+color2 orange
+color3 green
+color4 red
+
+TEXT
+${font Liberation Sans:style=Bold:size=8}SYSTEM $stippled_hr${font}
+##############
+# - SYSTEM - #
+##############
+${color0}${voffset 8}${offset 4}${font ConkyColorsLogos:size=9}u${font}${color}${voffset -16}
+${color0}${font ConkyColors:size=16}b${font}${color}
+${goto 32}${voffset -23}Kernel: ${alignr}${color3}${kernel}${color}
+${goto 32}Uptime: ${alignr}${color3}${uptime}${color}
+# |--UPDATES
+${goto 32}Updates: ${alignr}${font Liberation Sans:style=Bold:size=8}${color1}${execi 360 aptitude search "~U" | wc -l | tail}${color}${font} ${color3}Packages${color}
+# |--MEM
+${voffset 2}${color0}${font ConkyColors:size=15}g${font}${color}${goto 32}${voffset -7}RAM: ${font Liberation Sans:style=Bold:size=8}${color1}$memperc%${color}${font}
+${offset 1}${color0}${membar 4,17}${color}${goto 32}F: ${font Liberation Sans:style=Bold:size=8}${color1}${memeasyfree}${color}${font} U: ${font Liberation Sans:style=Bold:size=8}${color1}${mem}${color}${font}
+# |--CPU
+${voffset 0}${color0}${font ConkyColors:size=16}c${font}${offset -20}${voffset 6}${cpubar cpu0 4,17}${color}${voffset 10}${goto 35}CPU1: ${font Liberation Sans:style=Bold:size=8}${color1}${cpu cpu1}%${color}${font} ${alignr}${color4}${cpugraph cpu1 50,100 }${color}
+${goto 35}CPU2: ${font Liberation Sans:style=Bold:size=8}${color1}${cpu cpu2}%${color}${font} ${alignr}${color4}${cpugraph cpu2 50,100 }${color}
+#############
+# - CLOCK - #
+#############
+${voffset -16}${font Liberation Sans:style=Bold:size=8}DATE $stippled_hr${font}
+${voffset -10}${alignc -15}${color3}${font Liberation Sans:style=Bold:size=65}${time %H:%M}${font}${color}
+#############
+# - PHOTO - #
+#############
+# For a working photo widget you need to specify a file or directory in conkyPhoto or conkyPhotoRandom script in  /home/arry/.conkycolors/bin /usr/share/conkycolors/bin folders
+${voffset 13}${font Liberation Sans:style=Bold:size=8}PHOTO $stippled_hr${font}
+${execi 10 /home/arry/.conkycolors/bin/conkyPhotoRandom}${image /tmp/conkyPhoto.png -s 312x223 -p -5,330}${voffset 180}
+##############
+# - CPU - #
+##############
+${color }$stippled_hr
+${font Microsoft YaHei:size=9}${color #F6E80C}Processes:${font Bitstream Charter:bold:size=9}${color #F6E80C}$alignr$processes  ($running_processes running)
+${color #FB0808}Top Processes$alignr   CPU%  MEM%$color
+${top name 1}${color #FB0808}$alignr${top cpu 1}   ${top mem 1}$color
+${top name 2}${color #F6620C}$alignr${top cpu 2}   ${top mem 2}$color
+${top name 3}${color #F6E80C}$alignr${top cpu 3}   ${top mem 3}$color
+${top name 4}${color #08CB2F}$alignr${top cpu 4}   ${top mem 4}$color
+${top name 5}${color #0DBCCE}$alignr${top cpu 5}   ${top mem 5}$color
+${top name 6}${color #2758CF}$alignr${top cpu 6}   ${top mem 6}$color
+${top name 7}${color #8A11CB}$alignr${top cpu 6}   ${top mem 7}$color
+##########
+# - HD - #
+##########
+${color }$stippled_hr
+${font Microsoft YaHei:size=9}${color #FB0808}HD Temperature:${font Bitstream Charter:bold:size=9}${color #00EE76}
+${color Orange}Boot: ${alignr}${fs_free /boot} / ${fs_size /boot}
+${fs_bar 4 /boot}
+Root: ${alignr}${fs_free /} / ${fs_size /}
+${fs_bar 4 /}
+Home: ${alignr}${fs_free /home} / ${fs_size /home}
+${fs_bar 4 /home}
+Usr: ${alignr}${fs_free /usr} / ${fs_size /usr}
+${fs_bar 4 /usr}
+Var: ${alignr}${fs_free /var} / ${fs_size /var}
+${fs_bar 4 /var}
+Tmp: ${alignr}${fs_free /tmp} / ${fs_size /tmp}
+${fs_bar 4 /tmp}
+###############
+# - NETWORK - #
+###############
+${color }$stippled_hr
+${font Microsoft YaHei:size=9}${color #FB0808}IP Adress:${font Bitstream Charter:bold:size=9}${color #FB0808} ${alignr} ${addr eth0}
+${downspeedgraph eth0 45,80 556B2F 9ACD32}${alignr}${upspeedgraph eth0 45,80 556B2F 9ACD32}
+${voffset -9}${font Microsoft YaHei:size=8}${color #FFB90F}down:${font Bitstream Charter:bold:size=9}${color green}${downspeed eth0}k/s${alignr}${font Microsoft YaHei:size=10}${color #FFB90F}up:${font Bitstream Charter:bold:size=9}${color green}${upspeed eth0}k/s
+${voffset 5}${font Microsoft YaHei:size=8}${color #FFB90F}Total:${font Bitstream Charter:bold:size=9}${color green}${totaldown eth0}${alignr}${font Microsoft YaHei:size=8}${color #FFB90F}Total:${font Bitstream Charter:bold:size=9}${color green}${totalup eth0}
+</code></pre>
+<p>接下来设定开机自动运行，再启动应用程序中添加自启Name随便可以填写Conky桌面监控信息</p>
+<pre><code>Name：Conky桌面监控信息
+Command:conky -c ~/.conkycolors/conkyrc
+Comment:不填也行
+</code></pre>
+<p>这样,Parrot的硬件资源实时监控就算基本配置完成了，各个参数都需要亲耐心调试才可以看到可视效果！</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-07-11 11:13</time><a href="#p2" class="number">#2</a></div><div class="text"><p>我使用这个东西有bug<br>
+切换工作区会没办法显示桌面</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-07-11 13:21</time><a href="#p3" class="number">#3</a></div><div class="text"><p>去代码中复制</p>
+<pre><code>own_window              yes  
+own_window_transparent  yes  
+own_window_type    override
+</code></pre>
+<p>保证你自己的conky在实时获得数据时不爆闪</p>
+<pre><code>    own_window              yes  
+</code></pre>
+<p>保证你的conky透明 设置完全透明 和透明度的</p>
+<pre><code>    own_window_transparent  yes
+</code></pre>
+<p>不随工作区切换而隐藏</p>
+<pre><code>own_window_type    override  
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-07-21 22:07</time><a href="#p4" class="number">#4</a></div><div class="text"><p>sixsixsix 回家试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-12-03 07:58</time><a href="#p5" class="number">#5</a></div><div class="text"><p>最近发现一个conky-manager。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p1">↩ 回复 #1</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(110 45% 37%)">J</span><a class="author" href="../../../archive.html?author=janebraun">janebraun</a><time class="stamp">2018-11-22 14:54</time><a href="#p6" class="number">#6</a></div><div class="text"><p>哪里？？？？？？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

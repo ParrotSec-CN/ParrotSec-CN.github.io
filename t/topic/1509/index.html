@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>TOMOYO linux · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>TOMOYO linux</h1>
+<div class="summary">2018-06-22　·　0 条回复　·　3,674 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2018-06-22 12:55</time><a href="#p1" class="number">#1</a></div><div class="text"><p>TOMOYO Linux是一种扩展的Linux提供强制访问控制（ MAC ）功能。它于2003年3月推出并获得NTT数据公司赞助。TOMOYO linux专注系统的特性，允许每个进程声明实现其目的所需的特性和资源。它可以用作系统分析工具以及访问限制工具。TOMOYO Linux的安全目标是为大多数用户提供强制访问控制适用于大多数用户的实际需求并且可供大多数管理员使用。TOMOYO Linux不仅适用于安全专业人员，也适用于普通用户和管理员。<br>
+TOMOYO Linux试图制作一切都预装好的系统以一个易理解的方式。在内核生命周期内至少进行一次所有的访问请求。允许管理员编写一个只允许想让访问才能访问的规则。与AppArmor不同，TOMOYO Linux旨在保护整个系统免受攻击者利用应用程序中的漏洞攻击。TOMOYO Linux通过记录测试环境中所有应用程序的行为，然后强制所有应用程序在生产环境中的这些记录行为中执行操作来解决此威胁。TOMOYO Linux不适用于需要其他人提供现成策略文件的用户。它涉及到从头开始创建政策，在“学习模式”的帮助下，可以自动生成策略文件，并为特定系统提供必要且足够的权限。TOMOYO Linux报告了Linux系统中发生的事情，因此可以用作系统分析工具。 它类似strace并报告每个程序正在执行什么以及访问哪些文件/网络。<br>
+发展分支：<br>
+TOMOYO Linux 1.x是开发的原始分支。 TOMOYO Linux于2005年11月11日首次发布。它作为可应用于Linux内核的补丁实施，并且仍在积极开发中。 它可以与其他安全模块（如SELinux，SMACK和AppArmor）共存。<br>
+TOMOYO Linux 2.x是开发的Linux主流内核分支。 2009年6月，TOMOYO被合并到Linux内核版本2.6.30中，并使用标准的Linux安全模块（LSM）挂钩。 但是，为了将TOMOYO Linux的完整MAC功能移植到Linux内核中，LSM挂钩必须进一步扩展。 因此，它还没有为开发的1.x分支提供相同的功能。<br>
+AKARI基于TOMOYO Linux 1.x分支，并作为可加载内核模块（LKM）实现。 因此它具有不需要用户修补和重新编译内核的优点。<br>
+TOMOYO Linux 1.x<br>
+使用ccs-patch打补丁的内核实现TOMOYO Linux 1.x提供了从TOMOYO Linux项目中获得的全部功能。 然而，这个分支的实现需要克服很多障碍，因为内核必须用ccs-patch打补丁，然后重新编译。同时必须安装linux-ccs和用户空间工具。 AUR上提供了用于linux-ccs的软件包和用于ccs-tools的软件包。<br>
+初始化配置</p>
+<h1>/usr/lib/ccs/init_policy</h1>
+<p>策略文件保存在/ etc / css /目录中，可以通过运行以下命令进行编辑：</p>
+<h1>ccs-editpolicy</h1>
+<p>AKARI<br>
+AKARI的局限性<br>
+AKARI具有不需要内核重新编译的优点。 如果单纯使用TOMOYO Linux项目进行系统分析，那么AKARI是实现这一目标的最简单方法。 如果使用TOMOYO Linux项目进行系统限制，这是获取TOMOYO Linux 1.x分支的大部分功能的最简单方法。 但是，有一些必须考虑的限制。<br>
+它取决于分发提供的内核版本和配置：<br>
+CONFIG_SECURITY=y [required]<br>
+CONFIG_KALLSYMS=y [required]<br>
+CONFIG_PROC_FS=y [required]<br>
+CONFIG_MODULES=y [required]<br>
+CONFIG_SECURITY_PATH=y [optional: for using absolute pathnames]<br>
+CONFIG_SECURITY_NETWORK=y [optional: for providing network restriction]<br>
+由于缺少所需的LSM钩子，一些高级网络操作的限制是有限的或无法使用的<br>
+无法限制使用功能。<br>
+为了保持KABI不变，查找每个任务变量的速度较慢，因为它们是在“struct task_struct”之外管理的。 但是，对于典型的最终用户来说，这不应该引人注意，因为基于路径名的权限检查占据主导地位，从而降低性能<br>
+arch linux下的安装<br>
+必须安装AKARI和用户空间工具。 AUR提供akariAUR软件包和ccs-toolsAUR软件包。<br>
+必须更改引导加载程序配置才能激活AKARI：<br>
+title  Arch Linux<br>
+root   (hd0,0)<br>
+kernel /boot/vmlinuz-linux root=/dev/sda1 ro init=/sbin/ccs-init<br>
+initrd /boot/initramfs-linux.img<br>
+初始化配置</p>
+<h1>/usr/lib/ccs/init_policy --module_name=akari</h1>
+<p>策略文件保存在/ etc / css /目录中，可以通过运行以下命令进行编辑：</p>
+<h1>ccs-editpolicy</h1>
+<p>TOMOYO Linux 2.x<br>
+TOMOYO Linux 2.x的限制<br>
+TOMOYO Linux 2.x在Linux主流内核中的实现尚未完成，但自2.5.x以来非常接近1.x。 与1.x分支相比，仍然需要实施一些功能。<br>
+安装<br>
+TOMOYO Linux 2.x是Linux主线内核的一部分，需要以下内核配置：<br>
+CONFIG_SECURITY=y<br>
+CONFIG_SECURITYFS=y<br>
+CONFIG_SECURITY_NETWORK=y [disabled in the Arch Linux kernel]<br>
+CONFIG_SECURITY_PATH=y<br>
+CONFIG_SECURITY_TOMOYO=y [disabled in the Arch Linux kernel]<br>
+如果内核支持TOMOYO Linux 2.x，则只需安装用户空间工具（来自AUR tomoyo-toolsAUR）。内核在2.6.30和2.6.35之间，tomoyo-tools 2.2.x应该已经被安装，AUR提供包的支持。<br>
+激活<br>
+如果可以，请追加append security=tomoyo TOMOYO_trigger=/usr/lib/systemd/systemd参数到GRUB_CMDLINE_LINUX_DEFAULT位置是/etc/default/grub<br>
+GRUB_CMDLINE_LINUX_DEFAULT=“quiet security=tomoyo TOMOYO_trigger=/usr/lib/systemd/systemd”<br>
+之后，重新编译grub.cfg</p>
+<h1>grub-mkconfig -o /boot/grub/grub.cfg</h1>
+<h2>所以，TOMOYO会加载所有/etc/tomoyo/policy/current保存的策略当/usr/lib/systemd/systemd执行时。<br>
+接下来，检查激活是否成功。 你应该在你的dmesg输出中有以下几行（或类似的）：<br>
+$ dmesg |grep -A 1 -B 1 TOMOYO<br>
+[    0.003375] Security Framework initialized<br>
+[    0.003387] TOMOYO Linux initialized<br>
+[    0.003396] AppArmor: AppArmor disabled by boot time parameter</h2>
+<p>[    6.829798] Calling /usr/bin/tomoyo-init to load policy. Please wait.<br>
+[    6.833709] TOMOYO: 2.5.0<br>
+[    6.833712] Mandatory Access Control activated.<br>
+第一次，当计算机进入关机/重新引导时，您可能需要将内存中策略自动保存到文件系统。 如果是写入<br>
+/usr/lib/systemd/system/tomoyo-savepolicy.service脚本。<br>
+/usr/lib/systemd/system/tomoyo-savepolicy.service<br>
+[Unit]<br>
+Description=Tomoyo savepolicy</p>
+<p>[Service]<br>
+Type=oneshot<br>
+ExecStart=/bin/true<br>
+ExecStop=/usr/bin/tomoyo-savepolicy<br>
+StandardInput=tty<br>
+RemainAfterExit=yes</p>
+<p>[Install]<br>
+WantedBy=multi-user.target<br>
+您可以使用systemctl启用/禁用它：</p>
+<h1>systemctl enable tomoyo-savepolicy.service</h1>
+<p>初始化配置<br>
+该策略必须首先进行初始化：</p>
+<h1>/usr/lib/tomoyo/init_policy</h1>
+<p>策略文件被存储在/etc/tomoyo/目录同时可以在运行时编辑</p>
+<h1>tomoyo-editpolicy</h1>
+<p>默认情况下，tomoyo将以“已禁用”配置文件开始（请参阅下面的配置文件表）。 你现在可以为每个人启用学习模式。只需在命名空间中切换配置文件/etc/tomoyo/policy/current/domain_policy.conf<br>
+<br>
+use_profile 1<br>
+use_group 0<br>
+如果不确定是否需要进行如此广泛的学习，请忽略此步骤。 您可以通过在“域转换编辑器”中使用tomoyo-editpolicy在任何选定域（域）上按S来切换配置文件。<br>
+现在重启电脑<br>
+日志守护进程<br>
+因为tomoyo存在日志守护进程/usr/sbin/tomoyo-auditd。这对监视闭源应用程序的行为很有用。初始配置文件已经很好的解释了，可以在这里找到/etc/tomoyo/tools/auditd.conf，记录文件在/var/log/tomoyo<br>
+要在systemd中使用它，请创建该文件/lib/systemd/system/tomoyo-auditd.service<br>
+用法<br>
+运行策略编辑器开始编辑。 如果使用TOMOYO Linux 1.x或AKARI，则应使用ccs-tools：</p>
+<h1>/usr/sbin/ccs-editpolicy</h1>
+<p>如果用TOMOYO Linux 2.x，则应该用tomoyo-tools</p>
+<h1>/usr/sbin/tomoyo-editpolicy</h1>
+<p>在系统运行时，TOMOYO Linux将创建域并将其添加到树中。允许分析/限制TOMOYO Linux通过域应用。每个进程都属于一个单独的域，并且只要执行程序，该进程就会转到不同的域。他的域名是流程执行历史的连接字符串表达式。例如，内核所属域的名称是“”域的名称/sbin/init由内核调用的属于" /sbin/init"。如果/sbin/init调用/etc/rc.d/rc那么它所属的域是" /sbin/init /etc/rc.d/rc"。您可以根据需要抑制或初始化域转换。<br>
+配置文件可以分配给每个域。 有四个默认配置文件：</p>
+<p>Disabled<br>
+Works as if regular kernel.<br>
+Learning<br>
+Do not reject an access request if it violates policy. Append the request to policy.<br>
+Permissive<br>
+Do not reject an access request if it violates policy. Do not append the request to policy.<br>
+Enforcing<br>
+Reject an access request if it violates policy. Do not append the request to policy.<br>
+学习配置文件可用于分析系统或特定应用程序。一次一个域的所有访问请求都被识别出来，在选择执行配置文件之前，可以根据需要编辑该域的策略。这可以在系统启动的任何和所有域中完成。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

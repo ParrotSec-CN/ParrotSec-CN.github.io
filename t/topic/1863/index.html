@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>逻辑漏洞简易挖掘过程 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>逻辑漏洞简易挖掘过程</h1>
+<div class="summary">2018-09-11　·　0 条回复　·　3,021 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-09-11 17:56</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>逻辑漏洞：</h1>
+<p><strong>常见的逻辑漏洞：</strong></p>
+<ul>
+<li>交易支付，密码修改，密码找回，越权修改，越权查询，，突破限制等各种逻辑漏洞</li>
+</ul>
+<h3>越权</h3>
+<p>不安全的对象引用指的是平行权限的访问控制缺失</p>
+<p>A,B同为普通用户，他们之间彼此之间的个人资料应该相互保密的，</p>
+<p>A的资料如果被B用户利用程序访问控制的缺失而已查看，这就是平行权限的关系。</p>
+<p>功能级别访问控制缺失指的是垂直权限的访问控制缺失</p>
+<p>A是普通用户，B是管理员，B的页面登录访问需要密码和token.</p>
+<p>A账号能直接输入管理页面URL的方式绕过管理员登录限制查看管理员页面，这个时候A,B就是垂直关系。</p>
+<h2>逻辑漏洞的挖掘：</h2>
+<p>基本步骤:</p>
+<p>1，先尝试正确操作流程，记录不同找回方式的所有数据包</p>
+<p>2，分析数据包，找到有效数据部分</p>
+<p>3，推测数据构造方法</p>
+<p>4，构造数据包验证猜测</p>
+<p>比如说，加入购物车，我是不是可以修改购买的数量，修改成负数，商品的价格是不是可以修改；</p>
+<p>确认购物车信息时，是不是可以修改商品的数量为负数，是不是可以突破打折的限制；</p>
+<p>输入运费，可不可以被修改；</p>
+<p>确认订单后，能不能直接修改支付金额，可否不支付直接跳转到交易成功；</p>
+<h2>逻辑漏洞的利用：</h2>
+<h3>用户凭证暴力破解：</h3>
+<p>四位或者六位的纯数字，无需验证码，直接burp爆破；</p>
+<p>四位或者六位的纯数字，需要验证码，但是验证码没有及时撤销，也可以直接burp爆破；</p>
+<p>四位或者六位的纯数字，需要验证码，但是验证码没有及时撤销，也可以直接burp爆破；</p>
+<p>如果验证不是很验过，burp抓包，在后面手机号后面添加特殊字符绕过第一次防御</p>
+<p>防御----对它提交的次数做一个过滤</p>
+<p>防御----只要尝试超过三次，就加入黑名单</p>
+<p>返回凭证：</p>
+<p>burp抓包的时候，url返回验证码及token，时间戳的md5，修改token为1或0，绕过凭证。</p>
+<h3>密码找回漏洞：</h3>
+<p>大纲如下图所示：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e58f115b381b3535c65c48669845c21c47deb262.jpg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/e/e58f115b381b3535c65c48669845c21c47deb262.jpg" width="498"></a></div>
+<p>一般都是通过验证问题，验证邮箱，验证手机号码，等操作进行找回。</p>
+<p>基本步骤:</p>
+<ul>
+<li>
+<p>先尝试正确的密码找回流程，记录不同找回方式的所有数据包</p>
+</li>
+<li>
+<p>分析数据包，找到有效数据部分</p>
+</li>
+<li>
+<p>推测数据构造方法</p>
+</li>
+<li>
+<p>构造数据包验证猜测</p>
+</li>
+</ul>
+<p>简单案例：</p>
+<p>1，邮箱验证：</p>
+<p>一般是点击邮件中的链接后会转跳到修密码的页面，这就需要分析链接的token构造了，</p>
+<p>可以考虑是时间戳md5、用户名或邮箱和随机字符串md5等，一般是类似如下链接：</p>
+<p>php?u=xiaoming&amp;token=MTIzQHFxLmNvbQ==</p>
+<p>php?id=374&amp;token=2ad64bf14c714dbce88c7993663da7da</p>
+<p>当构造相应链接时就可以重置任意用户的密码</p>
+<p>2，手机短信验证：</p>
+<p>短信找回一般就是4位或6位验证码，暴力猜测吧</p>
+<p>3，无需验证，直接修改：</p>
+<p>在修改密码时跳过选择找回方式，直接访问修改密码的页面进行修改</p>
+<p>4，本地验证：</p>
+<p>随意输入一个验证码，开Burp抓包，forward，抓返回包，返回包里可能有一个token字段，</p>
+<p>若token的值为1则跳转到修改密码页面，所以只要修改返回包即可</p>
+<p>5，服务端将验证码返回给浏览器：</p>
+<p>在点击获取验证码时，服务器会将验证码发送给浏览器，抓包即可</p>
+<p>6，验证码直接出现在url中：</p>
+<p>当点击获取验证码时发出的请求链接中直接有code,或者直接在源代码里面。</p>
+<p>7，密保问题找回：</p>
+<p>回答密保问题，有时一些答案就在html源码里</p>
+<p>8，找回逻辑错误：</p>
+<p>若恶意用户A用15123333333找回密码，此时收到验证码但不使用</p>
+<p>此时恶意用户A再用受害者B的手机号找回密码</p>
+<p>用户A在B的验证表单填入自己收到的验证码，发送</p>
+<p>此时跳转的修改密码页面修改的就是用户B的密码</p>
+<p>9，无需旧密码验证：</p>
+<p>修改密码，发现不需要输入原来的旧密码，直接设置新的密码，</p>
+<p>这个时候就直接存在了csrf漏洞，构造链接，直接就修改了</p>
+<p>php?token=2&amp;username=test&amp;password=tst</p>
+<h3>支付漏洞：攻击者通过修改交易金额、交易数量等从而利用漏洞，如Burp修改交易金额、使交易数量为负数或无限大等。</h3>
+<p>1、支付过程中可直接修改数据包中的支付金额</p>
+<p>金额后端没有做校验，传递过程中也没有做签名，导致可以随意篡改金额提交。</p>
+<p>2、没有对购买数量进行负数限制，购买数量无限大，</p>
+<p>无限大时则程序可能处理出错，从而实现0金额支付</p>
+<p>3、请求重放，实现”一次购买对此收货”</p>
+<p>4、其他参数干扰</p>
+<p>在支付时直接修改数据包中的支付金额，实现小金额购买大金额商品</p>
+<p>修改购买数量，使之为负数，可购买负数量商品，从而扣除负积分，即增加积分，</p>
+<p>或使购买数量无限大，无限大时则程序可能处理出错，从而实现0金额支付</p>
+<p>请求重放，在购买成功后重放请求，可实现"一次购买对此收货"</p>
+<h3>会员注册用户：</h3>
+<p>基本案例：案例1</p>
+<p>test</p>
+<p>test</p>
+<p>验证码0566</p>
+<p>登录密码没有验证码，可以直接暴力破解用户名和密码</p>
+<p>因为服务端没有及时销毁，就可以使用burp批量注册</p>
+<p>每个参数多可能存在逻辑漏洞，修改参数，看能不能提交成功。</p>
+<p>burp发送到爆破，变量，username,password，email</p>
+<p>然后加载3个字典，批量注册了，有木有，发现响应都是200,证明存在这个漏洞</p>
+<p>这个时候所有的用户都可以登陆</p>
+<p>修改密码：</p>
+<p>1234567</p>
+<p>1234567</p>
+<p>拦截数据包，查看参数值，发现当我们把用户修改成别人的，然后可以修改成功，这个时候越权漏洞就产生了。</p>
+<h3>投票系统：</h3>
+<p>我们抓包，删除cookie信息，或者是ip地址判断的</p>
+<p>然后使用burp跑字典</p>
+<p>案例二</p>
+<p>后台地址，访问，提示不能直接访问，查看源代码，发现后台是referer判断，</p>
+<p>这个容易绕过，burp抓包，然后进到了后台页面，</p>
+<p>然后找到数据备份，找到referer,</p>
+<p>然后普通用户，添加referer伪造地址，</p>
+<p>接着看到了script限制，我们使用chrome,不允许script，然后重新访问</p>
+<p>就直接突破了，这个不能使用firebox</p>
+<h3>参数越权</h3>
+<p>地址管理处，修改任意收获信息，造成敏感信息泄露</p>
+<p>地址管理—修改—burp抓到数据包get链接—有一个address_id,是收货人的地址对应的id–将参数替换成任意值—这个时候发现收货人的地址发生改变了，修改了收货人的信息了。</p>
+<p>建议是，对用户修改以及查看地址进行权限校验，避免越权操作，如果越权，直接错误页面你，或者账户退出</p>
+<p>注册一个账号，邮箱需要激活才能登陆—点击重新发送-burp抓包，在uid处，修改参数值，可以发送邮箱炸弹。</p>
+<p>修复建议：</p>
+<p>对激活邮件限制发送次数</p>
+<h3>越权其他用户信息:</h3>
+<p>登录抓取cookie信息，有手机号码在Cookie</p>
+<p>这个时候，我们修改cookie中的手机号，查看其他用户的信息</p>
+<h3>参数越权:</h3>
+<p>直接访问一个页面，能看到其他用户的订单号</p>
+<p>注册工程中，返回全部用户的注册信息</p>
+<p>当我用别人邮箱注册的时候，爆出来了别人的信息，</p>
+<p>我们只需要别人的用户，就可以了</p>
+<h3>服务费的绕过:</h3>
+<p>点击还款，然后get抓包，修改参数，为0或者1，就直接绕过，还款成功。</p>
+<p>积分数值允许为负数</p>
+<hr>
+<p><em>作者：景冠华<br>
+链接：<a href="https://www.jianshu.com/p/9d479d2874e5" rel="noopener noreferrer nofollow ugc">https://www.jianshu.com/p/9d479d2874e5</a><br>
+來源：简书<br>
+简书著作权归作者所有，任何形式的转载都请联系作者获得授权并注明出处。</em></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

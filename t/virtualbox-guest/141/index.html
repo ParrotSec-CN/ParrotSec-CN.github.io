@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Virtualbox Guest支持 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>Virtualbox Guest支持</h1>
+<div class="summary">2017-07-14　·　2 条回复　·　5,183 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-07-14 09:52</time><a href="#p1" class="number">#1</a></div><div class="text"><p>#<span class="">#简介</span><br>
+<em>增强工具包应用于已安装操作系统的虚拟机中，包含设备驱动程序和增强适用性的系统应用程序</em></p>
+<p>#<span class="">#虚拟机增强工具包的特性</span></p>
+<ul>
+<li>鼠标一体化</li>
+</ul>
+<p>主机快捷键不再仅仅是为了将鼠标从客户操作系统中“解救”出来</p>
+<ul>
+<li>资源共享</li>
+</ul>
+<p>实现主机与“鹦鹉”之间的资源共享</p>
+<ul>
+<li>更好的图形支持</li>
+</ul>
+<p>尽管虚拟机倾力为用户提供的虚拟图形卡包含此基本特性，但安装了增强包的视频驱动器会带给您无与伦比的图形体验（通常用于调整监视器分辨率）</p>
+<ul>
+<li>无痕窗口</li>
+</ul>
+<p>此功能可使位于虚拟机桌面的个人窗口同步到主机桌面上</p>
+<ul>
+<li>与主机的交互通道</li>
+</ul>
+<p>增强包可操控客户执行所谓的“客户机属性”提供主客机间的数据交换，对使用客户机尤有帮助</p>
+<ul>
+<li>时间同步</li>
+</ul>
+<p>将主机的数据与时间同步至“鹦鹉”<br>
+*<br>
+共享剪贴板</p>
+<p>实现主机与“鹦鹉”间的剪贴板共享</p>
+<h2>增强包的安装 分步阅读</h2>
+<p><strong>方法一（最简）</strong></p>
+<p>1.在软件库中用</p>
+<pre><code>sudo apt-get update
+</code></pre>
+<p>打开一个终端并更新安装包列表<br>
+<a class="photo" href="../../../uploads/default/original/1X/d93750cb3d8ea053574ac28143e08b0025a45073.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/d93750cb3d8ea053574ac28143e08b0025a45073.png" width="653"></a></p>
+<p>2.通过ParrotOS使用</p>
+<pre><code>sudo apt-get install virtualbox-guest-utils
+</code></pre>
+<p>安装增强包，如果要求输入Y继续则按enter键<br>
+<a class="photo" href="../../../uploads/default/original/1X/ff24078e244327975c36ed0c418551eaa84368e3.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/ff24078e244327975c36ed0c418551eaa84368e3.png" width="656"></a></p>
+<p>3.使用</p>
+<pre><code>sudo apt-get install virtualbox-guest-xll
+</code></pre>
+<p>安装最后一个安装包<br>
+<a class="photo" href="../../../uploads/default/original/1X/f82da1686c8d5949592d4905c890149fbf85d577.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/f82da1686c8d5949592d4905c890149fbf85d577.png" width="658"></a></p>
+<p>4.安装完毕后使用</p>
+<pre><code>sudo reboot
+</code></pre>
+<p>重启计算机<br>
+<a class="photo" href="../../../uploads/default/original/1X/f3bcad23637ab63ebf137dea2d3066d97ceb8aa9.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/f3bcad23637ab63ebf137dea2d3066d97ceb8aa9.png" width="658"></a><br>
+5.通过运行</p>
+<pre><code>sudo / usr / sbin / VBoxService - V
+</code></pre>
+<p>检查增强包是否正确安装<br>
+<a class="photo" href="../../../uploads/default/original/1X/d795fe7db94ebdf3c5f062fe95b9f418acda0788.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/d795fe7db94ebdf3c5f062fe95b9f418acda0788.png" width="658"></a></p>
+<p><strong>方法二（OS）</strong></p>
+<p>1.在虚拟机菜单条中选择</p>
+<pre><code>Devices &gt; Insert Guest Additions CD image…
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/150e453736eb890ba29ab8c644e4f5a922a2788c.jpg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/150e453736eb890ba29ab8c644e4f5a922a2788c.jpg" width="690"></a></div>
+<p>2.使用</p>
+<pre><code>sudo su
+</code></pre>
+<p>启动并登录，输入您当前的用户密码<br>
+<a class="photo" href="../../../uploads/default/original/1X/2af558df83d93fb3fad194702edbf395c68f3306.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/2af558df83d93fb3fad194702edbf395c68f3306.png" width="658"></a><br>
+3.使用</p>
+<pre><code>cd / media / cdrom0 / 
+</code></pre>
+<p>进入CDROM目录<br>
+<a class="photo" href="../../../uploads/default/original/1X/f237990c81a124b1ffa7298ae99fcdb7cf2fd11e.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/f237990c81a124b1ffa7298ae99fcdb7cf2fd11e.png" width="658"></a></p>
+<p>4.使用</p>
+<pre><code>cp VBoxLinuxAdditions.run ~
+</code></pre>
+<p>复制增强包文件至“/root”目录<br>
+<a class="photo" href="../../../uploads/default/original/1X/33f896656aada7c8b75060e62400ecf05280cbb8.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/33f896656aada7c8b75060e62400ecf05280cbb8.png" width="658"></a></p>
+<p>5.使用</p>
+<pre><code>cd ~ 
+</code></pre>
+<p>进入“/root”目录<br>
+<a class="photo" href="../../../uploads/default/original/1X/0ab44599aca1a546a40c4d4cfbc36183c9d0abfb.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0ab44599aca1a546a40c4d4cfbc36183c9d0abfb.png" width="658"></a></p>
+<p>6.使用</p>
+<pre><code>chmod +x VBoxLinuxAdditions.run
+</code></pre>
+<p>更改权限为可执行<br>
+<a class="photo" href="../../../uploads/default/original/1X/75ee7b9d6c670c82b93a6c8534716e66a9a8a2e3.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/75ee7b9d6c670c82b93a6c8534716e66a9a8a2e3.png" width="658"></a></p>
+<p>7.使用</p>
+<pre><code>./VBoxLinuxAdditions.run
+</code></pre>
+<p>执行“VBoxLinuxAdditions.run”</p>
+<p>8.安装完毕后使用</p>
+<pre><code>reboot
+</code></pre>
+<p>重启虚拟机<br>
+<a class="photo" href="../../../uploads/default/original/1X/5975a8080dbbc1cb9cdcdb3c22c0f1ab5baaeaea.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/5975a8080dbbc1cb9cdcdb3c22c0f1ab5baaeaea.png" width="658"></a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/8/876c0a3a2f3b339b64a0f727c6c68f570ea99672.jpeg" alt=""><a class="author" href="../../../archive.html?author=1174595204">1174595204</a><time class="stamp">2018-09-22 12:41</time><a href="#p2" class="number">#2</a></div><div class="text"><p>第3的安装包最后的是-x11(数字)，不是-xll</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-09-22 12:47</time><a href="#p3" class="number">#3</a></div><div class="text"><p>233 写的就是  “l”   啊</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

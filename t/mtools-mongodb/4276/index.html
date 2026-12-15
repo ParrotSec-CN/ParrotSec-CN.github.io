@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>mtools——mongodb日志分析工具 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>mtools——mongodb日志分析工具</h1>
+<div class="summary">2020-05-31　·　2 条回复　·　2,683 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-05-31 22:05</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>mtools——mongodb日志分析工具</h1>
+<h2>项目地址</h2>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/rueckstiess/mtools" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/rueckstiess/mtools" rel="noopener noreferrer nofollow ugc">rueckstiess/mtools</a></h3>
+<p>A collection of scripts to set up MongoDB test environments and parse and visualize MongoDB log files. - rueckstiess/mtools</p>
+</article>
+
+<div></div>
+</aside>
+<h2>为什么要用它？</h2>
+<p>今天应急过程中，客户mongodb数据库被删了，原因是mongo未授权，需要溯源攻击者IP，数据库是什么时候被删的，以什么权限被删的，哪个用户</p>
+<h2>部署</h2>
+<p>可以通过pip3进行安装，当然这也是最简单的办法</p>
+<pre><code>sudo pip3 install mtools
+sudo pip3 install mtools[all]
+/* 需要python3.6或更高版本 */
+</code></pre>
+<p>通过git部署</p>
+<pre><code>git clone https://github.com/rueckstiess/mtools
+cd mtools
+sudo pip3 install -r requirements.txt
+sudo python setup.py install
+</code></pre>
+<p>过程中我用到的命令：</p>
+<pre><code>mloginfo logs --connections //统计ip连接
+</code></pre>
+<pre><code>source: logs
+  host: *:27017
+ start: 2018 Jul 31 13:40:30.757
+   end: 2020 May 31 04:36:13.772
+date format: iso8601-local
+timezone: UTC +0800
+length: 1845952
+binary: mongod
+version: 4.0.0
+storage: wiredTiger
+
+CONNECTIONS
+total opened: 55893
+total closed: 55404
+no unique IPs: 1109
+socket exceptions: 52
+
+112.124.*.70   opened: 18537     closed: 18516
+127.0.0.1        opened: 5140      closed: 4722
+106.13.*.238    opened: 1250      closed: 1250
+</code></pre>
+<pre><code>mlogfilter logs --from May --slow 1000 --operation remove --json
+----
+logs：日志名称
+--from：日期
+--slow：慢查询
+--operation：操作类型
+--json：以json输出
+</code></pre>
+<p>然后你就会看到一堆json</p>
+<pre><code>{
+	"line_str": "2020-05-10T11:39:39.065+0800 I WRITE [conn9] remove bookcircle.msgQueue command: { q: { receiver: \"5cca30682f29113ecdcc9230\", deviceId: \"imei860219041784179\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:546 docsExamined:546 ndeleted:0 numYields:38 locks:{ Global: { acquireCount: { r: 39, w: 39 } }, Database: { acquireCount: { w: 39 } }, Collection: { acquireCount: { w: 39 } } } 1549ms",
+	"split_tokens": ["2020-05-10T11:39:39.065+0800", "I", "WRITE", "[conn9]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5cca30682f29113ecdcc9230\",", "deviceId:", "\"imei860219041784179\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:546", "docsExamined:546", "ndeleted:0", "numYields:38", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "39,", "w:", "39", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "39", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "39", "}", "}", "}", "1549ms"],
+	"datetime": "2020-05-10T11:39:39.065000+08:00",
+	"operation": "remove",
+	"thread": "conn9",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 546,
+	"ndeleted": 0,
+	"duration": 1549,
+	"numYields": 38
+} {
+	"line_str": "2020-05-10T14:23:33.371+0800 I WRITE [conn134] remove bookcircle.msgQueue command: { q: { receiver: \"5cc2bbc02f291109cec898af\", deviceId: \"idc35e1c8f-55ff-4ff3-86f6-2c6e767dc016\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:219 docsExamined:219 ndeleted:0 numYields:26 locks:{ Global: { acquireCount: { r: 27, w: 27 } }, Database: { acquireCount: { w: 27 } }, Collection: { acquireCount: { w: 27 } } } 1126ms",
+	"split_tokens": ["2020-05-10T14:23:33.371+0800", "I", "WRITE", "[conn134]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5cc2bbc02f291109cec898af\",", "deviceId:", "\"idc35e1c8f-55ff-4ff3-86f6-2c6e767dc016\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:219", "docsExamined:219", "ndeleted:0", "numYields:26", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "27,", "w:", "27", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "27", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "27", "}", "}", "}", "1126ms"],
+	"datetime": "2020-05-10T14:23:33.371000+08:00",
+	"operation": "remove",
+	"thread": "conn134",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 219,
+	"ndeleted": 0,
+	"duration": 1126,
+	"numYields": 26
+} {
+	"line_str": "2020-05-24T10:18:24.305+0800 I WRITE [conn133] remove bookcircle.msgQueue command: { q: { receiver: \"5cca30682f29113ecdcc9230\", deviceId: \"imei860219041784179\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:554 docsExamined:554 ndeleted:0 numYields:20 locks:{ Global: { acquireCount: { r: 21, w: 21 } }, Database: { acquireCount: { w: 21 } }, Collection: { acquireCount: { w: 21 } } } 1036ms",
+	"split_tokens": ["2020-05-24T10:18:24.305+0800", "I", "WRITE", "[conn133]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5cca30682f29113ecdcc9230\",", "deviceId:", "\"imei860219041784179\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:554", "docsExamined:554", "ndeleted:0", "numYields:20", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "21,", "w:", "21", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "21", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "21", "}", "}", "}", "1036ms"],
+	"datetime": "2020-05-24T10:18:24.305000+08:00",
+	"operation": "remove",
+	"thread": "conn133",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 554,
+	"ndeleted": 0,
+	"duration": 1036,
+	"numYields": 20
+} {
+	"line_str": "2020-05-27T11:45:22.932+0800 I WRITE [conn133] remove bookcircle.msgQueue command: { q: { receiver: \"5cca30682f29113ecdcc9230\", deviceId: \"imei860219041784179\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:556 docsExamined:556 ndeleted:0 numYields:22 locks:{ Global: { acquireCount: { r: 23, w: 23 } }, Database: { acquireCount: { w: 23 } }, Collection: { acquireCount: { w: 23 } } } 1147ms",
+	"split_tokens": ["2020-05-27T11:45:22.932+0800", "I", "WRITE", "[conn133]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5cca30682f29113ecdcc9230\",", "deviceId:", "\"imei860219041784179\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:556", "docsExamined:556", "ndeleted:0", "numYields:22", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "23,", "w:", "23", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "23", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "23", "}", "}", "}", "1147ms"],
+	"datetime": "2020-05-27T11:45:22.932000+08:00",
+	"operation": "remove",
+	"thread": "conn133",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 556,
+	"ndeleted": 0,
+	"duration": 1147,
+	"numYields": 22
+} {
+	"line_str": "2020-05-29T08:56:47.903+0800 I WRITE [conn149] remove bookcircle.msgQueue command: { q: { receiver: \"5c9efb9b2f2911028436af98\", deviceId: \"imei860219041784179\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:646 docsExamined:646 ndeleted:0 numYields:25 locks:{ Global: { acquireCount: { r: 26, w: 26 } }, Database: { acquireCount: { w: 26 } }, Collection: { acquireCount: { w: 26 } } } 2300ms",
+	"split_tokens": ["2020-05-29T08:56:47.903+0800", "I", "WRITE", "[conn149]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5c9efb9b2f2911028436af98\",", "deviceId:", "\"imei860219041784179\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:646", "docsExamined:646", "ndeleted:0", "numYields:25", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "26,", "w:", "26", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "26", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "26", "}", "}", "}", "2300ms"],
+	"datetime": "2020-05-29T08:56:47.903000+08:00",
+	"operation": "remove",
+	"thread": "conn149",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 646,
+	"ndeleted": 0,
+	"duration": 2300,
+	"numYields": 25
+} {
+	"line_str": "2020-05-30T09:23:31.244+0800 I WRITE [conn154] remove bookcircle.msgQueue command: { q: { receiver: \"5cca30682f29113ecdcc9230\", deviceId: \"imei860219041784179\", type: 21 }, limit: 0 } planSummary: IXSCAN { receiver: 1 } keysExamined:557 docsExamined:557 ndeleted:0 numYields:33 locks:{ Global: { acquireCount: { r: 34, w: 34 } }, Database: { acquireCount: { w: 34 } }, Collection: { acquireCount: { w: 34 } } } 1939ms",
+	"split_tokens": ["2020-05-30T09:23:31.244+0800", "I", "WRITE", "[conn154]", "remove", "bookcircle.msgQueue", "command:", "{", "q:", "{", "receiver:", "\"5cca30682f29113ecdcc9230\",", "deviceId:", "\"imei860219041784179\",", "type:", "21", "},", "limit:", "0", "}", "planSummary:", "IXSCAN", "{", "receiver:", "1", "}", "keysExamined:557", "docsExamined:557", "ndeleted:0", "numYields:33", "locks:{", "Global:", "{", "acquireCount:", "{", "r:", "34,", "w:", "34", "}", "},", "Database:", "{", "acquireCount:", "{", "w:", "34", "}", "},", "Collection:", "{", "acquireCount:", "{", "w:", "34", "}", "}", "}", "1939ms"],
+	"datetime": "2020-05-30T09:23:31.244000+08:00",
+	"operation": "remove",
+	"thread": "conn154",
+	"namespace": "bookcircle.msgQueue",
+	"nscanned": 557,
+	"ndeleted": 0,
+	"duration": 1939,
+	"numYields": 33
+}
+</code></pre>
+<p>根据关键字过滤日志</p>
+<pre><code>mlogfilter mongod.log --word assert warning error
+</code></pre>
+<p>根据匹配条件查询日志</p>
+<pre><code>mlogfilter mongod.log --pattern '{"_id": 1, "host": 1, "ns": 1}
+</code></pre>
+<p>这工具其实很强大，还有很多操作你们可以去研究看看，windows还有个logparse，一个轻量强大日志分析工具其实在应急过程中很常用</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2020-06-01 18:09</time><a href="#p2" class="number">#2</a></div><div class="text"><p>大佬最近好高产啊</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-06-02 09:38</time><a href="#p3" class="number">#3</a></div><div class="text"><p>不中啊，不努力没得钱赚啊</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

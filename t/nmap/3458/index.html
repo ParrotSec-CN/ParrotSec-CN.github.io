@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>nmap高级用法 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>nmap高级用法</h1>
+<div class="summary">2019-09-02　·　3 条回复　·　5,027 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-09-02 16:59</time><a href="#p1" class="number">#1</a></div><div class="text"><p>前两天在做等保中的漏洞复测，用的nmap脚本比较多，今天刚好闲下来，把nmap脚本用法简单写一下</p>
+<h1>简单的给大家过一下，基本操作哈。</h1>
+<p>比如说，我们要进行对icmp的扫描,我们可以这样写：</p>
+<pre><code>nmap -sP ipaddress
+</code></pre>
+<p>我们要对目标半开放式端口扫描不想在留下日志记录怎么整？</p>
+<pre><code>namp -sS -p port ipadress
+</code></pre>
+<h1>下面介绍一些nmap的审计脚本</h1>
+<p>snmp默认团体名/弱口令漏洞及安全加固</p>
+<pre><code>nmap –sU –p161 –script=snmp-brute ipaddress 审计snmp弱口令
+</code></pre>
+<p>iis短文件名泄露</p>
+<pre><code>nmap -p 80 --script http-iis-short-name-brute ipaddress
+</code></pre>
+<p>Memcached未授权访问漏洞</p>
+<pre><code>nmap -sV -p 11211 -script memcached-info ipaddress
+</code></pre>
+<p>验证https.sys远程代码执行漏洞</p>
+<pre><code>nmap -sV - (-) script http-vuln-cve2015-1635 ipaddress
+</code></pre>
+<p>心脏出血</p>
+<pre><code>nmap -sV --scipt=ssl-heartbleed ipaddress
+</code></pre>
+<p>mongodb未授权访问</p>
+<pre><code>nmap -p 27017 --script mongodb-info ipaddress
+</code></pre>
+<p>redis未授权访问</p>
+<pre><code>nmap -p 6370 --script redis-info ipaddress
+</code></pre>
+<p>elastticsearch未授权访问</p>
+<pre><code>nmap --script=http-vuln-cve2015-1427 --script-args command='ls' ipaddress
+</code></pre>
+<p>rsync未授权漏洞</p>
+<pre><code>nmap -p 873 --script rsync=brute ==script=args 'rsync-brute.module=www'
+</code></pre>
+<p>http拒绝服务</p>
+<pre><code>nmap --max-paralleism 800-script http=slowloris siteaddress
+</code></pre>
+<p>ftp弱口令暴力破解</p>
+<pre><code>nmap --script ftp-brute --script-args brute.emptypass=true,ftp-brute.timeout=30,userdb=/root/dirtionary/usernames.txt,brute.useraspass=true,passdb=/root/dirtionary/passwords.txt,brute.threads=3,brute.delay=6 ipaddress
+</code></pre>
+<p>检测CVE-2011-2523中的ftp-vsftpd-backdoor</p>
+<pre><code>nmap -T2 --script ftp-vsftpd-backdoor ipaddress
+</code></pre>
+<p>验证http中开启的-methods 方法</p>
+<pre><code>nmap -T3 --script http-methods --script-args http.test-all=true,http.url-path=/siteaddress
+</code></pre>
+<p>验证HTTP.sys 远程代码执行</p>
+<pre><code>nmap -sV --script http-vuln-cve2015-1635 ipaddress
+</code></pre>
+<p>验证 SSL POODLE information leak</p>
+<pre><code>nmap -sV -p 443 --version-light --script ssl-poodle ipaddress
+</code></pre>
+<p>验证http 中开启了put 方法</p>
+<pre><code>nmap --script http-put --script-args http-put.url=/uploads/testput.txt,http-put.file=/root/put.txt ipaddress
+</code></pre>
+<p>验证mysql 匿名访问</p>
+<pre><code>nmap --script mysql-empty-password ipaddress
+</code></pre>
+<p>验证cve2015-1427 漏洞</p>
+<pre><code>nmap --script http-vuln-cve2015-1427 --script-args command=ls ipaddress
+</code></pre>
+<p>验证cve2014-8877漏洞</p>
+<pre><code>nmap -Pn --script http-vuln-cve2014-8877 --script-args http-vuln-cve2014-8877.cmd=dir,http-vuln-cve2014-8877.uri=/wordpress ipaddress
+</code></pre>
+<p>验证Cisco ASA中的CVE-2014-2126,CVE-2014-2127,CVE-2014-21,CVE-2014-2129漏洞</p>
+<pre><code>nmap -p 443 --script http-vuln-cve2014-2126,http-vuln-cve2014-2127,http-vuln-cve2014-2128,http-vuln-cve2014-2129 ipaddress
+</code></pre>
+<p>验证低安全的 SSHv1，sslv2协议</p>
+<pre><code>nmap --script sshv1,sslv2 siteadress
+</code></pre>
+<p>验证CVE-2014-0224 ssl-ccs-injection</p>
+<pre><code>nmap -Pn --script ssl-ccs-injection ipaddress
+</code></pre>
+<p>验证ssl-cert证书问题</p>
+<pre><code>nmap -v -v --script ssl-cert ipaddress
+</code></pre>
+<p>验证SSL证书的有限期</p>
+<pre><code>nmap -Pn --script ssl-date siteadress
+</code></pre>
+<p>验证 Debian OpenSSL keys</p>
+<pre><code>nmap -p 443 --script ssl-known-key ipaddress
+</code></pre>
+<p>验证弱加密SSL套件</p>
+<pre><code>nmap --script ssl-enum-ciphers ipaddress
+</code></pre>
+<p>验证CVE 2015-4000</p>
+<pre><code>nmap --script ssl-dh-params siteadress
+</code></pre>
+<p>验证多种SSL漏洞问题</p>
+<pre><code>nmap 203.195.139.153 --vv --script sshv1,ssl-ccs-injection,ssl-cert,ssl-date,ssl-dh-params,ssl-enum-ciphers,ssl-google-cert-catalog,ssl-heartbleed,ssl-known-key,sslv2
+</code></pre>
+<p>在网络中检测某主机是否存在窃听他人流量</p>
+<pre><code>nmap --script sniffer-detect ipaddress
+</code></pre>
+<p>暴力破解telnet</p>
+<pre><code>nmap -p 23 --script telnet-brute --script-args userdb=myusers.lst,passdb=mypwds.lst --script-args telnet-brute.timeout=8s ipaddress
+</code></pre>
+<p>验证telnet是否支持加密</p>
+<pre><code>nmap --script telnet-encryption ipaddress
+</code></pre>
+<p>精准地确认端口上运行的服务</p>
+<pre><code>nmap -sV --script unusual-port ipaddress
+</code></pre>
+<p>收集VNC信息</p>
+<pre><code>nmap --script vnc-info ipaddress
+</code></pre>
+<p>暴力破解VNC</p>
+<pre><code>nmap --script vnc-brute --script-args brute.guesses=6,brute.emptypass=true,userdb=/root/dictionary/user.txt,brute.useraspass=true,passdb=/root/dictionary/pass.txt,brute.retries=3,brute.threads=2,brute.delay=3 ipaddress
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-10-12 17:17</time><a href="#p2" class="number">#2</a></div><div class="text"><p>Web敏感目录扫描：</p>
+<pre><code>nmap -p 80 --script=http-enum.nse XXX.XXX.XXX.XXX
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(137 45% 37%)">X</span><a class="author" href="../../../archive.html?author=xuyang1152">xuyang1152</a><time class="stamp">2020-06-23 15:55</time><a href="#p3" class="number">#3</a></div><div class="text"><p>您好，第一次学习使用nmap，这些script 执行需要安装响应的脚本吗，还是nmap已经集成</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-06-23 22:44</time><a href="#p4" class="number">#4</a></div><div class="text"><p>自带的吧，nmap这些脚本好像已经具有了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

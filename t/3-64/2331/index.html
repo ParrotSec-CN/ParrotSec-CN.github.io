@@ -1,0 +1,1284 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>从内核开始构建树梅派3的64位系统 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=10"><i class="dot" style="background:#738df2"></i>硬件相关</a></nav><h1>从内核开始构建树梅派3的64位系统</h1>
+<div class="summary">2018-12-20　·　5 条回复　·　6,045 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(21 45% 37%)">P</span><a class="author" href="../../../archive.html?author=pluhuxc">pluhuxc</a><time class="stamp">2018-12-20 19:15</time><a href="#p1" class="number">#1</a></div><div class="text"><ol>
+<li>
+<p>准备环境</p>
+</li>
+<li>
+<p>编译内核</p>
+</li>
+<li>
+<p>创建镜像模板</p>
+</li>
+<li>
+<p>制作rootfs</p>
+</li>
+<li>
+<p>打包进镜像</p>
+</li>
+<li>
+<p>测试</p>
+</li>
+</ol>
+<ul>
+<li>树梅派64位系统ARCH是aarch64 或 arm64</li>
+</ul>
+<h1>准备环境</h1>
+<p>环境：</p>
+<hr>
+<pre><code>Linux x86 或 Linux x86\_64
+5G硬盘空间
+网络
+</code></pre>
+<hr>
+<h2>编译内核用的工具链 gcc-4.9</h2>
+<p>Linaro下载:</p>
+<p><a class="" href="https://releases.linaro.org/components/toolchain/binaries/" rel="noopener noreferrer nofollow ugc">https://releases.linaro.org/components/toolchain/binaries/</a></p>
+<p>内核建议使用gcc 4.9的工具链构建</p>
+<ul>
+<li>下载</li>
+</ul>
+<p>64位：</p>
+<pre><code>$ wget https://releases.linaro.org/components/toolchain/binaries/4.9-2017.01/aarch64-linux-gnu/gcc-linaro-4.9.4-2017.01-x86_64_aarch64-linux-gnu.tar.xz
+</code></pre>
+<p>32位:</p>
+<pre><code>$ wget https://releases.linaro.org/components/toolchain/binaries/4.9-2017.01/aarch64-linux-gnu/gcc-linaro-4.9.4-2017.01-i686_aarch64-linux-gnu.tar.xz
+</code></pre>
+<ul>
+<li>
+<p>解压</p>
+<p>$ mkdir ~/toolchains   # 创建目录</p>
+</li>
+</ul>
+<p>64位:</p>
+<pre><code>$ tar xf gcc-linaro-4.9.4-2017.01-x86_64_aarch64-linux-gnu.tar.xz -C ~/toolchains/
+</code></pre>
+<p>32位:</p>
+<pre><code>$ tar xf gcc-linaro-4.9-2017.01-i686_aarch64-linux-gnu.tar.xz -C ~/toolchains
+</code></pre>
+<ul>
+<li>创建工具链环境变量初始化脚本</li>
+</ul>
+<p>64位：</p>
+<pre><code>$ cd ~/toolchains/gcc-linaro-4.9.4-2017.01-x86_64_aarch64-linux-gnu/
+</code></pre>
+<p>32位：</p>
+<pre><code>$ cd ~/toolchains/gcc-linaro-4.9.4-2017.01-i686_aarch64-linux-gnu/
+</code></pre>
+<p>创建环境变量脚本</p>
+<pre><code>$ echo 'export PATH=${PATH}:$(pwd)/bin' &gt; env.sh	
+</code></pre>
+<p>应用环境变量脚本</p>
+<pre><code>$ source env.sh   # 将环境变量应用到当前终端
+</code></pre>
+<h2>一些编译内核要用到的工具 build-essential bison make</h2>
+<pre><code>$ sudo apt install build-essential bison make
+</code></pre>
+<h2>构建rootfs用的工具 debootstrap qemu-user-static</h2>
+<pre><code>$ sudo apt install debootstrap qemu-user-static
+
+$ sudo service binfmt-support start  # 启动binfmt服务
+</code></pre>
+<h2>挂载镜像用到的工具 partx</h2>
+<pre><code>$ sudo apt install partx
+</code></pre>
+<h2>分区镜像用到的工具 cfdisk</h2>
+<pre><code>$ sudo apt install util-linux
+</code></pre>
+<h2>编辑配置文件编辑器 vim</h2>
+<pre><code>$ sudo apt install vim
+</code></pre>
+<h2>树梅派内核</h2>
+<p>这里使用官方内核</p>
+<p>创建工作目录</p>
+<pre><code>$ mkdir kernel
+</code></pre>
+<p>进入工作目录</p>
+<pre><code>$ cd kernel 
+</code></pre>
+<p>git clone 源码</p>
+<pre><code>$ git clone https://github.com/raspberrypi/linux.git
+</code></pre>
+<p>克隆下来的文件夹在 ~/kernel/linux</p>
+<h2>树梅派boot文件</h2>
+<p>手动下载:</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/raspberrypi/firmware/tree/master/boot" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/raspberrypi/firmware/tree/master/boot" rel="noopener noreferrer nofollow ugc">raspberrypi/firmware</a></h3>
+<p>This repository contains pre-compiled binaries of the current Raspberry Pi  kernel and modules, userspace libraries, and bootloader/GPU firmware. - raspberrypi/firmware</p>
+</article>
+
+<div></div>
+</aside>
+<p>一健下载</p>
+<pre><code>$ git clone --depth=1 https://github.com/raspberrypi/firmware/ 
+
+$ cd firmware/boot   # 下载好的文件
+</code></pre>
+<h2>树梅派wifi和蓝牙的固件</h2>
+<p>需要的固件文件</p>
+<hr>
+<p>树梅派3b</p>
+<p>WIFI:</p>
+<pre><code>brcmfmac43430-sdio.bin
+brcmfmac43430-sdio.txt
+</code></pre>
+<p>Bluetooth:</p>
+<pre><code>BCM43430A1.hcd
+</code></pre>
+<hr>
+<p>树梅派3b+</p>
+<p>WIFI:</p>
+<pre><code>brcmfmac43455-sdio.bin
+brcmfmac43455-sdio.txt
+</code></pre>
+<p>Bluetooth:</p>
+<pre><code>BCM4345C0.hcd
+</code></pre>
+<hr>
+<p>建议从raspbian镜像内提取</p>
+<p>现成raspbian的 /lib/firmware/brcm/ 文件夹</p>
+<hr>
+<p>网络获取方法:</p>
+<p>手动下载</p>
+<p>Wifi:</p>
+<p><a class="" href="https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/tree/brcm" rel="noopener noreferrer nofollow ugc">https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/tree/brcm</a></p>
+<p>Bluetooth:</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/RPi-Distro/bluez-firmware/tree/master/broadcom" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+
+<h3><a href="https://github.com/RPi-Distro/bluez-firmware/tree/master/broadcom" rel="noopener noreferrer nofollow ugc">RPi-Distro/bluez-firmware</a></h3>
+<p>Source for bluez-firmware package. Contribute to RPi-Distro/bluez-firmware development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<h1>编译内核</h1>
+<p>检查工具链</p>
+<pre><code>$ which aarch64-linux-gnu-gcc
+</code></pre>
+<p>创建内核编译初始化脚本</p>
+<pre><code>$ echo 'export ARCH=arm64' &gt;&gt; env.sh
+$ echo 'export CROSS_COMPILE=aarch64-linux-gnu-' &gt;&gt; env.sh
+</code></pre>
+<p>初始化环境</p>
+<pre><code>$ source env.sh
+</code></pre>
+<p>检查环境变量</p>
+<pre><code>$ echo "${ARCH}"
+
+$ echo "${CROSS_COMPILE}"
+</code></pre>
+<p>如果ARCH为arm64，CROSS_COMPILE为aarch64-linux-gnu-则环境ok</p>
+<p>进入刚才你准备好的内核源码目录</p>
+<pre><code>$ cd ~/kernel/linux
+</code></pre>
+<h2>使用默认配置</h2>
+<pre><code>$ make bcmrpi3_defconfig
+</code></pre>
+<h2>修改默认配置</h2>
+<pre><code>$ make bcmrpi3_defconfig
+$ make menuconfig
+</code></pre>
+<p>如果menuconfig失败请安装libncurses-dev</p>
+<pre><code>$ apt install libncurses5-dev
+</code></pre>
+<p>进入后的配置界面是这样的</p>
+<pre><code> .config - Linux/arm64 4.14.89 Kernel Configuration
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ┌──────────────────────────────────────── Linux/arm64 4.14.89 Kernel Configuration ─────────────────────────────────────────┐
+  │  Arrow keys navigate the menu.  &lt;Enter&gt; selects submenus ---&gt; (or empty submenus ----).  Highlighted letters are hotkeys. │  
+  │  Pressing &lt;Y&gt; includes, &lt;N&gt; excludes, &lt;M&gt; modularizes features.  Press &lt;Esc&gt;&lt;Esc&gt; to exit, &lt;?&gt; for Help, &lt;/&gt; for Search.  │  
+  │  Legend: [*] built-in  [ ] excluded  &lt;M&gt; module  &lt; &gt; module capable                                                       │  
+  │                                                                                                                           │  
+  │ ┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐ │  
+  │ │                            General setup  ---&gt;                                                                        │ │  
+  │ │                        [*] Enable loadable module support  ---&gt;                                                       │ │  
+  │ │                        [*] Enable the block layer  ---&gt;                                                               │ │  
+  │ │                            Platform selection  ---&gt;                                                                   │ │  
+  │ │                            Bus support  ---&gt;                                                                          │ │  
+  │ │                            Kernel Features  ---&gt;                                                                      │ │  
+  │ │                            Boot options  ---&gt;                                                                         │ │  
+  │ │                            Userspace binary formats  ---&gt;                                                             │ │  
+  │ │                            Power management options  ---&gt;                                                             │ │  
+  │ │                            CPU Power Management  ---&gt;                                                                 │ │  
+  │ │                        [*] Networking support  ---&gt;                                                                   │ │  
+  │ │                            Device Drivers  ---&gt;                                                                       │ │  
+  │ │                            Firmware Drivers  ---&gt;                                                                     │ │  
+  │ │                            File systems  ---&gt;                                                                         │ │  
+  │ │                        [ ] Virtualization  ----                                                                       │ │  
+  │ │                            Kernel hacking  ---&gt;                                                                       │ │  
+  │ │                            Security options  ---&gt;                                                                     │ │  
+  │ │                        -*- Cryptographic API  ---&gt;                                                                    │ │  
+  │ │                            Library routines  ---&gt;                                                                     │ │  
+  │ │                                                                                                                       │ │  
+  │ │                                                                                                                       │ │  
+  │ │                                                                                                                       │ │  
+  │ └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘ │  
+  ├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤  
+  │                                 &lt;Select&gt;    &lt; Exit &gt;    &lt; Help &gt;    &lt; Save &gt;    &lt; Load &gt;                                  │  
+  └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘  
+</code></pre>
+<p>修改内核后缀</p>
+<pre><code>General setup  ---&gt; 
+		(-v8) Local version - append to kernel release
+</code></pre>
+<p>加入cgroup内核支持</p>
+<pre><code>General setup  ---&gt; 
+    -*- Control Group support  ---&gt;
+        [*]   Memory controller          
+	    [*]     Swap controller                               
+        [*]       Swap controller enabled by default (NEW)     
+        [*]   IO controller                        
+        -*-   CPU controller  ---&gt;                  
+            [*]     CPU bandwidth provisioning for FAIR_GROUP_SCHED    
+            [*]   Group scheduling for SCHED_RR/FIFO                    
+        [*]   PIDs controller                        
+        [*]   RDMA controller                         
+        [*]   Freezer controller                       
+        [*]   Cpuset controller     
+        [*]     Include legacy /proc/&lt;pid&gt;/cpuset file  
+        [*]   Device controller      
+        [*]   Simple CPU accounting controller                               
+
+</code></pre>
+<p>加入checkpoint支持</p>
+<pre><code>General setup  ---&gt; 
+    [*] Checkpoint/restore support  
+</code></pre>
+<p>加入KVM支持</p>
+<pre><code>[*] Virtualization  ---&gt;
+    [*]   Kernel-based Virtual Machine (KVM) support
+    &lt;M&gt;   Host kernel accelerator for virtio net
+    [*]   Cross-endian support for vhost
+</code></pre>
+<p>勾选你需要的驱动</p>
+<p>比如rtlusb网卡驱动</p>
+<pre><code>Device Drivers  ---&gt;
+    [*] Network device support  ---&gt;
+        [*]   Wireless LAN  ---&gt;
+            [*]   Realtek devices                      
+		    &lt;M&gt;   Realtek 8187 and 8187B USB support               
+            &lt;M&gt;     Realtek rtlwifi family of devices  ---&gt;           
+		    &lt;M&gt;     Realtek 8192C USB WiFi                             
+            &lt;M&gt;    RTL8723AU/RTL8188[CR]U/RTL819[12]CU (mac80211) support       
+</code></pre>
+<p>选择完成后选择exit按钮退出并保存</p>
+<h2>编译内核</h2>
+<p>确保bc的安装</p>
+<pre><code>$ sudo apt install bc
+</code></pre>
+<p>开始编译</p>
+<pre><code>$ make -j5
+</code></pre>
+<ul>
+<li>-jx 表示可以同时进行编译的进程数建议为cpu线程数+1  比如双核4线程就取5</li>
+</ul>
+<h1>制作镜像模板</h1>
+<p>创建工作文件夹</p>
+<pre><code>$ mkdir ~/images/
+</code></pre>
+<p>进入工作文件夹</p>
+<pre><code>$ cd ~/images/
+</code></pre>
+<p>创建一个300MB的镜像模板</p>
+<pre><code>$ dd bs=1M count=300 if=/dev/zero of=300M_TEMPLATE.img
+</code></pre>
+<p>为镜像模板分区</p>
+<pre><code>$ cfdisk 300M_TEMPLATE.img
+</code></pre>
+<pre><code>
+
+
+
+
+
+
+
+
+
+
+                                       ┌ Select label type ───┐
+                                       │ gpt                  │
+                                       │ dos     *            │
+                                       │ sgi                  │
+                                       │ sun                  │
+                                       └──────────────────────┘
+
+
+
+
+
+
+
+
+
+
+                        Device does not contain a recognized partition table.
+                Select a type to create a new label or press 'L' to load script file.
+
+
+</code></pre>
+<p>分区表类型选dos</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device           Boot             Start         End      Sectors       Size      Id Type
+&gt;&gt;  Free space                         2048      614399       612352       299M                       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      [ * New  ]  [  Quit  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                 Create new partition from free space
+
+</code></pre>
+<p>选 new 创建分区</p>
+<pre><code>
+
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device           Boot             Start         End      Sectors       Size      Id Type
+&gt;&gt;  Free space                         2048      614399       612352       299M                       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Partition size: 100M
+
+
+                May be followed by M for MiB, G for GiB, T for TiB, or S for sectors.
+
+
+</code></pre>
+<p>分区大小为100M</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device           Boot             Start         End      Sectors       Size      Id Type
+&gt;&gt;  Free space                         2048      614399       612352       299M                       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                        [*primary ]  [extended]
+
+
+                                    0 primary, 0 extended, 4 free
+
+</code></pre>
+<p>分区类型选primary，主分区</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+&gt;&gt;  300M_TEMPLATE.img1      *               2048     206847      204800      100M     83 Linux        
+    Free space                            206848     614399      407552      199M
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │Partition type: Linux (83)                                                                        │
+ │    Attributes: 80                                                                                │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+    [ * Bootable]  [ Delete ]  [ Resize ]  [  Quit  ]  [  Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+</code></pre>
+<p>选bootable使刚才创建的分区设定为可启动</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+&gt;&gt;  300M_TEMPLATE.img1      *               2048     206847      204800      100M     83 Linux        
+    Free space                            206848     614399      407552      199M
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │Partition type: Linux (83)                                                                        │
+ │    Attributes: 80                                                                                │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+    [Bootable]  [ Delete ]  [ Resize ]  [  Quit  ]  [ * Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                      Change the partition type
+
+
+</code></pre>
+<p>选type改变分区标识</p>
+<pre><code>
+                               ┌ Select partition type ──────────────┐
+                               │  0 Empty                            │
+                               │  1 FAT12                            │
+                               │  2 XENIX root                       │
+                               │  3 XENIX usr                        │
+                               │  4 FAT16 &lt;32M                       │
+                               │  5 Extended                         │
+                               │  6 FAT16                            │
+                               │  7 HPFS/NTFS/exFAT                  │
+                               │  8 AIX                              │
+                               │  9 AIX bootable                     │
+                               │  a OS/2 Boot Manager                │
+                               │  b W95 FAT32          ****          │
+                               │  c W95 FAT32 (LBA)                  │
+                               │  e W95 FAT16 (LBA)                  │
+                               │  f W95 Ext'd (LBA)                  │
+                               │ 10 OPUS                             │
+                               │ 11 Hidden FAT12                     │
+                               │ 12 Compaq diagnostics               │
+                               │ 14 Hidden FAT16 &lt;32M                │
+                               │ 16 Hidden FAT16                     │
+                               │ 17 Hidden HPFS/NTFS                 │
+                               │ 18 AST SmartSleep                   │
+                               │ 1b Hidden W95 FAT32                 │
+                               │ 1c Hidden W95 FAT32 (LBA)           │
+                               └───────────────────────────────────↓─┘
+
+
+
+
+</code></pre>
+<p>选择找到W95 FAT32 并回车</p>
+<pre><code>
+
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  Free space                            206848     614399      407552      199M                     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      [ *  New  ]  [  Quit  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                 Create new partition from free space
+
+
+</code></pre>
+<p>按方向健下，切换到空余空间.选择new新健一个分区</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  Free space                            206848     614399      407552      199M                     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Partition size: 199M
+
+
+                May be followed by M for MiB, G for GiB, T for TiB, or S for sectors.
+
+</code></pre>
+<p>分区使用所有空余空间</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  Free space                            206848     614399      407552      199M                     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                        [ * primary]  [extended]
+
+
+                                    1 primary, 0 extended, 3 free
+
+
+</code></pre>
+<p>选择primary 主分区</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  300M_TEMPLATE.img2                    206848     614399      407552      199M     83 Linux        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │Partition type: Linux (83)                                                                        │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+    [Bootable]  [ Delete ]  [ Resize ]  [  Quit  ]  [  Type  ]  [  Help  ]  [ * Write ]  [  Dump  ]
+
+
+                       Write partition table to disk (this might destroy data)
+
+
+</code></pre>
+<p>选择Write 将更改写入镜像</p>
+<pre><code>
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  300M_TEMPLATE.img2                    206848     614399      407552      199M     83 Linux        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │Partition type: Linux (83)                                                                        │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Are you sure you want to write the partition table to disk? yes
+
+
+                        Type "yes" or "no", or press ESC to leave this dialog.
+
+</code></pre>
+<p>输入yes，回车</p>
+<pre><code>
+
+                                       Disk: 300M_TEMPLATE.img
+                            Size: 300 MiB, 314572800 bytes, 614400 sectors
+                                  Label: dos, identifier: 0x7cbd547b
+
+    Device                  Boot           Start        End     Sectors      Size     Id Type
+    300M_TEMPLATE.img1      *               2048     206847      204800      100M      b W95 FAT32
+&gt;&gt;  300M_TEMPLATE.img2                    206848     614399      407552      199M     83 Linux        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │Partition type: Linux (83)                                                                        │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+    [Bootable]  [ Delete ]  [ Resize ]  [ *  Quit  ]  [  Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                 Quit program without writing changes
+
+
+</code></pre>
+<p>选择quit退出</p>
+<h2>为镜像模板创建文件系统</h2>
+<p>使用kpartx挂载镜像到loop</p>
+<pre><code>$ sudo kpartx -av 300M_TEMPLATE.img
+</code></pre>
+<p>输出的信息就是挂载到的目标设备文件</p>
+<pre><code>add map loop0p1 (254:0): 0 204800 linear 7:0 2048
+add map loop0p2 (254:1): 0 407552 linear 7:0 206848
+</code></pre>
+<p>loop0p1 为第一个分区<br>
+loop0p2 为第二个分区</p>
+<p>安装dosfstool</p>
+<pre><code>$ sudo apt install dosfstools
+</code></pre>
+<p>格式化第一个分区为FAT32</p>
+<pre><code>$ sudo mkfs.vfat /dev/mapper/loop0p1
+</code></pre>
+<p>格式化第二个分区为ext4</p>
+<pre><code>$ sudo mkfs.ext4 /dev/mapper/loop0p2
+</code></pre>
+<p>如果你想把第二个分区格式化为f2fs</p>
+<p>安装f2fs-tools</p>
+<pre><code>$ sudo apt install f2fs-tools
+</code></pre>
+<p>格式化第二个分区为f2fs</p>
+<pre><code>$ sudo mkfs.f2fs -f /dev/mapper/loop0p2
+</code></pre>
+<h2>挂载镜像的boot分区</h2>
+<p>创建挂载点</p>
+<pre><code>$ sudo mkdir /mnt/loop0p1
+</code></pre>
+<p>挂载</p>
+<pre><code>$ sudo mount /dev/mapper/loop0p1 /mnt/loop0p1
+</code></pre>
+<h2>复制内核和boot所需文件</h2>
+<p>复制所需文件</p>
+<pre><code>$ cp boot/* /mnt/loop0p1/
+</code></pre>
+<p>进入编译的内核的工作目录</p>
+<pre><code>$ cd ~/kernel/linux/
+</code></pre>
+<p>复制编译好的内核</p>
+<pre><code>$ sudo cp ./arch/arm64/boot/Image /mnt/loop0p1/kernel8.img
+</code></pre>
+<p>将32位的dtb文件更名</p>
+<pre><code>$ sudo mv /mnt/loop0p1/bcm2710-rpi-3-b.dtb /mnt/loop0p1/bcm2710-rpi-3-b.dtb_32
+
+$ sudo mv /mnt/loop0p1/bcm2710-rpi-3-b-plus.dtb /mnt/loop0p1/bcm2710-rpi-3-b-plus.dtb_32
+</code></pre>
+<p>复制64位的dtb文件</p>
+<pre><code>$ sudo cp ./arch/arm64/boot/dts/broadcom/bcm2710-rpi-3-b.dtb /mnt/loop0p1/bcm2710-rpi-3-b.dtb
+
+$ sudo cp ./arch/arm64/boot/dts/broadcom/bcm2710-rpi-3-b-plus.dtb /mnt/loop0p1/bcm2710-rpi-3-b-plus.dtb
+</code></pre>
+<h2>写cmdline.txt</h2>
+<p>cmdline.txt写有内核启动时的启动参数</p>
+<pre><code>$ sudo vim /mnt/loop0p1/cmdline.txt
+</code></pre>
+<p>写入,并保存退出:</p>
+<pre><code>root=/dev/mmcblk0p2 rootfstype=ext4 rw rootwait fsck.repair=yes
+</code></pre>
+<ul>
+<li>
+<p>root=/dev/mmcblk0p2    将内存卡第二分区设置为根分区</p>
+</li>
+<li>
+<p>rootfstype=ext4        根分区类型 f2fs应更换为f2fs</p>
+</li>
+<li>
+<p>rw					 可写挂载跟分区</p>
+</li>
+<li>
+<p>rootwait				 等待内核识别根分区设备后再挂载</p>
+</li>
+<li>
+<p>fsck.repair=yes		 启动时自动检查修复文件系统错误</p>
+</li>
+</ul>
+<p>操作完成后的/mnt/loop0p1就像这样子</p>
+<pre><code>bcm2708-rpi-0-w.dtb     bcm2709-rpi-2-b.dtb       bcm2710-rpi-3-b-plus.dtb_32                fixup_db.dat      start_cd.elf
+bcm2708-rpi-b.dtb       bcm2710-rpi-3-b.dtb       bcm2710-rpi-cm3.dtb          COPYING.linux  fixup_x.dat       start_db.elf
+bcm2708-rpi-b-plus.dtb  bcm2710-rpi-3-b.dtb_32    bootcode.bin                 fixup_cd.dat   kernel8.img       start.elf
+bcm2708-rpi-cm.dtb      bcm2710-rpi-3-b-plus.dtb  cmdline.txt                  fixup.dat      LICENCE.broadcom  start_x.elf
+</code></pre>
+<h2>挂载根分区</h2>
+<p>创建挂载点</p>
+<pre><code>$ sudo mkdir /mnt/loop0p2
+</code></pre>
+<p>挂载</p>
+<pre><code>$ sudo mount /dev/mapper/loop0p2 /mnt/loop0p2
+</code></pre>
+<h2>安装内核模块和固件</h2>
+<p>进入编译内核的工作目录</p>
+<pre><code>$ cd ~/kernel/linux
+</code></pre>
+<p>切换root权限</p>
+<pre><code>$ su
+</code></pre>
+<p>并把工具链环境变量应用</p>
+<pre><code># cd /home/你的用户名/toolchains/你的工具链目录/
+
+# source env.sh
+</code></pre>
+<p>把内核编译环境变量应用</p>
+<pre><code># cd /home/你的用户名/kernel/
+
+# source env.sh
+</code></pre>
+<p>进入内核编译的工作目录</p>
+<pre><code># cd /home/你的用户名/kernel/linux
+</code></pre>
+<p>安装模块</p>
+<pre><code># make modules_install INSTALL_MOD_PATH=/mnt/loop0p2
+</code></pre>
+<p>安装固件</p>
+<p>创建固件文件夹</p>
+<pre><code># mkdir -p /mnt/loop0p2/lib/firmware/brcm
+</code></pre>
+<p>拷贝固件到目标文件夹</p>
+<pre><code># cp wifi固件 /mnt/loop0p2/lib/firmware/brcm/
+
+# cp 蓝牙固件 /mnt/loop0p2/lib/firmware/brcm/
+</code></pre>
+<p>退出root</p>
+<pre><code># exit
+</code></pre>
+<p>镜像模板创建完成</p>
+<p>卸载挂载</p>
+<pre><code>$ sync   # 同步写入
+$ sudo umount /dev/loop0p1
+$ sudo umount /dev/loop0p2
+$ sudo kpartx -dv /dev/loop0
+$ sudo losetup -d /dev/loop0
+</code></pre>
+<h1>制作rootfs</h1>
+<p>创建工作文件夹</p>
+<pre><code>$ mkdir ~/rootfs/
+</code></pre>
+<p>使用debootstrap制作rootfs</p>
+<pre><code>$ sudo debootstrap --arch=arm64 发行代号 rootfs/发行代号
+</code></pre>
+<p>使用现成rootfs (使用root解压)</p>
+<p>Archlinux 64 位官方rootfs:</p>
+<p><a class="" href="http://mirrors.ustc.edu.cn/archlinuxarm/os/ArchLinuxARM-aarch64-latest.tar.gz" rel="noopener noreferrer nofollow ugc">http://mirrors.ustc.edu.cn/archlinuxarm/os/ArchLinuxARM-aarch64-latest.tar.gz</a></p>
+<p>Gentoo 64 位官方rootfs:</p>
+<p><a class="" href="http://distfiles.gentoo.org/experimental/arm64/" rel="noopener noreferrer nofollow ugc">http://distfiles.gentoo.org/experimental/arm64/</a></p>
+<p>Ubuntu 64 位官方rootfs:</p>
+<ul>
+<li>xenial:</li>
+</ul>
+<p><a class="" href="http://mirrors.ustc.edu.cn/ubuntu-cdimage/ubuntu-base/releases/xenial/release/ubuntu-base-16.04.5-base-arm64.tar.gz" rel="noopener noreferrer nofollow ugc">http://mirrors.ustc.edu.cn/ubuntu-cdimage/ubuntu-base/releases/xenial/release/ubuntu-base-16.04.5-base-arm64.tar.gz</a></p>
+<ul>
+<li>bionic:</li>
+</ul>
+<p><a class="" href="http://mirrors.ustc.edu.cn/ubuntu-cdimage/ubuntu-base/releases/bionic/release/ubuntu-base-18.04.1-base-arm64.tar.gz" rel="noopener noreferrer nofollow ugc">http://mirrors.ustc.edu.cn/ubuntu-cdimage/ubuntu-base/releases/bionic/release/ubuntu-base-18.04.1-base-arm64.tar.gz</a></p>
+<p>其他没有提供rootfs的发行可以通过像debootstarp一样的工具构建</p>
+<p>你也可以自行使用CLFS构建一个rootfs</p>
+<p>或者构建busybox</p>
+<p>制作完成后 rootfs/发行代号 文件夹看起来大概是这样</p>
+<pre><code>ls rootfs/发行代号
+bin
+boot
+dev
+etc
+home
+lib
+lib64
+lost+found
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+
+</code></pre>
+<h2>使用chroot进去安装配置</h2>
+<pre><code>$ cd rootfs/发行代号
+</code></pre>
+<p>挂载必要的文件系统</p>
+<pre><code>$ sudo mount -o bind /dev/ dev
+$ sudo mount -o bind /dev/pts dev/pts
+$ sudo mount -o bind /proc proc
+$ sudo mount -o bind /sys sys
+</code></pre>
+<p>将外部的网络配置临时复制进rootfs</p>
+<p>备份原来的配置</p>
+<pre><code>$ sudo cp etc/hosts etc/hosts.bak
+$ sudo cp etc/resolv.conf etc/resolv.conf.bak
+</code></pre>
+<p>复制外部配置</p>
+<pre><code>$ sudo cp /etc/hosts etc/hosts
+$ sudo cp /etc/resolv.conf etc/resolv.conf
+</code></pre>
+<p>chroot 进</p>
+<pre><code>$ sudo chroot ./ /bin/sh
+</code></pre>
+<ul>
+<li>
+<p>chroot # 指代chroot内的操作</p>
+</li>
+<li>
+<p>这里拿debian系的系统演示，其他系统请自行更换命令</p>
+</li>
+</ul>
+<p>进入后:</p>
+<pre><code>chroot #
+</code></pre>
+<p>设置root密码</p>
+<pre><code>chroot # passwd
+</code></pre>
+<p>添加新用户</p>
+<pre><code>chroot # adduser user
+</code></pre>
+<p>为新用户设置密码</p>
+<pre><code>chroot # passwd user
+</code></pre>
+<p>安装必要的软件</p>
+<pre><code>chroot # apt update
+
+chroot # apt install vim wpasupplicant net-tools 
+</code></pre>
+<p>安装音频管理</p>
+<pre><code>chroot # apt install alsa-utils
+</code></pre>
+<p>安装蓝牙管理</p>
+<pre><code>chroot # apt install bluez
+</code></pre>
+<p>安装ssh</p>
+<pre><code>chroot # apt install openssh-server
+</code></pre>
+<p>安装bash补全(可选)</p>
+<pre><code>chroot # apt install bash-com*
+</code></pre>
+<p>安装桌面(可选)</p>
+<pre><code>chroot # apt install ligthdm    # 登陆管理器
+</code></pre>
+<p>xfce4：</p>
+<pre><code>chroot # apt install xfce4
+</code></pre>
+<p>lxde:</p>
+<pre><code>chroot # apt install lxde
+</code></pre>
+<p>mate:</p>
+<pre><code>chroot # apt install mate
+</code></pre>
+<p>细节不过多描述，用过gentoo的用户应该懂</p>
+<ul>
+<li>不同系统需要修改配置的内容不同，请根据具体情况操作</li>
+</ul>
+<h2>chroot 设置完成后</h2>
+<p>退出chroot</p>
+<pre><code>chroot # exit
+</code></pre>
+<p>卸载文件系统</p>
+<pre><code>$ sudo umount dev/pts
+$ sudo umount proc
+$ sudo umount sys
+</code></pre>
+<p>恢复网络配置</p>
+<pre><code>$ sudo mv etc/hosts.bak etc/hosts
+$ sudo mv etc/resolv.conf.bak etc/resolv.conf
+</code></pre>
+<h2>计算rootfs大小</h2>
+<pre><code>$ sudo du -sh ./
+</code></pre>
+<h2>计算新镜像大小</h2>
+<pre><code>新镜像大小 = rootfs大小 + 原模板大小 + 200M
+</code></pre>
+<p>计算完成后记录下来</p>
+<h1>打包进镜像</h1>
+<p>进入镜像工作目录</p>
+<pre><code>$ cd ~/images/
+</code></pre>
+<p>复制模板</p>
+<pre><code>$ cp 300M_TEMPLATE 新镜像大小.img
+</code></pre>
+<p>扩展新镜像大小</p>
+<pre><code>$ dd bs=1M count=rootfs大小（以m为单位) if=/dev/zero &gt;&gt; 新镜像大小.img
+</code></pre>
+<p>扩展新镜像第二分区</p>
+<pre><code>$ cfdisk 新镜像大小.img
+</code></pre>
+<pre><code>
+                                                         Disk: 1000M.img
+                                        Size: 1000 MiB, 1048576000 bytes, 2048000 sectors
+                                                Label: dos, identifier: 0x7cbd547b
+
+    Device              Boot                   Start             End         Sectors          Size         Id Type
+    1000M.img1          *                       2048          206847          204800          100M          b W95 FAT32
+&gt;&gt;  1000M.img2                                206848          614399          407552          199M         83 Linux               
+    Free space                                614400         2047999         1433600          700M
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ Partition type: Linux (83)                                                                                                   │
+ │Filesystem UUID: c34348cf-fbb3-4056-a45c-70e28309bfb5                                                                         │
+ │     Filesystem: f2fs                                                                                                         │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  [Bootable]  [ Delete ]  [  * Resize ]  [  Quit  ]  [  Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                               Quit program without writing changes
+
+</code></pre>
+<p>使用方向键下 移动到第二分区 选择resize</p>
+<pre><code>
+                                                         Disk: 1000M.img
+                                        Size: 1000 MiB, 1048576000 bytes, 2048000 sectors
+                                                Label: dos, identifier: 0x7cbd547b
+
+    Device              Boot                   Start             End         Sectors          Size         Id Type
+    1000M.img1          *                       2048          206847          204800          100M          b W95 FAT32
+&gt;&gt;  1000M.img2                                206848          614399          407552          199M         83 Linux               
+    Free space                                614400         2047999         1433600          700M
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ Partition type: Linux (83)                                                                                                   │
+ │Filesystem UUID: c34348cf-fbb3-4056-a45c-70e28309bfb5                                                                         │
+ │     Filesystem: f2fs                                                                                                         │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ New size: 899M
+
+
+                              May be followed by M for MiB, G for GiB, T for TiB, or S for sectors.
+
+
+</code></pre>
+<p>输入最大的分区大小  （第二分区 + 空闲区域)</p>
+<pre><code>
+                                                         Disk: 1000M.img
+                                        Size: 1000 MiB, 1048576000 bytes, 2048000 sectors
+                                                Label: dos, identifier: 0x7cbd547b
+
+    Device              Boot                   Start             End         Sectors          Size         Id Type
+    1000M.img1          *                       2048          206847          204800          100M          b W95 FAT32
+&gt;&gt;  1000M.img2                                206848         2047999         1841152          899M         83 Linux               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ Partition type: Linux (83)                                                                                                   │
+ │Filesystem UUID: c34348cf-fbb3-4056-a45c-70e28309bfb5                                                                         │
+ │     Filesystem: f2fs                                                                                                         │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  [Bootable]  [ Delete ]  [ Resize ]  [  Quit  ]  [  Type  ]  [  Help  ]  [ *  Write ]  [  Dump  ]
+
+
+                                     Write partition table to disk (this might destroy data)
+
+</code></pre>
+<p>选择Write写入</p>
+<pre><code>
+                                                         Disk: 1000M.img
+                                        Size: 1000 MiB, 1048576000 bytes, 2048000 sectors
+                                                Label: dos, identifier: 0x7cbd547b
+
+    Device              Boot                   Start             End         Sectors          Size         Id Type
+    1000M.img1          *                       2048          206847          204800          100M          b W95 FAT32
+&gt;&gt;  1000M.img2                                206848         2047999         1841152          899M         83 Linux               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ Partition type: Linux (83)                                                                                                   │
+ │Filesystem UUID: c34348cf-fbb3-4056-a45c-70e28309bfb5                                                                         │
+ │     Filesystem: f2fs                                                                                                         │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Are you sure you want to write the partition table to disk? yes
+
+
+                                      Type "yes" or "no", or press ESC to leave this dialog.
+
+</code></pre>
+<p>yes同意</p>
+<pre><code>
+                                                         Disk: 1000M.img
+                                        Size: 1000 MiB, 1048576000 bytes, 2048000 sectors
+                                                Label: dos, identifier: 0x7cbd547b
+
+    Device              Boot                   Start             End         Sectors          Size         Id Type
+    1000M.img1          *                       2048          206847          204800          100M          b W95 FAT32
+&gt;&gt;  1000M.img2                                206848         2047999         1841152          899M         83 Linux               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ Partition type: Linux (83)                                                                                                   │
+ │Filesystem UUID: c34348cf-fbb3-4056-a45c-70e28309bfb5                                                                         │
+ │     Filesystem: f2fs                                                                                                         │
+ └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  [Bootable]  [ Delete ]  [ Resize ]  [   * Quit  ]  [  Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+
+
+                                               Quit program without writing changes
+
+</code></pre>
+<p>选quit退出</p>
+<h2>扩展分区</h2>
+<p>loop挂载</p>
+<pre><code>$ sudo kpartx -av 新镜像大小.img
+</code></pre>
+<p>使用工具扩展分区</p>
+<p>ext4:</p>
+<pre><code>$ sudo resize2fs /dev/mapper/loop0p2
+</code></pre>
+<p>f2fs:</p>
+<pre><code>$ sudo resize.f2fs /dev/mapper/loop0p2
+</code></pre>
+<p>不要卸载，下一步同步rootfs进镜像会用到第二分区</p>
+<h1>打包进镜像</h1>
+<h2>同步rootfs进镜像第二分区</h2>
+<p>进入rootfs目录</p>
+<pre><code>$ cd ~/rootfs/发行代号/
+</code></pre>
+<p>挂载第二分区</p>
+<pre><code>$ sudo mount /dev/mapper/loop0p2 /mnt/loop0p2
+</code></pre>
+<p>同步</p>
+<p>安装rsync</p>
+<pre><code>$ sudo apt install rsync
+</code></pre>
+<p>同步进去</p>
+<pre><code>$ sudo rsync -HPavz -q ./ /mnt/loop0p2
+</code></pre>
+<p>等待同步完成</p>
+<p>卸载</p>
+<pre><code>$ sync
+$ sudo umount /mnt/loop0p2
+$ sudo kpartx -dv /dev/loop0
+$ sudo losetup -d /dev/loop0
+</code></pre>
+<p>得到一个新镜像</p>
+<h1>测试</h1>
+<p>自行刷入测试</p>
+<h1>一些问题</h1>
+<ul>
+<li>镜像刷入后黑屏无法启动</li>
+</ul>
+<p>检查内核编译环节和文件cmdline.txt</p>
+<ul>
+<li>内核启动后panic</li>
+</ul>
+<p>检查rootfs和内核编译环节</p>
+<ul>
+<li>启动后wifi没有</li>
+</ul>
+<p>检查固件和内核编译环节</p>
+<ul>
+<li>f2fs不能在运行中扩展分区</li>
+</ul>
+<p>拆卡到电脑上扩展</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(21 45% 37%)">P</span><a class="author" href="../../../archive.html?author=pluhuxc">pluhuxc</a><time class="stamp">2018-12-20 19:20</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这网站的markdown的排版真不错</p>
+<pre><code>   _____ _____ _____
+  / ___// ___// ___/
+ / __ \/ __ \/ __ \ 
+/ /_/ / /_/ / /_/ / 
+\____/\____/\____/  
+                    
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/f2582a8f801143a2d30a4b8e1e81a1221db5b8e3.png" alt=""><a class="author" href="../../../archive.html?author=jiyili">jiyili</a><time class="stamp">2019-01-01 22:59</time><a href="#p3" class="number">#3</a></div><div class="text"><p>大佬666666</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/454d49c65705d819f8b545ac4c292d2bbfd948f6.jpeg" alt=""><a class="author" href="../../../archive.html?author=ywhs">ywhs</a><time class="stamp">2019-09-06 12:28</time><a href="#p4" class="number">#4</a></div><div class="text"><p>大佬，我根据你的笔记得到的镜像，烧录到树莓派后无法启动，网线口不亮，可否把你的镜像发我一份我看能启动不</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2019-09-11 10:19</time><a href="#p5" class="number">#5</a></div><div class="text"><p>请在镜像中systemd添加网络服务以自启网络</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/454d49c65705d819f8b545ac4c292d2bbfd948f6.jpeg" alt=""><a class="author" href="../../../archive.html?author=ywhs">ywhs</a><time class="stamp">2019-09-11 10:26</time><a href="#p6" class="number">#6</a></div><div class="text"><p>谢谢啊，我现在烧录后已经可以启动了，多谢</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=10">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

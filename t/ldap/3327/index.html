@@ -1,0 +1,281 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>LDAP注入入门学习 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>LDAP注入入门学习</h1>
+<div class="summary">2019-08-05　·　0 条回复　·　2,857 次浏览　瞎聊</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/826b1e26f723739ed4845542465b382eda07f578.jpg" alt=""><a class="author" href="../../../archive.html?author=d4m1ts">d4m1ts</a><time class="stamp">2019-08-05 18:02</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>0x01 LDAP简介</h1>
+<p><strong>LDAP(Lightweight Directory Access Protocol)</strong>：轻量级目录访问协议，是一种在线目录访问协议。LDAP主要用于目录中资源的搜索和查询，是X.500的一种简便的实现，是运行于TCP/IP之上的协议，端口号为：<strong>389</strong>， 加密<strong>636</strong>（SSL）</p>
+<h3>LDAP结构</h3>
+<p><a class="photo" href="../../../remote/7d333290d820b99fc142170703ac044b9d05858f69d55136c712e27d6032b4b5.png" rel="noopener noreferrer nofollow ugc"><img alt="LDAP结构" loading="lazy" src="../../../remote/7d333290d820b99fc142170703ac044b9d05858f69d55136c712e27d6032b4b5.png" width="636"></a></p>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dn（Distinguished Name）</td>
+<td>一条记录的位置 ，如上图，我们要想描述baby这个节点，描述如下cn=baby,ou=marketing,ou=pepple,dc=mydomain,dc=org</td>
+</tr>
+<tr>
+<td>dc(domain compoent)</td>
+<td>一条记录所属区域 域名部分</td>
+</tr>
+<tr>
+<td>ou (Organization Unit)</td>
+<td>一条记录所属组织</td>
+</tr>
+<tr>
+<td>cn/uid（Common Name）</td>
+<td>一条记录的名字/ID</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>条目记录数</td>
+</tr>
+</tbody>
+</table>
+</div><h3>使用场景</h3>
+<blockquote>
+<p>实战中能遇到的主要是 大厂 和 内网</p>
+</blockquote>
+<p>LDAP服务是许多公司和机构日常操作的关键组成部分，目录服务如微软的Microsoft Active Directory，Novell E-Directory和RedHat Directory服务都基于LDAP协议。不过也有其他的应用和服务会利用LDAP服务，简单是说Windows下在Server 服务器上常用AD，在Linux系统常用的服务是Openldap。</p>
+<h1>0x02 LDAP查询语法</h1>
+<pre><code>search语法：attribute operator value
+search filter options:( "&amp;" or "|" (filter1) (filter2) (filter3) ...) ("!" (filter))
+</code></pre>
+<h3>详细解释</h3>
+<ul>
+<li>=(等于)</li>
+</ul>
+<p>查找"Name"属性为"John"的所有对象:</p>
+<pre><code>(Name=John)
+</code></pre>
+<p>这条语句会返回"name"为"john"的所有对象，以便强调LDAP语句的开始和结束</p>
+<ul>
+<li>&amp;(逻辑与)</li>
+</ul>
+<p>如果具有多个条件，并且希望所有条件都能满足，则使用该语法。</p>
+<pre><code>(&amp;(Name=John)(live=Dallas))
+</code></pre>
+<p>以上语句查询居住在Dallas，并且名为John的所有人员</p>
+<ul>
+<li>!(逻辑非)</li>
+</ul>
+<p>此操作符用来排除具有特定属性的对象:</p>
+<pre><code>(!Name=John)
+</code></pre>
+<p>查找所有"name"不为"John"的人员</p>
+<ul>
+<li>通配符 *</li>
+</ul>
+<p>可以用通配符表示值可以等于任何内容</p>
+<pre><code>(title=*)
+</code></pre>
+<p>查找具有职务头衔的所有人员</p>
+<pre><code>(Name=Jo*)
+</code></pre>
+<p>查找所有"Name"以"Jo"开头的人员</p>
+<p>最后，举一个较复杂的例子:</p>
+<pre><code>(&amp;(Name=John)(|(live=Dallas)(live=Austin)))
+</code></pre>
+<p>查找所有居住在Dallas或Austin，并且名为John的人员</p>
+<h1>0x03 LDAP注入</h1>
+<h3>LDAP注入原因</h3>
+<p>LDAP注入和SQL注入比较类似，不过没有SQL注入中那么多华丽花哨的东西，要简单一些。二者都是没有对用户输入的合法性进行验证，而是直接将数据发送给服务器进行查询，因此攻击者可以注入任意恶意代码。</p>
+<h3>LDAP注意事项</h3>
+<pre><code>(&amp;(attribute=value)(injected_filter)) (second_filter)
+</code></pre>
+<ul>
+<li>在OpenLDAP中，第二个过滤器会被忽略，只有第一个会被执行，那么类似上面的这种注入就可以成功的。</li>
+<li>而在ADAM中，有两个过滤器的查询是不被允许的，那么这种注入是没什么用的。</li>
+</ul>
+<h3>LDAP过滤器</h3>
+<p>LDAP 注入的一个重要原因就是过滤器的问题，LDAP 在对目录内容进行搜索的时候，需要过滤器来进行配置</p>
+<blockquote>
+<p>LDAP过滤器定义于RFC4515中，这些过滤器的结构可概括如下：</p>
+</blockquote>
+<pre><code>Fileter = (filtercomp)
+Filtercomp = and / or / not / item
+And = &amp; filterlist
+Or = | filterlist
+Not = ! filter
+Filterlist = 1*filter
+Item = simple / present / substring
+Simple = “=” / “~=” / ”&gt;=” / “&lt;=”
+Present = attr =*
+Substring = attr “=” [initial]*[final]
+Initial = assertion value
+Final = assertion value
+</code></pre>
+<p>所有过滤器必须置于括号中，只有简化的逻辑操作符<code>(AND、OR、NOT)</code>和关系操作符<code>(=、&gt;=、&lt;=、~=)</code>可用于构造它们。特殊符“*”可用来替换过滤器中的一个或多个字符。</p>
+<p>除使用逻辑操作符外，RFC4256还允许使用下面的单独符号作为两个特殊常量：</p>
+<pre><code>(&amp;)     -&gt;Absolute TRUE 
+(|)     -&gt;Absolute FALSE 
+</code></pre>
+<h3>LDAP注入举栗</h3>
+<ul>
+<li>
+<strong>AND</strong> LDAP注入</li>
+</ul>
+<p>当后端的代码如下</p>
+<pre><code>(&amp;(parameter1=value1)(parameter2=value2))
+
+</code></pre>
+<p>这里value1和value2都会被查询，其中value1和value2是用户可控的，如果过滤不完善，就会存在LDAP注入的可能。</p>
+<p>比如一个用户登录的场景，用户输入username和password，应用会构造一个过滤器并发给LDAP服务器进行查询。</p>
+<pre><code>(&amp;(username=uname)(password=pwd))
+
+</code></pre>
+<p>当用户输入一个有效的用户名，例如admin，那么就有可能在username字段后面进行注入，从而在不知道密码的情况下进行登陆。</p>
+<pre><code>payload: admin)(&amp;))
+result: (&amp;(username=admin)(&amp;))(password=123))
+</code></pre>
+<p>LDAP服务器只会处理第一个过滤器，而第一个过滤器永真，因此绕过了登录框</p>
+<ul>
+<li>
+<strong>OR</strong> LDAP注入</li>
+</ul>
+<p>当后端代码如下：</p>
+<pre><code>(|(parameter1=value1)(parameter2=value2))
+
+</code></pre>
+<p>一个典型的OR LDAP注入的场景就是：<br>
+假设一个资源管理器允许用户了解系统中可用的资源(打印机、扫描器、存储系统等)。用于展示可用资源的查询为：</p>
+<pre><code>(|(type=Rsc1)(type=Rsc2))
+
+</code></pre>
+<p>Rsc1和Rsc2表示系统中不同种类的资源，例如，Rsc1=printer，Rsc2=scanner用于列出系统中所以可用的打印机和扫描器。</p>
+<pre><code>payload: Rsc1=printer)(uid=*)
+result: (|(type=printer)(uid=*))(type=scanner))
+
+</code></pre>
+<p>LDAP服务器会响应所有的打印机和用户对象</p>
+<ul>
+<li>LDAP<strong>盲注</strong>
+<ul>
+<li>
+<p>LDAP <strong>AND盲注</strong></p>
+</li>
+<li>
+<p>假设一个Web应用想从一个LDAP目录列出所有可用的Epson打印机，错误信息不会返回，应用发送如下的过滤器：</p>
+</li>
+</ul>
+</li>
+</ul>
+<pre><code>(&amp;(objectclass=printer)(type=Epson*))
+
+</code></pre>
+<p>使用这个查询，如果有可用的Epson打印机，其图标就会显示给客户端，否则没有图标出现。如果攻击者进行LDAP盲注入攻击<code>*)(objectClass=*))(&amp;(objectClass=void</code>，Web应用会构造如下查询：</p>
+<pre><code>(&amp;(objectclass=*)(objectClass=*))(&amp;(objectClass=void)(type=Epson*))
+
+</code></pre>
+<p>仅对第一个过滤器进行处理：</p>
+<pre><code>(&amp;(objectclass=*)(objectClass=*))
+
+</code></pre>
+<p>结果是，打印机的图标会一定显示出来，因为该查询永远会有结果，过滤器objectClass=*总是返回一个对象。当图标被显示时响应为真，否则为假。<br>
+例如构造如下的注入：</p>
+<pre><code>(&amp;(objectClass=*)(objectClass=users))(&amp;(objectClass=foo)(type=Epson*))
+
+(&amp;(objectClass=*)(objectClass=resources))(&amp;(objectClass=foo)(type=Epson*))
+
+</code></pre>
+<p>这种代码注入的设置允许攻击者推测可能存在于LDAP目录服务中不同对象类的值。当响应Web页面至少包含一个打印机图标时，对象类的值就是存在的，另一方面而言，如果对象类的值不存在或没有对它的访问，就不会有图标出现。</p>
+<ul>
+<li>
+<ul>
+<li>LDAP <strong>OR盲注</strong>
+</li>
+</ul>
+</li>
+</ul>
+<p>这种情况下，用于推测想要的信息的逻辑是相反的，因为使用的是OR逻辑操作符。接下来使用的是同一个例子，OR环境的注入为：</p>
+<pre><code>(|(objectClass=void)(objectClass=void))(&amp;(objectClass=void)(type=Epson*))
+</code></pre>
+<p>这个LDAP查询没有从LDAP目录服务获得任何对象，打印机的图标也不会显示给客户端(FALSE)。如果在响应的Web页面中有任何图标，则响应为TRUE。故攻击者可以注入下列LDAP过滤器来收集信息：</p>
+<pre><code>(|(objectClass=void)(objectClass=users))(&amp;(objectClass=void)(type=Epson*))
+(|(objectClass=void)(objectClass=resources))(&amp;(objectClass=void)(type=Epson*))
+</code></pre>
+<h1>0x04 LDAP靶场</h1>
+<h3>靶场截图</h3>
+<p></p><div class=""><a class="photo" href="../../../remote/abc23235e0856b672de9df86e9ebd2b765c8d386cde1289ea097bfa4cc21f5eb.jpeg" title="156498867750268396690.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/abc23235e0856b672de9df86e9ebd2b765c8d386cde1289ea097bfa4cc21f5eb.jpeg" width="690"></a></div>
+<h3>下载地址</h3>
+<pre><code>链接：https://pan.baidu.com/s/1x50hYn2Q4jIsLHbDnU3CVA 
+提取码：8yej 
+</code></pre>
+<p>此处以 LDAP attacks ==&gt; Example 2 为例</p>
+<h3>利用过程</h3>
+<p>使用<code>nmap</code>扫描，发现开启<code>389</code>端口</p>
+<pre><code>C:\Users\h&gt;nmap -Pn -p- -sV 192.168.30.144 -n -T4
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2019-08-05 15:29 ?D1ú±ê×?ê±??
+Nmap scan report for 192.168.30.144
+Host is up (0.0034s latency).
+Not shown: 65532 closed ports
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 5.5p1 Debian 6+squeeze3 (protocol 2.0)
+80/tcp  open  http    Apache httpd 2.2.16 ((Debian))
+389/tcp open  ldap    OpenLDAP 2.2.X - 2.3.X
+MAC Address: 00:0C:29:63:12:24 (VMware)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 35.09 seconds
+</code></pre>
+<p>访问Example 2，使用burp抓包，提示认证成功</p>
+<p></p><div class=""><a class="photo" href="../../../remote/2d586792eaba1e9e6ee3a2d0f2b32896450383438cffa4b00f1829e181e0fecb.jpeg" title="156498928356911284778.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/2d586792eaba1e9e6ee3a2d0f2b32896450383438cffa4b00f1829e181e0fecb.jpeg" width="690"></a></div>
+<p>根据第一步扫出来的 389 端口，再加上此处的登陆，猜测他的判定语句为</p>
+<pre><code>(&amp;(name=hacker)(passwd=hacker))
+</code></pre>
+<p>其中2个 <code>hacker</code> 为我们的可控制变量</p>
+<p><strong>一、无密码登录</strong></p>
+<p>尝试构造（先正常闭合，然后再截断后面）</p>
+<pre><code>(&amp;(name=hacker))%00)(passwd=hacker))
+</code></pre>
+<p>服务器在对这个条件判定时，只会执行<code>(&amp;(name=hacker))</code>，永为真，即无密码直接登陆，密码随便输，效果如下：</p>
+<p></p><div class=""><a class="photo" href="../../../remote/3d59dc1e397ef88cabd03f92f6e8aad7bc9875fb1aa57b45ebfd7b4148b78fab.jpeg" title="15649921505615538856.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/3d59dc1e397ef88cabd03f92f6e8aad7bc9875fb1aa57b45ebfd7b4148b78fab.jpeg" width="690"></a></div>
+<p><strong>二、用户遍历</strong></p>
+<p>通过上方的结果，我们已经能无密码登陆用户了，但是如果该用户权限不足需要新的用户怎么办呢？</p>
+<p>构造语句如下（其中，<code>*</code> 为通配符）</p>
+<pre><code>(&amp;(name=h*))%00)(passwd=xxx))
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../remote/f486b8f5f982f0188a9244855153788386b990c6b93fc5416399d2d2421e2700.jpeg" title="156499353954788353988.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/f486b8f5f982f0188a9244855153788386b990c6b93fc5416399d2d2421e2700.jpeg" width="690"></a></div>
+<p>如上图，构造的payload可直接登录<code>hacker</code>账号</p>
+<p>尝试对首字母进行遍历，可成功获取 <code>admin</code> 账户</p>
+<p></p><div class=""><a class="photo" href="../../../remote/bba6a04d4f96e636f6303b8e5f53acd0a56ae1e9768b5baf6c8c66eaf4777f2c.jpeg" title="1564993430356916623.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/bba6a04d4f96e636f6303b8e5f53acd0a56ae1e9768b5baf6c8c66eaf4777f2c.jpeg" width="689"></a></div>
+<h1>0x05 LDAP注入防御</h1>
+<p>LDAP注入的防御和SQL注入的防御类似，主要是对用户的输入进行合法性验证,只要守好数据的入口和出口，就能有效的防御攻击。</p>
+<p>下图包含了LDAP中用到的特殊字符和需要转义处理的字符：</p>
+<p><a class="photo" href="../../../remote/ee2a33df2f9fcd84dbe2a21abb3dc5d86320306467645ce79eb88e28b7fd1e4c.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../remote/ee2a33df2f9fcd84dbe2a21abb3dc5d86320306467645ce79eb88e28b7fd1e4c.png" width="644"></a></p>
+<p>具体实现可参考如下 PHP 代码</p>
+<pre><code>#!php
+function ldapspecialchars($string) {
+    $sanitized=array('\\' =&gt; '\5c',
+                     '*' =&gt; '\2a',
+                     '(' =&gt; '\28',
+                     ')' =&gt; '\29',
+                     "\x00" =&gt; '\00');
+
+    return str_replace(array_keys($sanitized),array_values($sanitized),$string);
+}
+</code></pre>
+<h1>0x06 参考文章</h1>
+<p><a href="http://zone.secevery.com/article/976" rel="noopener noreferrer nofollow ugc">LDAP 注入（Injection）入门学习</a></p>
+<p><a href="https://www.from0to1.me/index.php/archives/71/" rel="noopener noreferrer nofollow ugc">LDAP安全 (LDAP注入与匿名访问)</a></p>
+<p><a href="https://www.jianshu.com/p/d94673be9ed0" rel="noopener noreferrer nofollow ugc">LDAP注入漏洞与防御</a></p>
+<p><a href="https://wooyun.js.org/drops/LDAP%E6%B3%A8%E5%85%A5%E4%B8%8E%E9%98%B2%E5%BE%A1%E5%89%96%E6%9E%90.html" rel="noopener noreferrer nofollow ugc">LDAP注入与防御剖析</a></p>
+<h1>0x07 广告</h1>
+<p>有兴趣一起收集exp的小伙伴，欢迎在下方留言 🥰</p>
+<p>项目地址：<a href="https://github.com/ParrotSec-CN/HellScream" rel="noopener noreferrer nofollow ugc">HellScream</a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

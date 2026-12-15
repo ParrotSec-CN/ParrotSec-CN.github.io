@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>废旧安卓机撸kali（无root） · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=10"><i class="dot" style="background:#738df2"></i>硬件相关</a></nav><h1>废旧安卓机撸kali（无root）</h1>
+<div class="summary">2020-03-20　·　2 条回复　·　3,646 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2020-03-20 00:11</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>请关注公众号bluepio，缓慢更新中。主要内容多是奇技淫巧</h1>
+<h1>家里有个爆屏安卓机。屏幕触控完全失灵。不过还能显示2/3。</h1>
+<h1>准备工具</h1>
+<ul>
+<li>OTG转接头</li>
+<li>鼠标</li>
+</ul>
+<h1>下载软件</h1>
+<h2>windows电脑</h2>
+<ul>
+<li>Total Control（控制手机）</li>
+<li>wsl（生成ssh公钥和进行ssh）</li>
+</ul>
+<h2>安卓手机</h2>
+<ul>
+<li>fv悬浮球（自动点击）</li>
+<li>termux</li>
+</ul>
+<h1>用电脑控制爆屏手机</h1>
+<p>先把鼠标插otg转换头上。otg插手机上。</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/ce20493582601f25bdbd8eb7346c67665a760ddb.jpeg" title="Cache_-34630824707fb59c." rel="noopener noreferrer nofollow ugc"><img alt="Cache_-34630824707fb59c." loading="lazy" src="../../../uploads/default/original/2X/c/ce20493582601f25bdbd8eb7346c67665a760ddb.jpeg" width="231"></a></div>
+<p>这时就可以勉强用鼠标操作手机了。</p>
+<ol>
+<li>进入设置点系统版本号五次打开开发者模式</li>
+<li>把有关usb调试的全打开，包括usb安装应用</li>
+<li>屏幕常亮不休眠等打开，删除锁屏密码后在开发者设置里选定跳过锁屏</li>
+</ol>
+<h2>自动点击</h2>
+<p>安装fv悬浮球。权限全打开。它在辅助工具里也有权限，打开</p>
+<p>里面有个脚本设置，点加号。</p>
+<p>先选流程控制，选间隔时间，调到25000</p>
+<p>再添加屏幕操作，按钮点击</p>
+<p>按钮点击上有个加号点一下，有个位置点击，添加</p>
+<p>点一下位置点击</p>
+<p>选到对话框可能会出现确认键的地方</p>
+<h2>连接电脑</h2>
+<p>电脑打开total control。把手机连上数据线插入电脑。</p>
+<p>这时手机屏幕会让确认usb调试信任。</p>
+<p>靠fv悬浮球了。没设准位置没点上确认请重设位置。</p>
+<p>确认后。会提示安装应用。记住安装按钮位置，拔数据线。</p>
+<p>fv悬浮球自动点击设好位置。插线。</p>
+<p>此法就可成功安装连接软件。</p>
+<p>安装好就连接上电脑了。</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/b/ba18ab03479e5e9c9cc4ec55caffdd4f8a534d70.jpeg" title="Cache_-6600f0f70b303158." rel="noopener noreferrer nofollow ugc"><img alt="Cache_-6600f0f70b303158." loading="lazy" src="../../../uploads/default/original/2X/b/ba18ab03479e5e9c9cc4ec55caffdd4f8a534d70.jpeg" width="230"></a></div>
+<h1>termux撸kali</h1>
+<p>termux不多说了，在酷安上下载安装就行了。别的地方的安装半天装不上。</p>
+<h2>ssh</h2>
+<p>termux只能用公钥ssh</p>
+<pre><code>apt install openssh
+sshd
+</code></pre>
+<p>端口是<code>8022</code></p>
+<p>wsl安装<code>sudo apt-get install openssh-server nano -y</code></p>
+<p>改ssh配置。<br>
+<code>sudo nano /etc/ssh/sshd_config</code></p>
+<pre><code># 为了避免与windows的ssh服务冲突，这里端口务必修改
+Port 2222 
+# Privilege Separation is turned on for security
+UsePrivilegeSeparation no
+# 登陆验证
+PasswordAuthentication yes
+</code></pre>
+<p>ctrl + x保存一下，重启服务</p>
+<pre><code>sudo service ssh restart
+</code></pre>
+<p>wsl输入<code>ssh-keygen</code><br>
+一路回车会在.ssh生成id_rsa.pub</p>
+<h3>回到termux</h3>
+<pre><code>scp -p 2222 wsl用户名@电脑ip:~/.ssh/id_rsa.pub ~/.ssh
+cat id_rsa.pub &gt;&gt; authorized_keys
+</code></pre>
+<p>不知道电脑ip用<code>ifconfig</code>看</p>
+<p>在termux输入<code>whoami</code>显示temux用户名，<code>ifconfig</code>显示IP</p>
+<p>在wsl输入<code>ssh -p 8022 用户名@ip</code></p>
+<p>** ssh成功**</p>
+<p><a class="photo" href="../../../uploads/default/original/2X/7/74bc29b1319269e46d335e3a77e2f895dce41fc1.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/7/74bc29b1319269e46d335e3a77e2f895dce41fc1.png" width="655"></a></p>
+<h2>换源</h2>
+<pre><code>apt install nano
+nano $PREFIX/etc/apt/sources.list
+</code></pre>
+<p>里面原本的东西在前面加个#<br>
+把下面的东西复制进去</p>
+<pre><code># The main termux repository:
+deb https://mirrors.tuna.tsinghua.edu.cn/termux stable main
+</code></pre>
+<p>ctrl ＋ x保存退出</p>
+<pre><code>apt update
+</code></pre>
+<h2>换pip源</h2>
+<pre><code>mkdir  ~/.pip/
+nano  ~/.pip/pip.conf
+</code></pre>
+<p>里面填入</p>
+<pre><code>[global]
+index-url = https://pypi.tuna.tsinghua.edu.cn/simple
+[install]
+trusted-host = https://pypi.tuna.tsinghua.edu.cn
+</code></pre>
+<h2>装proot</h2>
+<pre><code>apt install proot
+termux-chroot
+</code></pre>
+<p>每次打开termux都要输入<code>termux-chroot</code></p>
+<p>输入下面的指令安装atilo-cn</p>
+<pre><code>echo "deb [trusted=yes] https://yadominjinta.github.io/files/ termux extras" &gt;&gt; $PREFIX/etc/apt/sources.list
+pkg in atilo-cn
+</code></pre>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>images</td>
+<td>列出可用镜像</td>
+</tr>
+<tr>
+<td>remove</td>
+<td>移除本地的镜像</td>
+</tr>
+<tr>
+<td>pull</td>
+<td>拉取远程的镜像</td>
+</tr>
+<tr>
+<td>run</td>
+<td>运行镜像</td>
+</tr>
+<tr>
+<td>clean</td>
+<td>清除缓存</td>
+</tr>
+<tr>
+<td>help</td>
+<td>帮助</td>
+</tr>
+</tbody>
+</table>
+</div><p>想装什么装什么吧</p>
+<h2>大功告成，洗洗睡吧</h2></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/976711ead4454911ed982a9c4e11db072fe70b8b.png" alt=""><a class="author" href="../../../archive.html?author=nananna">nananna</a><time class="stamp">2020-03-20 11:52</time><a href="#p2" class="number">#2</a></div><div class="text"><p>termux 的 chroot 实际上用的是proot 吧.<br>
+说实话ptrace实现的proot的性能损失实在是有点大了</p>
+<p>外加:<br>
+termux-boot 这个app可以实现开机启动termux并启动某脚本<br>
+termux-api   这个app可以实现调用安卓的一些功能，比如拍照，显示对话框，录音，切换wifi状态等等</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/d/df45b4d20107a35ec9cc64a725bf6e9b0e701f88.jpeg" alt=""><a class="author" href="../../../archive.html?author=Thaoeu">Thaoeu</a><time class="stamp">2021-01-19 17:27</time><a href="#p3" class="number">#3</a></div><div class="text"><p>码住，回去试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=10">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

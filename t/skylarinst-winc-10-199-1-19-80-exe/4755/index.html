@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>skylarinst-winc(10.199.1.19_80).exe样本分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>skylarinst-winc(10.199.1.19_80).exe样本分析</h1>
+<div class="summary">2021-06-16　·　0 条回复　·　2,744 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-16 16:08</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>skylarinst-winc(10.199.1.19_80).exe样本分析</h1>
+<h2>基本信息</h2>
+<h3>样本概述</h3>
+<p>和大佬交流一下，由于刚接触go的样本，分析的有些偏，本篇文章主要以分析go样本的执行流程为主</p>
+<hr>
+<p>样本首次微步提交是2021-04-02，有的大佬已经分析过了，我仅是抱着学习的态度分析，该样本伪装成360天擎企业版程序的远控，go语言写的</p>
+<h3>样本发现日期</h3>
+<p>resources-stamp,0x6063CC52 (Wed Mar 31 09:11:46 2021)</p>
+<h3>样本类型</h3>
+<p>远控木马</p>
+<h3>样本文件大小/被感染文件变化长度</h3>
+<p>file-size,1693696 (bytes)</p>
+<h3>样本文件MD5校验值</h3>
+<p>md5,C54EB668CF76A37BF28F95C173770ADF</p>
+<h3>样本文件SHA1校验值</h3>
+<p>sha1,6D9113E72546CDDDE04E7E5C94D8846649627674</p>
+<h3>样本文件SHA256校验值</h3>
+<p>sha256,70917AAD216C48AF027A87395DFF4C831A34923CB94448D3C86B5DCFC79568C5</p>
+<h3>壳信息</h3>
+<p>使用die没有检测出来壳，<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3375ddb14083ffe03997608a40b7bf002f4a33de.png" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/3/3375ddb14083ffe03997608a40b7bf002f4a33de.png" width="690"></a><br>
+我们尝试切换扫描器，可以看出是go的样本go版本1.15.7<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/32ff6710b94c0f9d95f8e54cacccbafc5c729439.png" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/3/32ff6710b94c0f9d95f8e54cacccbafc5c729439.png" width="690"></a><br>
+我们使用exeinfo检测是go的<br>
+<a class="photo" href="../../../uploads/default/original/2X/2/291a78f9727df87f3f630f931038cd8705473f8d.png" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/2/291a78f9727df87f3f630f931038cd8705473f8d.png" width="690"></a></p>
+<h3>可能受到的威胁的系统</h3>
+<p>Windows</p>
+<h3>相关漏洞</h3>
+<p>未涉及</p>
+<h3>已知检测名称</h3>
+<p>skylarinst-winc(10.199.1.19_80).exe</p>
+<h2>被感染系统及网络症状</h2>
+<h3>文件系统变化</h3>
+<p>该样本没有创建或者删除什么文件<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/35cefd12116de3177ade0d2de9d31fe90000b32f.png" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/3/35cefd12116de3177ade0d2de9d31fe90000b32f.png" width="690"></a></p>
+<h3>注册表变化</h3>
+<p>这里我们看到，注册表基本没有变化<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/35cefd12116de3177ade0d2de9d31fe90000b32f.png" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/3/35cefd12116de3177ade0d2de9d31fe90000b32f.png" width="690"></a></p>
+<h3>网络症状</h3>
+<p>当样本执行的时候会访问<code>149.248.18.93</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/c/cf7a13050c8d02b038f7b45a5304cf2ff6bc0d48.png" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/2X/c/cf7a13050c8d02b038f7b45a5304cf2ff6bc0d48.png" width="690"></a><br>
+我们这里使用</p>
+<h2>详细分析/功能介绍</h2>
+<p>首先进行简单的字符串分析<br>
+我们通过字符串看出，该样本应该是从mac上构建的<br>
+<a class="photo" href="../../../uploads/default/original/2X/e/e50415f69c3ad81e5a1a1fd9852687c84ffe9a61.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/e/e50415f69c3ad81e5a1a1fd9852687c84ffe9a61.png" width="690"></a><br>
+构建的GOBUILDID<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/36cb1730c85731f666d78116c51f0b3b877d997b.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/3/36cb1730c85731f666d78116c51f0b3b877d997b.jpeg" width="690"></a><br>
+这些东西好像并没有什么用</p>
+<h3>静态分析</h3>
+<p>我们使用<code>IDAGOLANGHelper</code>插件，对ida分析出来的函数进行重命名<br>
+<a class="photo" href="../../../uploads/default/original/2X/b/b7dc7246ca8d8e2e2ab5992ee8a61cca651088e1.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/b/b7dc7246ca8d8e2e2ab5992ee8a61cca651088e1.jpeg" width="690"></a><br>
+首先分析<code>_rt0_amd64</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/e/ed6271fe1d2ffb151b5b4d51ba2b8d69df834636.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="27" loading="lazy" src="../../../uploads/default/original/2X/e/ed6271fe1d2ffb151b5b4d51ba2b8d69df834636.jpeg" width="502"></a><br>
+直接分析重点<code>runtime_osinit</code>,因为根据go的启动顺序，<code>runtime</code>会在<code>main</code>之前启动，他这里调用了一个函数<code>runtime_loadOptionalSyscalls</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3b6b95afeeb4334ee6947a7335158bd3bfe15378.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="28" loading="lazy" src="../../../uploads/default/original/2X/3/3b6b95afeeb4334ee6947a7335158bd3bfe15378.jpeg" width="679"></a><br>
+这块调用了一个windowsapi<code>LoadLibraryA</code>加载dll文件,然后调用<code>runtime_windowsFindfunc</code>函数，调用<code>GetProcAddress</code>获取程序地址，<br>
+<a class="photo" href="../../../uploads/default/original/2X/c/ceecafa96142febd68086b83994c00be5d902f42.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="29" loading="lazy" src="../../../uploads/default/original/2X/c/ceecafa96142febd68086b83994c00be5d902f42.jpeg" width="597"></a><br>
+调用<code>runtime_windowsLoadSystemLib</code>函数，调用api获取当前程序的路径<br>
+<a class="photo" href="../../../uploads/default/original/2X/0/007773b0b56c89ef5f5d905af4d99e5ac4ed8f91.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="30" loading="lazy" src="../../../uploads/default/original/2X/0/007773b0b56c89ef5f5d905af4d99e5ac4ed8f91.jpeg" width="690"></a> <a class="photo" href="../../../uploads/default/original/2X/6/6661d871fa939be3fcdfc5f68832946e61b806ae.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="31" loading="lazy" src="../../../uploads/default/original/2X/6/6661d871fa939be3fcdfc5f68832946e61b806ae.jpeg" width="600"></a><br>
+再往下，调用<code>runtime_initWine</code>实现wine沙箱检测<br>
+<a class="photo" href="../../../uploads/default/original/2X/b/bcb480e5c0c71065bd52b53a45d2da455ca3456e.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="32" loading="lazy" src="../../../uploads/default/original/2X/b/bcb480e5c0c71065bd52b53a45d2da455ca3456e.jpeg" width="690"></a><br>
+这就是我们之前将样本投递到微步中为什么显示反检测技术的原因<br>
+<a class="photo" href="../../../uploads/default/original/2X/f/f7a7cd065c297439e9d4277ce850e0672d9b6ab3.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="33" loading="lazy" src="../../../uploads/default/original/2X/f/f7a7cd065c297439e9d4277ce850e0672d9b6ab3.jpeg" width="354"></a><br>
+调用了一系列的api,比如<code>SetConsoleCtrlHandler</code>,<code>GetSystemInfo</code>,<code>SetProcessPriorityBoost</code>等等<br>
+入口函数<code>main_main</code>,首先是个jbe跳转，为了平衡栈，会有个小于等于跳转，进行个字符串转字节的转换，然后在进行十六进制的解码<br>
+<a class="photo" href="../../../uploads/default/original/2X/d/d146912560b56fc0599aeef9b5406680c0076f05.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/d/d146912560b56fc0599aeef9b5406680c0076f05.jpeg" width="690"></a><br>
+有个ja高于的跳转，这里分析跳转的作用应该是判断动态堆栈的大小，去申请或者回收堆栈，<br>
+<a class="photo" href="../../../uploads/default/original/2X/b/bf61bec67ef41a59bb55c3e80f32b3469b1888c0.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/b/bf61bec67ef41a59bb55c3e80f32b3469b1888c0.jpeg" width="612"></a><br>
+跟进函数发现部分ida没有分析出来<br>
+<a class="photo" href="../../../uploads/default/original/2X/4/4cadb361f860bc154a508d15458d2352fd6d9f69.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/4/4cadb361f860bc154a508d15458d2352fd6d9f69.jpeg" width="690"></a><br>
+如果低于，调用<code>runtime_newobject</code>这个函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/4/41a2bf7569644d10d5ba2656644e1961704c4830.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/4/41a2bf7569644d10d5ba2656644e1961704c4830.jpeg" width="640"></a><br>
+通过<code>runtime_morestack_noctxt</code>和<code>runtime_mallocgc</code>去申请函数运行所需要的大小，直到满足条件<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a3206a6a2bf751d542a310b56a1b5a08935f9784.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/a/a3206a6a2bf751d542a310b56a1b5a08935f9784.jpeg" width="690"></a><br>
+调用了一个标准库，然后jz非空判断，如果为空则执行报错处理，如果不为空就继续执行<code>loc_4A90C9</code>,这块有个不高于的跳转，高于就执行<code>loc_4A918F</code>，应该也是维持堆栈平衡<br>
+<a class="photo" href="../../../uploads/default/original/2X/8/8d260fde658252d81cf5616254400e623d8768f8.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/8/8d260fde658252d81cf5616254400e623d8768f8.jpeg" width="650"></a><br>
+如果小于等于就继续执行，去申请函数运行所需要的堆栈大小，直到满足条件为止，调用标准库与底层交互，然后异常判断，调用<code>syscall_Syscall</code>这个函数，这个函数应该是样本主要功能的入口，<br>
+<a class="photo" href="../../../uploads/default/original/2X/f/f808a35016d37b1aa698170fd16bf01a33616700.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/f/f808a35016d37b1aa698170fd16bf01a33616700.jpeg" width="594"></a><br>
+这里我们看到，调用了一个<code>runtime_cgocall</code>这样的函数，这是一个go操作c的库<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/ad4a1092bea13efcba0123a3d25272ec4e2b6b12.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="16" loading="lazy" src="../../../uploads/default/original/2X/a/ad4a1092bea13efcba0123a3d25272ec4e2b6b12.jpeg" width="591"></a><br>
+这一整块都是go调用c过程，包括gcc编译，回调，栈处理，所以不分析了<br>
+然后再往下，就是call了一个<code>runtime_unlockOSThread</code>,<br>
+<a class="photo" href="../../../uploads/default/original/2X/3/34cadf749f873c845847828c8c76323da4d694bb.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="17" loading="lazy" src="../../../uploads/default/original/2X/3/34cadf749f873c845847828c8c76323da4d694bb.jpeg" width="293"></a><br>
+这个函数主要起到解锁线程的作用，我通过看go的官方文档发现，go操作c然后解锁线程等一系列操作比较平常，我们分析到这，发现结束了，没有发现样本主要程序，根据上边的分析，应该是先解密，然后go操作c去生成什么东西，然后其他的包在调用生成的文件进行其他操作，我们继续分析其他入口函数<br>
+我们将ida中的函数列表按照字母顺序排序<br>
+<a class="photo" href="../../../uploads/default/original/2X/1/108a83f50265e8d6af358d4791536512ad6e07d7.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/1/108a83f50265e8d6af358d4791536512ad6e07d7.jpeg" width="262"></a><br>
+根据我们之前对于goruntime的研究，我们继续分析<code>main_init</code>这个函数，<br>
+<a class="photo" href="../../../uploads/default/original/2X/e/e2d14ffbd561662d97523006ccc70dfc2744a87e.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/e/e2d14ffbd561662d97523006ccc70dfc2744a87e.jpeg" width="530"></a><br>
+上来jbe跳转平衡栈,然后调用<code>syscall_MustLoadDLL</code>加载dll文件，具体加载什么dll文件估计得动态才能知道，我们简单跟一下这个函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a6e5240a0776a8fa5f30bffd4e9c3578c4e7eb66.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/a/a6e5240a0776a8fa5f30bffd4e9c3578c4e7eb66.jpeg" width="503"></a><br>
+这边<code>syscall_LoadDLL</code>这个函数<br>
+<a class="photo" href="../../../uploads/default/original/2X/2/2a3286fb113997e52bd8697eb74640c6dd8edb4b.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/2/2a3286fb113997e52bd8697eb74640c6dd8edb4b.jpeg" width="690"></a><br>
+<code>48 89 8C 24 90 00 00 00</code>以上应该是传入什么数据然后转换成UTF-16，通过<code>runtime_mapaccess1_faststr</code>读取数据,再往下有个jz跳转，如果为0就直接跳转<code>syscall_loadlibrary</code>，不为0继续执行上边的运算，然后跳转到<code>syscall_loadsystemlibrary</code>，<code>syscall_loadlibrary</code>和<code>syscall_loadsystemlibrary</code>作用应该是一致的只不过<code>syscall_loadsystemlibrary</code>多了一些异常处理，我们这里继续跟一下<code>syscall_loadlibrary</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a5e235ae8c2894d2dd1d0ce7258f0407b7ecc737.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/a/a5e235ae8c2894d2dd1d0ce7258f0407b7ecc737.jpeg" width="623"></a><br>
+我们这里看到调用了一个windows的api是<code>LoadLibraryW</code>我们一会可以尝试在此下断看看他具体加载了什么dll文件，再往下分析就是各种内存回收机制<br>
+我们继续分析<code>main_main</code>，可以看到这个字符串就是cs的shellcode，在VirtualAlloc下断进行调试<br>
+<a class="photo" href="../../../uploads/default/original/2X/d/d14c08d1400421d740402bb2b78fbf72263dce63.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="43" loading="lazy" src="../../../uploads/default/original/2X/d/d14c08d1400421d740402bb2b78fbf72263dce63.jpeg" width="690"></a><br>
+我们继续分析<code>os_init</code>，我们发现这个函数没有交叉引用，我们根据以上猜测，该函数应该是在<code>main_main</code>之前启动，<br>
+<a class="photo" href="../../../uploads/default/original/2X/9/90ba340cda88216129f078f006585c2b76da2197.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/9/90ba340cda88216129f078f006585c2b76da2197.jpeg" width="570"></a><br>
+前边是一些异常处理包括，文件打开，权限异常等等，然后我们继续分析<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/a6be02cc29885f80d9f94fcc0a8b0d1c009cd584.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="25" loading="lazy" src="../../../uploads/default/original/2X/a/a6be02cc29885f80d9f94fcc0a8b0d1c009cd584.jpeg" width="600"></a><br>
+我看们看到<code>syscall_GetConsoleMode</code>h和<code>syscall_GetFileType</code>，联想到我们在文件系统变化，火绒剑有监测到该样本有<code>exec_create</code>的动作，执行的参数<code>parent_pid:5-36 cmdline</code>不谋而合，所以这块就应该是释放文件的过程<br>
+然后我们继续分析<code>os_init_0</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/8/8e63a58b2f00b0c0c27ab9b2c4cb9ffdbb6f6123.jpeg" rel="noopener noreferrer nofollow ugc"><img alt="26" loading="lazy" src="../../../uploads/default/original/2X/8/8e63a58b2f00b0c0c27ab9b2c4cb9ffdbb6f6123.jpeg" width="677"></a><br>
+这块看到，与上边的不谋而合，更加确定了我们的猜测</p>
+<h2>动态分析</h2>
+<p>加载<code>kernel32.dll</code>为样本程序运行提供环境<br>
+<a class="photo" href="../../../uploads/default/original/2X/1/1ed93ca4a4a9a16cad34851d602ec2ce9e287606.png" rel="noopener noreferrer nofollow ugc"><img alt="35" loading="lazy" src="../../../uploads/default/original/2X/1/1ed93ca4a4a9a16cad34851d602ec2ce9e287606.png" width="690"></a><br>
+加载<code>winmm.dll</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/b/b0b8bdb51c3796dc0035d8bbf93fb89fb15e94e0.png" rel="noopener noreferrer nofollow ugc"><img alt="36" loading="lazy" src="../../../uploads/default/original/2X/b/b0b8bdb51c3796dc0035d8bbf93fb89fb15e94e0.png" width="635"></a><br>
+加载<code>ws2_32.dll</code>，用于样本联网提供socket服务<br>
+<a class="photo" href="../../../uploads/default/original/2X/a/adca1f281fb8fb51e890d35b9c7158e1f6a19cd5.png" rel="noopener noreferrer nofollow ugc"><img alt="37" loading="lazy" src="../../../uploads/default/original/2X/a/adca1f281fb8fb51e890d35b9c7158e1f6a19cd5.png" width="690"></a><br>
+获取wine版本，反沙箱的一种机制<br>
+加载<code>winnet.dll</code>，符合cs的beacon的加载执行过程<br>
+<a class="photo" href="../../../uploads/default/original/2X/5/51aae96f347f556a0bfe537a8e3ab81374d89cc4.png" rel="noopener noreferrer nofollow ugc"><img alt="40" loading="lazy" src="../../../uploads/default/original/2X/5/51aae96f347f556a0bfe537a8e3ab81374d89cc4.png" width="690"></a><br>
+连接C2<br>
+<a class="photo" href="../../../uploads/default/original/2X/d/d3b8c0cf27024650597f7ec1b73b815d744be05c.png" rel="noopener noreferrer nofollow ugc"><img alt="41" loading="lazy" src="../../../uploads/default/original/2X/d/d3b8c0cf27024650597f7ec1b73b815d744be05c.png" width="690"></a> <a class="photo" href="../../../uploads/default/original/2X/f/f10958d7fdac70d863858cd581d6608b06232526.png" rel="noopener noreferrer nofollow ugc"><img alt="42" loading="lazy" src="../../../uploads/default/original/2X/f/f10958d7fdac70d863858cd581d6608b06232526.png" width="690"></a></p>
+<h2>相关服务器信息分析</h2>
+<p>149.248.18.93</p>
+<h2>参考链接</h2>
+<p></p><aside class="onebox">
+<header>
+
+<a href="https://www.yuque.com/p1ut0/qtmgyx/zmn5tp" rel="noopener noreferrer nofollow ugc">yuque.com</a>
+</header>
+<article>
+
+<h3><a href="https://www.yuque.com/p1ut0/qtmgyx/zmn5tp" rel="noopener noreferrer nofollow ugc">小记-golang恶意样本分析 · 语雀</a></h3>
+<p>golang解析原始样本MD5：c54eb668cf7...</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://s.threatbook.cn/report/file/70917aad216c48af027a87395dff4c831a34923cb94448d3c86b5dcfc79568c5/?sign=history&amp;env=win7_sp1_enx64_office2013" rel="noopener noreferrer nofollow ugc">s.threatbook.cn</a>
+</header>
+<article>
+
+<h3><a href="https://s.threatbook.cn/report/file/70917aad216c48af027a87395dff4c831a34923cb94448d3c86b5dcfc79568c5/?sign=history&amp;env=win7_sp1_enx64_office2013" rel="noopener noreferrer nofollow ugc">微步在线云沙箱</a></h3>
+</article>
+
+<div></div>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

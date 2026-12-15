@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Win系统和parrot双硬盘双系统分开引导启动 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>Win系统和parrot双硬盘双系统分开引导启动</h1>
+<div class="summary">2017-08-23　·　5 条回复　·　7,084 次浏览　支援文档</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/f92d611e63f52a6d536994f7433f9b5375edc94a.jpg" alt=""><a class="author" href="../../../archive.html?author=elliot">elliot</a><time class="stamp">2017-08-23 01:51</time><a href="#p1" class="number">#1</a></div><div class="text"><p><em>题记：之前论坛已经有怎样安装双系统的教程了，我这又搞了一个双系统，其实我目的很简单-----我不想开机的时候就出现一个硕大的画面告诉别人我有俩系统。说白了还是个隐私问题。所以我就想了这么一个办法，完成后的效果我用图表示一下</em><br>
+<a class="photo" href="../../../uploads/default/original/1X/28a450972eb999739dbf4fb9e63c25c25dea7c74.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/28a450972eb999739dbf4fb9e63c25c25dea7c74.png" width="539"></a></p>
+<p>#<code>下面就说一下具体怎么来实现</code>#</p>
+<hr>
+<p><span class="">#1、前提准备</span></p>
+<p>首先你需要有两块硬盘，一块干净的硬盘，另一块就是你电脑现在所用的硬盘。一套拆机螺丝刀。然后把新硬盘装在机器上，设置优先启动硬盘为你现在正在用的硬盘，第二启动硬盘为那块新硬盘。这些都做完了以后就可以正式开始了。</p>
+<p><span class="">#2、开始</span><br>
+#<span class="">#2</span>.1、环境准备<br>
+**（1）**首先制作启动U盘，（制作U盘启动的软件很多，这里我用的是poweriso，你可以根据自己的习惯选择自己喜欢的）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/eea336adaf48cb08b4bb68c8a1ca7bd13318ffcc.png" title="1.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/eea336adaf48cb08b4bb68c8a1ca7bd13318ffcc.png" width="690"></a></div>
+<p>**（2）**用硬盘分区软件把新的硬盘格式化，分区都删掉。只保留一张空盘。如果你硬盘资源比较紧张，可以拿出这个硬盘的一部分来格式化成空盘用来存放linux系统。这样做的目的是为了装linux的时候分区更加简单明了。<br>
+<a class="photo" href="../../../uploads/default/original/1X/4746abbfded4e161cbc524de3337bcc99f1d4883.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/4746abbfded4e161cbc524de3337bcc99f1d4883.png" width="327"></a></p>
+<p>**（3）**前两条工作做完以后，就该关机了。关掉你的电脑，拿出螺丝刀拆机。把装有win系统的硬盘拆下来。（对，就像我这样，拆拆拆）这样做的目的是为了防止linux把启动项和win放在一起，其实就是为了欺骗linux告诉它我就你一个系统，把启动项装自己硬盘上就行了。别琢磨着找windows了。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/9b58c79c3ba8bea7a0405014028cd977fcb60073.jpg" title="5.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/9b58c79c3ba8bea7a0405014028cd977fcb60073.jpg" width="690"></a></div>
+<p>#<span class="">#2</span>.2、系统安装</p>
+<p>**（1）**电脑上插上U盘，开机，选择从USB启动。一气呵成。就会看到可爱的“鹦鹉”启动界面。别啰嗦直接选择linstall安装，图形化安装还是命令行安装随你高兴。（原谅我手机的五毛画质）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/fcdc0acac314a53aa7abf46cc95169c229ebc948.jpg" title="6.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/fcdc0acac314a53aa7abf46cc95169c229ebc948.jpg" width="690"></a></div>
+<p>**（2）**然后一路装系统，安装系统这里其实就是个debian的系统安装，如果你真不会，在虚拟机里照着百度里的教程走上两遍就妥妥的了。这里我只说一个比较重要的地方。<strong>分区</strong>，之前让你把硬盘完全格成一张空碟就是为了方便这里。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/ba752b1541688c8c4f7274462c2c465e71c68821.jpg" title="7.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/ba752b1541688c8c4f7274462c2c465e71c68821.jpg" width="690"></a></div><br>
+这里是不是一眼就能看到一个空闲的空间，注意别看成U盘的空闲空间，是硬盘的，大的那个。这样就不必害怕在linux里面分区分错的尴尬了。
+<p>直接选择那个空闲空间，进去之后有个自动分区。选择以后，系统就会自动分区，自动格成自己需要的分区格式。到这里还没保存，可以随时取消，一定要仔细检查自己的分区。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/3c592f50bcb1b5f40152fd62dfa551b69a5bebfa.jpg" title="8.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/3c592f50bcb1b5f40152fd62dfa551b69a5bebfa.jpg" width="690"></a></div>
+<p>**（3）**确认分区之后并保存之后系统就开始安装了。看到这个画面了就舒舒服服的喝喝茶，看看电视什么的。差不多得二十分钟，反正我的用了这么长时间，看你电脑配置的。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/920d1646012c70883a7028f17ef2e953e275bfc0.jpg" title="9.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/920d1646012c70883a7028f17ef2e953e275bfc0.jpg" width="690"></a></div>
+<p>等这条线跑完之后系统会让你设置个root密码新建个账户什么的，这些看个人心情随便来，但是别忘了就行。</p>
+<p><strong><code>注意！！后面系统会提示你看起来这是唯一的操作是否将引导安装在主硬盘上，这里选是，（不然我费那么大劲拆机干吗，不就是为了骗你这个嘛）然后在选择引导安装位置上选择你的硬盘，千万别选成U盘，后面有标识，看仔细了。</code></strong></p>
+<p>**（4）**之后电脑就提示你重启了，重启之后先选择从第二硬盘启动，看看“鹦鹉”是不是养起来了。如果能进去系统，那么就没问题。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/fd69b1329bcd6ff24d7a64c4bb6afdead8b25104.jpg" title="13.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/fd69b1329bcd6ff24d7a64c4bb6afdead8b25104.jpg" width="690"></a></div>
+<p>**（5）**最后把原来的硬盘装回去，螺丝刀收拾干净。--------------但是到这还没完。</p>
+<p><span class="">#3、最后的调试</span><br>
+（1）先试一下原来的win系统还能不能正常启动和使用，确认之后重启，选择从第二块硬盘启动看看linux是不是能正常启动。这个时间你会发现启动不了。<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/5c4b9806b3712078ebe25518038b9268a0f6608b.jpg" title="12.jpg" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/5c4b9806b3712078ebe25518038b9268a0f6608b.jpg" width="690"></a></div>
+<p>（2）别急，把你做的U盘启动盘插回去，ctrl+alt+del重启一下，进入到live系统，打开gparted分区工具，照着我图上的做。（这里很重要）<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/f4782302cbf5e316396d90d70a33ebd30966e17d.png" title="33.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/f4782302cbf5e316396d90d70a33ebd30966e17d.png" width="690"></a></div>
+<p>（3）接着找到你第二块硬盘里面的linux系统文件（找你硬盘里的别找成U盘的live系统的）找到以下路径  /./boot/grub 在这个目录下先把grub.cfg文件备份一个出来，备份到别的位置，改一下名字。然后用编辑器打开/./boot/grub下的grub.cfg文件，找到如图三个位置。<br>
+<a class="photo" href="../../../uploads/default/original/1X/4958963f5793533d2c42cbd7135da256f1739be8.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/4958963f5793533d2c42cbd7135da256f1739be8.png" width="570"></a><br>
+<a class="photo" href="../../../uploads/default/original/1X/263ffe796d6f316b161a9112f944b68595229e24.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/263ffe796d6f316b161a9112f944b68595229e24.png" width="582"></a><br>
+<a class="photo" href="../../../uploads/default/original/1X/31032bf51af9dc0be63080aa951256c0ed5002ee.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/31032bf51af9dc0be63080aa951256c0ed5002ee.png" width="570"></a></p>
+<p>这里需要说明一下，图上三处划着红框的地方显示可能会有所不同，可以理解为相当于两个版本吧，例如第一张图的样子可以理解成版本一，显示的是root=UUID=，如果你的grub文件这三个地方显示是UUID的就麻烦点，需要把root=后面的那一长串删掉一直删到 or single的地方，换成之前分区工具里面让你记下的盘符。（例如：root=UUID=12345678765543321 or single换成root=/dev/sda1 or single） 后两张图可以理解为版本二的，这个相对简单点，（例如：root=/dev/sdb1替换成root=/dev/sda1）这里替换的也是之前让你记下的盘符，这两个版本都是三处需要替换，具体位置可以看我图上的位置。完成之后 wq! 强制保存。然后关机，拔掉U盘，开机，从第二硬盘启动，这样就顺利的进入系统了。</p>
+<hr>
+<p>至此这个双系统双硬盘分开引导就完成了（原谅我不会起名）</p>
+<p>另：修改grub的三处地方再补充一个简单明了的图<br>
+<a class="photo" href="../../../uploads/default/original/1X/1c484ad997acddab9e963d855f3ac424dc7270c2.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/1c484ad997acddab9e963d855f3ac424dc7270c2.png" width="573"></a></p>
+<hr>
+<p>水平有限，各位将就着看吧。</p>
+<p>感谢Sid Vicious的鼓励和支持，我会把菜做好的。</p>
+<pre><code>                                                 -- 一个厨子写的电脑文档</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2017-12-01 16:34</time><a href="#p3" class="number">#3</a></div><div class="text"><p>回复一个稍LOW稍简单的方式：<br>
+正常安装双系统以后，在 /etc/default/grub前几行加入或设置：</p>
+<hr>
+<pre><code>GRUB_HIDDEN_TIMEOUT=3
+GRUB_HIDDEN_TIMEOUT_QUIET=true
+GRUB_DEFAULT=0
+</code></pre>
+<hr>
+<p>root权限编辑保存以后，执行 <code>sudo update-grub</code></p>
+<p>以上配置的结果将是在开机启动的时候：</p>
+<ul>
+<li>
+<pre><code>如果静静的等，则从BIOS黑屏直接进入默认GRUB_DEFAULT序号的系统（过程在屏幕上是QUIET不可见的）；
+</code></pre>
+</li>
+<li>
+<pre><code>如果按了ESC，则显示系统列表的菜单（需要在GRUB_HIDDEN_TIMEOUT秒内按ESC）。</code></pre>
+</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-12-01 19:52</time><a href="#p4" class="number">#4</a></div><div class="text"><p>话说针对不想显示出来linux启动项界面，我也有一个比较low的办法，就是用uefi安装win10后，关了bios中的secruity啥的，好像是这个名字，让他变成disabled，然后装parrot，装完之后重启，F12，把parrot的启动顺序调到最后，进入bios把secruity啥的那个打开，就不会有linux启动项的界面了。如果想用parrot，就关了secruity，F12到启动顺序里启动parrot或者把parrot位置放在最上面重启都行。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-12-02 00:16</time><a href="#p5" class="number">#5</a></div><div class="text"><p>开启Bios中的安全启动<code>secure boot</code>应该是最简单的方法。。不过预装了win10的电脑这个设定好像默认都是开的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2017-12-02 10:43</time><a href="#p6" class="number">#6</a></div><div class="text"><p>装系统的时候关了就好了嘛:laughing:</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/f92d611e63f52a6d536994f7433f9b5375edc94a.jpg" alt=""><a class="author" href="../../../archive.html?author=elliot">elliot</a><time class="stamp">2017-12-06 22:04</time><a href="#p7" class="number">#7</a></div><div class="text"><p>其实我这是个弯路子，双硬盘的情况下安装的时候直接把linux的启动引导装在第二块硬盘就可以了，设置启动顺序。OK完事</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

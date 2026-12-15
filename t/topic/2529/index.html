@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>以太坊私链搭建 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>以太坊私链搭建</h1>
+<div class="summary">2019-01-29　·　4 条回复　·　3,860 次浏览　ethereum</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-01-29 11:18</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>以太坊私链搭建</h1>
+<h2>系统环境</h2>
+<p><code>Ubuntu16.04</code></p>
+<h2>安装以太坊客户端</h2>
+<h3>PPA 直接安装</h3>
+<p>安装依赖：</p>
+<pre><code>apt install software-properties-common
+</code></pre>
+<p>添加以太坊源：</p>
+<pre><code>add-apt-repository -y ppa:ethereum/ethereum
+apt update
+</code></pre>
+<p>安装 go-ethereum：</p>
+<pre><code>apt install ethereum
+</code></pre>
+<p><code>geth version</code>查看是否安装成功。</p>
+<h3>源码安装</h3>
+<h4>配置 Go 语言环境</h4>
+<pre><code>wget https://storage.googleapis.com/golang/go1.9.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.9.linux-amd64.tar.gz
+</code></pre>
+<p>编辑  <code>/etc/profile</code> 或 <code>$HOME/.profile，</code>追加环境变量：</p>
+<pre><code>export PATH=$PATH:/usr/local/go/bin
+</code></pre>
+<p>编辑 $HOME/profile 或 $HOME/.bashrc，追加go 工作目录环境变量：</p>
+<pre><code>export GOPATH=$HOME/gopath
+</code></pre>
+<h3>下载和编译 Geth</h3>
+<p>安装 C 编译器：</p>
+<pre><code>apt install -y build-essential
+</code></pre>
+<p>下载最新源码：</p>
+<pre><code>git clone https://github.com/ethereum/go-ethereum
+</code></pre>
+<p>编译安装：</p>
+<pre><code>cd go-ethereum
+make geth
+</code></pre>
+<p>geth version 查看是否安装成功。按照上述，追加变量</p>
+<h2>Solidity 编译器安装</h2>
+<h3>PPA 直接安装</h3>
+<pre><code>add-apt-repository ppa:ethereum/ethereum
+apt update
+apt install solc
+</code></pre>
+<p>官方推荐浏览器的IDE：<code>Remix</code><a href="https://remix.ethereum.org%60%60%60" rel="noopener noreferrer nofollow ugc">https://remix.ethereum.org```</a></p>
+<h2>私有链搭建</h2>
+<h3>配置初始状态</h3>
+<p>定义区块，区块信息写在JSON的配置文件里。比如；</p>
+<pre><code>{
+  "config": {
+    "chainID": 1024,
+    "homesteadBlock": 0,
+    "eip155Block": 0,
+    "eip158Block": 0
+  },
+  "alloc": {},
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "difficulty": "0x400",
+  "extraData": "0x0",
+  "gasLimit": "0x2fefd8",
+  "nonce": "0xdeadbeefdeadbeef",
+  "mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "timestamp": "0x00"
+}
+</code></pre>
+<p>Geth 1.6+以太坊提供一个区块的向导工具：puppeth。并提供更适合在私有链使用的CliquePoA共识算法</p>
+<h3>初始化：写入区块</h3>
+<p>初始化区块，将上面的区块信息写入到链中。新建目录存放区块链数据，<br>
+目录结构应该为：</p>
+<pre><code>privatechain
+├── data0
+└── genesis.json
+</code></pre>
+<p>cd到privatechain 中，执行初始化命令：</p>
+<pre><code>cd privatechain
+geth --datadir data0 init genesis.json
+</code></pre>
+<p>geth init，表示初始化区块链，命令可以带有选项和参数</p>
+<p>以上操作将会读取 genesis.json 文件，根据其内容，将区块写到区块链中。如果输出一下内容，说明初始化成功</p>
+<pre><code>WARN [01-29|11:01:09] No etherbase set and no accounts found as default
+INFO [01-29|11:01:09] Allocated cache and file handles         database=/root/work/privatechain/data0/geth/chaindata cache=16 handles=16
+INFO [01-29|11:01:09] Writing custom genesis block
+INFO [01-29|11:01:09] Successfully wrote genesis state         database=chaindata                                    hash=84e71d…97246e
+INFO [01-29|11:01:09] Allocated cache and file handles         database=/root/work/privatechain/data0/geth/lightchaindata cache=16 handles=16
+INFO [01-29|11:01:09] Writing custom genesis block
+INFO [01-29|11:01:09] Successfully wrote genesis state         database=lightchaindata                                    hash=84e71d…97246e
+</code></pre>
+<p>初始化成功后，会在数据目录 data0 中生成 geth 和 keystore 两个文件夹，<br>
+此时目录结构应该为：</p>
+<pre><code>privatechain
+├── data0
+│   ├── geth
+│   │   ├── chaindata
+│   │   │   ├── 000001.log
+│   │   │   ├── CURRENT
+│   │   │   ├── LOCK
+│   │   │   ├── LOG
+│   │   │   └── MANIFEST-000000
+│   │   └── lightchaindata
+│   │       ├── 000001.log
+│   │       ├── CURRENT
+│   │       ├── LOCK
+│   │       ├── LOG
+│   │       └── MANIFEST-000000
+│   └── keystore
+└── genesis.json
+</code></pre>
+<p>其中 <code>geth/chaindata</code>中存放的是区块数据，keystore 中存放的是账户数据。</p>
+<h3>启动私有链节点</h3>
+<p>初始化完成后，就有了一条自己的私有链，之后就可以启动自己的私有链节点并做一些操作<br>
+启动节点并进入交互式控制台</p>
+<pre><code>geth --identity "TestNode" --rpc --rpcport "8545" --datadir data0 --port "30303" --nodiscover console
+</code></pre>
+<p>参数说明如下：</p>
+<pre><code>–identity：指定节点 ID；
+–rpc：表示开启 HTTP-RPC 服务；
+–rpcport：指定 HTTP-RPC 服务监听端口号（默认为 8545）；
+–datadir：指定区块链数据的存储位置；
+–port：指定和其他节点连接所用的端口号（默认为 30303）；
+–nodiscover：关闭节点发现机制，防止加入有同样初始配置的陌生节点。
+</code></pre>
+<p>运行上面的命令后，就启动了区块链节点并进入了该节点的控制台：</p>
+<pre><code>...
+Welcome to the Geth JavaScript console!
+
+instance: Geth/TestNode/v1.6.7-stable-ab5646c5/linux-amd64/go1.8.1
+ modules: admin:1.0 debug:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+</code></pre>
+<p>这个是一个交互式 JavaScript环境，能执行 JavaScript 代码，在这个环境里也内置一些用来操作以太坊的 JavaScript 对象，<br>
+比如：</p>
+<pre><code>eth：包含一些跟操作区块链相关的方法；
+net：包含一些查看p2p网络状态的方法；
+admin：包含一些与管理节点相关的方法；
+miner：包含启动&amp;停止挖矿的一些方法；
+personal：主要包含一些管理账户的方法；
+txpool：包含一些查看交易内存池的方法；
+web3：包含了以上对象，还包含一些单位换算的方法。
+</code></pre>
+<h3>控制台操作</h3>
+<p>常用命令有：</p>
+<pre><code>personal.newAccount()：创建账户；
+personal.unlockAccount()：解锁账户；
+eth.accounts：枚举系统中的账户；
+eth.getBalance()：查看账户余额，返回值的单位是 Wei（Wei 是以太坊中最小货币面额单位，类似比特币中的聪，1 ether = 10^18 Wei）；
+eth.blockNumber：列出区块总数；
+eth.getTransaction()：获取交易；
+eth.getBlock()：获取区块；
+miner.start()：开始挖矿；
+miner.stop()：停止挖矿；
+web3.fromWei()：Wei 换算成以太币；
+web3.toWei()：以太币换算成 Wei；
+txpool.status：交易池中的状态；
+admin.addPeer()：连接到其他节点；
+</code></pre>
+<p>这些命令都能 Tab 键自动补全，所以没必要全部记住<br>
+例如：</p>
+<pre><code>一、创建账户
+&gt; personal.newAccount()
+Passphrase:
+Repeat passphrase:
+"0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802"
+&gt; INFO [01-29|11:07:44] New wallet appeared                     url=keystore:///root/work/privatech… status=Locked
+</code></pre>
+<p>输入两遍密码后，会生成账户地址。</p>
+<p>再创建一个账户：</p>
+<pre><code>&gt; personal.newAccount()
+Passphrase:
+Repeat passphrase:
+"0x02bee2a1582bbf58c42bbdfe7b8db4685d4d4c62"
+&gt; INFO [01-29|11:08:15] New wallet appeared                     url=keystore:///root/work/privatech… status=Locked
+</code></pre>
+<p>查看刚刚创建的两个账户：</p>
+<pre><code>&gt; eth.accounts
+["0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802", "0x02bee2a1582bbf58c42bbdfe7b8db4685d4d4c62"]
+</code></pre>
+<h3>查看账户余额</h3>
+<pre><code>&gt; eth.getBalance(eth.accounts[0])
+0
+&gt; eth.getBalance(eth.accounts[1])
+0
+</code></pre>
+<h3>启动&amp;停止挖矿</h3>
+<p>启动挖矿：</p>
+<pre><code>&gt; miner.start(1)
+</code></pre>
+<p>Tips：第一次启动挖矿会先生成挖矿所需的 DAG 文件，这个过程有点慢，等进度达到 100% 后，就会开始挖矿，此时屏幕会被挖矿信息刷屏。<br>
+停止挖矿，在 console 中输入：</p>
+<pre><code>&gt; miner.stop()
+</code></pre>
+<p>挖到一个区块会奖励5个以太币，挖矿所得的奖励会进入矿工的账户，这个账户叫做 coinbase，默认情况下 coinbase 是本地账户中的第一个账户，可以通过 <code>miner.setEtherbase()</code> 将其他账户设置成 <code>coinbase</code>。</p>
+<h3>发送交易</h3>
+<p>目前，账户 0 已经挖到了 3 个块的奖励，账户 1 的余额还是0：</p>
+<pre><code>&gt; eth.getBalance(eth.accounts[0])
+15000000000000000000
+&gt; eth.getBalance(eth.accounts[1])
+0
+</code></pre>
+<p>我们要从账户 0 向账户 1 转账，所以要先解锁账户 0，才能发起交易：</p>
+<pre><code>&gt; personal.unlockAccount(eth.accounts[0])
+Unlock account 0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802
+Passphrase: 
+true
+</code></pre>
+<p>发送交易，账户 0 -&gt; 账户 1：</p>
+<pre><code>&gt; amount = web3.toWei(5,'ether')
+"5000000000000000000"
+&gt; eth.sendTransaction({from:eth.accounts[0],to:eth.accounts[1],value:amount})
+INFO [01-29|11:09:12] Submitted transaction                    fullhash=0x9f5e61f3d686f793e2df6378d1633d7a9d1df8ec8c597441e1355112d102a6ce recipient=0x02bee2a1582bbf58c42bbdfe7b8db4685d4d4c62
+"0x9f5e61f3d686f793e2df6378d1633d7a9d1df8ec8c597441e1355112d102a6ce"
+</code></pre>
+<p>此时如果没有挖矿，用 <code>txpool.status</code> 命令可以看到本地交易池中有一个待确认的交易，可以使用 <code>eth.getBlock("pending", true).transactions</code> 查看当前待确认交易。</p>
+<p>使用 miner.start() 命令开始挖矿：</p>
+<pre><code>&gt; miner.start(1);admin.sleepBlocks(1);miner.stop();
+</code></pre>
+<p>新区块挖出后，挖矿结束，查看账户 1 的余额，已经收到了账户 0 的以太币：</p>
+<pre><code>&gt; web3.fromWei(eth.getBalance(eth.accounts[1]),'ether')
+5
+</code></pre>
+<h3>查看交易和区块</h3>
+<p>查看当前区块总数：</p>
+<pre><code>&gt; eth.blockNumber
+4
+</code></pre>
+<p>通过交易 Hash 查看交易（Hash 值包含在上面交易返回值中）：</p>
+<pre><code>&gt; eth.getTransaction("0x9f5e61f3d686f793e2df6378d1633d7a9d1df8ec8c597441e1355112d102a6ce")
+{
+  blockHash: "0xdc1fb4469bf4613821c303891a71ff0d1f5af9af8c10efdd8bcd8b518533ee7d",
+  blockNumber: 4,
+  from: "0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802",
+  gas: 90000,
+  gasPrice: 18000000000,
+  hash: "0x9f5e61f3d686f793e2df6378d1633d7a9d1df8ec8c597441e1355112d102a6ce",
+  input: "0x",
+  nonce: 0,
+  r: "0x4214d2d8d92efc3aafb515d2413ecd45ab3695d9bcc30d9c7c06932de829e064",
+  s: "0x42822033225a2ef662b9b448576e0271b9958e1f4ec912c259e01c84bd1f6681",
+  to: "0x02bee2a1582bbf58c42bbdfe7b8db4685d4d4c62",
+  transactionIndex: 0,
+  v: "0x824",
+  value: 5000000000000000000
+}
+</code></pre>
+<p>通过区块号查看区块：</p>
+<pre><code>&gt; eth.getBlock(4)
+{
+  difficulty: 131072,
+  extraData: "0xd783010607846765746887676f312e382e31856c696e7578",
+  gasLimit: 3153874,
+  gasUsed: 21000,
+  hash: "0xdc1fb4469bf4613821c303891a71ff0d1f5af9af8c10efdd8bcd8b518533ee7d",
+  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  miner: "0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802",
+  mixHash: "0x6df88079cf4fbfae98ad7588926fa30becddf4b8b55f93f0380d82ce0533338c",
+  nonce: "0x39455ee908666993",
+  number: 4,
+  parentHash: "0x14fe27755d6fcc704f6b7018d5dc8193f702d89f2c7807bf6f0e402a2b0a29d9",
+  receiptsRoot: "0xfcb5b5cc322998562d96339418d08ad8e7c5dd87935f9a3321e040344e3fd095",
+  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  size: 651,
+  stateRoot: "0xdd4a0ce76c7e0ff149853dce5bb4f99592fb1bc3c5e87eb07518a0235ffacd8c",
+  timestamp: 1505202063,
+  totalDifficulty: 525312,
+  transactions: ["0x9f5e61f3d686f793e2df6378d1633d7a9d1df8ec8c597441e1355112d102a6ce"],
+  transactionsRoot: "0xbb909845183e037b15d24fe9ad1805fd00350ae04841aa774be6af96e76fdbf9",
+  uncles: []
+}
+</code></pre>
+<h3>连接到其他节点</h3>
+<p>可以通过 admin.addPeer() 方法连接到其他节点，两个节点要要指定相同的 chainID。<br>
+比如：</p>
+<pre><code>&gt; admin.nodeInfo.enode
+"enode://d465bcbd5c34da7f4b8e00cbf9dd18e7e2c38fbd6642b7435f340c7d5168947ff2b822146e1dc1b07e02f7c15d5ca09249a92f1d0caa34587c9b2743172259ee@[::]:30303"
+</code></pre>
+<pre><code>&gt; admin.addPeer("enode://d465bcbd5c34da7f4b8e00cbf9dd18e7e2c38fbd6642b7435f340c7d5168947ff2b822146e1dc1b07e02f7c15d5ca09249a92f1d0caa34587c9b2743172259ee@127.0.0.1:30304")
+addPeer()
+</code></pre>
+<p>通过 admin.peers 可以查看连接到的其他节点信息，通过 net.peerCount 可以查看已连接到的节点数量</p>
+<h2>智能合约操作</h2>
+<h3>创建和编译智能合约</h3>
+<p>新建Solidity智能合约文件，重命名为 <code>testContract.sol</code>将输入的两个数相乘后输出：</p>
+<pre><code>pragma solidity ^0.4.0;
+contract TestContract
+{
+    function multiply(uint a, uint b) returns (uint)
+    {
+        return a * b;
+    }
+}
+</code></pre>
+<p>编译智能合约，编译后的 EVM 二进制码：</p>
+<pre><code>$ solc --bin testContract.sol
+
+======= testContract.sol:TestContract =======
+Binary:
+6060604052341561000f57600080fd5b5b60b48061001e6000396000f30060606040526000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff168063165c4a1614603d575b600080fd5b3415604757600080fd5b60646004808035906020019091908035906020019091905050607a565b6040518082815260200191505060405180910390f35b600081830290505b929150505600a165627a7a72305820b494a4b3879b3810accf64d4cc3e1be55f2f4a86f49590b8a9b8d7009090a5d30029
+</code></pre>
+<pre><code>$ solc --abi testContract.sol
+
+======= testContract.sol:TestContract =======
+Contract JSON ABI
+[{"constant":false,"inputs":[{"name":"a","type":"uint256"},{"name":"b","type":"uint256"}],"name":"multiply","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"nonpayable","type":"function"}]
+</code></pre>
+<pre><code>&gt; code = "0x6060604052341561000f57600080fd5b5b60b48061001e6000396000f30060606040526000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff168063165c4a1614603d575b600080fd5b3415604757600080fd5b60646004808035906020019091908035906020019091905050607a565b6040518082815260200191505060405180910390f35b600081830290505b929150505600a165627a7a72305820b494a4b3879b3810accf64d4cc3e1be55f2f4a86f49590b8a9b8d7009090a5d30029"
+&gt; abi = [{"constant":false,"inputs":[{"name":"a","type":"uint256"},{"name":"b","type":"uint256"}],"name":"multiply","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"nonpayable","type":"function"}]
+</code></pre>
+<h3>部署智能合约</h3>
+<p>使用账户 0 来部署合约，<br>
+解锁账户：</p>
+<pre><code>&gt; personal.unlockAccount(eth.accounts[0])
+Unlock account 0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802
+Passphrase:
+true
+</code></pre>
+<p>发送部署合约交易：</p>
+<pre><code>&gt; myContract = eth.contract(abi)
+...
+&gt; contract = myContract.new({from:eth.accounts[0],data:code,gas:1000000})
+
+INFO [01-29|11:11:19] Submitted contract creation              fullhash=0x0a7dfa9cac7ef836a72ed1d5bbfa65c0220347cde4efb067a0b03b15fb70bce1 contract=0x7cbe4019e993f9922b8233502d94890099ee59e6
+{
+  abi: [{
+      constant: false,
+      inputs: [{...}, {...}],
+      name: "multiply",
+      outputs: [{...}],
+      payable: false,
+      stateMutability: "nonpayable",
+      type: "function"
+  }],
+  address: undefined,
+  transactionHash: "0x0a7dfa9cac7ef836a72ed1d5bbfa65c0220347cde4efb067a0b03b15fb70bce1"
+}
+</code></pre>
+<p>此时如果没有挖矿，txpool.status 可以看到本地交易池有一个待确交易。<br>
+查看当前待确认的交易：</p>
+<pre><code>[{
+    blockHash: "0xfedd6fef9f25e96a5a20b5ffcd152e9fe05d193ae0989c25d6197d2441c2c09b",
+    blockNumber: 5,
+    from: "0x3443ffb2a5ce3f4b80080791e0fde16a3fac2802",
+    gas: 1000000,
+    gasPrice: 18000000000,
+    hash: "0x0a7dfa9cac7ef836a72ed1d5bbfa65c0220347cde4efb067a0b03b15fb70bce1",
+    input: "0x6060604052341561000f57600080fd5b5b60b48061001e6000396000f30060606040526000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff168063165c4a1614603d575b600080fd5b3415604757600080fd5b60646004808035906020019091908035906020019091905050607a565b6040518082815260200191505060405180910390f35b600081830290505b929150505600a165627a7a72305820b494a4b3879b3810accf64d4cc3e1be55f2f4a86f49590b8a9b8d7009090a5d30029",
+    nonce: 3,
+    r: "0xfe7139a31694a36f946e7182c35c52a21bf31d33994490815f63f6674e84dc93",
+    s: "0x4701a984ee93d2a323fac55547b31534b11915599de75202a1d62061241fefbf",
+    to: null,
+    transactionIndex: 0,
+    v: "0x823",
+    value: 0
+}]
+</code></pre>
+<p><code>miner.start()</code> 命令开始挖矿，一段时间后交易会被确认，随新区块进入区块链。</p>
+<h3>调用智能合约</h3>
+<pre><code>&gt; contract.multiply(2, 4, {from:eth.accounts[0]})
+
+INFO [01-29|11:15:14] Submitted transaction                    fullhash=0x29b47d580ba6ccb2445aa3ebdcb14567bd5cbc6004edef7a4064c36e0606bca2 recipient=0x7cbe4019e993f9922b8233502d94890099ee59e6
+"0x29b47d580ba6ccb2445aa3ebdcb14567bd5cbc6004edef7a4064c36e0606bca2"
+</code></pre>
+<p>本地查看返回结果:</p>
+<pre><code>&gt; contract.multiply(2，4)
+8
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(84 45% 37%)">Q</span><a class="author" href="../../../archive.html?author=qwe12345">qwe12345</a><time class="stamp">2019-06-20 07:54</time><a href="#p2" class="number">#2</a></div><div class="text"><p>大哥，你这么有才，方便认识一下吗</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-06-20 08:31</time><a href="#p3" class="number">#3</a></div><div class="text"><p>大锅，你这样说搞的刚入门安全的菜鸡的我很慌，</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/2/28948754532f844a807ef07a31ee46d15483c8ba.png" alt=""><a class="author" href="../../../archive.html?author=cycc">cycc</a><time class="stamp">2019-12-23 10:27</time><a href="#p4" class="number">#4</a></div><div class="text"><p>大哥，在什么硬件上搭建的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-12-23 10:36</time><a href="#p5" class="number">#5</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/7c9ee4567a712eba0508b7433a267c6e7497634f.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/7/7c9ee4567a712eba0508b7433a267c6e7497634f.png" width="594"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

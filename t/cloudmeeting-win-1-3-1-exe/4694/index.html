@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>CloudMeeting_Win_1.3.1.exe样本分析 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>CloudMeeting_Win_1.3.1.exe样本分析</h1>
+<div class="summary">2021-04-26　·　0 条回复　·　2,006 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-26 18:17</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>CloudMeeting_Win_1.3.1.exe样本分析</h1>
+<h2>基本信息</h2>
+<h3>样本概述</h3>
+<p>该样本是一个钓鱼邮件中的附件程序，cobaltstrike生成的木马加了些反调试。</p>
+<h3>样本发现日期</h3>
+<p>2021.04.12</p>
+<h3>样本类型</h3>
+<p>钓鱼邮件/远控程序</p>
+<h3>样本文件大小/被感染文件变化长度</h3>
+<p>6045184 (bytes)</p>
+<h3>样本文件MD5校验值</h3>
+<p>md5,5E3B3732BD5E4D0C1254B1958E87AA53</p>
+<h3>样本文件SHA1校验值</h3>
+<p>sha1,11F7D01691FE2DE3A6BB73F5B8B99BC42B2DE3BD</p>
+<h3>样本文件SHA256校验值</h3>
+<p>sha256,D4EE34A773E901029EF165E4DD211957A79E4AB38A26D848192A8B339FFC9D62</p>
+<h3>壳信息</h3>
+<p>未加壳<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/37863412af8800f3ee41a5bff21046c53490db62.png" title="1" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/3/37863412af8800f3ee41a5bff21046c53490db62.png" width="690"></a></div>
+<h3>可能受到的威胁的系统</h3>
+<p>64-bit</p>
+<h3>相关漏洞</h3>
+<p>未涉及</p>
+<h3>已知检测名称</h3>
+<p>CloudMeeting</p>
+<h2>被感染系统及网络症状</h2>
+<h2>文件系统变化</h2>
+<p>样本运行之后会先释放_install.exe，在释放install.exe<br>
+释放路径</p>
+<pre><code>C:\Sandbox\mac\DefaultBox\user\current\AppData\Local\Temp
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/c/ce51190b26a9a7f06859e3350bbe580d6615b777.png" title="2" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/c/ce51190b26a9a7f06859e3350bbe580d6615b777.png" width="690"></a></div>
+<h2>注册表变化</h2>
+<p>进行一系列注册表读取<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9f9fe498c3b51df808edda3345ff90565cde7b8c.png" title="3" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/9/9f9fe498c3b51df808edda3345ff90565cde7b8c.png" width="690"></a></div>
+<h2>网络症状</h2>
+<p>抓包发现<code>install.exe</code>发起网络请求如下：<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d57afdde7f08afbc27009954e3d119881fe4f4d2.png" title="4" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/2X/d/d57afdde7f08afbc27009954e3d119881fe4f4d2.png" width="690"></a></div>
+<h2>详细分析/功能介绍</h2>
+<h3>静态调试</h3>
+<p>我们将样本拖入IDA,查看字符串<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/0/03b7e1ce9cb6c6b9a38b7b0e136384890d921aad.png" title="31" rel="noopener noreferrer nofollow ugc"><img alt="31" loading="lazy" src="../../../uploads/default/original/2X/0/03b7e1ce9cb6c6b9a38b7b0e136384890d921aad.png" width="690"></a></div><br>
+从字符串上来看，这应该是cs的一个go的插件生成的<br>
+入口函数地址<code>450A50</code>，乱七八糟的运算就不分析了只分析有用的运算<br>
+打开之后发现，程序并不大有用的东西也没多少，填充了大量的垃圾数据以及无用的逻辑运算<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2e6a15531038c4ab281cc0cb8a533505057a130a.png" title="6" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/2X/2/2e6a15531038c4ab281cc0cb8a533505057a130a.png" width="690"></a></div><br>
+看一下字符串，几乎也是一些乱七八糟看起来没多大用的东西<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/bc218e9ff50f6df3591ec2fe9c304372edcf0606.png" title="7" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/2X/b/bc218e9ff50f6df3591ec2fe9c304372edcf0606.png" width="690"></a></div><br>
+看到最后发现有一个<code>kernel32.dll</code>，双击进去<br>
+从数据段看应该是样本主要功能<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/4/47f37664582111205000e7a1ff53c932b2741ef3.png" title="8" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/2X/4/47f37664582111205000e7a1ff53c932b2741ef3.png" width="690"></a></div><br>
+跟进<code>sub_429470</code>函数，查看<code>sub_429470</code>的交叉引用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/a/addc42f62889c036464227b857a2b37ee424415a.png" title="9" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/2X/a/addc42f62889c036464227b857a2b37ee424415a.png" width="690"></a></div><br>
+发现<code>sub_42E300</code>应该是刚样本的后门程序主体，而且没有其他交叉引用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/c568fadfbfe60b05b68c4e99aacc30fe32c5e769.png" title="10" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/2X/c/c568fadfbfe60b05b68c4e99aacc30fe32c5e769.png" width="690"></a></div><br>
+我们跟进，调用了<code>GetStdHandle</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e3a9285578355d177da6e7b7fe991a541634c7a2.png" title="19" rel="noopener noreferrer nofollow ugc"><img alt="19" loading="lazy" src="../../../uploads/default/original/2X/e/e3a9285578355d177da6e7b7fe991a541634c7a2.png" width="690"></a></div><br>
+根据程序运行以及程序流程图概况，这块应该是创建<code>install.exe</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/ccd87dcba16974a8fc3be044de21d3777b9cfbab.png" title="11" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/2X/c/ccd87dcba16974a8fc3be044de21d3777b9cfbab.png" width="690"></a></div><br>
+我们继续跟进数据段的<code>53CB0D</code>,这应该是go的数据结构地址空间存储，发现该样本应该是和go有关<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2e0d560c0cb982cc66601f44262b0a4501eda9d4.png" title="12" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/2X/2/2e0d560c0cb982cc66601f44262b0a4501eda9d4.png" width="690"></a></div><br>
+继续跟进到<code>42A414</code>，出现了一个函数<code>SetWaitableTimer</code>，它的作用就是一个无界面的定时器<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e99e99a457ad250629d61b186a9024f7ca0b814a.png" title="13" rel="noopener noreferrer nofollow ugc"><img alt="13" loading="lazy" src="../../../uploads/default/original/2X/e/e99e99a457ad250629d61b186a9024f7ca0b814a.png" width="690"></a></div><br>
+查看其伪代码,通过各种运算判断应该是起到一个延时作用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/3/37e894575eddc3787f5914056e7ab322cc44760e.png" title="14" rel="noopener noreferrer nofollow ugc"><img alt="14" loading="lazy" src="../../../uploads/default/original/2X/3/37e894575eddc3787f5914056e7ab322cc44760e.png" width="690"></a></div><br>
+继续跟进，获取当前目录路径<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f9aa633640b8386421cd31fb770ffc43ab48e747.png" title="15" rel="noopener noreferrer nofollow ugc"><img alt="15" loading="lazy" src="../../../uploads/default/original/2X/f/f9aa633640b8386421cd31fb770ffc43ab48e747.png" width="690"></a></div><br>
+从静态看目前只分析出这些，因为样本字符串以及汇编没有分析出相关的函数引用，所以具体还得看动态调试
+<h3>动态调试</h3>
+<p>将样本用<code>x64dbg</code>打开,由于我们在静态分析的时候发现他有<code>CreateFile</code>操作，所以我们在此下断点,下了断点之后，F4运行到当前断点时程序停止调试了，应该是遇到反调试了，我们将样本丢入微步，给的是反检测行为是利用<code>GlobalMemoryStatusEx</code><br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8f94566aa36914c65bbec615b10bbd02e48459b2.png" title="20" rel="noopener noreferrer nofollow ugc"><img alt="20" loading="lazy" src="../../../uploads/default/original/2X/8/8f94566aa36914c65bbec615b10bbd02e48459b2.png" width="690"></a></div>
+<pre><code>//  GlobalMemoryStatusEx Sample output:
+//  There is       51 percent of memory in use.
+//  There are 2029968 total KB of physical memory.
+//  There are  987388 free  KB of physical memory.
+//  There are 3884620 total KB of paging file.
+//  There are 2799776 free  KB of paging file.
+//  There are 2097024 total KB of virtual memory.
+//  There are 2084876 free  KB of virtual memory.
+//  There are       0 free  KB of extended memory.
+
+#include &lt;windows.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;tchar.h&gt;
+
+// Use to convert bytes to KB
+#define DIV 1024
+
+// Specify the width of the field in which to print the numbers.
+// The asterisk in the format specifier "%*I64d" takes an integer
+// argument and uses it to pad and right justify the number.
+#define WIDTH 7
+
+void _tmain()
+{
+  MEMORYSTATUSEX statex;
+
+  statex.dwLength = sizeof (statex);
+
+  GlobalMemoryStatusEx (&amp;statex);
+
+  _tprintf (TEXT("There is  %*ld percent of memory in use.\n"),
+            WIDTH, statex.dwMemoryLoad);
+  _tprintf (TEXT("There are %*I64d total KB of physical memory.\n"),
+            WIDTH, statex.ullTotalPhys/DIV);
+  _tprintf (TEXT("There are %*I64d free  KB of physical memory.\n"),
+            WIDTH, statex.ullAvailPhys/DIV);
+  _tprintf (TEXT("There are %*I64d total KB of paging file.\n"),
+            WIDTH, statex.ullTotalPageFile/DIV);
+  _tprintf (TEXT("There are %*I64d free  KB of paging file.\n"),
+            WIDTH, statex.ullAvailPageFile/DIV);
+  _tprintf (TEXT("There are %*I64d total KB of virtual memory.\n"),
+            WIDTH, statex.ullTotalVirtual/DIV);
+  _tprintf (TEXT("There are %*I64d free  KB of virtual memory.\n"),
+            WIDTH, statex.ullAvailVirtual/DIV);
+
+  // Show the amount of extended memory available.
+
+  _tprintf (TEXT("There are %*I64d free  KB of extended memory.\n"),
+            WIDTH, statex.ullAvailExtendedVirtual/DIV);
+}
+
+</code></pre>
+<p>检测系统内存大小来判断是否是在虚拟机，对抗方法也很简单，增大虚拟机的CPU核数和内存<br>
+我们复制一个虚拟机，然后我们增加其中一个虚拟机配置以后样本可以跑起来<br>
+我们未增加配置的虚拟机的x64dbg上在<code>GlobalMemoryStatusEx</code>出下断，运行到当前断点后，由于我们ida和x64dbg的基地址是一致的，所以我们尝试在ida找到有关<code>GlobalMemoryStatusEx</code>的运行逻辑，谁调用的它，但是没有找到，可能是加载了<code>kernel32.dll</code>之后运行了某段代码，所以静态看不到，我们开启运行追踪，打开自动步过<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d693e43f9175071ee61ca5fa2536c767e2135816.png" title="21" rel="noopener noreferrer nofollow ugc"><img alt="21" loading="lazy" src="../../../uploads/default/original/2X/d/d693e43f9175071ee61ca5fa2536c767e2135816.png" width="690"></a></div><br>
+我们发现在<code>0x4B1807</code>出停下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/c8f0ab75d76d6c1a75d98b910bde7d913601c7f3.png" title="22" rel="noopener noreferrer nofollow ugc"><img alt="22" loading="lazy" src="../../../uploads/default/original/2X/c/c8f0ab75d76d6c1a75d98b910bde7d913601c7f3.png" width="690"></a></div><br>
+我们打开打开增加完配置的虚拟机在相同位置调试，发现是直接通过调试的<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/65c61911f6d57be0020a38d3568c7e7f57473648.png" title="23" rel="noopener noreferrer nofollow ugc"><img alt="23" loading="lazy" src="../../../uploads/default/original/2X/6/65c61911f6d57be0020a38d3568c7e7f57473648.png" width="690"></a></div><br>
+那说明，这个位置就是反调试的位置，我们回到ida，跳转到<code>0x481803</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/5/50a7cdcac418b19fb7f7568efe9eb0017ef408c2.png" title="24" rel="noopener noreferrer nofollow ugc"><img alt="24" loading="lazy" src="../../../uploads/default/original/2X/5/50a7cdcac418b19fb7f7568efe9eb0017ef408c2.png" width="690"></a></div><br>
+切换到汇编，然后查看交叉引用<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/8/81892cd3a5c61f606eb49a1fc50e398b5299ac71.png" title="25" rel="noopener noreferrer nofollow ugc"><img alt="25" loading="lazy" src="../../../uploads/default/original/2X/8/81892cd3a5c61f606eb49a1fc50e398b5299ac71.png" width="690"></a></div><br>
+下边<code>sub_42A100/sub_42160.....</code>调用逻辑都是一致的，我们只分析<code>sub_42A040</code><br>
+我们发现这里有引用<code>sub_42A040</code>，同时发现ida分析出来在<code>sub_4292F0</code>有上一级引用，我们跟进<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/c/cd523bf42198cb27ad3ede4de11de1894da6b91b.png" title="27" rel="noopener noreferrer nofollow ugc"><img alt="27" loading="lazy" src="../../../uploads/default/original/2X/c/cd523bf42198cb27ad3ede4de11de1894da6b91b.png" width="690"></a></div><br>
+我们发现样本获取系统环境,通过<code>GetEnvironmentStringsW</code>返回的值对进行各种判断,我们通过伪代码便可以看出<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6aebc038fa8c852844157967e628d3b1e6f9994a.png" title="28" rel="noopener noreferrer nofollow ugc"><img alt="28" loading="lazy" src="../../../uploads/default/original/2X/6/6aebc038fa8c852844157967e628d3b1e6f9994a.png" width="422"></a></div><br>
+我们在跟进上一级，发现<code>sub_42E5F0</code>跳转到<code>sub_425F0</code>,并且<code>stat_0</code>入口函数call了这个<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/77607f2867e5f85ef8a08ab5b78cf4744714ed6a.png" title="29" rel="noopener noreferrer nofollow ugc"><img alt="29" loading="lazy" src="../../../uploads/default/original/2X/7/77607f2867e5f85ef8a08ab5b78cf4744714ed6a.png" width="690"></a></div><br>
+这就应该是<code>GlobalMemoryStatusEx</code>反调试执行流程<br>
+,我们发现该样本释放了两个文件，一个是<code>install.exe</code>一个是<code>_installs.exe</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f3435a66910e0fcf2508660f8827131f707c9d3e.png" title="18" rel="noopener noreferrer nofollow ugc"><img alt="18" loading="lazy" src="../../../uploads/default/original/2X/f/f3435a66910e0fcf2508660f8827131f707c9d3e.png" width="690"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/05e116b976c3895205f6b93a7ff54091c382f954.png" title="17" rel="noopener noreferrer nofollow ugc"><img alt="17" loading="lazy" src="../../../uploads/default/original/2X/0/05e116b976c3895205f6b93a7ff54091c382f954.png" width="690"></a></div><br>
+我们使用火绒剑对样本进行追踪发现<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/b/b816936973460efdc5cda309815ed4a680ca772e.png" title="32" rel="noopener noreferrer nofollow ugc"><img alt="32" loading="lazy" src="../../../uploads/default/original/2X/b/b816936973460efdc5cda309815ed4a680ca772e.png" width="690"></a></div><br>
+<code>install.exe</code>是个壳子，真正对样本主体在<code>_installs.exe</code>中<br>
+我们对<code>_installs.exe</code>进行动态调试<br>
+获取系统版本<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/d/dae4e1d44a196f7bb5ee7c7faf55e7416cb2036c.png" title="36" rel="noopener noreferrer nofollow ugc"><img alt="36" loading="lazy" src="../../../uploads/default/original/2X/d/dae4e1d44a196f7bb5ee7c7faf55e7416cb2036c.png" width="690"></a></div><br>
+拼接字符串<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/6/6638434f899ce021c9a18bdd3ea88dba5cc8fbaa.png" title="35" rel="noopener noreferrer nofollow ugc"><img alt="35" loading="lazy" src="../../../uploads/default/original/2X/6/6638434f899ce021c9a18bdd3ea88dba5cc8fbaa.png" width="690"></a></div><br>
+加载<code>wininet.dll</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1d624cd157cffd500dfd08921cac2bfb1ab8842b.png" title="37" rel="noopener noreferrer nofollow ugc"><img alt="37" loading="lazy" src="../../../uploads/default/original/2X/1/1d624cd157cffd500dfd08921cac2bfb1ab8842b.png" width="690"></a></div><br>
+调用InternetOpenA，InternetConnectA连接C2<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/085262e23c1e2577dbc29737a0f7e57ee08627d2.png" title="38" rel="noopener noreferrer nofollow ugc"><img alt="38" loading="lazy" src="../../../uploads/default/original/2X/0/085262e23c1e2577dbc29737a0f7e57ee08627d2.png" width="690"></a></div> <div class=""><a class="photo" href="../../../uploads/default/original/2X/4/499dbbc1e5ec3e30c2e02627cdd7fc7e7132d2ad.png" title="39" rel="noopener noreferrer nofollow ugc"><img alt="39" loading="lazy" src="../../../uploads/default/original/2X/4/499dbbc1e5ec3e30c2e02627cdd7fc7e7132d2ad.png" width="690"></a></div><br>
+调用HttpOpenRequestA，HttpSendRequestA向C2发送连接请求<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/7d719a0a53596acc59d73b4f6dc856d91b78b703.png" title="40" rel="noopener noreferrer nofollow ugc"><img alt="40" loading="lazy" src="../../../uploads/default/original/2X/7/7d719a0a53596acc59d73b4f6dc856d91b78b703.png" width="690"></a></div>
+<h2>相关服务器信息分析</h2>
+<div class="">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>IoC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>60.217.246.188:443</td>
+</tr>
+<tr>
+<td>2</td>
+<td>123.129.244.212:443</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27.221.44.50:443</td>
+</tr>
+<tr>
+<td>4</td>
+<td>124.132.134.224:443</td>
+</tr>
+</tbody>
+</table>
+</div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

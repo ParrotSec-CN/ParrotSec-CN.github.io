@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>在Usb中安装持久性Live模式的Parrot OS · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>在Usb中安装持久性Live模式的Parrot OS</h1>
+<div class="summary">2017-12-01　·　15 条回复　·　14,379 次浏览　官方文档</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2017-12-01 12:24</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>前言</h2>
+<p><strong>注意！</strong> 步骤虽然简单，可是一旦 <strong>操作不当</strong> 极其容易造成重大损失（导致整个硬盘文件丢失等）。建议完全熟悉整个方法后再进行操作，若是在操作过程中造成损失本人一概不负任何责任。</p>
+<h2>介绍</h2>
+<p>作为一个同时尝试过 <strong><em>直接把系统用vm安装到U盘</em></strong> 和使用 <strong>持久性Live</strong> 的parrot用户，我更推荐使用持久性Live而不是安装到U盘，下面我来给大家说说这两种方式有什么不同。</p>
+<p><strong>直接把系统安装在U盘上</strong></p>
+<blockquote>
+<ul>
+<li>安装时间较长</li>
+<li>在安装的机子以外的机器可能难以启动</li>
+<li>若不会自己分区的话系统会自动在U盘里分出一个swap分区，swap分区频繁读写可能会导致U盘损坏</li>
+</ul>
+</blockquote>
+<p><strong>持久性Live</strong></p>
+<blockquote>
+<ul>
+<li>安装过程较简单，但（<strong>注意！</strong> 操作不当易造成重大损失，建议完全熟悉操作方法后再进行操作，<strong>造成损失本人一概不负任何责任</strong> ）</li>
+<li>安装过程较快</li>
+<li>比直接装U盘更易用（开机时不需要修改fstab）</li>
+</ul>
+</blockquote>
+<hr>
+<h2>开始安装</h2>
+<h3>需要准备</h3>
+<ul>
+<li>Parrot镜像 x1</li>
+<li>一台拥有Linux系统的电脑 or 另外一个可以进入live模式的Linux装机U盘</li>
+<li>Gparted（一个分区管理工具）</li>
+</ul>
+<h3>1.调整U盘分区</h3>
+<p>先备份你的U盘</p>
+<p>打开Gparted，找到你想要安装到的U盘</p>
+<p>看清楚并记住你的U盘的挂挂载磁盘盘符是 <code>/dev/sdb</code> 还是其他</p>
+<p>删除所有分区</p>
+<p>完成操作退出Gparted</p>
+<h3>2.导入ISO</h3>
+<p>首先打开<code>Terminal</code><br>
+输入命令</p>
+<pre><code>sudo dd if=Parrot.iso of=/dev/sdb
+</code></pre>
+<p>注: " <strong>of</strong> 后面接着的是你的U盘挂载磁盘盘符, <strong>千万不要输错了</strong></p>
+<p>由于 <code>dd</code> 这个命令是不会返回进度的,所以我们可以打开另外一个终端使用</p>
+<pre><code>watch -n 5 killall -USR1 dd
+</code></pre>
+<p>这样 <code>dd</code> 就会每隔五秒给我们返回一次状态了</p>
+<h3>3.创造“persistence”分区</h3>
+<p>复制完成后,我们再次打开 <strong>Gparted</strong><br>
+在你U盘后面空闲区域内新建一个 <code>ext4</code> 格式的分区,并在 <code>lable</code> 处填入</p>
+<pre><code>persistence
+</code></pre>
+<p>完成后打开persistence分区,在里面新建一个 <code>persistence.conf</code><br>
+内容是</p>
+<pre><code>/ union
+</code></pre>
+<h2>完成</h2>
+<p>好了,到现在为止,我们已经创造完成了 <strong><em>持久性Live模式</em></strong> ,只需要在启动的时候选择 <code>persistence</code> 选项就可以进入到我们的持久性Live系统了.</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2017-12-04 21:53</time><a href="#p2" class="number">#2</a></div><div class="text"><p>分享使用LIVE U盘的一点感想：</p>
+<p>dd步骤也可按官网前面两节的描述使用 <a href="https://mirrors.ocf.berkeley.edu/parrot/misc/image-writer/README.html" rel="noopener noreferrer nofollow ugc">https://mirrors.ocf.berkeley.edu/parrot/misc/image-writer/README.html</a> 图形工具；<br>
+如果在LINUX下做盘，可以直接PARTED继续分区和写persistence文件，如果是在WIN环境下，也可直接用做好的LIVE U盘启动后操作当前U盘的分区；<br>
+如果U盘情况下读写瓶颈导致感觉卡顿，可如下命令改成默认启动命令行模式</p>
+<pre><code>    systemctl set-default multi-user.target 
+</code></pre>
+<p>恢复默认启动图形则使用以下命令改回</p>
+<pre><code>    systemctl set-default graphical.target
+</code></pre>
+<p>永久模式下的修改会在下次启动永久模式的时候保留；<br>
+一般情况下，不建议整体更新软件包，除非使用个别软件并且必需使用新版本特性的情况下单独更新，因为它的更新很占用U盘的空间，并不是apt提示的额外多占用多少空间。</p>
+<p>LIVE能做的事情等同一个完整的操作系统，并且相当于宿主的一套硬件完全的在U盘系统的掌控之下，修改磁盘文件要谨慎，特别注意涉及启动的BOOT分区、GRUB文件的操作。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>5</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-29 13:15</time><a href="#p3" class="number">#3</a></div><div class="text"><p>为什么用vm直接安装到u盘换其他电脑会无法启动</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-01-29 15:31</time><a href="#p4" class="number">#4</a></div><div class="text"><p>有可能是VM默认是传统BIOS，而当今大多电脑都是UEFI模式，导致电脑启动的时候在U盘中找不到EFI系统分区</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2018-01-29 20:40</time><a href="#p5" class="number">#5</a></div><div class="text"><p>无法启动指的是进入grub后会进入initramfs模式无法启动吗？如果是的话我以前也常碰到这种现象，我判断是因为用vm安装的时候只有一个sda，所以grub引导也是从sda启动系统的。而u盘在另一台电脑启动的时候，u盘至少也是sdb了，所以grub从sda找不到系统导致开不了机</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-30 00:56</time><a href="#p6" class="number">#6</a></div><div class="text"><p>对我想问的就是这个…并不是很了解，普通的便携linux安装教程都是说用vm直接安装，没有提到过这种情况</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2018-01-30 10:32</time><a href="#p7" class="number">#7</a></div><div class="text"><p>在 <code>grub.cfg</code> 里面应该是写着每个系统的所在分区，grub启动的时候在对应分区找不到系统所以无法挂载，就导致了开不了机。</p>
+<blockquote>
+<p>至于为什么其他安装教程说直接安装没有提到这种情况，我想是有三个原因：<br>1、写教程的人是纯理论自己没有操作过<br>2、写教程的人装好后没有去其他电脑打开过<br>3、写教程的人在其他电脑打不开后懒得回来改文章（或者忘了）</p>
+</blockquote>
+<p>😛</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article><article id="p8" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(262 45% 37%)">T</span><a class="author" href="../../../archive.html?author=tea-er">tea-er</a><time class="stamp">2018-02-12 10:00</time><a href="#p8" class="number">#8</a></div><div class="text"><p>我在kali和parrot里面用DD之后，gparted显示的只有一个未分配的分区，只能对分区进行格式化。</p>
+<p>另外，我用的是macbook pro。如果插上的persistence u盘如果忘记拔下来，开机进入了mac os之后，persistence分区就会消失。只能重做persistence。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/04273f1a7679372818acc2a81fd7236258b8664f.jpg" alt=""><a class="author" href="../../../archive.html?author=Transs">Transs</a><time class="stamp">2018-03-09 18:32</time><a href="#p9" class="number">#9</a></div><div class="text"><p>这个问题可以使用硬盘标识符解决（如果我没记错这个概念名称的话），sda \sdb这一类都是临时分配的，好处是短，但是硬盘标识符是唯一的，不需要担心找不到的问题。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p11" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/3/3dc314d38f6732f9507335c7b48b265dc14406fc.png" alt=""><a class="author" href="../../../archive.html?author=PoetryHao">PoetryHao</a><time class="stamp">2019-03-24 14:15</time><a href="#p11" class="number">#11</a></div><div class="text"><p>制作好后进入系统还是会重置</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p12" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2019-03-25 08:41</time><a href="#p12" class="number">#12</a></div><div class="text"><p>未遇到过这个问题，进系统的时候不要默认live要选择persistent那一项，自己保存过的文件都还会在的，Grub默认是LIVE的，不晓得是不是这个原因</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p11">↩ 回复 #11</a></div></article><article id="p13" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2020-05-29 18:05</time><a href="#p13" class="number">#13</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/usb-live-parrot-os/548/index.html" rel="noopener noreferrer nofollow ugc">tutuhong:</a></div>
+<blockquote>
+<p>由于 <code>dd</code> 这个命令是不会返回进度的,所以我们可以打开另外一个终端使用</p>
+<pre><code>watch -n 5 killall -USR1 dd
+</code></pre>
+</blockquote>
+</aside>
+<p>dd  可以加 status=progress参数<br>
+dd if=/path/to/block of=/path/to/somewhere bs=1M count=1000 status=progress</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p14" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/9/90e0dbdd65888eec0191cdf9189f458b90b9406f.jpeg" alt=""><a class="author" href="../../../archive.html?author=hero141lc">hero141lc</a><time class="stamp">2020-06-14 02:46</time><a href="#p14" class="number">#14</a></div><div class="text"><p>请把我写的版本换上去可好？这个已经旧了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p15" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(60 45% 37%)">J</span><a class="author" href="../../../archive.html?author=jiyuzhi">jiyuzhi</a><time class="stamp">2022-12-26 13:37</time><a href="#p15" class="number">#15</a></div><div class="text"><p>persistence可以改成其他名称吗？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p16" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/5/5c534919c9f8f81dec492f69e15df498c6323665.png" alt=""><a class="author" href="../../../archive.html?author=serverlow55">serverlow55</a><time class="stamp">2025-03-20 22:38</time><a href="#p16" class="number">#16</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9e90cbd6c9b382ed194dccfd809f378bad581a22.jpeg" title="IMG_20250320_200238" rel="noopener noreferrer nofollow ugc"><img alt="IMG_20250320_200238" loading="lazy" src="../../../uploads/default/original/2X/9/9e90cbd6c9b382ed194dccfd809f378bad581a22.jpeg" width="600"></a></div><br>
+启动失败 直接怎样</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p17" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2025-10-08 01:33</time><a href="#p17" class="number">#17</a></div><div class="text"><p>怎么感觉像安装的时候关于分区的配置错误呢？有详细的报错吗？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p16">↩ 回复 #16</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

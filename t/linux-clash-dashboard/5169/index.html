@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>linux下部署Clash+dashboard · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>linux下部署Clash+dashboard</h1>
+<div class="summary">2022-11-10　·　6 条回复　·　52,456 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2022-11-10 20:13</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>
+<span id="section-1-0"></span>前言</h1>
+<p>由于自己主力系统是<code>Mac</code>和<code>Linux</code>，<code>Mac</code>端好说直接有<code>ClashX</code>,<br>
+但是<code>linux</code>下没什么特别好用更用的,<br>
+带<code>gui</code>的因为自己的<code>linux</code>是服务器如果要调试的话还得接显示器, 所以<code>v2ray</code>就略显鸡肋, 经过很多尝试发现<code>clash+dashboard</code>貌似是linux服务端最优解, 部署了很多次了, 但是每次由于时间原因都没有把具体部署细节写下来, 后续再次部署的时候再去查就很烦, 趁想起来就赶紧补上</p>
+<h2>
+<span id="section-1-1"></span>项目地址</h2>
+<p><code>clash</code>主程序</p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/Dreamacro/clash" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/Dreamacro/clash" rel="noopener noreferrer nofollow ugc">GitHub - Dreamacro/clash: A rule-based tunnel in Go.</a></h3>
+<p>A rule-based tunnel in Go. Contribute to Dreamacro/clash development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p><code>yacd dashboard</code></p>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/haishanh/yacd" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/haishanh/yacd" rel="noopener noreferrer nofollow ugc">GitHub - haishanh/yacd: Yet Another Clash Dashboard</a></h3>
+<p>Yet Another Clash Dashboard. Contribute to haishanh/yacd development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<h2>
+<span id="section-1-2"></span>安装</h2>
+<p>先在用户目录建立<code>clash</code>的文件夹, 因为我自己是内网所以直接<code>root</code>目录</p>
+<pre><code>mkdir -p /root/.config/clash &amp;&amp; cd /root/.config/clash
+</code></pre>
+<p>用<code>clash</code>的一个主要原因就是因为支持订阅, 用机场比较方便,<br>
+前提是你的机场支持<code>clash</code>订阅<br>
+所以我们先把机场给我们的<code>config.yaml</code>给下载下来, 比如你可以使用<code>wget</code></p>
+<pre><code>wget "机场给你的订阅链接" -O config.yaml
+</code></pre>
+<p>然后我们去<code>git</code>上把<code>clash</code>二进制文件和<code>yacd dashboard</code>给下载下来</p>
+<pre><code>wget https://github.com/Dreamacro/clash/releases/download/v1.11.12/clash-linux-amd64-v1.11.12.gz
+wget https://github.com/haishanh/yacd/releases/download/v0.3.7/yacd.tar.xz
+</code></pre>
+<p>因为我们是<code>intel</code>架构的<code>linux</code>, 所以这里clash<code>系统架构我们选择</code>linux-amd64`</p>
+<p>然后我们将这两个文件进行解压</p>
+<pre><code>gzip -d clash-linux-amd64-v1.11.12.gz
+tar -zxvf yacd.tar.xz
+</code></pre>
+<p>将下载下来的<code>clash</code>重命名方便操作, 并赋予可执行权限</p>
+<pre><code>mv clash-linux-amd64-v1.11.12 clash
+chmod +x clash
+</code></pre>
+<p>将下来下来的<code>yacd</code>更名为<code>dashboard</code></p>
+<pre><code>mv public dashboard
+</code></pre>
+<p>然后我们对<code>config.yaml</code>进行配置使其加载<code>dashboard</code></p>
+<pre><code>port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: info
+secert: 123456 // 增加这一行, 如果你希望你的clash
+web要密码访问可以在这块配置密码, 如果不需要直接注释掉即可
+external-ui: dashboard // 增加这一行
+external-controller: 0.0.0.0:9090
+</code></pre>
+<p>接下来验证你的操作是否有效可以执行</p>
+<pre><code>./clash -d .
+------------Output------------
+INFO[0000] Start initial compatible provider Proxies
+INFO[0000] Start initial compatible provider Spotify
+INFO[0000] Start initial compatible provider Microsoft
+INFO[0000] Start initial compatible provider GlobalTV
+INFO[0000] Start initial compatible provider Apple
+INFO[0000] Start initial compatible provider Steam
+INFO[0000] Start initial compatible provider AsianTV
+INFO[0000] Start initial compatible provider PayPal
+INFO[0000] Start initial compatible provider Speedtest
+INFO[0000] Start initial compatible provider Netflix
+INFO[0000] Start initial compatible provider Youtube
+INFO[0000] Start initial compatible provider Telegram
+INFO[0000] Start initial compatible provider Others
+INFO[0000] RESTful API listening at: [::]:9090
+INFO[0000] HTTP proxy listening at: [::]:7890
+INFO[0000] SOCKS proxy listening at: [::]:7891
+ERRO[0000] Start DNS server error: listen udp 0.0.0.0:53: bind: address already in use
+</code></pre>
+<p>我这里报<code>53</code>端口占用，原因是<code>ubuntu</code>自带的<code>systemd-resolved.service</code>启动着，默认情况下系统靠这个组建解析<code>dns</code>,<br>
+分析了<code>config.yaml</code>配置文件, 默认启动了透明代理,<br>
+但是我想了想也需要所以就留着了，如果你不需要直接去<code>config.yaml</code>给<code>dns</code>那部分注释掉,<br>
+但是可能会影响<code>clash</code>某些操作，需要你根据情况自行配置</p>
+<p>针对<code>53</code>端口占用, 我直接</p>
+<pre><code>systemctl stop systemd-resolved.service
+systemctl disable system-resolved.service
+</code></pre>
+<p>给停了, 也把自启动给停了, 这样也有个问题,<br>
+就是开机如果我的<code>clash</code>代理不可用的话那就整个系统都上不了网</p>
+<p>接下来把<code>clash</code>, 移到</p>
+<pre><code>mv clash /usr/local/bin
+</code></pre>
+<p>然后配置<code>service</code>文件, 方便我们管理</p>
+<pre><code>vim /etc/systemd/system/clash.service
+</code></pre>
+<pre><code>[Unit]
+Description=clash service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/clash
+Restart=on-failure # or always, on-abort, etc
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p>然后使其生效</p>
+<pre><code>systemctl daemon-reload
+systemctl enable clash
+systemctl start clash
+</code></pre>
+<p>这时候你在<code>status</code>就应该是成功部署上了</p>
+<pre><code>systemctl statu clash
+-------------Output---------------
+● clash.service - clash service
+     Loaded: loaded (/etc/systemd/system/clash.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2022-11-10 15:13:08 CST; 2s ago
+   Main PID: 24755 (clash)
+      Tasks: 7 (limit: 2279)
+     Memory: 6.2M
+        CPU: 31ms
+     CGroup: /system.slice/clash.service
+             └─24755 /usr/local/bin/clash
+
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider Proxies"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider Apple"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider PayPal"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider Microsoft"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider Youtube"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="Start initial compatible provider Others"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="RESTful API listening at: [::]:9090"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="HTTP proxy listening at: [::]:7890"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="SOCKS proxy listening at: [::]:7891"
+11月 10 15:13:08 eden clash[24755]: time="2022-11-10T15:13:08+08:00" level=info msg="DNS server listening at: [::]:53"
+</code></pre>
+<p><code>linux</code>下连接的时候, 你可以直接可以在终端</p>
+<pre><code>export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890
+</code></pre>
+<p>当然, 如果你觉得每次都输入太麻烦, 也有个好的办法直接写在<code>bash</code>里, 比如</p>
+<pre><code># Proxy auto start
+export https_proxy=http://127.0.0.1:7890
+export http_proxy=http://127.0.0.1:7890
+export all_proxy=socks5://127.0.0.1:7890
+# Open proxy
+on() {
+#    export https_proxy=http://127.0.0.1:1087
+#    export http_proxy=http://127.0.0.1:1087
+#    export all_proxy=socks5://127.0.0.1:1086
+    export https_proxy=http://127.0.0.1:7890
+    export http_proxy=http://127.0.0.1:7890
+    export all_proxy=socks5://127.0.0.1:7890
+    echo "HTTP/HTTPS Proxy on"
+}
+
+# Close proxy
+off() {
+    unset http_proxy
+    unset https_proxy
+    unset all_proxy
+    echo "HTTP/HTTPS Proxy off"
+}
+</code></pre>
+<p>然后我们使其生效</p>
+<pre><code>source ~/.bashrc
+</code></pre>
+<p>这样我们每次想让他走代理的时候直接</p>
+<pre><code>on
+</code></pre>
+<p>不想用的时候直接<code>off</code></p>
+<p>或者你也可以直接用<code>proxychains-ng</code>, 安装也很简单</p>
+<pre><code>apt install proxychains-ng
+</code></pre>
+<p>然后配置</p>
+<pre><code>echo "socks5 	127.0.0.1 7891" &gt; /etc/proxychains4.conf //
+也许你的配置文件不是这个, 看情况而变
+</code></pre>
+<hr>
+<p>Over!</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/e50ba8920b9a365b6de712d127439849c80bfb5e.png" alt=""><a class="author" href="../../../archive.html?author=shangaokun">shangaokun</a><time class="stamp">2023-05-25 10:37</time><a href="#p2" class="number">#2</a></div><div class="text"><p>运行时候提示Can’t find MMDB, start download ，新版本时不时需要mmdb文件了，博主可以出一版教程吗？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/e50ba8920b9a365b6de712d127439849c80bfb5e.png" alt=""><a class="author" href="../../../archive.html?author=shangaokun">shangaokun</a><time class="stamp">2023-05-25 11:06</time><a href="#p3" class="number">#3</a></div><div class="text"><p>mmdb文件我倒是下载了，已经正常跑起来了，9090端口的应用访问时候没有任何页面显示，/dashboard也是404，想请问web页面如何访问。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/e/e50ba8920b9a365b6de712d127439849c80bfb5e.png" alt=""><a class="author" href="../../../archive.html?author=shangaokun">shangaokun</a><time class="stamp">2023-05-25 11:11</time><a href="#p4" class="number">#4</a></div><div class="text"><p>查到资料了，localhost:9090/ui，谢谢博主</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(24 45% 37%)">K</span><a class="author" href="../../../archive.html?author=kalio">kalio</a><time class="stamp">2023-07-21 09:31</time><a href="#p5" class="number">#5</a></div><div class="text"><p>哈喽! mmdb文件你是从哪里下载的啊？！你什么操作系统，我没遇到过这种情况，但是我也想了解一下。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2023-07-21 11:03</time><a href="#p6" class="number">#6</a></div><div class="text"><p>那个文件理论上不需要你手动下载，他检测到你当前目录下没有mmdb，就会自动下载，但是如果你网络有问题就下载不到，就需要手动下载</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/412b5821c34e378d8e3244b0d46977a01c207ddd.jpeg" alt=""><a class="author" href="../../../archive.html?author=Aizizhu">Aizizhu</a><time class="stamp">2023-07-26 16:04</time><a href="#p7" class="number">#7</a></div><div class="text"><p>v2raya不是挺好使的还有webui能管理</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

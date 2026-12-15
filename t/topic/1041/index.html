@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>SQL注入网站批量扫描器 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>SQL注入网站批量扫描器</h1>
+<div class="summary">2018-03-23　·　3 条回复　·　3,925 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/826b1e26f723739ed4845542465b382eda07f578.jpg" alt=""><a class="author" href="../../../archive.html?author=d4m1ts">d4m1ts</a><time class="stamp">2018-03-23 16:19</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>SQLI SCAN</h2>
+<p>Sqli_Scan , 批量sql注入扫描器</p>
+<p>首先从浏览器（Bing、Google、Yahoo）上根据关键词搜索符合条件的链接，再根据链接进行自动判断是否可能存在注入</p>
+<h2>依赖</h2>
+<ul>
+<li>python3</li>
+</ul>
+<h2>下载</h2>
+<pre><code>git clone https://github.com/damit5/sqli_scan.git
+
+cd sqli_scan
+
+pip install -r requirements.txt
+</code></pre>
+<h2>基本使用</h2>
+<pre><code>
+    ===============================================================================
+
+    _________________   .____    .___    _________
+    /   _____/\_____  \ |    |   |   |  /   _____/ ____ _____    ____
+    \_____  \  /  / \  \|    |   |   |  \_____  \_/ ___\\__  \  /    \
+    /        \/   \_/.  \    |___|   |  /        \  \___ / __ \|   |  \
+   /_______  /\_____\ \_/_______ \___| /_______  /\___  &gt;____  /___|  /
+           \/        \__&gt;       \/             \/     \/     \/     \/
+                                                                        d4m1ts
+    ===============================================================================
+
+usage: sqli_scan.py [-h] [-k inurl:example] [-p 5] [-e search engine]
+
+optional arguments:
+  -h, --help        show this help message and exit
+  -k inurl:example  sql injection keyword
+  -p 5              page of websites to look for in search engine
+  -e search engine  the search engine you want to use. bing,yahoo,google
+</code></pre>
+<blockquote>
+<p>执行 <code>python sqli_scan.py -k inurl:php?id= -p 3 -e bing</code></p>
+</blockquote>
+<p></p><div class=""><a class="photo" href="../../../remote/e161e9e1645641cc45b8fe352f658d8c1c7839fb65380a28b846f70a2e3cfbc1.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../remote/e161e9e1645641cc45b8fe352f658d8c1c7839fb65380a28b846f70a2e3cfbc1.png" width="690"></a></div>
+<h2>演示视频</h2>
+<p><a href="https://asciinema.org/a/171948" rel="noopener noreferrer nofollow ugc"><img alt="Demo" loading="lazy" src="../../../remote/a37664623f30c7d115ebc9d1ec10fd8b19cc5c6f29bd4688925e38a0295c516b.png" width="690"></a></p>
+<h2><a href="https://github.com/damit5/sqli_scan" rel="noopener noreferrer nofollow ugc">项目地址</a></h2></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-03-23 17:40</time><a href="#p2" class="number">#2</a></div><div class="text"><p>没有用随机header 扫描多了bing会不会封？</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/826b1e26f723739ed4845542465b382eda07f578.jpg" alt=""><a class="author" href="../../../archive.html?author=d4m1ts">d4m1ts</a><time class="stamp">2018-03-23 17:42</time><a href="#p3" class="number">#3</a></div><div class="text"><p>bing没见封过，google和Yahoo到是会封</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/c/c1a2a32b4157eec3f4b7a74826680acf001198af.jpeg" alt=""><a class="author" href="../../../archive.html?author=mumu">mumu</a><time class="stamp">2019-09-29 18:49</time><a href="#p5" class="number">#5</a></div><div class="text"><p>666666666很很溜</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

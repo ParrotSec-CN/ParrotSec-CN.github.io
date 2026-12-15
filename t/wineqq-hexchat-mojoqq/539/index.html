@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>WineQQ替代方案:Hexchat+mojoqq · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>WineQQ替代方案:Hexchat+mojoqq</h1>
+<div class="summary">2017-11-29　·　3 条回复　·　5,016 次浏览　高级定制</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-11-29 16:28</time><a href="#p1" class="number">#1</a></div><div class="text"><p>Parrot从3.6到现在一直存在一个问题:</p>
+<blockquote>
+<p><a href="../../../t/wps-crossover-qq/270/index.html" rel="noopener noreferrer nofollow ugc">Wps和QQ内无法唤出中文输入法</a></p>
+</blockquote>
+<p>昨天试了试mojoqq，还挺好玩的</p>
+<p>用Parrot自带的图形化irc客户端HexChat+mojoqq可以实现一个简化的qq，如下图</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/b3431f28da278bbac602294f22c5312983fdde01.png" title="O)1W07$W8{JO3~W9%5_1K@M.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/b3431f28da278bbac602294f22c5312983fdde01.png" width="690"></a></div>
+<h2>准备</h2>
+<ul>
+<li>Parrot-full 或者手工安装hexchat</li>
+<li>mojoqq,配置方法参考在linux上使用mojoqq来实现命令行qq （无公开存档）
+</li>
+</ul>
+<p>安装完成后，启动mojoqq并在<code>tmp</code>目录下扫描二维码登录qq</p>
+<p>Hexchat在 应用程序-&gt;互联网-&gt;HexChat</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/93a2ae19e2b2141f1ba2c98093c4549e30cd409f.png" title=")F]EBAFB[%$}ZRBE4LF3VIR.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/93a2ae19e2b2141f1ba2c98093c4549e30cd409f.png" width="386"></a></div>
+<h2>启动</h2>
+<h3>启动mojoqq</h3>
+<p>此时irc服务在本地的6667端口进行监听</p>
+<h3>启动HexChat</h3>
+<p>启动页面选择<code>Add</code>添加新的服务器</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/41dac3f88f9bde7fc70415d71d6159a9d0460f40.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/41dac3f88f9bde7fc70415d71d6159a9d0460f40.png" width="383"></a></p>
+<p>选择<code>edit</code></p>
+<p>写入mojoqq监听端口<code>locathost/6667</code></p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a0846cb494b4b8805f1904e3ed8a1e47d5ec46c8.png" title="%QAWC$)H01R}I%2%JS9@TEA.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a0846cb494b4b8805f1904e3ed8a1e47d5ec46c8.png" width="400"></a></div>
+<p>保存后关闭，在启动页面选择新添加的服务器点击右下角的<code>Connect</code>即可使用hexchat连接到qq</p>
+<p>Settings-&gt;Preferences可以设置颜色以及其他设定</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/348aeb24abc1271ee0f55bfd42fc4f2912af5804.png" title="N1W1})YEO{B[9�V9RKV7T.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/348aeb24abc1271ee0f55bfd42fc4f2912af5804.png" width="575"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2017-11-29 19:53</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这波操作666  可以造作一阵子了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/412b5821c34e378d8e3244b0d46977a01c207ddd.jpeg" alt=""><a class="author" href="../../../archive.html?author=Aizizhu">Aizizhu</a><time class="stamp">2017-12-05 20:09</time><a href="#p3" class="number">#3</a></div><div class="text"><p>图中有我的id 😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(88 45% 37%)">J</span><a class="author" href="../../../archive.html?author=jsun969">jsun969</a><time class="stamp">2018-06-22 22:13</time><a href="#p4" class="number">#4</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/c7e56c8f9a6d0c1e80b35bb8cbaff82e16dc9cdf.png" title="Screenshot at 2018-06-22 22-12-05.png" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2018-06-22 22-12-05" loading="lazy" src="../../../uploads/default/original/1X/c7e56c8f9a6d0c1e80b35bb8cbaff82e16dc9cdf.png" width="690"></a></div><br>
+这个乱码怎么办…</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

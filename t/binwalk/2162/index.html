@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>更高级的文件格式识别binwalk · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>更高级的文件格式识别binwalk</h1>
+<div class="summary">2018-11-10　·　0 条回复　·　3,620 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2018-11-10 11:47</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>安装</h1>
+<pre><code># apt install binwalk
+</code></pre>
+<h1>使用</h1>
+<pre><code>$  binwalk 文件
+</code></pre>
+<p>它会检查文件中的特点并输出比如:</p>
+<pre><code>$ binwalk /bin/bash
+</code></pre>
+<pre><code>DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             ELF, 64-bit LSB shared object, AMD x86-64, version 1 (SYSV)
+4411          0x113B          mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: 8bit
+852984        0xD03F8         Unix path: /usr/share/bashdb/bashdb-main.inc
+864232        0xD2FE8         Unix path: /usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.
+869632        0xD4500         Copyright string: "Copyright (C) 2016 Free Software Foundation, Inc."
+871602        0xD4CB2         Unix path: /usr/share/locale
+
+</code></pre>
+<h2>对比两个文件的不同</h2>
+<pre><code>$ binwalk -W 文件一 文件二
+</code></pre>
+<p>比如对比  /initrd.img 和 /initrd.img.old</p>
+<pre><code>$ binwalk -W /initrd.img /initrd.img.old
+</code></pre>
+<p>输出分为5栏:</p>
+<p>当前位置<br>
+文件 1 的 十六进制输出<br>
+文件 1 的 ascii输出</p>
+<p>文件 2 的 十六进制输出<br>
+文件 2 的 ascii输出</p>
+<p>两个文件不同的地方以红色显示<br>
+相同的地方以绿色显示</p>
+<h2>提取分析出来的数据</h2>
+<pre><code>$ binwalk -e 文件
+</code></pre>
+<p>:</p>
+<pre><code>$ binwalk -e boot.img
+</code></pre>
+<pre><code>
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             Android bootimg, kernel size: 8348496 bytes, kernel addr: 0x80008000, ramdisk size: 1658256 bytes, ramdisk addr: 0x81000000, product name: ""
+2048          0x800           Linux kernel ARM boot executable zImage (little-endian)
+18423         0x47F7          gzip compressed data, maximum compression, from Unix, last modified: 1970-01-01 00:00:00 (null date)
+8351744       0x7F7000        gzip compressed data, maximum compression, from Unix, last modified: 1970-01-01 00:00:00 (null date)
+9080338       0x8A8E12        xz compressed data
+10010624      0x98C000        Qualcomm device tree container, version: 2, DTB entries: 24
+</code></pre>
+<pre><code>$ ls _boot.img.extracted/
+</code></pre>
+<pre><code>47F7  7F7000  8A8E12  8A8E12.xz
+</code></pre>
+<p>看起来将:</p>
+<pre><code>18423         0x47F7          gzip compressed data, maximum compression, from Unix, last modified: 1970-01-01 00:00:00 (null date)
+9080338       0x8A8E12        xz compressed data
+</code></pre>
+<p>2段数据成功提取了出来,并进行了第二次解压:</p>
+<pre><code>$ file ./_boot.img.extracted/
+./47F7:      data
+./7F7000:    ASCII cpio archive (SVR4 with no CRC)
+./8A8E12:    Zip archive data, at least v2.0 to extract
+./8A8E12.xz: XZ compressed data
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

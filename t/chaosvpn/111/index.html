@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Chaosvpn 简单配置过程 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=9"><i class="dot" style="background:#7d91c4"></i>隐私，加密和匿名技巧</a></nav><h1>Chaosvpn 简单配置过程</h1>
+<div class="summary">2017-07-07　·　4 条回复　·　12,992 次浏览　隐私保护</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/0c2426fab4e8c61ccccfd14590fee7e2e3358230.png" alt=""><a class="author" href="../../../archive.html?author=std2g">std2g</a><time class="stamp">2017-07-07 19:19</time><a href="#p1" class="number">#1</a></div><div class="text"><p>##<span class="">#ChaosVPN配置方法</span></p>
+<h2>引用chaosvpn 官方档案来介绍一下:<br>
+*ChaosVPN is a VPN to connect Hackers and Hackerspaces -<br>
+这是<a href="https://wiki.hamburg.ccc.de/ChaosVPN" rel="noopener noreferrer nofollow ugc">官方文档</a>  有兴趣同学直接参看官方档案了解更多。</h2>
+<p><strong>简单介绍一下配置方法,以及可能遇到的错误和解决方法</strong>:</p>
+<p>废话不多说：<br>
+以下操作均在Linux下完成</p>
+<h4>安装依赖</h4>
+<pre><code>apt-get install tinc iproute2
+apt-get install build-essential git bison flex libssl-dev zlib1g-dev debhelper devscripts 
+</code></pre>
+<p>//如果tinc已经自带可以直接跳过安装<br>
+可能会遇到错误:</p>
+<pre><code>
+E: 软件包 bison 没有可安装候选
+</code></pre>
+<p>不要管，继续</p>
+<h4>添加chaosvpn的软件源：</h4>
+<pre><code>vi /etc/apt/sources.list:
+</code></pre>
+<p>添加:</p>
+<pre><code>deb http://debian.sdinet.de/ stable chaosvpn
+deb-src http://debian.sdinet.de/ stable chaosvpn
+</code></pre>
+<p>然后</p>
+<pre><code>apt-get update
+</code></pre>
+<p>可能会提示GPG 错误</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/5f2d5a6d80ec31a4f5767fd97d16cbc51f13c989.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/5f2d5a6d80ec31a4f5767fd97d16cbc51f13c989.png" width="577"></a></p>
+<pre><code>    apt-get install chaosvpn
+
+</code></pre>
+<p>如果提示错误无法安装<br>
+<a class="photo" href="../../../uploads/default/original/1X/d988578c80094802501a6f051412a64c696083aa.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/d988578c80094802501a6f051412a64c696083aa.png" width="582"></a></p>
+<pre><code>    vi /etc/apt/sources.list
+</code></pre>
+<p>添加:</p>
+<pre><code>    deb http://security.debian.org/debian-security wheezy/updates main 
+
+</code></pre>
+<pre><code>    apt-get update
+    apt-get install libssl1.0.0
+</code></pre>
+<p>然后</p>
+<pre><code>apt-get install chaosvpn
+</code></pre>
+<p>进行tinc和chaosvpn的对接操作</p>
+<pre><code>mkdir -p /etc/tinc/chaos
+tincd --ne=chaosvpn --generate-keys=2048
+</code></pre>
+<p>可能会提示</p>
+<pre><code>    Error opening file `/etc/tinc/=chaosvpn/rsa_key.priv': No such file or directory
+</code></pre>
+<p>输入</p>
+<pre><code>mkdir  /etc/tinc/chaos/ecdsa_key.priv
+</code></pre>
+<p>再执行</p>
+<pre><code>tincd --ne=chaosvpn --generate-keys=2048
+</code></pre>
+<p>两次选择路径保存公钥和私钥(写信时候需要)<br>
+<a class="photo" href="../../../uploads/default/original/1X/8f91626071f33cdb002d914bf4ac5bfa043b8050.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/8f91626071f33cdb002d914bf4ac5bfa043b8050.png" width="609"></a></p>
+<p>之后：</p>
+<pre><code>vi /etc/tinc/chaosvpn.conf
+</code></pre>
+<p>都有英文提示修改一下就ok，保存退出，注意一下ip地址要改为172.31.x.x。到此配置文件结束。</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/565d88ba9b142b3c277b7b2e4e1edec95cd7bb5e.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/565d88ba9b142b3c277b7b2e4e1edec95cd7bb5e.png" width="590"></a></p>
+<hr>
+<p>ps:你要加入他们还必须写一封介绍信来表明你的动机，发送邮件到</p>
+<pre><code>chaosvpn-join@hamburg.ccc.de 
+</code></pre>
+<p>如果成功加入，在终端输入chaosvpn,可以看一些信息（由于我懒得写介绍信了这里就不截图了有兴趣同学可以自己搞）</p>
+<p>介绍信的内容为:</p>
+<pre><code>[&lt;nodename&gt;]
+
+sponsor=
+# Name a person/nickname/nodename or organisation/hackerspace already on ChaosVPN that will
+# vouch for you getting access.
+
+gatewayhost=&lt;clienthost&gt;
+# This should be the external hostname or ip address of the client host, not a VPN address.
+# If the client is not reachable over the internet leave it out and set hidden=1 below.
+# If possible supply a hostname (even dyndns) and not an ip address for easier changing
+# from your side without touching the central config.
+
+network=&lt;ipv4 subnet in the vpn&gt;
+network6=&lt;ipv6 subnet in the vpn&gt;
+# (mandatory, must include)
+# this may be more than one, IPv4 or IPv6, network6 with  IPv6 is optional
+#
+# These subnets must be unique in our vpn,
+# simply renumber your home network (or use something like NETMAP) with a network block that is still free.
+#
+# Please use the list of assigned networks on ChaosVPN:IPRanges, and add yourself there.
+
+owner=
+# (mandatory, must include)
+# Admin of the VPN gateway, with email address - a way to contact the responsible
+# person in case of problems with your network link.
+
+port=4712
+# (optional)
+# if not specified tinc works on tcp+udp port 655
+# it is better if everyone chooses a random port for this.
+# either this specified port or port 655 should accept TCP and UDP traffic from internet.
+
+hidden=0
+# (optional)
+# "I cannot accept inbound tunnel connections, I can only connect out."
+# (e.g. behind a NAT)
+silent=0
+# (optional)
+# "I cannot connect out, but you can connect to me."
+# Only ONE of hidden=1 or silent=1 is possible. 
+
+Ed25519PublicKey=&lt;something&gt;
+# (optional)
+# tinc 1.1pre11+ only, contents of your /etc/tinc/chaos/ed25519_key.pub
+
+-----BEGIN RSA PUBLIC KEY-----
+....
+-----END RSA PUBLIC KEY-----
+# (mandatory)
+# rsa-public-key - contents of your /etc/tinc/chaos/rsa_key.pub
+</code></pre>
+<p>ps:你要删除那些#号开头的行，那些只是介绍。</p>
+<p><strong>最后</strong></p>
+<p>启动chaosvpn</p>
+<pre><code>/etc/init.d/chaosvpn start
+</code></pre>
+<p>提示ok即代表启动成功</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/7308969214d23dabee8fa551b132e0cef316c0a9.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/7308969214d23dabee8fa551b132e0cef316c0a9.png" width="473"></a></p>
+<p>查看chaosvpn网络接口</p>
+<pre><code>route -n
+</code></pre>
+<p>//由于个人水平很菜，难免有疏漏。欢迎大家补充和指出错误。</p>
+<hr></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(100 45% 37%)">J</span><a class="author" href="../../../archive.html?author=jeyoo123">jeyoo123</a><time class="stamp">2017-10-02 18:55</time><a href="#p2" class="number">#2</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/chaosvpn/111/index.html" rel="noopener noreferrer nofollow ugc">std2g:</a></div>
+<blockquote>
+<p><a href="http://debian.sdinet.de/" rel="noopener noreferrer nofollow ugc">http://debian.sdinet.de/</a></p>
+</blockquote>
+</aside>
+<p><a href="http://debian.sdinet.de/" rel="noopener noreferrer nofollow ugc">http://debian.sdinet.de/</a> 网络打不开的话。是否可以安装</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-10-03 13:11</time><a href="#p3" class="number">#3</a></div><div class="text"><p>搞不懂为什么你用旧debian源</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(100 45% 37%)">J</span><a class="author" href="../../../archive.html?author=jeyoo123">jeyoo123</a><time class="stamp">2017-10-03 18:57</time><a href="#p4" class="number">#4</a></div><div class="text"><p>新源是多少。可以发下吗</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/0c2426fab4e8c61ccccfd14590fee7e2e3358230.png" alt=""><a class="author" href="../../../archive.html?author=std2g">std2g</a><time class="stamp">2017-10-07 20:20</time><a href="#p5" class="number">#5</a></div><div class="text"><p>我查了一下，如果你非要编译的话，必须用这源才行，其他都不可以用。我推荐你使用一点shad科学（ow）上网socks之类的工具。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=9">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

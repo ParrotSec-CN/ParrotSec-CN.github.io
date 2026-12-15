@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Centos下构建基于Kubernetes的Openshift · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>Centos下构建基于Kubernetes的Openshift</h1>
+<div class="summary">2018-05-31　·　0 条回复　·　2,646 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-05-31 15:38</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>配置主机名</h2>
+<pre><code>hostname set-hostname master.example.com
+</code></pre>
+<h2>安装Docker</h2>
+<pre><code>yum install -y docker
+</code></pre>
+<h2>启动并设置开机自启动Docker</h2>
+<pre><code>systemctl start docker
+systemctl enable docker
+</code></pre>
+<h2>镜像加速，配置/etc/sysconfig/docker</h2>
+<p>为DOCKER_OPTS变量追加参数–registry-mirror=https://docker.mirrors.ustc.edu.cn<br>
+添加如下参数:</p>
+<pre><code>OPTION='--selinux-enbaled --log-driver=joutnald --registry-mirror=https://docker.mirrors.ustc.edu.cn'
+</code></pre>
+<h2>重启Docker使其生效</h2>
+<pre><code>systemctl restart docker
+</code></pre>
+<h2>测试Docker是否正常工作</h2>
+<p>运行一个hello-openshift镜像，用go语言编写 如若一切正常 容器将成功启动 并监听8080 8888 port</p>
+<pre><code>  docker run -it openshift/hello-openshift
+</code></pre>
+<h2>下载Openshift origin安装包</h2>
+<pre><code>wget https://github.com/openshift/origin/releases/download/v1.4.1/openshift-origin-server-v1.4.1-3f9807a-linux-64bit.tar.gz
+</code></pre>
+<h2>安装及启动OpenShift Origin</h2>
+<pre><code>cd /opt/ 
+tar -zxvf openshift-origin-server-v1.4.1-3f9807a-linux-64bit.tar.gz
+ln- s openshift-origin-server-v1.4.1-3f9807a-linux-64bit /opt/openshift
+</code></pre>
+<h2>将Openshift相关命令追加至系统PATH变量中</h2>
+<p>编辑/etc/profile</p>
+<pre><code>vi /etc/profile
+</code></pre>
+<pre><code>PATH=$PATH:/opt/openshift/
+</code></pre>
+<h2>执行source命令使其配置生效</h2>
+<pre><code>sources /etc/profile
+</code></pre>
+<h2>测试shell能否找到openshift命令</h2>
+<pre><code>openshift version
+Kubernetets版本为：1.3.0
+etcd 2.3.0+git
+cd /opt/openshift
+openshift start
+</code></pre>
+<h2>登录Openshift origin控制台</h2>
+<pre><code>firefox https://master.example.com:8443
+username dev
+password dev
+</code></pre>
+<h2>运行一个容器应用</h2>
+<h2>创建项目（priject对象）</h2>
+<p>项目是openshift中的战役中资源组织方式 配额管理和网络隔离的基本单位户</p>
+<pre><code>NEW Project—&gt;输入项目名hellp-world—&gt;输入展示名—&gt;hello world—&gt;Create
+</code></pre>
+<h2>部署Docker镜像</h2>
+<p>Openshift是以原生的docker作为平台的容器引擎<br>
+Docker是允许容器一root用户身份执行容器内的程序<br>
+Openshift不允许容器以root身份执行容器内的程序<br>
+Image Name—&gt;输入openshift/hellpo-openshift—&gt;点击放大按钮 16页</p>
+<hr>
+<pre><code>curl 172.17.0.3:8080
+Hello OpenShift!
+</code></pre>
+<hr>
+<p>Openshift命令行工具<br>
+oc是具有权限管控的 需要先通过oc login 以dev用户身份登录</p>
+<pre><code>oc version
+oc login -u dev https://192.168.172.167:8443
+</code></pre>
+<h2>创建一个新项目hello-world-oc</h2>
+<pre><code>oc new-project hello-world-oc
+</code></pre>
+<h2>查看当前项目容器的列表</h2>
+<pre><code>oc get pod
+</code></pre>
+<h2>以集群管理员（system:admin）登录</h2>
+<pre><code>mkdir -p ~/.kube
+cp /opt/openshift/openshift.local.config/master/admin.kuberconffig ~/.kube/config
+cp: overwrite '/root/.kube/config'? y
+</code></pre>
+<h2>通过oc login命令登录</h2>
+<pre><code>oc login -u system:admin
+</code></pre>
+<h2>查看当前用户名</h2>
+<pre><code>ocwhoami
+</code></pre>
+<h2>查看节点信息</h2>
+<pre><code>oc get node
+</code></pre>
+<h2>添加Router</h2>
+<p>添加Router组建 router是外界访问集群内容器应用的入口 集群外部的请求都会到达router 并有router分发到具体</p>
+<h3>切换到default</h3>
+<pre><code>oc project default
+</code></pre>
+<h3>Service Account（系统账号）是Openshift中专门供程序和组建使用的账号</h3>
+<pre><code>oadm polict add-scc-to-user privileged system:serviceaccountLdefault:router
+</code></pre>
+<h2>创建Router</h2>
+<pre><code>oadm router router --replicas=1 --service-account=router
+</code></pre>
+<h2>oc 面向一般用户 oadm面向集群管理员 可进行 集群的管理和配置</h2>
+<pre><code>oc get pad -n default
+</code></pre>
+<h2>查看Haproxy是否在监听主机的80.443端口</h2>
+<pre><code>ss- ltm |egrep -w	*80|443* 
+</code></pre>
+<h2>添加Registry</h2>
+<p>部署集群内部的Docker Registry 内部的Docker镜像仓库<br>
+S2I 工作是辅助将应用的源代码转换成可以部署的Docker镜像</p>
+<h3>切换刀片default</h3>
+<pre><code>oc project default
+</code></pre>
+<h2>部署Registry</h2>
+<pre><code>oadm registry config=/opt/openshift/openshift.local.config/master/admin . kubeconfig service-account=registry
+</code></pre>
+<h3>查看Registry是否处于运行状态</h3>
+<p>由于部署的Registry没有启用HTTPS 所以修改Docker配置文件</p>
+<h3>Docker以非HTTPS方式连接Resistry</h3>
+<pre><code>vi /etc/sysconfig/Docker
+</code></pre>
+<h3>为OPTION变量值追加–insecure-registryt=https://172.30.0.0/16.</h3>
+<pre><code>OPTIONS= ’ --selinux-enabled --log-driver=journald --registry-mirror=https://docker.mirrors .ustc . edu . cn －－工nsecure-registry=l72.30 . 0.0/16'
+</code></pre>
+<h2>重启Docker服务 配置生效</h2>
+<pre><code>systemctl restart docker
+</code></pre>
+<h2>添加Image Stream</h2>
+<h3>切换openshift</h3>
+<pre><code>oc project OpenShift
+</code></pre>
+<h3>导入Image Stream</h3>
+<pre><code>curl https://raw.githubusercontent.com/openshift/origin/v1.3.0/examples/imager-sterams/image-streams-centos7.json|oc create -f --n OpenShift
+</code></pre>
+<h2>列出刚刚到导入Image Stream对象</h2>
+<pre><code>oc get is -n OpenShift
+</code></pre>
+<h2>添加Template</h2>
+<p>Template 特性 可以多模块 满足外部依赖 根据实际需求 配置传递不同参数</p>
+<h3>切换到openshift</h3>
+<pre><code>oc project OpenShift
+</code></pre>
+<h3>部署Cake和MySQL</h3>
+<pre><code>oc create -f https://raw.githubusercontent.com/openshift/origin/v1.3.0/examples.quickstarts/cakephp-mysql.json -n openshift
+</code></pre>
+<h3>查看导入模板信息</h3>
+<pre><code>oc get template -n OpenShift
+</code></pre>
+<h3>查看详细内容</h3>
+<pre><code>oc get template cakeup-mysql-example -o  json -n openshift
+</code></pre>
+<p>刷新openshift web控制台的服务目录界面-&gt;过滤器中输入cake-&gt;即可看到刚导入的模板</p>
+<h3>导入系统</h3>
+<pre><code>oc create -f https://raw.githubusercontwent.com/nichochen/openshift-book-source/master/template/wildly-basic-s2i.template.json -n OpenShift
+</code></pre>
+<h2>部署CakePHP及MySQK数据库</h2>
+<pre><code>登陆Openshift Web控制台-&gt;New project-&gt;项目名：hellp-world-php-&gt;create-&gt;Template-&gt;Application hostname:php.apps.exmaple.com-&gt;Create-&gt;Continue overview-&gt;View log
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

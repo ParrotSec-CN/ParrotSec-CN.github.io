@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>几个内网主机发现的小技巧(工具) · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>几个内网主机发现的小技巧(工具)</h1>
+<div class="summary">2017-09-17　·　0 条回复　·　3,939 次浏览　信息搜集</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-09-17 00:13</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>几个内网主机发现的小技巧(工具)</h1>
+<h2>Netenum</h2>
+<p>–主机枚举</p>
+<p>netenum 可用于查询局域网内存活主机的数量与IP</p>
+<p>使用方法：</p>
+<pre><code>netenum 网段 5 1
+</code></pre>
+<p>eg:</p>
+<pre><code>netenum 192.168.1.1/24 5 1
+</code></pre>
+<p>–主机枚举<br>
+netenum 可用于查询局域网内存活主机的数量与IP</p>
+<h2>Netdiscover</h2>
+<p>Netdiscover是一个主动/被动的ARP侦查工具。该工具在不使用DHCP的无线网络上非常有用。使用Netdiscover工具可以在网络上扫描IP地址，ARP侦查工具Netdiscover检查在线主机或搜索为它们发送的ARP请求</p>
+<p>使用</p>
+<pre><code>netdiscover -r 192.168.1.0/24
+</code></pre>
+<h2>Nbtscan</h2>
+<p>介绍：<br>
+互联网搜索引擎nbtscan是一个扫描WINDOWS网络NetBIOS信息的小工具，2005年11月23日发布。NBTSCAN身材娇小，简单快速。但只能用于局域网，可以显示IP，主机名，用户名称和MAC地址等。</p>
+<p>使用方法：<br>
+nbtscan  +  网段</p>
+<pre><code>nbtscan 192.168.1.1/24
+</code></pre>
+<h2>fping</h2>
+<p>常用命令：<br>
+-a : 显示可ping通的目标<br>
+-s : 打印最后的统计数据<br>
+-g : 生成目标列表</p>
+<p>使用：</p>
+<pre><code>fping -asg 192.168.1.0/24
+</code></pre>
+<p>-a : 显示可ping通的目标<br>
+-s : 打印最后的统计数据<br>
+-g : 生成目标列表</p>
+<h2>Arp-scan</h2>
+<p>介绍：<br>
+arp-scan是一个用来进来系统发现和指纹识别的命令行工具。它可以构建并发送ARP请求到指定的IP地址，并且显示返回的任何响应。<br>
+arp-scan可以做到这些：<br>
+● 使用一个可以配置的输出带宽或者包速率，发送ARP包到任意多个目标主机。<br>
+● 对于系统发现，这是非常有用的，你可能需要扫描大量的地址空间。<br>
+● 以灵活的方式构建并传出ARP报文。<br>
+● arp-scan可以控制ARP包中所有的字段以及以太网帧的头部。<br>
+● 解码并且显示任何返回的数据包。<br>
+● arp-scan可以解码显示返回的任何ARP数据包，并且使用MAC地址查找供应商。<br>
+● 使用arp-指纹工具采集IP主机的指纹</p>
+<p>使用方法：</p>
+<pre><code>arp-scan 192.168.1.0/24</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

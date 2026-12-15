@@ -1,35 +1,186 @@
-<!DOCTYPE html>
-<html lang="en" class="_ok_app_hidden" style="width: 100%; margin-left: 0px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<title>ParrotSec中文社区</title>
-<link rel="stylesheet" href="https://parrotirc-1253916356.file.myqcloud.com/files/bootstrap.min.css">
-<link rel="stylesheet" href="https://parrotirc-1253916356.file.myqcloud.com/files/styles.css">
-<link rel="icon" type="image/png" href="https://parrotsec-cn.org/uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png">
-<link href="./files/css" rel="stylesheet">
-<style></style><meta http-equiv="Content-Security-Policy" content="style-src * &#39;unsafe-inline&#39; &#39;self&#39; blob: data: file:"><style id="9ad07f1c-59e5-48bb-8acb-d146dc349def">        #nong-drive-anytime-icon{          position:fixed;          z-index:6969;          color: white;          border-radius: 32px;          width: 32px;          height: 32px;          left: 10px;          bottom: 15px;          opacity:0.1;          text-align: center;          line-height: 32px;          -webkit-transition: opacity 0.6s ease-in-out;          -moz-transition: opacity 1s ease-in-out;          -o-transition: opacity 1s ease-in-out;          transition: opacity 1s ease-in-out;          background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0A          AAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0Q          A/wD/AP+gvaeTAAAAB3RJTUUH3gwKEBo6JKpagwAAA/lJREFUWMPtlk1oXFUUgL/z3ps3mUlmJmli0iZ26E9KSAuWq          tSdQkQoKKIUXfi3KlhUkJKdaEREurHFjTttcaHUgiD+oJCdtIq01kpBS5Mmtvkh6cwkmc5fkjdzj4uXKc1kppOOEQQ          9q3vfO/ee755z7jkX/usi9RQee+7QujYa/uyjjQWoYrgZiAEOoEAGSK+MGwapClBhfAfwIjAAdAMuYIAkcAE4CZwHi          o1ArAE48NJhjDGYUskVkUPAEaAXVVTVX6GACCLCCsgp4F3gxt1COJXGAWzbdkXkbVMqHUE1hGURjLYRbt9MsLUdL58          ln5xhaSGJKXodiLwGbAdeBqYaDkEZAHgFeF+NCVnBED37H+We3Q/gtsQQxwFj8Ao50tdHmDjzHfnENPje+AR4Fcit1          wt2FeM7gQ9R7XLDLfQdeIau+x8mEI4gloWIIJaFHQzR0nkv0a07yEz/iZdNg0gfcBG4DDB26UJdAKvKtxeAXiyL+P5          H2NJ/H65lQM1qLVVUDS2b42wfeBon3AKqIeAwEFlvCCoBmoEBVGmKxOjq3+uflhIBKVa9MmoM0fguIt3b/CSFfUC8U          YAY0K2qhNs7CUZi5U1xxNSEsJ0AsfguxLIAokBPowAO4CIQim1CbGf1z1oQIjS1diC2Xd6j4RAoYFDw8jnUmDULqkI          oeIUc+PoGWGwUIAMkESGXmqVYyJWv1x0hjCmSmbyKKZUA8sBsowBp4IKIUFiYY35iDKnRLm5BiFBI3SA9cbVcGceBa          38nBCeBpCl6jJ8dJjM7WU6uNRKwgMU013/4mqV0CkQM8DGQaBQA/MZyChFyiRl+//ZzUmOXMaXirSIkYqGqZJMzjH5          /mrmRS34o4GzCcU/vLmR5Z+rKugBqleJO4ATwuKrihpuJbonTFt9JU+smioU8C5PjLEyOs5ieB2Apn2NPYvqrN5bSn          4rIN8bPBXp+OtcQAPh3+T3gWVRDquqf3rJBjZ9wfkdUA2f2Jafmnl/KPNlRyC+q6gf43bFQD8K+fTL623l69z5Ynma          AYeAiIm0iEgVs/MJUFJGMiPwBHE2IPXRCs9loMPiEIiHjLT8EBIAfgeLg1h6OT07X90ANT4BfWOIrXong3/NZ4BpoY          k/JY2hxLmzgTVQHvVzW9TKZZVSP1fPEHd+EVUCqytFCim3GAwgBb6E6WMznXO/mzWWtA1H3UbpemT/4VHnoQ8BgMZe          tC2HdnZna0vbFl+VhYcXYMae5ZTkQjbliWYPAEBCuXLdhALUhmpcD0agrlnUQ1TVdckMBakAcd8LhkUAk+nrq119GK          /U3LAcq5bacCAM9sb7+0eS5n9XLZlblwD8GUAFRzUP/y79D/gKteao6M/AMZwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjA          xNi0wOS0xN1QxNToyMToyNiswODowMH9bMZYAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTQtMTItMTBUMTY6MjY6NTgrM          Dg6MDAX0x1GAAAATXRFWHRzb2Z0d2FyZQBJbWFnZU1hZ2ljayA3LjAuMS02IFExNiB4ODZfNjQgMjAxNi0wOS0xNyB          odHRwOi8vd3d3LmltYWdlbWFnaWNrLm9yZ93ZpU4AAAAYdEVYdFRodW1iOjpEb2N1bWVudDo6UGFnZXMAMaf/uy8AA          AAYdEVYdFRodW1iOjpJbWFnZTo6SGVpZ2h0ADEyOEN8QYAAAAAXdEVYdFRodW1iOjpJbWFnZTo6V2lkdGgAMTI40I0          R3QAAABl0RVh0VGh1bWI6Ok1pbWV0eXBlAGltYWdlL3BuZz+yVk4AAAAXdEVYdFRodW1iOjpNVGltZQAxNDE4MjAwM          DE4ibQBZAAAABJ0RVh0VGh1bWI6OlNpemUAMi4zM0tCSV84/gAAAF90RVh0VGh1bWI6OlVSSQBmaWxlOi8vL2hvbWU          vd3d3cm9vdC9zaXRlL3d3dy5lYXN5aWNvbi5uZXQvY2RuLWltZy5lYXN5aWNvbi5jbi9zcmMvMTE4MjEvMTE4MjE5M          S5wbmd8fDQnAAAAAElFTkSuQmCC");        }        #nong-drive-anytime-dialog{          position:fixed;          left:8%;          top:10%;          z-index:69699;          border-radius: 8px 8px;          padding-top: 10px;          padding-left:10px;          padding-right:10px;          background-color: rgba(237, 237, 237, 0.8);        }        #nong-drive-anytime-dialog>span{            margin-left: 40px;        }        #nong-drive-anytime-dialog #nong-move{            width: 16px;            height: 16px;            display:none;            background-image: url("data:image/png;ba        se64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQ        AAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfeChoLIiwIy72HAAAA3ElEQVQ        oz3XRsUrDYBQF4C9NVnFRB8fiLFhEcJAOHRJw6FApdLBv4EP4An0QQeyatZMdsjiok+DiA7jEJcShaZs0eob/Hg6H+99        7bqiJqVMv/kViaSmuS2GN91179upM7rNtCJyb2/PtyYn33eZBVScmTaVTNR+15hnprw2JoaySC0XFMkMJkVt3Hly4ROE        KgRCFL/cOI5Qo/3g3iM10Kz42rljXTEyEVK7nY2ftnrnFysBis+YWj6tP6kHd+HGslBt4W89Qj/rAVMe+gWwbdRNx+1h        Rw5A6QlqXfgFuOzSValRoagAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxNi0wOS0xN1QxNToyMToxNyswODowMFejPcEAAAA        ldEVYdGRhdGU6bW9kaWZ5ADIwMTQtMTAtMjZUMTE6MzQ6NDQrMDg6MDDQbkqYAAAATXRFWHRzb2Z0d2FyZQBJbWFnZU1        hZ2ljayA3LjAuMS02IFExNiB4ODZfNjQgMjAxNi0wOS0xNyBodHRwOi8vd3d3LmltYWdlbWFnaWNrLm9yZ93ZpU4AAAA        YdEVYdFRodW1iOjpEb2N1bWVudDo6UGFnZXMAMaf/uy8AAAAYdEVYdFRodW1iOjpJbWFnZTo6SGVpZ2h0ADUxMo+NU4E        AAAAXdEVYdFRodW1iOjpJbWFnZTo6V2lkdGgANTEyHHwD3AAAABl0RVh0VGh1bWI6Ok1pbWV0eXBlAGltYWdlL3BuZz+        yVk4AAAAXdEVYdFRodW1iOjpNVGltZQAxNDE0Mjk0NDg0ExvBiAAAABJ0RVh0VGh1bWI6OlNpemUAMTUuMktCe0oJtgA        AAF90RVh0VGh1bWI6OlVSSQBmaWxlOi8vL2hvbWUvd3d3cm9vdC9zaXRlL3d3dy5lYXN5aWNvbi5uZXQvY2RuLWltZy5        lYXN5aWNvbi5jbi9zcmMvMTE3NzQvMTE3NzQ3Ni5wbmf8M3m2AAAAAElFTkSuQmCC");            display: none;            float: right;opacity: 0.4;            cursor:pointer;        }        #nong-drive-anytime-dialog>button{            margin-left: 12px;        }        #nong-drive-anytime-dialog > table{                    }        #nong-table-wrapper {          overflow-x: hidden;          overflow-y: auto;          position: relative;          max-height: 30em;        }        #nong-drive-anytime-icon:hover{            opacity:1;        }        </style></head><div id="ok_frame_wrapper"><iframe id="ok_frame" src="./files/extension.html" class="MC4yMjQyMDAzNDU3MjUwMjg3OE9LMTUxNTU5NDE4NDA0Mg MC45NzI0MzgyMzMxMzYzMjlPSyBDb21wb25lbnRzIDE1MTU1OTQxODQwNDI" style="display:none"></iframe><fp-div id="okmemo_overlay" </fp-div></div>
-<body style="">
-<div id="large-header" class="large-header" style="height: 899px;">
-<canvas id="demo-canvas" width="1521" height="899"></canvas>
-</div>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/TweenLite.min.js"></script>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/EasePack.min.js"></script>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/dots.js"></script>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/jquery-1.11.2.min.js"></script>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/bootstrap.min.js"></script>
-<script src="https://parrotirc-1253916356.file.myqcloud.com/files/fade.js"></script>
-<div class="container-fluid">
-<div class="row">
-<div class="col-sm-12">
-<a href="https://parrotsec-cn.org/"><img class="img-responsive center-block" src="https://parrotsec-cn.org/uploads/default/original/1X/0a073a69c169d9de5f5c4d802802a224455f5442.png"></a>
-<br><p> <a href="http://irc.parrotsec-cn.org/">IRC</a> - <a href="https://parrotsec-cn.org/">Forum</a>  - <a href="https://init.parrotsec-cn.org/partners.html">Partners </a></p>
-<hr width="80%">
-<br>
-</p>
-<br><br>
-
-<br><br>
-</div>
-</div>
-</div>
-
-<div id="nong-drive-anytime-icon"></div></body><div></div></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5ecdf">
+<meta name="referrer" content="no-referrer">
+<title>谢谢你来过 · ParrotSec 中文社区</title>
+<link rel="icon" href="parrot.png">
+<style>
+@font-face {
+  font-family: "Parrot Serif";
+  src: url(noto-serif-sc.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #29251f;
+  --pine: #15493f;
+  --line: #c7bba7;
+  --paper: #fffbf3;
+  font-family: "Parrot Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  color: var(--ink);
+  background: #f5ecdf url(paper.webp) center / cover no-repeat;
+}
+* {box-sizing:border-box}
+body, p, h1 {margin:0}
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(28px,6vh,80px) 4.5vw;
+}
+dialog {
+  position:relative;
+  margin:0;
+  padding:0;
+  border:0;
+  display:grid;
+  grid-template-columns:43.65% 1fr;
+  width:min(1260px,max(860px,142svh),100%);
+  color:inherit;
+  background:var(--paper);
+  box-shadow:0 24px 52px -20px #50301447, 0 4px 12px #68401d0c;
+  border-radius:15px;
+  overflow:hidden;
+  container-type:inline-size;
+}
+picture {position:relative;display:block}
+picture img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page {
+  padding:3.7cqw 4.6cqw 3.45cqw 4.9cqw;
+  background:linear-gradient(#fffdf8b8,#fffdf8b8),url(paper.webp) 25% 60%/270% auto;
+  min-width:0;
+}
+header, #letter {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header {
+  color:var(--pine);
+  line-height:1.4;
+  border-bottom:1px solid var(--line);
+  padding-bottom:1.95cqw;
+  white-space:nowrap;
+}
+.brand {font-weight:650;font-size:clamp(17px,2.32cqw,29px)}
+.years {font-size:clamp(14px,1.74cqw,22px);font-variant-numeric:lining-nums;letter-spacing:.035em}
+h1 {
+  margin:3.9cqw 0 2.15cqw;
+  font-size:clamp(36px,5.4cqw,68px);
+  line-height:1.22;
+  font-weight:700;
+  letter-spacing:.025em;
+}
+.message {font-size:clamp(16px,2.02cqw,25px);line-height:1.77;color:#484039;letter-spacing:.02em}
+a {
+  color:var(--pine);
+  font:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .18s, background-color .18s, border-color .18s;
+}
+:focus-visible {outline:3px solid #ad6232;outline-offset:4px}
+svg {width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav {display:grid;grid-template-columns:1.1fr 1fr;gap:1.65cqw;margin-top:4.5cqw}
+nav a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.64em;
+  min-height:clamp(46px,5.55cqw,68px);
+  border-radius:6px;
+  font-size:clamp(16px,2cqw,25px);
+  font-weight:600;
+  letter-spacing:.07em;
+  line-height:1.2;
+}
+.archive {background:var(--pine);color:#fffdf7}
+.official {border:1px solid #a6977e;gap:.38em}
+.official svg {width:1.06em;height:1.06em}
+.archive:hover {background:#0a362f}
+.official:hover {background:#124a400a;border-color:var(--pine)}
+footer {margin-top:3.6cqw;border-top:1px solid var(--line)}
+#letter {
+  padding-top:2.3cqw;
+  font-size:clamp(16px,1.97cqw,25px);
+  letter-spacing:.045em;
+  font-weight:550;
+  gap:.8em;
+  min-height:44px;
+}
+#letter .arrow {margin-left:auto;transition:transform .2s ease}
+#letter:hover .arrow {transform:translateX(4px)}
+#letter:hover {color:#8e552f}
+@media (max-width:790px) {
+  main {padding:22px 4vw}
+  dialog {width:min(100%,470px);grid-template-columns:100%;border-radius:12px}
+  picture {height:clamp(158px,min(61cqw,31svh),280px)}
+  picture img {object-position:center 94%}
+  .page {padding:clamp(20px,6cqw,28px) 7cqw}
+  header {padding-bottom:4.4cqw}
+  .brand {font-size:clamp(15px,4.75cqw,20px)}
+  .years {font-size:clamp(12px,3.65cqw,16px);letter-spacing:0}
+  h1 {margin:5.6cqw 0 3.7cqw;font-size:clamp(30px,9.4cqw,41px)}
+  .message {font-size:clamp(14px,4.22cqw,17px);line-height:1.8;letter-spacing:0}
+  nav {margin-top:6.6cqw;gap:3cqw}
+  nav a {font-size:clamp(14px,4.37cqw,18px);letter-spacing:.03em;min-height:46px}
+  footer {margin-top:6cqw}
+  #letter {padding-top:4.5cqw;font-size:clamp(15px,4.45cqw,18px)}
+}
+@media (max-height:680px) and (max-width:790px) {
+  main {padding-block:12px}
+  picture {height:clamp(133px,27svh,182px)}
+  .page {padding-block:16px}
+  header {padding-bottom:11px}
+  h1 {margin:15px 0 10px;font-size:30px}
+  nav {margin-top:17px}
+  footer {margin-top:17px}
+  #letter {padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  a,#letter .arrow {transition:none}
+  #letter:hover .arrow {transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <dialog open aria-labelledby="brand title" aria-describedby="message">
+    <picture>
+      <source media="(max-width:790px)" srcset="autumn-wide.webp">
+      <img src="autumn.webp" alt="夕阳照进宿舍，Alienware 17 R3 的屏幕上还亮着那只折纸鹦鹉。桌上放着黑色 FILCO 87 键侧刻键盘，旁边的玻璃烟灰缸里有几个烟头。" fetchpriority="high">
+    </picture>
+    <div class="page">
+      <header>
+        <span class="brand" id="brand">ParrotSec 中文社区</span>
+        <span class="years">2017 — 2026</span>
+      </header>
+      <h1 id="title">谢谢你来过。</h1>
+      <p class="message" id="message">ParrotSec 中文社区已停止维护。<br>那些年写下的帖子和留言，都还在。</p>
+      <nav aria-label="选择去向">
+        <a class="archive" href="archive.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.3-2.6-6-3.3-10-2.3v15c4-1 7.7-.3 10 2.3 2.3-2.6 6-3.3 10-2.3v-15c-4-1-7.7-.3-10 2.3Zm0 0v15"/></svg>
+          旧的回忆
+        </a>
+        <a class="official" href="https://community.parrotsec.org/">官方论坛
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+        </a>
+      </nav>
+      <footer>
+        <a id="letter" href="letter.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="1.5"/><path d="m2.5 6 9.5 7 9.5-7"/></svg>
+          来自站长的告别信
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

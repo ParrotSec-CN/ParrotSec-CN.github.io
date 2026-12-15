@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>安装双系统后parrot无法联网 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>安装双系统后parrot无法联网</h1>
+<div class="summary">2018-04-05　·　6 条回复　·　3,665 次浏览</div><article id="p1" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-04-05 23:19</time><a href="#p1" class="number">#1</a></div><div class="text"><p>进入系统联网后无法维持，安装驱动后，系统显示有网络流量但无法使用网络；<br>
+求教</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-04-05 23:29</time><a href="#p2" class="number">#2</a></div><div class="text"><p>插上网线 是否能联网？<br>
+是否分配了IP地址？<br>
+能否ping通？<br>
+DNS配置正确？<br>
+<code>service network restart</code>重启一下网络试试</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-04-07 16:14</time><a href="#p3" class="number">#3</a></div><div class="text"><p>插入网线无法识别<br>
+自动分配IP<br>
+DNS没发现问题</p>
+<p>做了如下尝试及反应：<br>
+手机USB网络共享可行；<br>
+刚开机时能够自己检测wlan，连接后会自动断开，之后便无法检测wlan了；<br>
+手机热点，开机时链接上，但无法使用</p>
+<p>其他问题：<br>
+更新后，系统无法正常启动，出现tomayo:select a profile …的提示</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-04-07 20:08</time><a href="#p4" class="number">#4</a></div><div class="text"><p>你网线是连接路由器的还是直接拨号上网的？<br>
+最后一个问题提示界面输入<code>disable</code>就能进入系统</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-04-07 22:06</time><a href="#p5" class="number">#5</a></div><div class="text"><h2>正如  Akira 所说的 网线 是连接路由器的还是直接拨号上网的？是否存在上网验证？</h2>
+<aside class="quote">
+<div class="title"><a href="../../../t/topic/1116/index.html#p3" rel="noopener noreferrer nofollow ugc">Hellorld:</a></div>
+<blockquote>
+<p>手机USB网络共享可行；</p>
+<p>刚开机时能够自己检测wlan，连接后会自动断开，之后便无法检测wlan了；</p>
+</blockquote>
+</aside>
+<h2>那么  是否存在输错wifi密码的现象呢？可以 执行 忘记网络 然后重新连接</h2>
+<h2>还可以尝试命令行  连接wifi</h2>
+<p>确认<code>wlan0</code>接口服务是启动着的：</p>
+<pre><code>sudo ip link set wlan0 up
+</code></pre>
+<p>扫描附近的无线网络：</p>
+<pre><code>sudo iw dev wlan0 scan | less
+</code></pre>
+<p>连接没有加密的：</p>
+<pre><code>sudo iw dev wlan0 connect [网络 SSID]
+</code></pre>
+<p>连接网络是用 WEP 加密的：</p>
+<pre><code>sudo iw dev wlan0 connect [网络 SSID] key 0:[WEP 密钥]
+</code></pre>
+<p>连接网络是 WPA 或 WPA2 协议的，需使用wpasupplicant，默认是没有的。<br>
+修改 <code>/etc/wpasupplicant/wpa_supplicant.conf</code>文件，其他配置都注释掉并在文末增加如下行：</p>
+<pre><code>network={    ssid="[网络 ssid]"    psk="[密码]"    priority=1}
+</code></pre>
+<p>配置文件修改完成，在后台启动此命令：</p>
+<pre><code>sudo wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf
+</code></pre>
+<p>获取IP地址</p>
+<pre><code>sudo dhcpcd wlan0
+</code></pre>
+<p>查看是否连接</p>
+<pre><code>iwconfig
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p6" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(246 45% 37%)">H</span><a class="author" href="../../../archive.html?author=Hellorld">Hellorld</a><time class="stamp">2018-04-08 16:49</time><a href="#p6" class="number">#6</a></div><div class="text"><p>网线该是拨号上网;<br>
+在系统能识别网卡时，可以连接wlan;</p>
+<p>不能用时<br>
+<strong>Ethernet Network (Realtek RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller)</strong><br>
+<em>device not managed</em></p>
+<p>此时使用命令行无法到扫描wlan；</p>
+<p>使用service network restart时显示：<br>
+Failed to restart network.service: Unit network.service not found</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-04-09 08:20</time><a href="#p7" class="number">#7</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/topic/1116/index.html#p6" rel="noopener noreferrer nofollow ugc">Hellorld:</a></div>
+<blockquote>
+<p>Failed to restart network.service: Unit network.service not found</p>
+</blockquote>
+</aside>
+<p>会出现这样问题？ 那可以试一下这个命令</p>
+<pre><code>service network-manager restart
+</code></pre>
+<p>之前的Windows下不会出现这样问题吧？ 应该不会是WIFI模块受损</p>
+<ul>
+<li>你可以尝试完全卸载网卡驱动 重新安装</li>
+<li>实在搞不定 你可以通过重装系统 或者购买一张外置无线网卡<br>
+来解决问题</li>
+</ul></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

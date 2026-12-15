@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>小型网络扫描器Sparta · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>小型网络扫描器Sparta</h1>
+<div class="summary">2018-03-20　·　1 条回复　·　2,196 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/255d060048a11af5c42e6e1d14f39f8ab5424725.jpg" alt=""><a class="author" href="../../../archive.html?author=MrDiao">MrDiao</a><time class="stamp">2018-03-20 12:01</time><a href="#p1" class="number">#1</a></div><div class="text"><p><strong>Sparta是一个nmap、nikto、hydra等工具的集合，利用各个优秀工具的结合，使渗透测试更加便捷。</strong></p>
+<p>1.增加扫描测试网段，程序会自动调用nmap开始扫描，根据nmap的扫描结果，nikto会自动加载结果，展开更加精确的扫描。</p>
+<p>2.针对nmap扫出来的服务展开，特定使用，如：利用dirbuster进行目录爆破，利用webslayer进行web指纹识别。单个或多个指定ip的使用显示在tools栏中</p>
+<p>3.对于一些可以爆破解的地方可以调用hydra进行暴力破解</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/f0d985327e179133e13a5c896129bca9b3c78535.png" rel="noopener noreferrer nofollow ugc"><img alt="7N78" loading="lazy" src="../../../uploads/default/original/1X/f0d985327e179133e13a5c896129bca9b3c78535.png" width="554"></a></p>
+<h1>0x00前言：</h1>
+<p>针对内网的扫描有时候总有你遗忘的东西，那么如何在现有的网络状况下在最短的时间内找到那些机器存在问题就变得迫在眉睫了，因此我开始写这款工具的教程，如果有什么地方写错了或者敲错字，还望大家提醒一二</p>
+<h1>0x01环境：</h1>
+<p>测试机器：kali 2018.1  metasploitables2</p>
+<h1>0x02简介：</h1>
+<p>Sparta 基于python开发的渗透测试工具，和自动根据提供的IP地址进行端口扫描服务枚举，弱口令测试，也可以配合第三方 工具进行漏洞扫描和查询，该工具多用于信息收集和自动化测试。Kali中自动集成该款工具，具体其他操作系统安装不多讲详询10086<br>
+<a class="photo" href="../../../uploads/default/original/1X/bcb60f90c347b8b845765fc82c617d26f92648f2.png" rel="noopener noreferrer nofollow ugc"><img alt="V4x369" loading="lazy" src="../../../uploads/default/original/1X/bcb60f90c347b8b845765fc82c617d26f92648f2.png" width="554"></a></p>
+<h1>0x03 使用：</h1>
+<p>在菜单栏的文件选项卡中 可以进行新建、打开、保存、保存所有、增加一个目标、导入nmap日志和 退出，同时也可以使用快捷键，友情提示，当使用快捷见得时候有可能遇到键位冲突等情况，请大家根据实际情况去使用<br>
+<a class="photo" href="../../../uploads/default/original/1X/69308b9e341b075ebc0cbfbdceaddc69693ae979.png" rel="noopener noreferrer nofollow ugc"><img alt="E4x367" loading="lazy" src="../../../uploads/default/original/1X/69308b9e341b075ebc0cbfbdceaddc69693ae979.png" width="554"></a></p>
+<p>在左侧中间有一个设置按钮，可以调整默认扫描的参数，允许程序进行哪些方式的扫描，</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/02b52cb9a12d7b2809c1e853226f06888e76eca4.png" rel="noopener noreferrer nofollow ugc"><img alt="D8KVNT%UDGFU6PSLYFNQN)P" loading="lazy" src="../../../uploads/default/original/1X/02b52cb9a12d7b2809c1e853226f06888e76eca4.png" width="554"></a><br>
+下图为sparta的默认配置文件，大家可以根据市局情况进行修改</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/0133d97f1b0bed9de28972305aeb61b3d779593f.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/0133d97f1b0bed9de28972305aeb61b3d779593f.jpg" width="554"></a></p>
+<p>自动集成了  nmap、dydra、nikto、screenshot、smtp-enom	均可根据提供ip的所开的端口进行针对性测试，下图为添加主机的的选项，默认使用–script=discovery的脚本进行测试<br>
+<a class="photo" href="../../../uploads/default/original/1X/c4a911c4c1b5b7143e6c0e87a188940aca632b34.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/c4a911c4c1b5b7143e6c0e87a188940aca632b34.jpg" width="553"></a><br>
+工具默认使用 tcp协议进行扫描，但是时间会有些慢，如果你等不及或者没必要扫描过大的端口，也可以手工指定udp扫描。以提高端口服务的准确性<br>
+<a class="photo" href="../../../uploads/default/original/1X/dc476040511f1dda4930ae0a324c96b3f5eed5f8.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/dc476040511f1dda4930ae0a324c96b3f5eed5f8.jpg" width="554"></a><br>
+根据扫描出来的结果，可使用右键在该端口上使用其他的工具进行探测和扫描，<br>
+<a class="photo" href="../../../uploads/default/original/1X/f151cba2b8367d794d74f75d2df62409d2a82914.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f151cba2b8367d794d74f75d2df62409d2a82914.jpg" width="554"></a><br>
+由两张图片可知，不同的服务可使用的不同的插件进行扫描和探测</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/536c618ae30f8f53bd978088064c7b6cdf50a3ea.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/536c618ae30f8f53bd978088064c7b6cdf50a3ea.jpg" width="554"></a><br>
+默认选择使用nmap进行扫描并结合一个nmap的discovery脚本进行探测<br>
+<a class="photo" href="../../../uploads/default/original/1X/b0a24a38d21f94820c8fa0b5e8d8975f3a2fabcf.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/b0a24a38d21f94820c8fa0b5e8d8975f3a2fabcf.jpg" width="554"></a><br>
+从上到下依次为 主选项卡和附加选项卡、子选项卡和子选项卡的详细输出，下方的进程列表<br>
+Nikto扫描结果<br>
+<a class="photo" href="../../../uploads/default/original/1X/d1a4ea89fbb3b1ec91d8a2a1520cf7581349c987.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/d1a4ea89fbb3b1ec91d8a2a1520cf7581349c987.jpg" width="553"></a><br>
+Smtp-enum扫描结果<br>
+<a class="photo" href="../../../uploads/default/original/1X/d1a4ea89fbb3b1ec91d8a2a1520cf7581349c987.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/d1a4ea89fbb3b1ec91d8a2a1520cf7581349c987.jpg" width="553"></a><br>
+由nmap扫描出来的端口进行自动的口令猜解<br>
+<a class="photo" href="../../../uploads/default/original/1X/4551fed7e7220601f78aba7ebf9c7058d5a72ef6.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/4551fed7e7220601f78aba7ebf9c7058d5a72ef6.jpg" width="553"></a><br>
+由nmap扫描出来的端口进行自动的口令猜解<br>
+<a class="photo" href="../../../uploads/default/original/1X/e6773206e61181b7d74e747cf5eccaecdbc96882.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/e6773206e61181b7d74e747cf5eccaecdbc96882.jpg" width="554"></a><br>
+以及ftp服务等。若其中并未自动进行口令猜解，我们可以在首页针对指定服务进行测试  比如说  ssh服务进行口令猜解<br>
+<a class="photo" href="../../../uploads/default/original/1X/844bd1303088c074753952b9e9f45cdab4928444.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/844bd1303088c074753952b9e9f45cdab4928444.jpg" width="553"></a><br>
+上图 从上到下依次为</p>
+<ul>
+<li>使用tenlnet进行连接</li>
+<li>使用ssh客户端进行</li>
+<li>使用netcat（nc）进行连接</li>
+<li>使用辅助模块进行爆破</li>
+<li>运行使用nmap脚本进行扫描</li>
+<li>显示标题头，可根据标题头确定服务指定版本</li>
+</ul>
+<p>此处我们依次为大家演示每个选项的效果<br>
+<a class="photo" href="../../../uploads/default/original/1X/f66cf3ead93f51f499c6809be8a63da7fdea232f.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f66cf3ead93f51f499c6809be8a63da7fdea232f.jpg" width="554"></a></p>
+<p>当需要针对指定的服务进行爆破的时候，我们就可以选择这个选项进行测试</p>
+<p>然后回到爆破选项卡</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/4b7d20a5296f16660ded190152a4ed539d318abd.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/4b7d20a5296f16660ded190152a4ed539d318abd.jpg" width="554"></a></p>
+<p>默认存在一个编号为1的空白选项卡，此处我一一为大家介绍</p>
+<p>1/2处为每个爆破的子窗口，用于分别针对不同的服务进行测试</p>
+<p>第二行 ip后面会默认帮你填写好ip地址和端口号，以及对应的服务名称，在后面就是开始和停止选线</p>
+<p>第三行为多选参数，由于前几个是默认的我就不解释了，只说末尾两个 。倒数第二个是下明细输出，会将每次测试的密码进行输出能帮助我们清楚的看到进度情况，</p>
+<p>最后面的那个选项是手动填写其他参数，该爆破模块使用hydra进行爆破，你大可以使用hydra的相关参数填写进去，</p>
+<p>第四行是关于用户名的相关信息的填写，你可以使用指定的用户名亦或者是含有用户名	的字典文件，第五行同理，在第五行末尾是关于线程的设置，根据实际情况进行修改</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/1fa22bcf011fe6f3e46a81aab6a71c096f9f847f.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/1fa22bcf011fe6f3e46a81aab6a71c096f9f847f.jpg" width="554"></a></p>
+<p><strong>字典的加载：</strong></p>
+<p>点击Browse按钮，选择你要使用的字典就可以了  sparta默认的字典文件存放在/use/share/sparta/wordlists/目录下，比较懒的同学可以自行修改和补充</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/f1c180d21171f702e755df3081a87421788bab2c.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/f1c180d21171f702e755df3081a87421788bab2c.jpg" width="553"></a></p>
+<p>在弹出的长口中添加你要使用的字典文件，每行一个，注意字典的尾部不要有空格等</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/b4f49c38dac76e8f5905cd30388987b4e85fdd96.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/b4f49c38dac76e8f5905cd30388987b4e85fdd96.jpg" width="554"></a></p>
+<p>开始执行爆破</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/e2d474fa808cd302b720fbdd2ab562f93bb5c1d2.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/e2d474fa808cd302b720fbdd2ab562f93bb5c1d2.jpg" width="554"></a></p>
+<p>当爆破成功后  你会发现当前的选项卡的颜色会变红，之后我们进行尝试登录就好了</p>
+<p>针对不同的服务右键菜单也不尽相同，现在我们使用nmap的脚本继续进行测试</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/892ed4e4d430d279eb53e1f4bf8911f43df8af9b.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/892ed4e4d430d279eb53e1f4bf8911f43df8af9b.jpg" width="554"></a></p>
+<p>该工具可以按照主机、服务、tools等，服务选项卡可以根据传输协议的不同自动进行分类，更加方便的帮助我们</p>
+<p>对这个网站进一步了解。Tools选项卡可以显示该工具使用了那些插件对目标网站进行检测，如果你对插件的输出不是很满意，那么你还可以使用同类型的工具进行单独的扫描</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/9f781a2aea50794e260d31d6f317f46a00f892cc.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/9f781a2aea50794e260d31d6f317f46a00f892cc.jpg" width="553"></a><br>
+在tools选项卡可以查看不同的工具对服务的扫描或者测试的结果</p>
+<p><a class="photo" href="../../../uploads/default/original/1X/5d056690a15461f3cf6f0e852e78f503a0ec7611.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/5d056690a15461f3cf6f0e852e78f503a0ec7611.jpg" width="554"></a></p>
+<p>最后我们可以将相关的扫描结果以文件的形式进行保存下载，就是在菜单栏的save  all</p>
+<p>0x04总结：</p>
+<p>在应对企业内网的灰盒测试的时候可以选择该款工具，因为他可以在很短的时间针对指定的ip地址进行快速的探测，是前期打点，侦查的不二之选，还附带着帮你进行弱口令的探测</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-03-21 23:09</time><a href="#p2" class="number">#2</a></div><div class="text"><p>很详细，赞～～～</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

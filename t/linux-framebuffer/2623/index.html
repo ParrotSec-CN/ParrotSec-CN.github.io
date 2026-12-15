@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>linux framebuffer 下支持中文的终端模拟器 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>linux framebuffer 下支持中文的终端模拟器</h1>
+<div class="summary">2019-02-21　·　0 条回复　·　3,214 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2019-02-21 19:35</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>fbterm</h1>
+<p>非强制依赖中文字体，但是想显示中文的话要装一个中文字体</p>
+<pre><code># apt install fbterm
+# apt install ttf-wqy-microhei
+</code></pre>
+<p>在x86平台上可能有字体边角模糊，自己重新编译一个可以解决</p>
+<p>源码:</p>
+<p><a class="" href="http://mirrors.ustc.edu.cn/debian/pool/main/f/fbterm/fbterm_1.7.orig.tar.gz" rel="noopener noreferrer nofollow ugc">http://mirrors.ustc.edu.cn/debian/pool/main/f/fbterm/fbterm_1.7.orig.tar.gz</a></p>
+<blockquote>
+<p>fbterm对w3m的fbcon选项的图片显示有较好的支持</p>
+</blockquote>
+<p>如图:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d9b651d280b53c999b6f4b0158a938160b0fc479.jpeg" title="fbterm_w3m_imlib.jpg" rel="noopener noreferrer nofollow ugc"><img alt="fbterm_w3m_imlib" loading="lazy" src="../../../uploads/default/original/2X/d/d9b651d280b53c999b6f4b0158a938160b0fc479.jpeg" width="375"></a></div>
+<h2>取消普通用户下fbterm覆盖系统快捷键</h2>
+<pre><code> # setcap -r /usr/bin/fbterm
+</code></pre>
+<h2>解决普通用户无法显示</h2>
+<pre><code># usermod -aG video 用户名   # 将用户加入video用户组
+</code></pre>
+<h2>用户配置</h2>
+<pre><code># vim ~/.fbtermrc
+</code></pre>
+<h2>中文输入</h2>
+<p>fcitx和 小小输入法 和 ibus专门为fbterm的输入法接口写了代码。（我一直没搞明白怎么用）</p>
+<p>emacs内置中文输入法是一个解决方法</p>
+<p>tonepinyin:</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/23c2807933e0e21b8a18b46f7dfb2069a1447148.jpeg" title="fbterm_cjk_font.jpg" rel="noopener noreferrer nofollow ugc"><img alt="fbterm_cjk_font" loading="lazy" src="../../../uploads/default/original/2X/2/23c2807933e0e21b8a18b46f7dfb2069a1447148.jpeg" width="375"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>[坑] 优化parrot之安装chrome · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>[坑] 优化parrot之安装chrome</h1>
+<div class="summary">2020-04-23　·　4 条回复　·　3,798 次浏览　瞎聊</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-23 10:12</time><a href="#p1" class="number">#1</a></div><div class="text"><p>为什么要安装chrome?就凭火狐一点就可以放弃它，翻译。<br>
+谷歌还有一个免费的fanqiang插件，叫adguard。我一直都在用，速度还可以，pornhub也能看 ，只是有点小卡。但看看网页还是可以的。<br>
+所以今天浅谈一下安装chrome的坑（从昨天下午一直搞到今天早上，想把linux玩好可真不容易啊 ☹️），这次依然是给我这样的小白看的，如有错误或补充，还请大佬们指教<br>
+安装步骤：<br>
+1.先在官网下载好支持linux的chrome。在最下面 chrome系列 &gt; 其他平台 &gt; 下载包64位.deb<br>
+2.在终端打开刚才下载软件包所在的目录 eg: cd /root/Downloads/<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9f6ad0569d1e72d93635788d32c3172e68862c65.png" title="Screenshot at 2020-04-23 01-41-08" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2020-04-23 01-41-08" loading="lazy" src="../../../uploads/default/original/2X/9/9f6ad0569d1e72d93635788d32c3172e68862c65.png" width="690"></a></div><br>
+前几个为错误示范
+<p>3.将软件包调成可执行权限<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/82bdfe6e4a88445198fb376f9158c534e0cda219.png" title="Screenshot at 2020-04-23 01-43-08" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2020-04-23 01-43-08" loading="lazy" src="../../../uploads/default/original/2X/8/82bdfe6e4a88445198fb376f9158c534e0cda219.png" width="690"></a></div><br>
+4。dpkg -i ‘/root/Downloads/google-chrome-stable_current_amd64.deb’ 安装<br>
+有的好象是 apt-get install 我没试过，不知道可不可行，说不定回报出其他稀奇古怪的错误<br>
+有的还是在前面加了sudo，这个是让普通用户具有root权限的，但我登录电脑一直都是用ROOT登录的，所以不佳也没关系。<br>
+哦对了，我也用过apt-get install ‘/root/Downloads/google-chrome-stable_current_amd64.deb’<br>
+只是报出了这样错误<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/0/069d320eb166ce9b4baebbf60b888fe335283a23.png" title="Screenshot at 2020-04-23 01-50-27" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2020-04-23 01-50-27" loading="lazy" src="../../../uploads/default/original/2X/0/069d320eb166ce9b4baebbf60b888fe335283a23.png" width="690"></a></div><br>
+用这个命令用了好多遍，我也下载了两个软件包（准确的来说应该是三个），但都报出了这样的错误。<br>
+本人一时无解，所以还是用dpkg好了<br>
+5。安装好了以后应该就能在应用栏看见chrome了，但是我没遇到这样的好事。<br>
+点开chrome以后，并没有打开，转了两下子就自动关闭了。<br>
+在终端输入google-chrome报出了这样的错误<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/7/734102aa4d0605379b4856b6b88f4c902c4d3565.png" title="Screenshot at 2020-04-23 02-01-08" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2020-04-23 02-01-08" loading="lazy" src="../../../uploads/default/original/2X/7/734102aa4d0605379b4856b6b88f4c902c4d3565.png" width="690"></a></div><br>
+解决办法是在终端输入<br>
+google-chrome --no-sandbox<br>
+然后我就打开了。
+<p>我在安装chrome的时候，在博客园和CSDN看到关于这方面的它们大多都是用Ubuntu的，debian的到很少。我期间还碰到了什么用wget 到谷歌去下载公钥，然后换源什么的一大堆麻烦事，让我走了不少弯路。看来有时候适用Ubuntu的不一定适用Debian啊。我是被这张图误导的<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/835f7ecf7b55051814249e542e56a9d2aaf3813b.png" title="1689701-20190908161948065-1248518583" rel="noopener noreferrer nofollow ugc"><img alt="1689701-20190908161948065-1248518583" loading="lazy" src="../../../uploads/default/original/2X/8/835f7ecf7b55051814249e542e56a9d2aaf3813b.png" width="690"></a></div><br>
+接下来就是安装TOR了，前方一大波坑已挖好，让我先帮你们试试水吧<br>
+完</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/a/a7e97d43e23b3a00922fa3d253c3ad6db853391f.jpeg" alt=""><a class="author" href="../../../archive.html?author=huapiao">huapiao</a><time class="stamp">2020-04-23 10:21</time><a href="#p2" class="number">#2</a></div><div class="text"><p>emmmm,为什么每次打开都要加 --no-sandbox?<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/66abc178db0c9342ad61967c7d4f342e6fcebf5d.png" title="Screenshot at 2020-04-23 02-19-29" rel="noopener noreferrer nofollow ugc"><img alt="Screenshot at 2020-04-23 02-19-29" loading="lazy" src="../../../uploads/default/original/2X/6/66abc178db0c9342ad61967c7d4f342e6fcebf5d.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2020-04-23 10:37</time><a href="#p3" class="number">#3</a></div><div class="text"><p>因为你parrot不该用root登录</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/4/412b5821c34e378d8e3244b0d46977a01c207ddd.jpeg" alt=""><a class="author" href="../../../archive.html?author=Aizizhu">Aizizhu</a><time class="stamp">2020-04-23 11:05</time><a href="#p4" class="number">#4</a></div><div class="text"><p>面板上建个快捷启动，属性里面启动命令加上nosandbox下次直接点了不就打开了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/2/27f893e48a65c77a20bcee8214c3e8216d36b33c.jpeg" alt=""><a class="author" href="../../../archive.html?author=LKviper">LKviper</a><time class="stamp">2020-04-23 11:13</time><a href="#p5" class="number">#5</a></div><div class="text"><p>linux用chromium不好吗</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>volailtty3分析内存: modpost: missing MODULE_LICENSE() in /root/volatility/tools/linux/module.o · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>volailtty3分析内存: modpost: missing MODULE_LICENSE() in /root/volatility/tools/linux/module.o</h1>
+<div class="summary">2024-05-13　·　0 条回复　·　1,798 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2024-05-13 12:54</time><a href="#p1" class="number">#1</a></div><div class="text"><p>最近有取证需求，在制作受害机器元数据符号遇到一个问题:</p>
+<pre><code>make -C //lib/modules/5.15.0-91-generic/build CONFIG_DEBUG_INFO=y M="/root/volatility/tools/linux" modules
+
+make[1]: Entering directory '/usr/src/linux-headers-5.15.0-91-generic'
+
+MODPOST /root/volatility/tools/linux/Module.symvers
+
+ERROR: modpost: missing MODULE_LICENSE() in /root/volatility/tools/linux/module.o
+
+make[2]: *** [scripts/Makefile.modpost:133: /root/volatility/tools/linux/Module.symvers] Error 1
+
+make[2]: *** Deleting file '/root/volatility/tools/linux/Module.symvers'
+
+make[1]: *** [Makefile:1830: modules] Error 2
+
+make[1]: Leaving directory '/usr/src/linux-headers-5.15.0-91-generic'
+
+make: *** [Makefile:10: dwarf] Error 2
+</code></pre>
+<p>解决办法，在<code> module.c</code>末尾加入</p>
+<pre><code>MODULE_LICENSE("GPL");
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/1/1539e71c08119614e2b3068b82e45040d6e078ed.png" title="Xnip2024-05-13_12-16-50" rel="noopener noreferrer nofollow ugc"><img alt="Xnip2024-05-13_12-16-50" loading="lazy" src="../../../uploads/default/original/2X/1/1539e71c08119614e2b3068b82e45040d6e078ed.png" width="690"></a></div><br>
+如果你不知道<code> module.c</code>在哪，它位于<code>/root/volatility/tools/linux</code>
+<p>再次<code>make</code>，就没问题了<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/a/ac733116bbe4904c3b3ed1822a3cbb31403e8c6f.png" title="Xnip2024-05-13_12-19-07" rel="noopener noreferrer nofollow ugc"><img alt="Xnip2024-05-13_12-19-07" loading="lazy" src="../../../uploads/default/original/2X/a/ac733116bbe4904c3b3ed1822a3cbb31403e8c6f.png" width="690"></a></div>
+<hr>
+<p>我看社区里边没有关于内存分析的知识我简单的写一下，想到哪写到哪，欢迎大佬补充</p>
+<h3>
+<span id="section-1-0"></span>制作Profile</h3>
+<p>因为应急环境中，需要分析内存的都是出问题的，一般都是断网的，所以需要记录受害机器的内核及发行版本，如果你能拿到系统镜像或虚拟机就很简单了</p>
+<ol>
+<li>如果你没办法在受害机器编译执行相关操作，请记录内核版本及发行版本，下载对应镜像获取相应版本的软件更新</li>
+<li>如果你有受害机器镜像或可以直接在受害机器操作，直接按照本文操作即可</li>
+</ol>
+<p>对于不同发行版本的<code>Linux</code>需要安装相关的内核头文件、必要开发文件及编译工具(make)，其他发行版系统自行百度，比如<code>Ubuntu</code>需要<code>linux-kernel-headers </code>和<code>linux-source-x.xx.x</code></p>
+<pre><code>apt install -y linux-kernel-headers linux-source-5.15.0
+</code></pre>
+<p>首先去这个网站下载<code>libdwarf</code>源码，直接搜索<code>Reason for release</code>跳转到的相关下载位置</p>
+<blockquote>
+<p><a class="" href="https://www.prevanders.net/dwarf.html" rel="noopener noreferrer nofollow ugc">DWARF Page</a></p>
+</blockquote>
+<p>下载完之后,解压</p>
+<pre><code>tar -xz libdwarf-0.9.2.tar.xz
+</code></pre>
+<p>进入到<code>libdwarf</code>目录执行以下:</p>
+<pre><code>./configure
+make -j12
+make install
+</code></pre>
+<p>成功安装输出<code>dw</code>按<code>tab</code>会有如下图所示<br>
+<a class="photo" href="../../../uploads/default/original/2X/0/04d49cee0a152f1fec9fe029cecd18de5a27455e.png" rel="noopener noreferrer nofollow ugc"><img alt="Xnip2024-05-13_12-32-13" loading="lazy" src="../../../uploads/default/original/2X/0/04d49cee0a152f1fec9fe029cecd18de5a27455e.png" width="625"></a></p>
+<p>然后进行提取，注意<code>volatility</code>为你的<code>vol</code>项目目录如果你是安装的请找出vol安装路径，如果是<code>git clone volatility</code>,目录应是以下<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/2/25985f7328c2ca5642322e3aeb04a51aa277161e.png" title="Xnip2024-05-13_12-38-53" rel="noopener noreferrer nofollow ugc"><img alt="Xnip2024-05-13_12-38-53" loading="lazy" src="../../../uploads/default/original/2X/2/25985f7328c2ca5642322e3aeb04a51aa277161e.png" width="452"></a></div><br>
+<a class="photo" href="../../../uploads/default/original/2X/3/3190b08b74d68b2d98d3f93a7a1c8fb2f8590fa3.png" rel="noopener noreferrer nofollow ugc"><img alt="Xnip2024-05-13_12-40-09" loading="lazy" src="../../../uploads/default/original/2X/3/3190b08b74d68b2d98d3f93a7a1c8fb2f8590fa3.png" width="637"></a>
+<pre><code>cd volatility/tools/linux
+make
+zip $(lsb_release -i -s)_$(uname -r)_profile.zip module.dwarf /boot/System.map-$(uname -r)
+</code></pre>
+<p>如果以上操作没有任何报错，制作成功后，会在该路径下出现这样的<code>文件发行版本名称+内核版本_profile.zip</code>，如以下</p>
+<pre><code>Ubuntu_5.15.0-91-generic_profile.zip
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

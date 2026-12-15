@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>在树莓派2&amp;3B中安装parrot(无屏幕) · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>在树莓派2&amp;3B中安装parrot(无屏幕)</h1>
+<div class="summary">2017-12-27　·　6 条回复　·　6,096 次浏览　支援文档</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d5d554bb32835e221f8a1f69263aa660d93ebeb0.png" alt=""><a class="author" href="../../../archive.html?author=YangMame">YangMame</a><time class="stamp">2017-12-27 12:40</time><a href="#p1" class="number">#1</a></div><div class="text"><p>#<a class="" href="../../../archive.html?cat=5" rel="noopener noreferrer nofollow ugc">#<span>需要准备的东西:</span></a></p>
+<ul>
+<li>一台正常运行Linux系统的电脑</li>
+<li>
+<a href="https://mirrors.ustc.edu.cn/parrot/iso/arm/rpi/" rel="noopener noreferrer nofollow ugc">Parrot-rpi-xxxx_armhf.img.tar.xz</a>和<a href="https://etcher.io/" rel="noopener noreferrer nofollow ugc">Etcher</a>
+</li>
+<li>读卡器(废话)</li>
+</ul>
+<hr>
+<p>下载完img.tar.xz文件之后解压,为了安全,你可以校验下镜像</p>
+<p>下载完Etcher之后解压运行<code>chmod +x /path/to/etcher-xxxx.AppImage</code></p>
+<p>这时候你就可以运行etcher了,点击运行或在终端中运行</p>
+<p>插上sd卡到电脑,在etcher中选中解压出的img文件,并确定目标设备正确,点击flash开始刻录</p>
+<hr>
+<p>完成刻录之后不要急着插卡上电,因为我是无屏幕</p>
+<p>所以需要做些配置</p>
+<p>在sd卡的根目录中打开终端</p>
+<p>编辑sd卡中的<code>etc/shadow</code>文件</p>
+<p>里面只设置了parrot用户的密码</p>
+<p>再打开你电脑中的<code>/etc/shadow</code>文件 可以看到第一行是root用户,复制这一行</p>
+<p>替换到sd卡中<code>etc/shadow</code>文件root那一行,这样它的密码就设置为和你当前系统root一样的密码了</p>
+<p>sd卡中还有一个文件<code>etc/ssh/sshd_config</code>文件需要修改</p>
+<p>将<code>#PermitRootLogin xxxx</code>这一行去掉注释改为<code>PermitRootLogin yes</code></p>
+<p>这样就可以root登录了</p>
+<hr>
+<p>插卡接网上电</p>
+<p>找到对应的IP</p>
+<p>ssh root@xxx.xxx.x.xxx</p>
+<p>密码为你电脑系统中的root密码</p>
+<p>使用<code>nmtui</code>命令连接无线网络</p>
+<p>至于软件源</p>
+<p>修改<code>/etc/apt/sources.list</code>,将<code>deb http://xxxxxxxx/parrot parrot main</code>和<code>deb-src http://xxxxxxxx/parrot parrot main</code>中的<code>http://xxxxxxxx</code>替换为 <code>https:/mirrors.ustc.edu.cn</code>(注意这里是https)</p>
+<p>还有<code>/etc/apt/sources.list.d/parrot.list</code>也是如此修改</p>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/328f377f92287952d680c896b894d22efa8f3d0b.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/328f377f92287952d680c896b894d22efa8f3d0b.png" width="577"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>4</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/8e8f2fd7bd6bfb38bdfbb785d182a0f81d332269.jpg" alt=""><a class="author" href="../../../archive.html?author=stilwel">stilwel</a><time class="stamp">2018-01-01 11:20</time><a href="#p2" class="number">#2</a></div><div class="text"><p>树莓派 default live password</p>
+<p>Live user: user Live pass: toor</p>
+<p>ARM user: parrot ARM pass: toor</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/8e8f2fd7bd6bfb38bdfbb785d182a0f81d332269.jpg" alt=""><a class="author" href="../../../archive.html?author=stilwel">stilwel</a><time class="stamp">2018-01-13 19:08</time><a href="#p3" class="number">#3</a></div><div class="text"><p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/5d7a0c06fbca435a87b3ac45f2c7863441aa43ef.jpg" title="006Bs8kqly1fnf6j05h8jj31kw0vyqv6.jpg" rel="noopener noreferrer nofollow ugc"><img alt="006Bs8kqly1fnf6j05h8jj31kw0vyqv6" loading="lazy" src="../../../uploads/default/original/1X/5d7a0c06fbca435a87b3ac45f2c7863441aa43ef.jpg" width="280"></a></div>晒下我的树莓派，有屏幕，嘻嘻。。。😁</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-01-13 20:01</time><a href="#p4" class="number">#4</a></div><div class="text"><p>这操作很6 😂 去年想买树莓派来着，但是不知道拿来做什么。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(70 45% 37%)">L</span><a class="author" href="../../../archive.html?author=lee">lee</a><time class="stamp">2018-01-15 11:04</time><a href="#p5" class="number">#5</a></div><div class="text"><p>硬件轻量不费电、装好系统之后工具又能很齐全，我是放在一个不起眼的地方长期运行，偶尔有需求用来连过去做异地场景测试；它也可以跑后台长期的任务，比如运行一个监控的服务并且发提醒邮件等等 。。。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d5d554bb32835e221f8a1f69263aa660d93ebeb0.png" alt=""><a class="author" href="../../../archive.html?author=YangMame">YangMame</a><time class="stamp">2018-01-16 11:00</time><a href="#p6" class="number">#6</a></div><div class="text"><p>屏幕清晰度咋样 我也想买 求个链接 😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p3">↩ 回复 #3</a></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/8e8f2fd7bd6bfb38bdfbb785d182a0f81d332269.jpg" alt=""><a class="author" href="../../../archive.html?author=stilwel">stilwel</a><time class="stamp">2018-01-16 15:45</time><a href="#p7" class="number">#7</a></div><div class="text"><p>淘宝有卖的，看分辨率</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

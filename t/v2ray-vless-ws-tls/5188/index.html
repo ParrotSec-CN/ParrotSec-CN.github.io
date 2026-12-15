@@ -1,0 +1,552 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>v2ray部署:vless+ws+tls · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>v2ray部署:vless+ws+tls</h1>
+<div class="summary">2022-12-13　·　1 条回复　·　15,248 次浏览　高级定制</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2022-12-13 23:50</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>
+<span id="section-1-0"></span>部署前</h2>
+<p>首先先需要做较时，因为<code>v2ray</code>需要服务端和客户端时间差不超过<code>90s</code>，所以我们需要更改服务器时区为上海<code>Asia/ShangHai</code></p>
+<pre><code>timedatectl set-timezone Asia/Shanghai
+</code></pre>
+<p>然后看一下时间，是否能对得上</p>
+<pre><code>root@instance-1:~# date -R
+Tue, 13 Dec 2022 14:32:38 +0800
+┌─[hacker@eden]-[~]
+└──╼ $date -R
+Tue, 13 Dec 2022 14:32:59 +0800
+</code></pre>
+<p>然后是技术框架主要为:</p>
+<pre><code>v2ray(vless)+ws+tls
+</code></pre>
+<p>如此主要是为了逃避<code>GFW</code>，所以需要域名、证书、境外<code>vps</code>这就不用我多说了吧</p>
+<h2>
+<span id="section-1-1"></span>搭建</h2>
+<p>搭建很简单，直接下载安装脚本，然后<code>bash</code>安装即可</p>
+<pre><code>curl -O https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh
+root@instance-1:~# bash install-release.sh 
+info: Installing V2Ray v5.1.0 for x86_64
+Downloading V2Ray archive: https://github.com/v2fly/v2ray-core/releases/download/v5.1.0/v2ray-linux-64.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 10.5M  100 10.5M    0     0  25.1M      0 --:--:-- --:--:-- --:--:--  279M
+Downloading verification file for V2Ray archive: https://github.com/v2fly/v2ray-core/releases/download/v5.1.0/v2ray-linux-64.zip.dgst
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Suggested packages:
+  zip
+The following NEW packages will be installed:
+  unzip
+0 upgraded, 1 newly installed, 0 to remove and 10 not upgraded.
+Need to get 172 kB of archives.
+After this operation, 393 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bullseye/main amd64 unzip amd64 6.0-26+deb11u1 [172 kB]
+Fetched 172 kB in 0s (8231 kB/s)
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Selecting previously unselected package unzip.
+(Reading database ... 67671 files and directories currently installed.)
+Preparing to unpack .../unzip_6.0-26+deb11u1_amd64.deb ...
+Unpacking unzip (6.0-26+deb11u1) ...
+Setting up unzip (6.0-26+deb11u1) ...
+Processing triggers for man-db (2.9.4-2) ...
+info: unzip is installed.
+info: Extract the V2Ray package to /tmp/tmp.TDWyDLCLop and prepare it for installation.
+info: Systemd service files have been installed successfully!
+warning: The following are the actual parameters for the v2ray service startup.
+warning: Please make sure the configuration file path is correctly set.
+# /etc/systemd/system/v2ray.service
+[Unit]
+Description=V2Ray Service
+Documentation=https://www.v2fly.org/
+After=network.target nss-lookup.target
+
+[Service]
+User=nobody
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/usr/local/bin/v2ray run -config /usr/local/etc/v2ray/config.json
+Restart=on-failure
+RestartPreventExitStatus=23
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/v2ray.service.d/10-donot_touch_single_conf.conf
+# In case you have a good reason to do so, duplicate this file in the same directory and make your customizes there.
+# Or all changes you made will be lost!  # Refer: https://www.freedesktop.org/software/systemd/man/systemd.unit.html
+[Service]
+ExecStart=
+ExecStart=/usr/local/bin/v2ray run -config /usr/local/etc/v2ray/config.json
+
+installed: /usr/local/bin/v2ray
+installed: /usr/local/share/v2ray/geoip.dat
+installed: /usr/local/share/v2ray/geosite.dat
+installed: /usr/local/etc/v2ray/config.json
+installed: /var/log/v2ray/
+installed: /var/log/v2ray/access.log
+installed: /var/log/v2ray/error.log
+installed: /etc/systemd/system/v2ray.service
+installed: /etc/systemd/system/v2ray@.service
+removed: /tmp/tmp.TDWyDLCLop
+info: V2Ray v5.1.0 is installed.
+You may need to execute a command to remove dependent software: apt purge curl unzip
+Please execute the command: systemctl enable v2ray; systemctl start v2ray
+</code></pre>
+<p>然后启动，并设置开机自启</p>
+<pre><code>systemctl enable --now v2ray
+</code></pre>
+<p>然后查看是否启动及状态</p>
+<pre><code>root@instance-1:~# systemctl status v2ray
+● v2ray.service - V2Ray Service
+     Loaded: loaded (/etc/systemd/system/v2ray.service; enabled; vendor preset: enabled)
+    Drop-In: /etc/systemd/system/v2ray.service.d
+             └─10-donot_touch_single_conf.conf
+     Active: active (running) since Tue 2022-12-13 14:26:37 CST; 12min ago
+       Docs: https://www.v2fly.org/
+   Main PID: 24821 (v2ray)
+      Tasks: 7 (limit: 4693)
+     Memory: 17.9M
+        CPU: 51ms
+     CGroup: /system.slice/v2ray.service
+             └─24821 /usr/local/bin/v2ray run -config /usr/local/etc/v2ray/config.json
+
+Dec 13 14:26:37 instance-1 systemd[1]: Started V2Ray Service.
+Dec 13 14:26:37 instance-1 v2ray[24821]: V2Ray 5.1.0 (V2Fly, a community-driven edition of V2Ray.) Custom (go1.19 linux/amd64)
+Dec 13 14:26:37 instance-1 v2ray[24821]: A unified platform for anti-censorship.
+Dec 13 14:26:37 instance-1 v2ray[24821]: 2022/12/13 14:26:37 [Warning] V2Ray 5.1.0 started
+Dec 13 14:26:42 instance-1 systemd[1]: /etc/systemd/system/v2ray.service:7: Special user nobody configured, this is not safe!
+</code></pre>
+<p>到这，你的<code>v2ray</code>依然不可用，因为配置文件还是空的，需要根据自己情况定制<code>config.json</code></p>
+<p><code>v2ray</code>默认的配置文件路径在</p>
+<pre><code>/usr/local/etc/v2ray/config.json
+</code></pre>
+<p>关于配置文件，有一个<code>v2ray</code>配置文件样例的项目，如果你是新手可以参考一些:</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/v2fly/v2ray-examples" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/v2fly/v2ray-examples" rel="noopener noreferrer nofollow ugc">GitHub - v2fly/v2ray-examples: v2ray-core 的模板们</a></h3>
+<p>v2ray-core 的模板们. Contribute to v2fly/v2ray-examples development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<p>我先给出我的服务端配置文件, 这里需要你更改的地方我会以注释形式说明</p>
+<pre><code>{
+    "log": {
+        "access": "/var/log/v2ray/access.log",
+        "error": "/var/log/v2ray/error.log",
+        "loglevel": "warning"
+    },
+    "inbounds": [
+        {
+            "port": 443,
+            "protocol": "vless",
+            "settings": {
+                "clients": [
+                    {
+                        "id": "1E6A3432-89DC-458A-8055-A68317B6C787", // uuid需要你自己更改，你可以用v2ray自带的也可以用包管理器安装uuid去生成
+                        "level": 1,
+                        "alterId": 64
+                    }
+                ],
+                "decryption": "none",
+                "fallbacks": [
+                    {
+                        "dest": 80
+                    },
+                    {
+                        "path": "/awesomepath", // 这个web路径存不存在无所谓，但是你需要和以下配置中以及nginx中的web路径一致，稍候我会详细说
+                        "dest": 10000,  // 这个端口，就是你v2ray的端口，随便设1000&lt;port&lt;65535，但是尽量设置的大一些
+                        "xver": 1
+                    }
+                ]
+            },
+            "streamSettings": {
+                "network": "tcp",
+                "security": "tls",
+                "tlsSettings": {
+                    "alpn": [
+                        "http/1.1"
+                    ],
+                    "certificates": [
+                        {
+                            "certificateFile": "/xxx/xxx.pem",  // 这块设置你的证书路径
+                            "keyFile": "/xxx/xxx.key" // 这块设置你的证书密钥路径
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "outbound": {
+        "protocol": "freedom",
+        "settings": {}
+    },
+    "inboundDetour": [],
+    "outboundDetour": [
+        {
+            "protocol": "blackhole",
+            "settings": {},
+            "tag": "blocked"
+        }
+    ],
+    "routing": {
+        "strategy": "rules",
+        "settings": {
+            "rules": [
+                {
+                    "type": "field",
+                    "ip": [
+                        "0.0.0.0/8",
+                        "10.0.0.0/8",
+                        "100.64.0.0/10",
+                        "127.0.0.0/8",
+                        "169.254.0.0/16",
+                        "172.16.0.0/12",
+                        "192.0.0.0/24",
+                        "192.0.2.0/24",
+                        "192.168.0.0/16",
+                        "198.18.0.0/15",
+                        "198.51.100.0/24",
+                        "203.0.113.0/24",
+                        "::1/128",
+                        "fc00::/7",
+                        "fe80::/10"
+                    ],
+                    "outboundTag": "blocked"
+                }
+            ]
+        }
+    }
+}
+</code></pre>
+<p>以上未做注释的均不用改，如果你知道其他作用并且需要更改即可</p>
+<p>我也贴出我的<code>nginx</code>配置</p>
+<pre><code>server{
+    listen 80;
+    server_name xxxx; // 这块填写你自己的域名
+    rewrite ^(.*)$ https://$server_name$1 permanent;
+}
+
+server {
+    listen 443 ssl;
+    server_name xxxx; // 这里需要你替换成你自己的服务名称
+    ssl_certificate     /xxx/xxx.pem;  // 这块设置你的证书路径
+    ssl_certificate_key /xxx/xxx.key;  // 这块设置你的密钥路径
+    ssl_session_cache shared:MozSSL:10m;
+    ssl_session_timeout 1d;
+    ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_prefer_server_ciphers on;
+
+    location /awesomepath {   // awesomepath这个路径替换成你需要替换的路径
+        if ($http_upgrade != "websocket") {
+        return 404;
+        }
+        proxy_redirect off;
+        proxy_pass http://0.0.0.0:xxxx; // xxxx替换成你的v2ray端口
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        # Show real IP in v2ray access.log
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    } 
+}
+</code></pre>
+<p>在<code>nginx</code>配置文件中关于<code>proxy_pass</code>参数的设置，我看官网默认写的是<code>127.0.0.1</code>，但是我运行的时候报了这样一个错误</p>
+<pre><code>2022/12/31 23:35:21 [Warning] [1839048121] app/proxyman/outbound: failed to process outbound traffic &gt; proxy/vmess/outbound: failed to find an available destination &gt; common/retry: [transport/internet/websocket: failed to dial WebSocket &gt; transport/internet/websocket: failed to dial to (wss://xxxx/awesomepath): 400 Bad Gateway &gt; websocket: bad handshake] &gt; common/retry: all retry attempts failed
+</code></pre>
+<p>通过查阅<code>google</code>发现，将<code>127.0.0.1</code>设置成<code>0.0.0.0</code>即可解决，也没说为什么</p>
+<p>然后我给出客户端的配置</p>
+<pre><code>{
+    "log": {
+        "loglevel": "warning"
+    },
+    "inbounds": [
+        {
+            "port": 1080,
+            "listen": "127.0.0.1",
+            "protocol": "socks",
+            "settings": {
+                "udp": true
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "vless",
+            "settings": {
+                "vnext": [
+                    {
+                        "address": "xxx",   // 替换成你的域名
+                        "port": 443,
+                        "users": [
+                            {
+                                "id": "1E6A3432-89DC-458A-8055-A68317B6C787", // uuid需要你自己更改，替换成你服务端生成的uuid
+                                "encryption": "none",
+                                "level": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "streamSettings": {
+                "network": "ws",
+                "security": "tls",
+                "tlsSettings": {
+                    "serverName": "xxx",   // 替换成你的域名
+                },
+                "wsSettings": {
+                    "path": "/awesomepath"   // awesomepath这个路径替换成你需要替换的路径
+                }
+            }
+        }
+    ]
+}
+</code></pre>
+<p>至于怎么导入<code>v2ray</code>客户端我就不赘述了</p>
+<p>至于过程中遇到什么问题解决不了，可以参考<code>v2ray</code>白话文还有<code>google</code></p><aside class="onebox">
+<header>
+<a href="https://guide.v2fly.org/#%E5%A3%B0%E6%98%8E" rel="noopener noreferrer nofollow ugc">guide.v2fly.org</a>
+</header>
+<article>
+<h3><a href="https://guide.v2fly.org/#%E5%A3%B0%E6%98%8E" rel="noopener noreferrer nofollow ugc">V2Ray 配置指南 | 新 V2Ray 白话文指南</a></h3>
+<p>V2Fly 社区维护的新手向教程。</p>
+</article>
+
+<div></div>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2022-12-15 01:11</time><a href="#p2" class="number">#2</a></div><div class="text"><p>由于实在不想用<code>v2rayU</code>，比较向往命令行形式的<code>v2ray</code>，这里我们可以使用<code>v2ray-core</code></p>
+<p>因为我是<code>macos</code>所以这里只演示<code>macos</code>安装及相关配置</p>
+<h3>
+<span id="section-2-0"></span>安装</h3>
+<p>直接<code>brew</code>，不过你可以直接先<code>search</code>一下看看有没有<code>v2ray-core</code>相关的资源</p>
+<pre><code>┌─[hacker@iMac]-[~]
+└──╼ $brew search v2ray                 
+==&gt; Formulae
+v2ray ✔                                  v2ray-plugin
+
+==&gt; Casks
+qv2ray              v2ray-unofficial    v2rayu              v2rayx
+</code></pre>
+<p>有的话就简单了，直接<code>install</code>安装就可以了</p>
+<pre><code>brew install v2ray-core
+</code></pre>
+<h3>
+<span id="section-2-1"></span>配置</h3>
+<p>你在使用<code>brew</code>安装的时候，<code>v2ray</code>的配置文件默认会在<code>/usr/local/etc/v2ray/config.json</code></p>
+<p>不过，安装完之后，我发现按照我上一个帖子中的客户端的配置文件并不能顺利启动</p>
+<p>由于我在之前安装了<code>v2rayU</code>，当我把客户端配置文件导入的时候，发现<code>v2rayU</code>对配置文件稍作改变和格式化，我列出它格式化以后的，你可以参考</p>
+<p>对于以下配置文件，<code>v2rayU</code>默认情况下，并没有配置<code>access</code>和<code>error</code>的路径，这块需要你自己加一下，而且需要你提前在<code>/var/log</code>下建立<code>v2ray</code>文件夹</p>
+<pre><code>{
+    "log": {
+      "access": "/var/log/v2ray/access.log",    // v2ray的access.log
+      "error": "/var/log/v2ray/error.log",      // v2ray的error.log
+      "loglevel": "info"
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "protocol": "socks",
+        "settings": {
+          "udp": true,
+          "auth": "noauth"
+        },
+        "port": "7891"
+      },
+      {
+        "listen": "127.0.0.1",
+        "protocol": "http",
+        "settings": {
+          "timeout": 360
+        },
+        "port": "7890"
+      }
+    ],
+    "outbounds": [
+      {
+        "mux": {
+          "enabled": false,
+          "concurrency": 8
+        },
+        "protocol": "vless",
+        "streamSettings": {
+          "wsSettings": {
+            "path": "/awesomepath",     // 你的web路径
+            "headers": {
+              "host": ""
+            }
+          },
+          "tlsSettings": {
+            "serverName": "xxxxx.xx",       // 填写你的服务器域名
+            "allowInsecure": false
+          },
+          "security": "tls",
+          "network": "ws"
+        },
+        "tag": "proxy",
+        "settings": {
+          "vnext": [
+            {
+              "address": "xxxxx.xx",
+              "users": [
+                {
+                  "encryption": "none",
+                  "id": "1E6A3432-89DC-458A-8055-A68317B6C787", // 你的uuid
+                  "level": 1,
+                  "flow": ""
+                }
+              ],
+              "port": 443
+            }
+          ]
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom",
+        "settings": {
+          "domainStrategy": "UseIP",
+          "userLevel": 0
+        }
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole",
+        "settings": {
+          "response": {
+            "type": "none"
+          }
+        }
+      }
+    ],
+    "dns": {},
+    "routing": {
+      "settings": {
+        "domainStrategy": "AsIs",
+        "rules": []
+      }
+    },
+    "transport": {}
+  }
+
+</code></pre>
+<p>配置文件如若检查无误，之后就可以启动<code>v2raycore</code>了，启动也很简单</p>
+<pre><code>v2ray --config=/usr/local/v2ray/config.json
+</code></pre>
+<p>这时候你可以</p>
+<pre><code>tail -f /var/log/v2ray/access.log
+tail -f /var/log/v2ray/error.log
+</code></pre>
+<p>去监测你的<code>v2ray</code>服务是否正常，然后你可以直接在命令行复制一下代理命令</p>
+<pre><code>export http_proxy=http://127.0.0.1:7890;export https_proxy=http://127.0.0.1:7890;export ALL_PROXY=socks5://127.0.0.1:7891
+</code></pre>
+<p>然后查看你的<code>ip</code>是否为你<code>vps</code>的<code>ip</code></p>
+<pre><code>curl https://ipinfo.io
+</code></pre>
+<p>如果输出不是你的服务器<code>ip</code>，你可以通过<code>access.log</code>、<code>error.log</code>还有服务器端的日志进行排查问题</p>
+<p>正常情况下你的客户端<code>access.log</code>日志会有输出，如:</p>
+<pre><code>┌─[root@iMac]-[~]
+└──╼ $tail -f /var/log/v2ray/access.log 
+2022/12/15 00:46:31 127.0.0.1:52518 accepted //slardar-bd.feishu.cn:443 [proxy]
+2022/12/15 00:46:47 127.0.0.1:52531 accepted //cybergeeks.tech:443 [proxy]
+2022/12/15 00:50:11 127.0.0.1:52674 accepted //stocks-data-service.apple.com:443 [proxy]
+2022/12/15 00:50:11 127.0.0.1:52675 accepted //stocks-sparkline.apple.com:443 [proxy]
+2022/12/15 00:51:52 127.0.0.1:52740 accepted //cybergeeks.tech:443 [proxy]
+2022/12/15 00:52:07 127.0.0.1:52754 accepted //parrotsec-cn.org:443 [proxy]
+2022/12/15 00:53:21 127.0.0.1:52805 accepted //safebrowsing.googleapis-cn.com:443 [proxy]
+2022/12/15 00:53:31 127.0.0.1:52815 accepted //slardar-bd.feishu.cn:443 [proxy]
+2022/12/15 00:53:38 127.0.0.1:52824 accepted //safebrowsing.urlsec.qq.com:443 [proxy]
+2022/12/15 00:54:34 127.0.0.1:52865 accepted //gateway.icloud.com.cn:443 [proxy
+</code></pre>
+<h3>
+<span id="section-2-2"></span>使用<code>macos</code>自带的<code>launchctl</code>管理<code>v2ray</code>
+</h3>
+<p><code>launchctl</code>这个命令相当于<code>linux</code>的<code>systemctl</code>，用于管理服务的，只介绍这么多，详细直接百度</p>
+<p>先切换到<code>LaunchDaemons</code>目录，至于<code>LaunchDaemons</code>是干什么的，为什么要切换直接百度</p>
+<pre><code>cd /Library/LaunchDaemons
+</code></pre>
+<p>然后建立<code>v2ray.plist</code>文件，因为<code>LaunchDaemons</code>属于<code>GlobalDaemons</code>所以也需要<code>root</code>权限编辑</p>
+<pre><code>sudo vim v2ray.plist
+------
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
+&lt;plist version="1.0"&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Label&lt;/key&gt;
+    &lt;string&gt;v2ray&lt;/string&gt;
+    &lt;key&gt;Disabled&lt;/key&gt;
+    &lt;false/&gt;
+    &lt;key&gt;KeepAlive&lt;/key&gt;
+    &lt;true/&gt;
+    &lt;key&gt;ProcessType&lt;/key&gt;
+    &lt;string&gt;Background&lt;/string&gt;
+    &lt;key&gt;ProgramArguments&lt;/key&gt;
+    &lt;array&gt;
+      &lt;string&gt;/usr/local/bin/v2ray&lt;/string&gt;
+      &lt;string&gt;--config&lt;/string&gt;
+      &lt;string&gt;/usr/local/etc/v2ray/config.json&lt;/string&gt;
+    &lt;/array&gt;
+    &lt;key&gt;UserName&lt;/key&gt;
+    &lt;string&gt;root&lt;/string&gt;
+    &lt;key&gt;GroupName&lt;/key&gt;
+    &lt;string&gt;wheel&lt;/string&gt;
+  &lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p>直接复制粘贴就行不需要修改</p>
+<p>然后使其生效</p>
+<pre><code>sudo launchctl load v2ray.plist
+</code></pre>
+<p>这里注意，如果你的的环境与我的稍有差异可能需要做一些调整与更改，你每次更改完<code>v2ray.plist</code>都需要进行</p>
+<pre><code>sudo launchctl unload v2ray.plist
+sudo launchctl load v2ray.plist
+</code></pre>
+<p>就是先<code>unload</code>在<code>load</code></p>
+<p>然后进行启动<code>v2ray</code></p>
+<pre><code>sudo launchctl start v2ray
+</code></pre>
+<p>停止服务的话就是</p>
+<pre><code>sudo launchctl stop v2ray
+</code></pre>
+<p>停止的时候，可能停止的比较慢，可以等一会，或者多执行几次</p>
+<p>如何判断<code>v2ray</code>是否成功启动或者成功失败</p>
+<pre><code>launchctl list|grep v2ray
+</code></pre>
+<p>这个命令，当成功启动的时候，</p>
+<pre><code>┌─[root@iMac]-[~]
+└──╼ $launchctl list|grep v2ray
+PID	 Status	Label
+5498	0	v2ray
+</code></pre>
+<p>当成功启动的时候会有<code>pid</code>，而且状态为<code>0</code></p>
+<p>当你停止<code>v2ray</code>服务的时候</p>
+<pre><code>┌─[root@Mac]-[~]
+└──╼ $launchctl list|grep v2ray
+-	0	v2ray
+</code></pre>
+<p>当成功停止的时候<code>pid</code>会变成<code>-</code>，而且状态也为<code>0</code></p>
+<p>由于<code>v2rat</code>服务是以<code>root</code>用户启动的，所以产生的日志也是<code>root</code>权限</p>
+<p>你在<code>tail</code>的时候就需要<code>root</code>权限去查看</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

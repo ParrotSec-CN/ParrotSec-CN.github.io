@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>关于go+自建gitlab因证书问题无法go mod问题 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=20"><i class="dot" style="background:#12A89D"></i>Programming</a></nav><h1>关于go+自建gitlab因证书问题无法go mod问题</h1>
+<div class="summary">2020-12-09　·　0 条回复　·　3,407 次浏览　go</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-12-09 17:13</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>关于go+自建gitlab因证书问题无法go mod问题</h2>
+<h3>0x00 why？</h3>
+<p>最近在写go的项目，git上有现成的轮子，拿来二次开发一下在它基础上在造就行，没想到<code>go 1.15.6</code>弃用了<code>X.509</code>证书。。。。所以导致没有办法<code>go mod</code>,官方<code>Release Notes</code>是这样写的</p>
+<blockquote>
+<p>CommonName 默认情况下，当不存在“使用者备用名称”时，将X.509证书上 的字段视为主机名的不推荐使用的旧行为现在被禁用。可以通过将值添加x509ignoreCN=0到GODEBUG 环境变量中来临时重新启用它。<br>
+请注意，如果CommonName主机名无效，则无论GODEBUG设置如何，它都将被忽略。无效名称包括那些带有字母，数字，连字符和下划线以外的任何字符的名称，以及带有空标签或结尾点的名称。</p>
+</blockquote>
+<h3>0x01 detail</h3>
+<pre><code>x509: certificate relies on legacy Common Name field, use SANs or temporarily enable Common Name matching with GODEBUG=x509ignoreCN=0
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/2X/1/17ec2ef35a566a16b4193eaadec08751ec038c95.png" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/2X/1/17ec2ef35a566a16b4193eaadec08751ec038c95.png" width="690"></a></p>
+<pre><code>x509: certificate signed by unknown authority)
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/2X/3/3a170c96c4e572a29cdf9db89f48bfffb624a5bf.png" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/2X/3/3a170c96c4e572a29cdf9db89f48bfffb624a5bf.png" width="690"></a></p>
+<pre><code>SSL certificate problem: unable to get local issuer certificate
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/2X/7/7a0ea8dc0da9bae5a047971c2ee39fd8f2d4412c.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/2X/7/7a0ea8dc0da9bae5a047971c2ee39fd8f2d4412c.png" width="690"></a></p>
+<h3>0x02 solve</h3>
+<p>想解决这个问题，有两种方法，一种是直接把轮子嵌套进去，另一种就是解决证书问题，好在<code>gitlab</code>咱们自己可以维护，前者工作量太大了， 我们只能硬着头皮解决证书问题。</p>
+<ul>
+<li>安装openssl</li>
+<li>如果你已经安装完openssl,需要拷贝openssl证书到/home下</li>
+</ul>
+<pre><code>sudo cp /etc/pki/tls/openssl.cnf /home
+</code></pre>
+<ul>
+<li>编辑<code>openssl.cnf</code>取消req_extensions = v3_req 的注释，如下：</li>
+</ul>
+<pre><code>####################################################################
+[ req ]
+default_bits            = 2048
+default_md              = sha256
+default_keyfile         = privkey.pem
+distinguished_name      = req_distinguished_name
+attributes              = req_attributes
+  #x509_extensions = v3_ca # The extentions to add to the self signed cert 取消这一行的注释
+
+  # Passwords for private keys if not present they will be prompted for
+  # input_password = secret
+  # output_password = secret
+</code></pre>
+<ul>
+<li>编辑<code>[ v3_req ]</code>模块与下面相同</li>
+</ul>
+<pre><code>  [ v3_req ]
+
+  # Extensions to add to a certificate request
+
+  basicConstraints = CA:FALSE
+  keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+  subjectAltName = @alt_names
+
+  [alt_names]
+  IP = xx.xx.xx.xx
+</code></pre>
+<ul>
+<li>生成<code>SANs</code>证书</li>
+</ul>
+<pre><code>openssl req -new -sha256 -key server.key \
+    -subj "/C=CN/ST=Beijing/L=Beijing/O=xxTech/OU=xxx/CN=xx.xx.xx.xx" \
+    -reqexts SAN -config openssl.cnf \
+    &lt;(printf "[SAN]\nsubjectAltName=IP:xx.xx.xx.xx")) \
+    -out server.csr
+openssl x509 -req -days 365000 \
+    -in server.csr -CA server.crt -CAkey server.key -CAcreateserial \
+    -extfile &lt;(printf "subjectAltName=IP:xx.xx.xx.xx") \
+    -out server.crt
+</code></pre>
+<p>里边的参数带<code>xx</code>的需要你改</p>
+<ul>
+<li>配置gitlab为ssl，编辑配置文件为如下：</li>
+</ul>
+<pre><code>  vim /etc/gitlab/gitlab.rb
+  ... ...
+  external_url 'https://xx.xx.xx.xx'
+
+  nginx['redirect_http_to_https'] =true
+  nginx['ssl_certificate'] = "/etc/gitlab/ssl/server.crt"
+  nginx['ssl_certificate_key'] = "/etc/gitlab/ssl/server.key"
+... ...
+</code></pre>
+<ul>
+<li>将刚刚生成的<code>server.crt</code>和<code>server.key</code>移动到gitlab配置里</li>
+</ul>
+<pre><code>sudo mv server.* /etc/gitlab/ssl/
+</code></pre>
+<ul>
+<li>配置生效<code>gitlab</code>
+</li>
+</ul>
+<pre><code>gitlab-ctl reconfigure
+gitlab-ctl restart
+</code></pre>
+<ul>
+<li>第一个问题就解决完了，第二个问题，将生成的证书<code>server.crt</code>安装到你自己的电脑上</li>
+</ul>
+<pre><code>sudo cp server.crt /etc/ssl/certs
+sudo trust extract-compat
+</code></pre>
+<ul>
+<li>第三个问题，全局关闭git的ssl认证</li>
+</ul>
+<pre><code>git config --global http.sslVerify false
+</code></pre>
+<p>此时你再去go run就不会出现错误了，可以愉快的使用<code>go+自建gitlab</code>了</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=20">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

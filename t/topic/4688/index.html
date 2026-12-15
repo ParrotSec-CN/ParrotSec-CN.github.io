@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>逆向一些常识 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=23"><i class="dot" style="background:#58bcef"></i>逆向工程</a></nav><h1>逆向一些常识</h1>
+<div class="summary">2021-04-22　·　9 条回复　·　5,360 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-22 15:40</time><a href="#p1" class="number">#1</a></div><div class="text"><p>__stdcall、__cdecl和__fastcall是三种函数调用协议，函数调用协议会影响函数参数的入栈方式、栈内数据的清除方式、编译器函数名的修饰规则等。</p>
+<h3>调用协议常用场合</h3>
+<p>__stdcall：Windows API默认的函数调用协议。<br>
+__cdecl：C/C++默认的函数调用协议。<br>
+__fastcall：适用于对性能要求较高的场合。</p>
+<h3>函数参数入栈方式</h3>
+<p>__stdcall：函数参数由右向左入栈。<br>
+__cdecl：函数参数由右向左入栈。<br>
+__fastcall：从左开始不大于4字节的参数放入CPU的ECX和EDX寄存器，其余参数从右向左入栈。</p>
+<h3>栈内数据清除方式</h3>
+<p>__stdcall：函数调用结束后由被调用函数清除栈内数据。<br>
+__cdecl：函数调用结束后由函数调用者清除栈内数据。<br>
+__fastcall：函数调用结束后由被调用函数清除栈内数据。</p>
+<h3>函数调用方式例子：</h3>
+<p>●printf 是什么方式？<br>
+答：C方式，_cdecl，CALL完之后在函数外面平衡参数的堆栈</p>
+<p>●MessageBoxW是什么方式？<br>
+答：_stdcall方式，CALL内部平衡堆栈</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-22 15:45</time><a href="#p2" class="number">#2</a></div><div class="text"><p>当我们分析一个东西的时候，看到都是什么sub_xxxxxx什么什么，要不就是ida没给你分析出来什么东西，要不染就是这个样本可能是MFC、SDK、Delphi或者是其他什么编写的，用了其他什么库函数。<br>
+这时候你就需要使用ida签名文件，识别库函数。</p>
+<h3>如何操作？</h3>
+<pre><code>view-&gt;open subviews-&gt;Signatures-&gt;右键-&gt;Apply new signature
+</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-25 21:56</time><a href="#p3" class="number">#3</a></div><div class="text"><h2>如何判断样本是否开启ASLR？</h2>
+<p>什么是ASLR，Address space layout randomization，地址随机化</p>
+<h3>什么时候会用到？</h3>
+<p>ida静态配合dbg动态调试会用到，保持ida和dbg的基地址一致</p>
+<h3>怎么判断是否开启ASLR？</h3>
+<h3>第一种</h3>
+<p>查看标志位，一般如果开启了ASLR在PE段会多一个<code>.reloc</code><br>
+<a class="photo" href="../../../uploads/default/original/2X/7/7df0c8d626d06e98f1cac0188fe372b4dfeb22e2.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/7/7df0c8d626d06e98f1cac0188fe372b4dfeb22e2.png" width="557"></a></p>
+<h3>第二种</h3>
+<p>使用010editor查看<code>IMAGE_NT_HEADER——&gt;IMAGE_OPTIONAL_HEADER——&gt;DLL_CHARACTERISTICS</code>字段值，如果开启了<code>value</code>的为1<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/e/e93cb08511de1190c6ddad4ae27aa667502ef286.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/e/e93cb08511de1190c6ddad4ae27aa667502ef286.png" width="690"></a></div><br>
+将1改成0，保存在进行调试就可以了</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-04-28 16:25</time><a href="#p4" class="number">#4</a></div><div class="text"><h1>小姿势</h1>
+<p>关键用大标题 /滑稽，进入正文</p>
+<hr>
+<p>最近分析的很多样本都是go的，拿到样本之后放到ida里几乎什么也分析不出来，就很懵，通过后续了解，是因为ida本身是没有go的函数库的，所以我们需要导入go的函数库，是个大佬的写的ida的插件</p>
+<hr>
+<p>项目地址<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/sibears/IDAGolangHelper" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/sibears/IDAGolangHelper" rel="noopener noreferrer nofollow ugc">sibears/IDAGolangHelper</a></h3>
+<p>Set of IDA Pro scripts for parsing GoLang types information stored in compiled binary - sibears/IDAGolangHelper</p>
+</article>
+
+<div></div>
+</aside>
+<h3>使用以及安装方法</h3>
+<p><code>git clone</code>之后，将<code>GO_Utils</code>和<code>go_entry.py</code>移动到<code>ida</code>的<code>python</code>内<br>
+然后重启<code>ida</code>，<code>File——&gt;Script Command</code>，载入插件<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d5772da0237df55de449712b93907dbacede4c68.jpeg" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/d/d5772da0237df55de449712b93907dbacede4c68.jpeg" width="690"></a></div><br>
+然后点击<code>run</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/2/2d52a53e32af3ee1f17ee589c4814b9a1e87b48f.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/2/2d52a53e32af3ee1f17ee589c4814b9a1e87b48f.png" width="609"></a></div><br>
+看以上图片 ，第一步第二步是检测样本go版本，检测结果会输出到<code>OUTPUT Windows</code><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/2X/f/f6f9421834cfd2b724fc51981b6cc536033d3690.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/f/f6f9421834cfd2b724fc51981b6cc536033d3690.png" width="690"></a></div><br>
+基本就识别出来了，<code>function names</code>对应的函数名也会相应的显示出来</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-05-06 16:15</time><a href="#p5" class="number">#5</a></div><div class="text"><p>除了以上这个<code>IDAGolangHelper</code>这项目，github上还有其他类似的项目<br>
+</p><aside class="onebox">
+<header>
+
+<a href="https://github.com/strazzere/golang_loader_assist" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/strazzere/golang_loader_assist" rel="noopener noreferrer nofollow ugc">strazzere/golang_loader_assist</a></h3>
+<p>Making GO reversing easier in IDA Pro. Contribute to strazzere/golang_loader_assist development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+<br>
+<aside class="onebox">
+<header>
+
+<a href="https://github.com/0xjiayu/go_parser" rel="noopener noreferrer nofollow ugc">GitHub</a>
+</header>
+<article>
+<div class=""></div>
+<h3><a href="https://github.com/0xjiayu/go_parser" rel="noopener noreferrer nofollow ugc">0xjiayu/go_parser</a></h3>
+<p>Yet Another Golang binary parser for IDAPro. Contribute to 0xjiayu/go_parser development by creating an account on GitHub.</p>
+</article>
+
+<div></div>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-05-07 15:19</time><a href="#p6" class="number">#6</a></div><div class="text"><h1>对于go的样本分析的思路</h1>
+<h2>判断哪些是传入参数，那些是返回值</h2>
+<p>直接看函数末尾，看看有没有返回值<code>arg_xx</code>，如果有返回值，除了在末尾出现的就是传入参数</p>
+<h2>go的入口函数判断</h2>
+<p>一般情况下，我们将样本投入ida之后，分析完会自动停在一个入口函数处<br>
+对于go样本，64位的PE文件，通常会自动跳转到<code>_rt0_amd64_windows</code>处<br>
+64位的elf文件，通常会自动跳转到<code>_t0_amd64_linux</code>处<br>
+但，<code>_rt0_amd64_xxxx</code>并不是真正的go程序入口函数，因为它是go runtime的入口函数<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/604708def9b77c74ab21ea483740b0974f89af0c.jpeg" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/6/604708def9b77c74ab21ea483740b0974f89af0c.jpeg" width="452"></a></div><p></p>
+<blockquote>
+<p>什么是go runtime<br>
+我个人理解可能是调度器或者标准库，具体可以查看<br>
+<a href="https://zhuanlan.zhihu.com/p/95056679" rel="noopener noreferrer nofollow ugc">https://zhuanlan.zhihu.com/p/95056679</a></p>
+</blockquote>
+<p>真正的go程序逻辑入口是<code>main.main()</code>，但在<code>main.main()</code>函数启动之前还有个函数<code>init()</code>，它会在<code>main.main()</code>函数之前执行</p>
+<h3>init()函数特点</h3>
+<ol>
+<li>不能被其他函数调用，这里我们可以按<code>x</code>，查看交叉引用情况</li>
+<li>该函数没有输入参数和返回值</li>
+<li>每个包可能有多个<code>init</code>函数</li>
+<li>包的每个源文件可以有多个<code>init</code>函数</li>
+<li>简单理解就是，导入包依赖关系决定<code>init</code>函数执行顺序(官方解释，不同包的<code>init</code>函数，按照导入包的依赖关系决定<code>init</code>函数的执行顺序)</li>
+<li>
+<code>init</code>函数在<code>main</code>执行之前，会由<code>runtime</code>来调用</li>
+</ol>
+<hr>
+<p>前几天写了一个go 的加载过程，分析过程不明白的可以先去看一下，写的算是很详细<br>
+</p><aside class="quote">
+<div class="title"><a href="../../../t/go/4762/index.html" rel="noopener noreferrer nofollow ugc">go样本加载过程分析 逆向工程</a></div>
+<blockquote>
+    go样本加载过程分析
+descriptions
+在某一次投稿时候，审核的大佬发现我分析的偏了(其实就是菜)，分析了很多的库函数，还犯了些很有意思的错误，既然分析偏了，那就把go的加载过程好好研究一番，弄明白了，本篇文章只是站在样本分析的角度去看go的加载，更加的详细的直接看底部的引用链接。 
+加载符号表
+当我们将样本投入exeinfo或者die查壳发现是go的样本，然后在投入ida分析的时候，我们发现ida没有识别函数符号，都是sub_xxxxxx这样的函数，此时我们是没有办法分析的，我们需要加载go的符号表 
+
+项目地址
+
+
+使用以及安装方法
+git clone之后，将GO_Utils和go_entry.py移动到ida的python内 
+然后重启ida，File——&gt;Script Command，载入插件 
+ <a class="" href="../../../uploads/default/original/2X/4/48a84642940f7f2f0d884e3b400cd5f021b2e573.jpeg" title="1" rel="noopener noreferrer nofollow ugc">[1]</a> 
+然后点击run 
+ <a class="" href="../../../uploads/default/original/2X/2/2d52a53e32af3ee1f17ee589c4814b9a1e87b48f.png" title="image" rel="noopener noreferrer nofollow ugc">[image]</a> 
+看以上图片 ，第一步第二步是检测样本go版本，检测结果会输出到OUTPUT Windows 
+ <a class="" href="../../../uploads/default/original/2X/f/f6f9421834cfd2b724fc51981b6cc536033d3690.png" title="image" rel="noopener noreferrer nofollow ugc">[image]</a> 
+基本就识别出来了，function names对应的函数名也会相应的显示出来 
+类似的项目还有 
+https://…
+  </blockquote>
+</aside>
+<p></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p5">↩ 回复 #5</a></div></article><article id="p7" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(124 45% 37%)">F</span><a class="author" href="../../../archive.html?author=fujuling">fujuling</a><time class="stamp">2021-05-09 23:50</time><a href="#p7" class="number">#7</a></div><div class="text"><p>挺有道理，虽然看不懂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p8" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-03 14:05</time><a href="#p8" class="number">#8</a></div><div class="text"><h1>关于go逆向的坑</h1>
+<p>我们在使用ida去逆向东西的时候，有时候ida分析的时候会把部分代码当成数据解析，就是分布条中灰色的部分<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d4697e3a106db2b55d5f2e512025d8cfe89ecc0b.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/d/d4697e3a106db2b55d5f2e512025d8cfe89ecc0b.png" width="690"></a></div><br>
+就像图片中灰色的块，我们可以跳过去，将数据转换成db<br>
+然后再去用idagolanghelp去renamefunctions就可以正确识别了<br>
+——————<br>
+多亏大佬指点，这个坑又踩了好久</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p9" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-03 17:26</time><a href="#p9" class="number">#9</a></div><div class="text"><h1>汇编基础</h1>
+<h2>什么是栈</h2>
+<p>栈又叫做堆栈，是一种数据结构，一种结构表，是暂时存储数据的地方<br>
+详细的看百度<br>
+<a class="" href="https://baike.baidu.com/item/%E6%A0%88/12808149?fr=aladdin" rel="noopener noreferrer nofollow ugc">https://baike.baidu.com/item/栈/12808149?fr=aladdin</a></p>
+<h2>堆栈怎么用</h2>
+<p>程序运行需要在内存中产生数据，或者使用内存中的数据，但由于可用的寄存器很少，我需要把数据存放在堆栈中<br>
+程序想要高效运行就需要快速的找到存储堆栈的位置，需要一个固定的内存地址，通常叫做栈低<br>
+堆栈写入(PUSH)遵循先入后出(POP)的原则,从顶上开始写，图示如下<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/7/74e28dccfeeab90a25b42f022c4e7719562d508e.png" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/7/74e28dccfeeab90a25b42f022c4e7719562d508e.png" width="449"></a></div><br>
+这时候，如果我们函数有使用局部变量，因为局部变量都是临时存储的，这时候你每次调用都需要往内存里写，而且写完了也不会删除，就会造成内存浪费，正好对堆栈应运而生
+<h2>什么是栈平衡</h2>
+<p>官方的解释</p>
+<blockquote>
+<p>如果要返回父程序，则当我们在堆栈中进行堆栈操作的时候，一定要保证在RET这条指令之前，ESP指向的是压入的我们压入的地址</p>
+</blockquote>
+<p>大白话就是，我们比如要调用一个函数，这个函数使用堆栈来传递变量或者是函数的返回地址或者是局部变量，在函数执行到ret时候地址时必须要和ESP对应的压入地址保持一致，如果你ESP压入的地址和你ret返回的地址不一样就会导致找不到数据或者数据出错从而程序崩溃<br>
+一般我们把EBP作为堆栈的栈低，为什么把EBP作为栈低，因为EBP在程序中起着保存数据的基址的作用，但在汇编中，函数需要的数据会在运行前入栈，此时EBP就没什么意义，所以我们用它来保存栈低</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p10" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2021-06-08 15:34</time><a href="#p10" class="number">#10</a></div><div class="text"><h1>关于IDA的交叉引用(XREF)</h1>
+<p>我们经常在IDA里边，在某个函数出按<code>X</code>打开交叉引用<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/3/3317e1becd60c1cdd0a265b7b8c924ce21234193.jpeg" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/3/3317e1becd60c1cdd0a265b7b8c924ce21234193.jpeg" width="690"></a></div><br>
+<code>runtime_cgoinstall</code>就是被引用者，注释后边就是<code>CODE XREF:runtime_main+1AD↓p</code>就是引用者
+<h2>交叉引用分类</h2>
+<ul>
+<li>代码交叉引用(CODE XERF)</li>
+<li>数据交叉引用(DATA XERF)</li>
+</ul>
+<h2>关于代码交叉引用(CODE XERF)</h2>
+<p>代码交叉引用，用于表示一条指令将控制权转交给另一条指令，这种指令转交控制权的防水叫做流(flow)。<br>
+概念上说的很高大上比较落地的就是，我们在IDA中看交叉引用实际上就是看调用关系，分析它是怎么一个逻辑，去干了什么。</p>
+<h3>流分为几种</h3>
+<h5>普通流</h5>
+<p>普通流表示由一条指令到另一条指令到顺序流，简单理解就是指令默认连续执行</p>
+<h5>调用流</h5>
+<p>调用流表示当前指令会调用一个函数，字面意思就是，调用函数，跳转到某个函数<br>
+我们在上边看到的<code>CODE XREF:runtime_main+1AD↓p</code>中的后缀<code>↓p</code>就是调用，箭头向下代表被引用者的地址比引用者地址高，简单点说就是在被调用函数的后边，那个p就是procedure，箭头向下就是在被调用函数前边</p>
+<h5>跳转流</h5>
+<p>跳转流表示当前指令跳转到或者可能跳转到某个连续的位置，字面意思就是即将跳转到某个函数<br>
+如图所示，跳转流一般会有两个箭头，满足条件跳转，否则继续执行，跳转就是绿色，继续执行就是红色<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/a/a21777785c21e1c268e1b3717c38a6739818a810.jpeg" title="image" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/a/a21777785c21e1c268e1b3717c38a6739818a810.jpeg" width="690"></a></div><br>
+跳转流后缀是<code>j↓</code>，就是jump
+<h2>关于数据交叉引用(DATA XERF)</h2>
+<h3>读取交叉引用</h3>
+<p>意思就是某个地址什么时候被读取了，这个地址被读取的是某一段代码，后缀就是<code>↓r</code></p>
+<h3>写入交叉引用</h3>
+<p>意思就是某个地址什么时候被写入了，这个地址被某个函数在什么位置写入，后缀是<code>↓w</code></p>
+<h3>偏移量交叉引用</h3>
+<p>意思就是某个地址什么时候被引用了，这个地址被某个函数在什么位置引用，后缀是<code>↓o</code></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=23">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

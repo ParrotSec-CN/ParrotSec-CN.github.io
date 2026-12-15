@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>BCM94352z 蓝牙驱动问题[solvede] · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>BCM94352z 蓝牙驱动问题[solvede]</h1>
+<div class="summary">2019-09-01　·　0 条回复　·　2,822 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-09-01 23:36</time><a href="#p1" class="number">#1</a></div><div class="text"><p>无线网卡型号：BCM94352zap<br>
+不知道你们有没有使用博通网卡的，博通网卡对debIan支持很差劲，有的装完无线网卡是可以用的，但是蓝牙是不能用的，用的运气不好的wifi和蓝牙都不能用，我平时又蓝牙耳机，蓝牙设备比较多，，，，这就比较恶心了对吧，今天抽空解决一下，</p>
+<hr>
+<p>我们先grep一下，看看有没有装蓝牙驱动啥的</p>
+<pre><code>sudo dmesg | grep bluetooth
+</code></pre>
+<p>如果你看到如下图，就说明你的博通蓝牙模块有问题，缺少 <strong>Host Controller Driver</strong>这个主机控制器驱动<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/d/d34d5fd7e641c5a6cc51eedf26e1a318ada5c1cf.png" title="2019-09-01 22-28-14 创建的截图.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-09-01 22-28-14 创建的截图" loading="lazy" src="../../../uploads/default/original/2X/d/d34d5fd7e641c5a6cc51eedf26e1a318ada5c1cf.png" width="690"></a></div><br>
+我们发现第一行报了个错误，
+<pre><code>[    7.368196] bluetooth hci0: firware: failed to load brcm/BCM20702A1 -0a5c-6417.hcd (-2)
+</code></pre>
+<p>然后我们注意下这个<code>brcm/BCM20702A1</code>,我们到<code>/lib/firmware/brcm</code>下看一下，发现没有这个叫``brcm/BCM20702A1 <code>的hcd文件，通过google得知，我们可以通过BCM的github下载缺少的固件，打开这个项目然后打开brcm这个文件夹 https://github.com/winterheart/broadcom-bt-firmware/ 找到你所缺少的固件，下载并拷贝至</code> /lib/firmware/brcm```</p>
+<pre><code>sudo cp BCM20702A1-0a5c-6417.hcd /lib/firmware/brcm
+</code></pre>
+<p>然后重启</p>
+<hr>
+<p>开机后,对蓝牙模块进行解锁</p>
+<pre><code>sudo rfkill unblock bluetooth
+</code></pre>
+<p>初始化蓝牙设备</p>
+<pre><code>sudo hciconfig hci0 up
+</code></pre>
+<p>我们此时查看一下</p>
+<pre><code>hciconfig -a 
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/2X/6/67bb89ce05ac9d8a4cc4016b66a435f009f8f731.jpeg" title="image.jpg" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/6/67bb89ce05ac9d8a4cc4016b66a435f009f8f731.jpeg" width="683"></a></div><br>
+如果你发现此时顶部栏依然没有蓝牙图标不要慌，不是方法没奏效，估计是蓝牙没起来，你需要手动开启一下
+<pre><code>sudo systemctl start bluetooth.service
+</code></pre>
+<p>此时你应该就能看到顶部栏出现蓝牙图标了，连接你的蓝牙设备<br>
+<a class="photo" href="../../../uploads/default/original/2X/4/416ee7ce7d8cc854ecae36a17481972643f6b49d.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/4/416ee7ce7d8cc854ecae36a17481972643f6b49d.png" width="660"></a></p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

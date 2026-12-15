@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>SHELL实战Nginx虚拟主机（SHELL编程企业必备）笔记心得 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>SHELL实战Nginx虚拟主机（SHELL编程企业必备）笔记心得</h1>
+<div class="summary">2018-03-04　·　0 条回复　·　2,201 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-03-04 03:18</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>1.Nginx软件概念</h2>
+<ul>
+<li>Nginx一款主流的    WEB服务器 提供上浏览服务</li>
+<li>Nginx主要用于发布WEB网站  发布静态网站 例：HTML 结尾网页 静态页面</li>
+<li>互联网主流3大WEB服务器 Apache  Nginx IIS 发布 web网站</li>
+</ul>
+<h2>2.Nginx软件特点</h2>
+<ul>
+<li>高并发能力非常强 官方标称5W/s</li>
+<li>Nginx 最早作为邮件服务器 占用资源比较少  是一个轻量级Web服务器</li>
+<li>Nginx跟Apache同一级别 参数 对比Nginx的性能是Apache  至少是10倍+</li>
+<li>Nginx是一个 负载均衡 均衡后端APP   或者 后端各种服务 Nginx 担当统一的访     问入口  用户访问后端多个APP网站经过Nginx</li>
+<li>Nginx是一个 反向代理服务器 用户可以Nginx  Web服务器  Nginx将用户请求转     发至后端 后端处理完   Nginx再将数据返给用户</li>
+</ul>
+<h3>注意：</h3>
+<p><code>Nginx可以是负载均衡但必须加反向代理</code><br>
+<code>只要提供负载均衡就一定是反向代理 反向代理不一定是负载均衡</code></p>
+<ul>
+<li>Nginx默认可对后端APP 网站进行健康检查 发现问题会剔除列表</li>
+<li>Nginx支持PHP cgi 和FastCGI方式</li>
+<li>Nginx基于7层负载转发 LVS是基于4层负载转发</li>
+</ul>
+<h2>3.Nginx工作原理</h2>
+<h2>4.Nginx安装配置</h2>
+<pre><code>二进制方式安装
+    基于RPM YM 直接安装使用 也可以直接使用 无需安装
+    Nginx首选推荐源码安装 
+源码安装
+    基于GCC编译器  ./configure make make install 编译 安装 生成二进制文件
+</code></pre>
+<pre><code>        ps -ef |grep nginx #查看是否启动Nginx服务
+        ps -ef |grep Httpd #查看是否启动Httpd服务
+</code></pre>
+<p><a class="photo" href="../../../uploads/default/original/1X/da70af5c8fb181120183e29f8f3cbf5570832042.png" rel="noopener noreferrer nofollow ugc"><img alt="1" loading="lazy" src="../../../uploads/default/original/1X/da70af5c8fb181120183e29f8f3cbf5570832042.png" width="649"></a></p>
+<p>新建一个今天日期的文件夹</p>
+<pre><code> mkdir -p /data/sh/`date +%F 
+</code></pre>
+<p>下载Nginx</p>
+<pre><code>wget http://nginx.org/download/nginx-11.12.1.tar.gz
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/2703d47de0b16b25f3595db12efd425a1bfcb775.png" title="2.png" rel="noopener noreferrer nofollow ugc"><img alt="2" loading="lazy" src="../../../uploads/default/original/1X/2703d47de0b16b25f3595db12efd425a1bfcb775.png" width="690"></a></div><br>
+解压Nginx
+<pre><code>tar -zxvf nginx-11.12.1.tar.gz
+</code></pre>
+<p>接下来建议先安装以下 寄存库<br>
+因为在接下来的Nginx安装中可能会出现一些令人头疼的报错</p>
+<pre><code>yum install gcc gcc-c++ glibc glibc-devel pcre-devel pcre zlib zlib-devel-y
+</code></pre>
+<pre><code> .configure --prefix=/usr/loacal/nginx --user=hacker --group=hacker --with-http_ssl-module --with-http_geoip_module --with-http_stub-status_module
+#   -with-http_ssl_module 设置为白名单 然所有人都能够访问
+</code></pre>
+<p>出现报错<br>
+<code>错误：“./configure: error: C compiler cc is not found”</code></p>
+<p>安装GCC</p>
+<pre><code>yum install gcc     
+</code></pre>
+<pre><code>whereis gcc
+</code></pre>
+<pre><code>gcc: /usr/bin/gcc /usr/lib/gcc
+</code></pre>
+<pre><code>cd /usr/bin/
+</code></pre>
+<pre><code>ls -alh gcc
+</code></pre>
+<pre><code>gcc -&gt; gcc-4.9
+</code></pre>
+<pre><code>sudo ln -s gcc-4.9 cc
+</code></pre>
+<pre><code>CC=gcc
+</code></pre>
+<pre><code>export CC
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/ffeb9b99746659d3cbb2cd949e57e14661a3f16f.png" title="3.png" rel="noopener noreferrer nofollow ugc"><img alt="3" loading="lazy" src="../../../uploads/default/original/1X/ffeb9b99746659d3cbb2cd949e57e14661a3f16f.png" width="612"></a></div><br>
+出现报错大概是缺少PCRE库    缺少GeoIP库
+<pre><code>yum install "*PCRE*"
+</code></pre>
+<p>安装 之后<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/93b82a58d3d09ecaa04caec99d827aa167425321.png" title="4.png" rel="noopener noreferrer nofollow ugc"><img alt="4" loading="lazy" src="../../../uploads/default/original/1X/93b82a58d3d09ecaa04caec99d827aa167425321.png" width="690"></a></div>
+<pre><code>yum install "*GeoIP*"
+</code></pre>
+<p>安装 之后<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a4119058395916d64682286d469ebba0466a28ca.png" title="5.png" rel="noopener noreferrer nofollow ugc"><img alt="5" loading="lazy" src="../../../uploads/default/original/1X/a4119058395916d64682286d469ebba0466a28ca.png" width="690"></a></div><br>
+缺少的库安装完之后再次执行以下命令
+<pre><code>.configure --prefix=/usr/loacal/nginx --user=hacker --group=hacker --with-http_ssl-module --with-http_geoip_module --with-http_stub-status_module
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/0f83bf355b4602622cb60d6929d0f6b6f0787a55.png" title="6.png" rel="noopener noreferrer nofollow ugc"><img alt="6" loading="lazy" src="../../../uploads/default/original/1X/0f83bf355b4602622cb60d6929d0f6b6f0787a55.png" width="690"></a></div><br>
+注意：在安装库的时候 若是出现冲突 可以使用<code>--skip-broken</code>跳过冲突<br>
+没有报错了<br>
+那么现在可以
+<pre><code>make
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/dcdcaabd025d481059dbf2a3e103a9951a046497.png" title="7.png" rel="noopener noreferrer nofollow ugc"><img alt="7" loading="lazy" src="../../../uploads/default/original/1X/dcdcaabd025d481059dbf2a3e103a9951a046497.png" width="690"></a></div><br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/338167a1d008d0169fb9227a77451733670e5e07.png" title="8.png" rel="noopener noreferrer nofollow ugc"><img alt="8" loading="lazy" src="../../../uploads/default/original/1X/338167a1d008d0169fb9227a77451733670e5e07.png" width="681"></a></div><br>
+成功配置<br>
+现在我们来启动试试
+<pre><code>whereis nginx
+</code></pre>
+<pre><code>cd local
+</code></pre>
+<pre><code>/usr/local/nginx/sbin/nginx
+</code></pre>
+<p>出现报错了<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/1X/60a5b0d9cafac372f4c29c43d7ac3455e648d3c6.png" title="9.png" rel="noopener noreferrer nofollow ugc"><img alt="9" loading="lazy" src="../../../uploads/default/original/1X/60a5b0d9cafac372f4c29c43d7ac3455e648d3c6.png" width="690"></a></div><br>
+错误的原因是没有创建hacker这个用户，应该在服务器系统中添加hacker用户组和用户hacker
+<pre><code>/usr/sbin/groupadd -f hacker
+</code></pre>
+<pre><code>/usr/sbin/useradd -g hacker hacker
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/7272586ebb41b75d80f405998190587a92ddb9f0.png" title="10.png" rel="noopener noreferrer nofollow ugc"><img alt="10" loading="lazy" src="../../../uploads/default/original/1X/7272586ebb41b75d80f405998190587a92ddb9f0.png" width="690"></a></div><br>
+应该是启动成功了<br>
+我们ps来看一下
+<pre><code>ps -ef -|grep nginx
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/323ed30db87520e7927110e4449761be30cad37d.png" title="11.png" rel="noopener noreferrer nofollow ugc"><img alt="11" loading="lazy" src="../../../uploads/default/original/1X/323ed30db87520e7927110e4449761be30cad37d.png" width="690"></a></div><br>
+完美<br>
+只看一下80port
+<pre><code>netstat -tnpl|grep 80
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/58e0fcb1dc20bef4b84449b900509c63232c07e4.png" title="12.png" rel="noopener noreferrer nofollow ugc"><img alt="12" loading="lazy" src="../../../uploads/default/original/1X/58e0fcb1dc20bef4b84449b900509c63232c07e4.png" width="689"></a></div><br>
+我们可以试着访问一下<br>
+<div class=""><a class="photo" href="../../../uploads/default/original/1X/392755c89a07e08c7c8e05d4cbd82808d657bf0d.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/1X/392755c89a07e08c7c8e05d4cbd82808d657bf0d.png" width="690"></a></div></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>3</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

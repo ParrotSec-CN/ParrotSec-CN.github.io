@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>8822be 网卡的驱动安装方式-4.10 已经支持，此文章只适用低于4.10的老版本。 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>8822be 网卡的驱动安装方式-4.10 已经支持，此文章只适用低于4.10的老版本。</h1>
+<div class="summary">2020-02-12　·　0 条回复　·　3,172 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/c/ccbf5d6150b4b9cb448bc9b0af0a40baa810952a.jpeg" alt=""><a class="author" href="../../../archive.html?author=Ahank04">Ahank04</a><time class="stamp">2020-02-12 10:29</time><a href="#p1" class="number">#1</a></div><div class="text"><p>讲道理驱动安装好后就可以使用的。</p>
+<p>首先，假设你已经有了 <code>低于(不包含) 4.10</code> 的parrot os 和 8822be 但是在 live 中会发现网卡无法被识别，并且你的机子没有有线接口无法更新驱动。<br>
+手机终端下载一个</p>
+<pre><code>git clone https://github.com/lwfinger/rtlwifi_new.git
+</code></pre>
+<p>爱机上执行以下：</p>
+<pre><code>sudo make install 
+sudo modprobe -r rtl8822be
+sudo modprobe rtl8822be
+</code></pre>
+<pre><code>go to /lib/firmware 
+</code></pre>
+<p>看下有没有 rtw88 这个文件夹 ，如果有 里面的文件就是驱动，重命名为：rtw8822b_fw.bin<br>
+<code>重启</code><br>
+如果没有文件夹 ，新建一个。<br>
+去当前目录的  /lib/fireware/ <code>rtlwifi </code><br>
+找到 rtl8822befw.bin ，名字可能不同 复制到rtw88 重命名 重启。</p>
+<p>这个时候就可以了</p>
+<p>重启后 如果出现了wif图标i 但是机器不支持， 这一步我希望不要有。如果有情谨慎运行</p>
+<pre><code>rfkill list all
+</code></pre>
+<p>出现：</p>
+<pre><code>0: ideapad_wlan: Wireless LAN
+    Soft blocked: no
+    Hard blocked: yes
+1: ideapad_bluetooth: Bluetooth
+    Soft blocked: no
+    Hard blocked: yes
+2: hci0: Bluetooth
+    Soft blocked: no
+    Hard blocked: no
+3: phy0: Wireless LAN
+    Soft blocked: no
+    Hard blocked: no
+</code></pre>
+<p>查看是否如上所示：如果是，先把yes 改成no,然后执行如下：</p>
+<pre><code>sudo modprobe -r ideapad_laptop
+sudo echo 'blacklist ideapad_laptop' &gt; /etc/modprobe.d/blacklist_ideapad.conf 
+</code></pre>
+<p>把硬件关闭的给删了，</p>
+<p>资料来自与google 和 kali ，此情况也同样适用于kali。如果有ubuntu的驱动直接丢rtw88 文件夹里就好了。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

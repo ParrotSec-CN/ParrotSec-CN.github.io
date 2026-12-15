@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>git如何上传大于100M文件？？？[sloved] · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=19"><i class="dot" style="background:#F1592A"></i>知识分享</a></nav><h1>git如何上传大于100M文件？？？[sloved]</h1>
+<div class="summary">2019-08-25　·　0 条回复　·　2,165 次浏览　git</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-08-25 06:59</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>git如何上传大于100M文件？？？[sloved]</h1>
+<p>妈蛋研究一晚上怎么上传100mb文件，无语，本来很简单的一个问题就是传不上去玄学，最后不知道什么情况就直接传上去了，<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/980ad1f2302d26c6fcd824e7e8a3584c1f6ab868.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/9/980ad1f2302d26c6fcd824e7e8a3584c1f6ab868.png" width="549"></a></div><br>
+过程分享一下吧，，，
+<hr>
+<pre><code>echo "# xxxxxxxxxxx &gt;&gt; README.md
+git init
+git add README.md
+git commit -m "first commit"
+git remote add origin https://github.com/xxxxx/xxxxxxx.git
+git push -u origin master
+</code></pre>
+<p>这些基本操作就不用说了吧，下面进入关键步骤</p>
+<hr>
+<p>你想上传大于100MB你首先得装一个Git Large<br>
+鸟下就简单了</p>
+<pre><code>sudo apt-get install git-lfs
+</code></pre>
+<p>Mac下怎么整？直接brew</p>
+<pre><code>brew install git-lfs
+</code></pre>
+<p>装完了，咋用？？？<br>
+cd到你仓库下，初始化 git lfs,很简单</p>
+<pre><code>//track文件类型，注意这里是track文件类型，不是track你要上传到文件看好，加入你想上传一个233.mp4，那你就track "*.mp4"
+git track "*.mp4" //以上边为例track一个文件类型为mp4
+git add .gitattributes //提交 .gitattributes 信息
+</code></pre>
+<p>假如你想上传到不都是mp4，怎么办？你还想上传其他格式比如(pdf docx ppt )，继续track 你想上传的文件类型，然后commit信息，再举个例子，我想同时上传一个大于100MB的pdf和mp4</p>
+<pre><code>git track "*.mp4" 
+git add .gitattributes
+git track "*.pdf" 
+git add .gitattributes
+</code></pre>
+<p>简单的不能在简单了吧，，，，<br>
+然后就是上传文件</p>
+<pre><code>git add 233.mp4
+git lfs ls-files //这个关注一下，你执行完命令你得看看这个大于100M文件是不是在lfs控制下如果输入完显示空白你得在仔细检查一下是不是哪有错误
+git commit -m "2333"
+git push -u origin master
+</code></pre>
+<p>最后补充一下如果你不小心track错了咋整？</p>
+<pre><code>git lfs untrack "*.mp4" //你可以用untrack取消跟踪
+</code></pre>
+<p>成功上传大概这个样子<br>
+<a class="photo" href="../../../uploads/default/original/2X/1/19fec39d2c75085e02d12af26bfeec77a0e7a1ac.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/1/19fec39d2c75085e02d12af26bfeec77a0e7a1ac.png" width="648"></a><br>
+就这样，有啥问题留言就行</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=19">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

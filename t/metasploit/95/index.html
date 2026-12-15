@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Metasploit渗透框架 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>Metasploit渗透框架</h1>
+<div class="summary">2017-07-03　·　4 条回复　·　10,089 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-07-03 09:33</time><a href="#p1" class="number">#1</a></div><div class="text"><h2>如何使用Metasploit框架</h2>
+<p>//Metasploit Framework下文用msf代替<br>
+<a class="photo" href="../../../uploads/default/original/1X/e5729ba8f52e4da5059eea2f978cc6dbe6bcf74d.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/e5729ba8f52e4da5059eea2f978cc6dbe6bcf74d.png" width="323"></a></p>
+<h4>什么是msf</h4>
+<p>msf是一个强大的开源工具，它允许管理员去测试网络中存在的漏洞。</p>
+<p>A program that exploits a security problem and implements its own code is usually referred to as an exploit.//理解不了，等大神翻译</p>
+<p>对缓冲区溢出的成功攻击需要很多繁琐的工作。开发人员必须尝试偏移地址，找到包含要编码的代码的有效载荷的空间，然后在被攻击系统的内存中创建它。</p>
+<p>但是，即使对目标系统进行了微小的更改，代码也不再有效。例如，开发人员很少会在Windows的不同版本中使用一个“通用”存储地址，在那里他可以放置自己的shell code并通过缓冲区溢出来执行它。因此，在每个平台上都会出现不同的安全漏洞。</p>
+<h3>msf框架的体系结构</h3>
+<p>下面的图片显示了msf框架体系结构的示意图。模块化设计可以根据各自的需求进行框架的扩展和更改，因为已经存在的功能可以十分方便地重用。下面简要介绍各个组件。<br>
+<a class="photo" href="../../../uploads/default/original/1X/0ed3dfc02274ea463133d1e76f8c626af5966a6b.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/0ed3dfc02274ea463133d1e76f8c626af5966a6b.png" width="638"></a><br>
+<strong>Ruby扩展库(REX)</strong></p>
+<p>Ruby扩展库是框架的基本组件，它包含各种可以由底层或其他工具直接使用的类。库提供的功能包括各种网络协议的服务端和客户端程序。</p>
+<p><strong>MSF-Core</strong></p>
+<p>框架核心提供了事件处理和会话管理功能，为处理框架提供了重要的功能。</p>
+<p><strong>MSF-Base</strong></p>
+<p>框架允许更容易地访问核心，并形成外部接口。用户界面直接访问这个库。Metasploit的插件功能值得一提，它允许通过向现有组件添加新命令来灵活地扩展框架。</p>
+<h3>模块</h3>
+<p>模块中框架函数的结构允许对程序进行清晰的处理，因为模块名称也反映在程序的文件夹结构中。</p>
+<p><strong>利用模块</strong></p>
+<p>这个模块包含用于利用漏洞的程序和脚本</p>
+<p><strong>载荷</strong><br>
+这里提供了有效载荷，可以在成功地利用目标系统漏洞之后使用。有效载荷是运行在目标上的实际恶意代码。</p>
+<p><strong>编码器和空指令</strong></p>
+<p>为了使有效载荷在IDS / IPS1系统或反病毒程序下能不被发现，这些模块提供了混淆载荷的功能。</p>
+<p><strong>辅助模块</strong><br>
+辅助模块为信息检索提供各种扫描程序。其中包括登录扫描器、漏洞扫描器、网络嗅探和端口扫描器。</p>
+<h2>开始使用msf</h2>
+<p>使用msfconsole命令从Linux shell启动程序。开始:</p>
+<pre><code>msfconsole
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/a0049b10314ea5e71e6eb71de0f5c97189f76f4b.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/a0049b10314ea5e71e6eb71de0f5c97189f76f4b.png" width="690"></a></div>
+<p>如果出现错误，请遵循下面的步骤</p>
+<p>1.错误信息</p>
+<pre><code>git-compat-util.h:280:25: fatal error: openssl/ssl.h ...
+</code></pre>
+<p>解决：</p>
+<pre><code>sudo apt-get install libssl-dev
+</code></pre>
+<p>2.错误信息</p>
+<pre><code> "A database appears to be already configured, skipping initialization"
+I run msfconsole but then the connection error shows up:
+"Failed to connect to the database: could not connect to server:
+Connection refused Is the server running on host "localhost" (::1) and accepting TCP/IP connections on port 5432?
+could not connect to server: Connection refused Is the server running on host "localhost" (127.0.0.1) 
+and accepting TCP/IP connections on port 5432?"
+</code></pre>
+<p>解决：</p>
+<pre><code>grep "port =" /etc/postgresql/9.6/main/postgresql.conf
+</code></pre>
+<p>如果你看到端口不是5432，就改成5432，如果你的端口是5433，使用这条命令去升级</p>
+<pre><code>sed -i 's/\(port = \)5433/\15432/' /etc/postgresql/9.6/main/postgresql.conf
+</code></pre>
+<p>重启 postgresql 服务</p>
+<pre><code>service postgresql restart
+</code></pre>
+<p>重新初始化msf数据库</p>
+<pre><code>msfdb reinit
+</code></pre>
+<p>1.错误信息</p>
+<pre><code>fatal: Not a git repository (or any of the parent directories): .git
+</code></pre>
+<p>现在必须添加git存储库。别担心，这需要一段时间</p>
+<pre><code>git clone git://github.com/gitster/git
+</code></pre>
+<p>第二步</p>
+<pre><code>cd git
+</code></pre>
+<p>第三步</p>
+<pre><code>make
+</code></pre>
+<p>第四步</p>
+<pre><code>make install
+</code></pre>
+<p>第五步</p>
+<pre><code>git init
+</code></pre>
+<hr>
+<p>1 如果你输入</p>
+<pre><code>help show 
+</code></pre>
+<p>或者</p>
+<pre><code>help search
+</code></pre>
+<p>你会得到你需要的大量命令帮助</p>
+<h2><div class=""><a class="photo" href="../../../uploads/default/original/1X/4d97062c90045c8996bec69fc469cfa7a8f1f21c.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/4d97062c90045c8996bec69fc469cfa7a8f1f21c.png" width="519"></a></div></h2>
+<p><strong>确定一个远程主机</strong></p>
+<p>请注意正确的用法</p>
+<pre><code>db_nmap -v -sV host_or_network_to_scan
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/c1e8c41360d95aa76f53d5a64e4346f3e35fdae0.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/c1e8c41360d95aa76f53d5a64e4346f3e35fdae0.png" width="690"></a></div>
+<p>这是得到存活主机的方法.</p>
+<p>列出开放端口:</p>
+<pre><code>search port-scan
+</code></pre>
+<p>列出所有找到的主机</p>
+<pre><code>hosts
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/aef5538db7cac945a3f7c7af39d64461f489aa6b.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/aef5538db7cac945a3f7c7af39d64461f489aa6b.png" width="690"></a></div>
+<p>将这些主机添加到远程目标列表:</p>
+<pre><code>host -R
+</code></pre>
+<hr>
+<p><strong>确定漏洞，使用利用模块</strong></p>
+<p>一旦您了解了远程主机系统使用(nmap、lynix、maltego、wp - scan等)，您可以选择一个利用模块并测试它。还有一种方法可以在msfconsole中搜索各种各样的漏洞:</p>
+<pre><code>search type:exploit
+search CVE-XXXX-XXXX
+search cve:2009
+search platform:aix
+</code></pre>
+<p></p><div class=""><a class="photo" href="../../../uploads/default/original/1X/3aa44b22c16210040f31484f3bd4fe10f58b07d1.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="" loading="lazy" src="../../../uploads/default/original/1X/3aa44b22c16210040f31484f3bd4fe10f58b07d1.png" width="690"></a></div>
+<p>看一下<a href="https://www.offensive-security.com/metasploit-unleashed/msfconsole-commands/#name" rel="noopener noreferrer nofollow ugc">metasploit unleashed</a>获取更多的搜索例子</p>
+<p>从这一点开始，需要的选项根据你正在使用的利用模块改变，但是你可以得到可用的选项列表用:</p>
+<pre><code>show payloads
+</code></pre>
+<p>现在你得到了大量的payload列表</p>
+<p>在你列出目标之前，你需要选择一个利用模块，然后:</p>
+<pre><code>show targets</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2017-07-03 11:02</time><a href="#p2" class="number">#2</a></div><div class="text"><p>以下操作均在root<br>
+我想补充一下，我使用msf的正确姿势是安装完毕应先使用检查是否创建数据库</p>
+<pre><code>msfdb init
+</code></pre>
+<p>创建数据库</p>
+<p>开启msfconsole之前先打开数据库</p>
+<pre><code>msfdb start
+</code></pre>
+<p>然后</p>
+<pre><code>msfconsole</code></pre></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-02-02 15:18</time><a href="#p3" class="number">#3</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/metasploit/196/index.html" rel="noopener noreferrer nofollow ugc">Metasploit基础使用 渗透测试相关</a></div>
+<blockquote>
+    转载自
+
+<a class="" href="https://ares-x.com/2017/07/29/Metasploit%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/" rel="noopener noreferrer nofollow ugc">https://ares-x.com/2017/07/29/Metasploit基础使用/</a> 
+
+Metasploit体系框架
+
+基础库文件
+
+基础库文件位于源码根目录下的libraries目录中，包括 
+Rex //整个Metasploit框架所依赖的最基础的组件，为开发者提供基础功能支持 
+framwork-core //负责实现所有与各种类型的上层模块及插件的交互接口 
+fram…
+  </blockquote>
+</aside>
+</div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p5" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(2 45% 37%)">L</span><a class="author" href="../../../archive.html?author=liuhx">liuhx</a><time class="stamp">2019-03-30 09:32</time><a href="#p5" class="number">#5</a></div><div class="text"><p>apt 包管理器:</p>
+<p>安装</p>
+<pre><code># apt install metasploit-framework
+</code></pre>
+<p>卸载</p>
+<pre><code># apt purge metasploit-framework
+</code></pre>
+<p>最近的包长裤的msf有一些问题，安装后显示bundler版本太低，可以的话还是去官网下载安装</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/0/029a2f60775a5565f3649b4f5ffc07b1e70d0943.png" alt=""><a class="author" href="../../../archive.html?author=Doylee">Doylee</a><time class="stamp">2020-10-21 15:02</time><a href="#p7" class="number">#7</a></div><div class="text"><p>中间的那句翻译：<br>
+利用安全问题并实现自己代码的程序通常被称为利用。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

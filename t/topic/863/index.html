@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>SRCHunter一款基于python的开源扫描器 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=7"><i class="dot" style="background:#6694ec"></i>渗透测试相关</a></nav><h1>SRCHunter一款基于python的开源扫描器</h1>
+<div class="summary">2018-02-11　·　2 条回复　·　2,592 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-02-11 14:44</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>SRCHunter一款基于python的开源扫描器</h1>
+<h2>项目主页</h2>
+<p><a class="" href="https://github.com/cnnetarmy/SRCHunter" rel="noopener noreferrer nofollow ugc">https://github.com/cnnetarmy/SRCHunter</a></p>
+<h2>目前支持的功能</h2>
+<pre><code>全自动扫描: python webmain.py -a  target.com        --&gt;  baidu_site &amp;&amp; port/dir scan
+
+单目标扫描：python webmain.py -u  http://127.0.0.1  --&gt;  webscan Portscan &amp;&amp; scanDir
+
+多目标探测：python webmain.py -f  vuln_domains.txt  --&gt;  webscan not scanDir
+
+多目标扫描：python webmain.py -d  vuln_domains.txt  --&gt;  webscan Portscan &amp;&amp; scanDir
+
+C段探测：  python webmain.py -cf 192.168.1.1       --&gt;  C scan  not scanDir
+
+C段扫描：  python webmain.py -cd 192.168.1.1       --&gt;  C scan  Portscan &amp;&amp; scanDir
+</code></pre>
+<h2>运行环境</h2>
+<pre><code>python2.6.x或者python2.7.x
+</code></pre>
+<h2>依赖第三方库</h2>
+<pre><code>pip install requests[security]
+</code></pre>
+<h2>程序介绍</h2>
+<pre><code>扫描参数不区分大小写和顺序
+
+默认代理关闭
+
+随机无序扫描验证
+
+可跨平台使用
+</code></pre>
+<h2>全自动扫描</h2>
+<p>全自动扫描，默认仅加载百度搜索引擎site:target.com，生成目标池，进行部分端口扫描、敏感资产和目录扫描功能，详细同理多目标扫描</p>
+<pre><code>python webmain_debug.py -a target.com
+</code></pre>
+<pre><code>┌─[hacker@parrot]─[~/Desktop/SRCHunter-master]
+└──╼ $python webmain_debug.py -a baidu.com
+[+] Get baidu site:domain &gt; fanyi.baidu.com
+[+] Get baidu site:domain &gt; index.baidu.com
+[+] Get baidu site:domain &gt; gupiao.baidu.com
+[+] Get baidu site:domain &gt; email.baidu.com
+[+] Get baidu site:domain &gt; tieba.baidu.com
+[+] Get baidu site:domain &gt; open.duer.baidu.com
+[+] Get baidu site:domain &gt; kaoshi.baidu.com
+[+] Get baidu site:domain &gt; image.baidu.com
+[+] Get baidu site:domain &gt; ciyuanfan.baidu.com
+[+] Get baidu site:domain &gt; qiao.baidu.com
+[+] Get baidu site:domain &gt; music.baidu.com
+[+] Get baidu site:domain &gt; baijiahao.baidu.com
+[+] Get baidu site:domain &gt; wenku.baidu.com
+[+] Get baidu site:domain &gt; map.baidu.com
+[+] Get baidu site:domain &gt; zhidao.baidu.com
+[+] Get baidu site:domain &gt; rj.baidu.com
+[+] Get baidu site:domain &gt; su.baidu.com
+[+] Get baidu site:domain &gt; yuedu.baidu.com
+[+] Get baidu site:domain &gt; zp.baidu.com
+[+] Get baidu site:domain &gt; mobads.baidu.com
+[+] Get baidu site:domain &gt; lvshi.baidu.com
+[+] Get baidu site:domain &gt; baike.baidu.com
+[+] Get baidu site:domain &gt; www.youxi.baidu.com
+[+] Get baidu site:domain &gt; lbsyun.baidu.com
+[+] Get baidu site:domain &gt; jian.news.baidu.com
+[+] Get baidu site:domain &gt; qvshi.baidu.com
+[+] Get baidu site:domain &gt; kf.baijia.baidu.com
+[+] Get baidu site:domain &gt; bshop.baidu.com
+[+] Get baidu site:domain &gt; lavas.baidu.com
+[+] Get baidu site:domain &gt; ihuisheng.baidu.com
+[+] Get baidu site:domain &gt; militu.baijia.baidu.com
+[+] Get baidu site:domain &gt; alpha.baidu.com
+[+] Get baidu site:domain &gt; sales.baidu.com
+[+] Get baidu site:domain &gt; pro.fanyi.baidu.com
+[+] Get baidu site:domain &gt; auto.news.baidu.com
+[+] Get baidu site:domain &gt; rules.baidu.com
+[+] Get baidu site:domain &gt; v.baidu.com
+[+] Get baidu site:domain &gt; youxi.baidu.com
+[+] Get baidu site:domain &gt; bkso.baidu.com
+[+] Get baidu site:domain &gt; iamge.baidu.com
+HTTPSConnectionPool(host='www.baidu.com', port=443): Read timed out. (read timeout=10)
+[+] Get 40 task.
+[*] Now is scanning: http://fanyi.baidu.com
+[*] Now is scanning: http://open.duer.baidu.com
+[+] Get url2ip: 106.39.162.57
+[+] Get url2ip: 220.181.57.158
+[+] Get IP:106.39.162.57  Port:80 open
+[+] Get IP:220.181.57.158  Port:80 open
+[+] Get IP:106.39.162.57  Port:443 open
+[+] Get IP:220.181.57.158  Port:443 open
+[+] Get open ports: [80, 443]
+[+] Get open ports: [80, 443]
+[*] Scan new_url: http://fanyi.baidu.com:80
+[*] Scan new_url: http://open.duer.baidu.com:80
+[*] Now regex emails,ips,alllinks
+[+] Get title: 百度翻译,status_code: 200,content lenth: 156567
+[*] Now scan http://fanyi.baidu.com:80/static/webpage weakfile
+[+] Get http://fanyi.baidu.com:80/static/webpage/.git/config 200 15821
+[*] Now regex emails,ips,alllinks
+[+] Get title: DuerOS开放平台,status_code: 200,content lenth: 25014
+[*] Now scan http://open.duer.baidu.com:80/didp/main weakfile
+[+] Get http://open.duer.baidu.com:80/didp/main/.DS_Store 200 15821
+[*] Now scan http://open.duer.baidu.com:80/didp/message weakfile
+[*] Now scan http://fanyi.baidu.com:80/static weakfile
+[+] Get http://fanyi.baidu.com:80/static/.git/config 200 15821
+[+] Get http://open.duer.baidu.com:80/didp/message/.DS_Store 200 15821
+[*] Now scan http://open.duer.baidu.com:80/didp/news weakfile
+[+] Get http://open.duer.baidu.com:80/didp/news/.DS_Store 200 15821
+[+] Get http://open.duer.baidu.com:80/didp/news/www.zip 200 256
+</code></pre>
+<h2>单目标扫描</h2>
+<p>单目标扫描模式默认，加载敏感资产和目录扫描功能，例如：<a href="http://www.baidu.com" rel="noopener noreferrer nofollow ugc">http://www.baidu.com</a></p>
+<pre><code>python webmain_debug.py -u http://www.baidu.com
+</code></pre>
+<pre><code>┌─[hacker@parrot]─[~/Desktop/SRCHunter-master]
+└──╼ $python webmain_debug.py -u http://www.baidu.com
+[*] Now is scanning: http://www.baidu.com
+[+] Get url2ip: 119.75.216.20
+[+] Get IP:119.75.216.20  Port:80 open
+[+] Get IP:119.75.216.20  Port:443 open
+[+] Get open ports: [80, 443]
+[*] Scan new_url: http://www.baidu.com:80
+[*] Now regex emails,ips,alllinks
+[+] Get title: 百度一下，你就知道,status_code: 200,content lenth: 115078
+[*] Now scan http://www.baidu.com/cache weakfile
+[+] Get http://www.baidu.com/cache/.git/config 200 15821
+[+] Get http://www.baidu.com/cache/www.zip 200 256
+[*] Now scan http://www.baidu.com/duty weakfile
+[+] Get http://www.baidu.com/duty/.git/config 200 15821
+[+] Get http://www.baidu.com/duty/www.zip 200 256
+[*] Now scan http://www.baidu.com/cache/sethelp weakfile
+[+] Get http://www.baidu.com/cache/sethelp/.git/config 200 15821
+[*] Now scan http://www.baidu.com/more weakfile
+[+] Get http://www.baidu.com/more/.git/config 200 15821
+[+] Get http://www.baidu.com/more/www.zip 200 256
+[*] Now scan http://www.baidu.com/gaoji weakfile
+[+] Get http://www.baidu.com/gaoji/.git/config 200 15821
+[*] Now is check waf: http://www.baidu.com:80/MC41MTc1MjY1NzQ4Nzk
+[+] Get http://www.baidu.com:80/robots.txt 200 2754
+[+] Get http://www.baidu.com:80/index.htm 200 112404
+[+] Get http://www.baidu.com:80/index.html 200 112440
+[+] Get http://www.baidu.com:80/index.php 200 112522
+HTTPConnectionPool(host='www.baidu.com', port=80): Read timed out.
+[+] Get http://www.baidu.com:80/www.zip 200 256
+[+] Get http://www.baidu.com:80/wwwroot.zip 200 256
+[+] Get http://www.baidu.com:80/wwwroot.7z 200 256
+[+] Get http://www.baidu.com:80/backup.rar 200 256
+[+] Get http://www.baidu.com:80/backup.zip 200 256
+[+] Get http://www.baidu.com:80/index.7z 200 256
+[+] Get http://www.baidu.com:80/index.rar 200 256
+[+] Get http://www.baidu.com:80/web.rar 200 256
+[+] Get http://www.baidu.com:80/web.zip 200 256
+[+] Get http://www.baidu.com:80/.htaccess 200 194
+</code></pre>
+<h2>端口扫描</h2>
+<p>程序只扫11211，27017和小于10000的端口</p>
+<pre><code>python webmain_debug.py -d vuln_domains.txt
+</code></pre>
+<h2>多目标探测</h2>
+<pre><code>python webmain_debug.py -f vuln_domains.txt
+</code></pre>
+<h3>使用介绍：</h3>
+<p>快速探测，实现url转ip后，进行部分端口扫描，并且对每一个开放的端口进行存活探测，</p>
+<p>如果存活，进行getitle信息探测，小细节是加了个filter_ports，过滤掉常规端口，</p>
+<p>考虑到一种情况(旁站)，多个url解析到一个ip上，程序加了filter_ips过滤已经扫描过端口的ip，</p>
+<p>同时，如果各种非预期的情况导致扫描scheme://netloc重复，程序加入filter_urls过滤已经扫描过的任务，</p>
+<p>程序还考虑到了一种情况，即：当url传过来的是存活，而且没有扫描出开放的端口，程序会自动探测default端口的信息，</p>
+<p>包括另外一种情况，当url传过来的非存活，但是扫描出其他开放的端口，程序会自动探测相应端口的信息，</p>
+<p>程序仅端口扫描，获取目标站点title，状态码，返回值长度，包括可能存在的合法ip地址，email资产信息，</p>
+<p>但是不探测解析到内网的ip，黑名单列表如下：</p>
+<pre><code>10.x.x.x
+127.x.x.x
+172.x.x.x
+192.168.x.x
+</code></pre>
+<h2>多目标扫描</h2>
+<pre><code>python webmain_debug.py -d vuln_domains.txt
+</code></pre>
+<h3>使用介绍</h3>
+<p>与多目标探测不同的是，加入敏感资产和目录扫描，</p>
+<p>敏感资产使用常用payloads集合进行探测，加上生成的日期备份文件，程序会先判断404页面的状态，然后对payloads进行遍历探测，</p>
+<p>判断条件是返回200，且返回内容大小不等于0，且payload与404界面的返回大小差的绝对值大于5(或者直接两者返回大小不相等)，</p>
+<p>程序改版了之前的附加判断条件如果碰到waf，或者各种非预期的情况，导致跑的payloads返回大于40，这种情况程序会提示有可能碰到waf，并且返回空，</p>
+<p>进而增加探针计数器，计算结果个数，如果扫描结果很快超过25个，程序会直接结束此次扫描，节省时间，提高效率，</p>
+<p>新增加多级目录敏感资产扫描，即在原来获取网页所有超链接的前提下，进行目录分割扫描，</p>
+<p>关于结果中的Dirscan是常用payloads集合扫描和多级目录敏感资产扫描结果去重后的并集，</p>
+<p>如果出现[‘waf’]，表示常用payloads集合扫描结果达到程序设置的默认阀值，</p>
+<p>如果出现[‘more_path’]，表示多级目录敏感资产扫描结果达到程序设置的默认阀值，</p>
+<p>其他的情况，可直接点击查看验证结果，</p>
+<p>Allinks中，如果提示[more_link]，意味着页面存在10个以上的超链接，</p>
+<p>默认只显示前25个字符，直接点击，则可显示详情</p>
+<h2>C段探测</h2>
+<pre><code>python webmain_debug.py -cf 192.168.1.1
+</code></pre>
+<h3>使用介绍：</h3>
+<p>程序会判断输入ip的合法性，自动生成c段列表，其余同理多目标探测</p>
+<h2>C段扫描</h2>
+<pre><code>python webmain_debug.py -cd 192.168.1.1
+</code></pre>
+<h3>使用介绍：</h3>
+<p>与C段探测不同的是，加入敏感资产和目录扫描，其余同理多目标扫描</p>
+<h2>异常处理</h2>
+<p>总会有各种非预期的情况，导致程序产生异常告警，debug模式默认全部输出异常，正常模式不会输出，</p>
+<p>以下是关于程序扫描过程中的异常处理，主要使用write_file进行错误日志记录，</p>
+<ul>
+<li>
+<p>write_file(ip,‘portscan_error’) 记录单个目标扫描出开放90个端口以上的ip</p>
+</li>
+<li>
+<p>write_file(url,‘url2ip_error’) 记录单个目标未获取到ip的url</p>
+</li>
+<li>
+<p>write_file(url,‘output_error’) 记录保存文件时参数编码不合法的url</p>
+</li>
+</ul>
+<h2>结果保存</h2>
+<p>默认在当前目录下，新建report目录，并且根据扫描参数分别保存为html文件，</p>
+<p>关于扫描出开放的所有端口，根据扫描参数分别保存为csv文件，一些特殊端口保存为eg：mysql_3306.txt</p>
+<p>异常处理保存</p>
+<p>linux下建议使用nohup python webmain_debug.py -d targets.txt &amp;后台运行，扫描日志见nohup.out，结果同上</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2018-02-11 15:04</time><a href="#p2" class="number">#2</a></div><div class="text"><p>这个名字很厉害。。。SRCHunter 😂</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2018-02-11 15:06</time><a href="#p3" class="number">#3</a></div><div class="text"><p>哈哈哈哈  嘤嘤嘤</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p2">↩ 回复 #2</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=7">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

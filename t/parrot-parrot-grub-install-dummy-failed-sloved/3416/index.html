@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>黑苹果+Parrot双系统&amp;&amp;安装Parrot引导装不上解决办法&quot;grub-install dummy&#x27; failed&quot;[sloved] · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=5"><i class="dot" style="background:#F7941D"></i>系统安装/使用问题</a></nav><h1>黑苹果+Parrot双系统&amp;&amp;安装Parrot引导装不上解决办法&quot;grub-install dummy&#x27; failed&quot;[sloved]</h1>
+<div class="summary">2019-08-22　·　6 条回复　·　3,835 次浏览　<a class="navlink" href="#p3">✓ 查看已采纳回复</a></div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-08-22 18:42</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>黑苹果+Parrot双系统&amp;&amp;安装Parrot引导装不上解决办法"grub-install dummy’ failed"[sloved]</h1>
+<p>前两天或者说前一个月一直纠结在为什么grub-install dummy’ failed，也没弄出来，最近手动装了一边archlinux发现问题了，调整了的分区格式如下：</p>
+<pre><code>EFI 500MB
+swap 4096MB
+/   注意这个根分区格式得改一下改成JFS格式
+</code></pre>
+<p>然后在安装就不会有问题了<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/9/9c5383f0e1b8916a0b65a07a3c5bbc4ccde25c25.png" title="WX20190822-183327.png" rel="noopener noreferrer nofollow ugc"><img alt="WX20190822-183327" loading="lazy" src="../../../uploads/default/original/2X/9/9c5383f0e1b8916a0b65a07a3c5bbc4ccde25c25.png" width="690"></a></div>
+<hr>
+<p>这里顺便说一下怎么Parrot+黑苹果<br>
+我估计整个圈内也很少这么搞，装逼得听听就可以了哈哈<br>
+把EFI树贴一下，应该很好懂把</p>
+<pre><code>EFI
+├── APPLE
+│   ├── EXTENSIONS
+│   └── FIRMWARE
+├── BOOT
+│   └── BOOTX64.efi
+├── CLOVER
+│   ├── ACPI
+│   ├── CLOVERX64.efi
+│   ├── Common-patches-for-hackintosh
+│   ├── config.plist
+│   ├── drivers-Off
+│   ├── drivers64UEFI
+│   ├── kexts
+│   ├── themes
+│   └── tools
+└── parrot
+    └── grubx64.efi
+
+13 directories, 4 files
+</code></pre>
+<p>有啥问题，留言就行</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-12-13 17:07</time><a href="#p2" class="number">#2</a></div><div class="text"><p>时隔4个月，我又重装了鸟，这次经过12天日夜折腾，鸟物理机彻底弄不上了<br>
+还是老问题， “grub-install dummy’ failed”，我才大概是分区问题或者固态硬盘问题，有缘人看到此问题若有解，留下解决方案</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2019-12-15 11:50</time><span class="solved">✓ 已采纳</span><a href="#p3" class="number">#3</a></div><div class="text"><p>md，出差回来就在折腾系统，半个月，，，，，总算折腾上了，<br>
+我的硬盘有个很玄学的问题，<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/88471faa024a1dc78ed12d01f3c6a592c39d6c05.png" title="image.png" rel="noopener noreferrer nofollow ugc"><img alt="image" loading="lazy" src="../../../uploads/default/original/2X/8/88471faa024a1dc78ed12d01f3c6a592c39d6c05.png" width="507"></a></div><br>
+我猜原因可能是有两个，
+<ol>
+<li>我用PE看分区的时候发现我的分区是mbr分区，，，，卧槽，我傻眼了，</li>
+<li>可能硬盘还存在之前系统残留数据，导致引导安装不上，我就用PE直接连续低格3遍，也可能是我的硬盘比较玄学<br>
+擦，玄学的问题，弄的我都要崩溃了</li>
+</ol></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p4" class="post"><div class="posthead"><span class="av" aria-hidden="true" style="background:hsl(231 45% 37%)">T</span><a class="author" href="../../../archive.html?author=third0parties">third0parties</a><time class="stamp">2020-01-23 11:34</time><a href="#p4" class="number">#4</a></div><div class="text"><p>grub引导失败是硬盘efi里面有其他boot引导，用pe盘磁盘分区工具删除就好了。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p5" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-01-27 13:16</time><a href="#p5" class="number">#5</a></div><div class="text"><p>嗯，确实，我也是后来才发现这个问题的</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p4">↩ 回复 #4</a></div></article><article id="p6" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/c/c7c54ffd441de5d7726e64952686adf2ef37e7c2.jpeg" alt=""><a class="author" href="../../../archive.html?author=An0n7m">An0n7m</a><time class="stamp">2020-02-06 15:47</time><a href="#p6" class="number">#6</a></div><div class="text"><p>没有HiDPI黑苹果一点也不香</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>1</span></div></article><article id="p7" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/6/61b6fd75312f5e131b51c4488bd0a8d6b4699a7e.jpeg" alt=""><a class="author" href="../../../archive.html?author=StarkChristmas">StarkChristmas</a><time class="stamp">2020-02-08 21:52</time><a href="#p7" class="number">#7</a></div><div class="text"><p>有的，只是当时截图的时候是刚折腾完不久</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span><a class="navlink" href="#p6">↩ 回复 #6</a></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=5">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

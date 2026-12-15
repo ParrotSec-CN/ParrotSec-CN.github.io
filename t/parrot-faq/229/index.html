@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>Parrot常见问题-FAQ · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=15"><i class="dot" style="background:#c37ed2"></i>Parrot文档</a></nav><h1>Parrot常见问题-FAQ</h1>
+<div class="summary">2017-08-09　·　2 条回复　·　6,646 次浏览</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/6acce86d65977cbbdea477b907e96f59d7641bc0.png" alt=""><a class="author" href="../../../archive.html?author=Akira">Akira</a><time class="stamp">2017-08-09 09:55</time><a href="#p1" class="number">#1</a></div><div class="text"><h3>为什么我应该使用Parrot</h3>
+<p>渗透测试是一项耗时的工作，所以请让你的工具保持最新</p>
+<p>问我们让专业人员更容易完成那些应该通过减少时间和努力来实现自动化的任务</p>
+<h3>默认密码是什么</h3>
+<p>live模式普通用户的密码: <code>toor</code><br>
+live模式root用户的密码:<code>toor</code><br>
+树莓派的默认用户:<code>parrot</code><br>
+树莓派的默认密码:<code>parrot</code></p>
+<h3>我安装是lite版本,如何获得Parrot full中的全部工具</h3>
+<p>执行：<code>apt-get install parrot-tools-full</code></p>
+<h3>我的源文件应该是什么样的？</h3>
+<p><code>/etc/apt/sources.list</code> 应该是空的</p>
+<p><code>/etc/apt/sources.list.d/parrot.list</code>应该包含以下内容</p>
+<pre><code>deb http://mirrordirector.archive.parrotsec.org/parrot stable main contrib non-free
+#deb-src http://mirrordirector.archive.parrotsec.org/parrot stable main contrib non-free
+</code></pre>
+<p>如果你是中文用户并且<code>mirrordirector</code>没有起作用，我建议你使用清华大学的镜像源:</p>
+<pre><code>deb http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+#deb-src http://mirrors.tuna.tsinghua.edu.cn/parrot/ parrot main contrib non-free
+</code></pre>
+<h3>为什么某个工具没有安装</h3>
+<p>在工具进入我们的软件仓库之前，我们需要检查一些需求，例如:</p>
+<ul>
+<li>该工具是否在积极地维护?</li>
+<li>它有相关的文档吗?</li>
+<li>是FLOSS,FOSS还是许可允许再分配?</li>
+<li>还有其他的工具能做同样的事情吗?</li>
+<li>是否有人愿意打包并维护它?</li>
+<li>更多[…];</li>
+<li>如果答案是肯定的，我们非常乐意接受你的请求</li>
+</ul>
+<p>提交你的申请邮件列表</p>
+<h3>哪里可以提交BUG？</h3>
+<ul>
+<li>如果bug涉及到鹦鹉维护的特定软件，那么在我们的<a href="https://dev.parrotsec.org/parrot" rel="noopener noreferrer nofollow ugc">开发门户</a>上搜索这个项目并提交一个问题。</li>
+<li>如果这个bug涉及到一个没有在这里列出的软件包，那么您应该联系那个特定软件的维护者</li>
+<li>如果您不确定涉及哪些软件，或者您不知道如何联系正确的维护者，那么请在我们的<a href="https://community.parrotsec.org/" rel="noopener noreferrer nofollow ugc">社区门户</a>上联系我们</li>
+</ul>
+<h3>mysql / mariadb / postgresql默认的密码是什么</h3>
+<p>读这篇文章 <a href="../../../t/mysql-postgresql/80/index.html" rel="noopener noreferrer nofollow ugc">更改数据库密码</a></p>
+<h3>安装程序需要 CD/DVD 但是我在使用USB设备</h3>
+<p>如果出现这种情况，那么您在创建USB启动设备时做了一些非常错误的事情。</p>
+<p>这通常发生在使用不支持混合标准的软件时</p>
+<p>要解决这个问题，只需从我们的<a href="https://www.parrotsec.org/download.fx" rel="noopener noreferrer nofollow ugc">下载页面</a>下载您使用的程序和USB创建工具即可,也可以直接从<a href="https://mirrordirector.archive.parrotsec.org/parrot/misc/image-writer/" rel="noopener noreferrer nofollow ugc">这里</a>下载。</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>2</span></div></article><article id="p2" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d9399188540fe0f2bb8af6e7f62703633e142469.jpg" alt=""><a class="author" href="../../../archive.html?author=INSIDER">INSIDER</a><time class="stamp">2017-12-09 20:20</time><a href="#p2" class="number">#2</a></div><div class="text"><p>最新的树莓派默认密码是toor</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article><article id="p3" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/1X/d280b1937909f9a9f1e31b52a9ea68d4044ad28d.jpg" alt=""><a class="author" href="../../../archive.html?author=tutuhong">tutuhong</a><time class="stamp">2017-12-09 22:59</time><a href="#p3" class="number">#3</a></div><div class="text"><aside class="quote">
+<div class="title"><a href="../../../t/parrot-faq/229/index.html" rel="noopener noreferrer nofollow ugc">Akira:</a></div>
+<blockquote>
+<p>安装程序需要 CD/DVD 但是我在使用USB设备</p>
+</blockquote>
+</aside>
+<p>当我遇到这种情况的时候把U盘拔掉再重新插进去就可以了，不知道其他人是否能成功</p></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=15">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>

@@ -1,0 +1,297 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self' file:">
+<title>安装使用 suckless 的软件来接管你的桌面 · ParrotSec 中文社区</title><link rel="icon" href="../../../uploads/default/original/1X/eb84ebb9b07176c8f852466e6c8b17a1e4495f96.png"><link rel="stylesheet" href="../../../style.css"><script src="../../../base.js"></script>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.7 9.7 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c0 6.6-10 13-10 13Z"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M5 17a8 8 0 0 1-3-6c0-5 4-8 10-8s10 3.5 10 8-4 8-10 8q-1.5 0-3-.4L4 21Z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 7 14 13 14h4m-3-3 3 3-3 3M2 19h3c6 0 7-14 13-14h4m-3-3 3 3-3 3"/></symbol></svg><header class="top"><div class="wrap bar"><a class="brand" href="../../../archive.html"><img src="../../../uploads/default/original/1X/505ecd3c18e525c1e7c4433f0c0c98382d1ba53a.png" alt="">ParrotSec<span>中文社区</span></a>
+<form role="search" action="../../../archive.html"><svg aria-hidden="true"><use href="#search"/></svg><input name="q" type="search" aria-label="搜索主题、回复或作者" placeholder="搜索主题、回复或作者" autocomplete="off"></form><button class="mode" aria-label="切换到浅色"><svg aria-hidden="true"><use href="#sun"/></svg></button></div></header><main class="wrap thread"><nav class="crumbs"><a href="../../../archive.html">← 全部主题</a> / <a href="../../../archive.html?cat=6"><i class="dot" style="background:#25AAE2"></i>系统配置和定制</a></nav><h1>安装使用 suckless 的软件来接管你的桌面</h1>
+<div class="summary">2019-11-13　·　0 条回复　·　5,940 次浏览　系统配置</div><article id="p1" class="post"><div class="posthead"><img loading="lazy" class="av" src="../../../uploads/default/original/2X/7/71cea441acfe3e03d8285849048d98c8b3d215a3.png" alt=""><a class="author" href="../../../archive.html?author=luhux">luhux</a><time class="stamp">2019-11-13 13:31</time><a href="#p1" class="number">#1</a></div><div class="text"><h1>suckless 软件的使用</h1>
+<p>我是一个对使用系统有洁癖的人: 一直在追求系统的易用，简洁，可定制.<br>
+所以在这里安利一下suckless的软件</p>
+<blockquote>
+<p>高度自定义的话需要有点C语言的基础</p>
+</blockquote>
+<h1>我的桌面:</h1>
+<p>dwm + dmenu + st + slock<br>
+</p><div class=""><a class="photo" href="../../../uploads/default/original/2X/8/8958ab0c1f9715bebbd6f3bc511df7efa520086c.png" title="2019-11-13-052805_1366x768_scrot.png" rel="noopener noreferrer nofollow ugc"><img alt="2019-11-13-052805_1366x768_scrot" loading="lazy" src="../../../uploads/default/original/2X/8/8958ab0c1f9715bebbd6f3bc511df7efa520086c.png" width="690"></a></div>
+<blockquote>
+<p>st配色为官方提供的solarized补丁</p>
+</blockquote>
+<h1>dwm 简洁的平铺窗口管理器</h1>
+<p>我选择dwm的理由:</p>
+<ul>
+<li>快捷键很少: 因为许多桌面或wm的快捷键过多，容易和窗口内的软件冲突，dwm解决了这个问题</li>
+<li>易于配置:   它的代码很少很少,编辑源码可以很简单快速地配置快捷键或界面</li>
+<li>移植:       因为dwm仅仅有为数不多的依赖，所以从BSD到Linux机器，在各个支持Xorg的类Unix都可以不加修改就可以很容易的编译安装使用</li>
+<li>性能:       dwm源码很少所以它很快，在我的armv6的1Ghz树梅派上它依旧正常工作</li>
+</ul>
+<p>主页: <a href="https://dwm.suckless.org/" rel="noopener noreferrer nofollow ugc">https://dwm.suckless.org/</a></p>
+<h2>如何使用:</h2>
+<p>虽然你可以安装软件源源里面的预编译版本,但是还是建议自己编译,因为那样可以自定义它.</p>
+<h3>下载源码</h3>
+<pre><code>wget https://dl.suckless.org/dwm/dwm-6.2.tar.gz
+</code></pre>
+<h3>下载补丁 (可选)</h3>
+<p>如果你要使用一些别人已经写好的自定义的话可以下载官网的patch:</p>
+<p><a class="" href="https://dwm.suckless.org/patches/" rel="noopener noreferrer nofollow ugc">https://dwm.suckless.org/patches/</a></p>
+<h3>解压源码</h3>
+<pre><code>tar xf dwm-6.2.tar.gz
+</code></pre>
+<h3>进入解压的源码目录</h3>
+<pre><code>cd dwm-6.2/
+</code></pre>
+<h3>应用补丁 (可选)</h3>
+<pre><code>patch &lt; 补丁文件
+</code></pre>
+<h3>自定义你需要的功能</h3>
+<pre><code>vim config.mk   # 决定dwm使用什么依赖，以及dwm的安装位置
+</code></pre>
+<pre><code>vim config.def.h   # 决定dwm使用的快捷键和界面
+</code></pre>
+<h3>编译</h3>
+<pre><code>rm -rf config.h &amp;&amp; make clean &amp;&amp; make
+</code></pre>
+<p>如果没有报错的话说明编译通过</p>
+<p>常见的几个编译失败:</p>
+<p>没有安装编译需要的工具:</p>
+<pre><code>xxx : command not found
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt-get install gcc make -y
+</code></pre>
+<hr>
+<p>头文件未找到:</p>
+<pre><code> fatal error: xxx.h: No such file or directory
+  #include &lt;xxx.h&gt;
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt install apt-file -y &amp;&amp; apt-file update
+</code></pre>
+<p>使用apt-file查找需要的头文件在哪个软件包:</p>
+<pre><code>apt-file search xxx.h
+</code></pre>
+<p>查找到头文件后安装头文件</p>
+<pre><code>apt-file install xxx-dev
+</code></pre>
+<h3>安装</h3>
+<pre><code>make install
+</code></pre>
+<h3>使用</h3>
+<p>在你的xinitrc或图形登录管理器中添加dwm命令</p>
+<p>比如xinitrc中添加:</p>
+<pre><code>exec dwm
+</code></pre>
+<h1>st 小而又不简陋的的终端模拟器</h1>
+<p>我选择st的理由:</p>
+<ul>
+<li>快捷键很少: 有一些终端模拟器上默认配置许多快捷键，比如F1，造成了和终端内程序的冲突。st快捷键很少所以解决了这个问题</li>
+<li>易于配置:   编辑源码内的config.h 可以很简单快速地配置快捷键或界面</li>
+<li>性能好:     因为代码很少，所以它很快。具体使用多少性能我没有计算比较过，但是我使用st的情况下它没有卡死过。</li>
+<li>移植:       因为st仅仅有为数不多的依赖，所以从BSD到Linux机器，在各个支持Xorg的类Unix都可以不加修改就可以很容易的编译安装使用</li>
+<li>稳定:       我使用st的日子里，它从来没有出过bug或停止运行</li>
+<li>功能强大:   它有完整的24bit color支持,(许多轻量终端都没有这个特性的支持</li>
+</ul>
+<p>主页: <a href="https://st.suckless.org/" rel="noopener noreferrer nofollow ugc">https://st.suckless.org/</a></p>
+<h2>如何使用:</h2>
+<p>虽然你可以安装软件源源里面的预编译版本,但是还是建议自己编译,因为那样可以自定义它.</p>
+<h3>下载源码</h3>
+<pre><code>wget https://dl.suckless.org/st/st-0.8.2.tar.gz
+</code></pre>
+<h3>下载补丁 (可选)</h3>
+<p>如果你要使用一些别人已经写好的自定义的话可以下载官网的patch:</p>
+<p><a class="" href="https://st.suckless.org/patches/" rel="noopener noreferrer nofollow ugc">https://st.suckless.org/patches/</a></p>
+<h3>解压源码</h3>
+<pre><code>tar xf st-0.8.2.tar.gz
+</code></pre>
+<h3>进入解压的源码目录</h3>
+<pre><code>cd st-0.8.2/
+</code></pre>
+<h3>应用补丁 (可选)</h3>
+<pre><code>patch &lt; 补丁文件
+</code></pre>
+<h3>自定义你需要的功能</h3>
+<pre><code>vim config.mk   # 决定st使用什么依赖，以及st的安装位置
+</code></pre>
+<pre><code>vim config.def.h   # 决定st使用的快捷键和界面
+</code></pre>
+<h3>编译</h3>
+<pre><code>rm -rf config.h &amp;&amp; make clean &amp;&amp; make
+</code></pre>
+<p>如果没有报错的话说明编译通过</p>
+<p>常见的几个编译失败:</p>
+<p>没有安装编译需要的工具:</p>
+<pre><code>xxx : command not found
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt-get install gcc make -y
+</code></pre>
+<hr>
+<p>头文件未找到:</p>
+<pre><code> fatal error: xxx.h: No such file or directory
+  #include &lt;xxx.h&gt;
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt install apt-file -y &amp;&amp; apt-file update
+</code></pre>
+<p>使用apt-file查找需要的头文件在哪个软件包:</p>
+<pre><code>apt-file search xxx.h
+</code></pre>
+<p>查找到头文件后安装头文件</p>
+<pre><code>apt-file install xxx-dev
+</code></pre>
+<h3>安装</h3>
+<pre><code>make install
+</code></pre>
+<h3>使用</h3>
+<p>在你的桌面中绑定一个启动st的快捷键或新建一个启动器</p>
+<p>启动st的命令:</p>
+<pre><code>st
+</code></pre>
+<h1>dmenu 简洁的应用启动器</h1>
+<p>我选择dmenu的理由:</p>
+<ul>
+<li>易于配置:   编辑源码内的config.h 可以很简单快速地配置界面或功能</li>
+<li>性能好:     因为代码很少，所以它很快。</li>
+<li>移植:       因为dmenu仅仅有为数不多的依赖，所以从BSD到Linux机器，在各个支持Xorg的类Unix都可以不加修改就可以很容易的编译安装使用</li>
+<li>稳定:       我使用dmenu的日子里，它从来没有出过bug或停止运行</li>
+</ul>
+<p>主页: <a href="https://tools.suckless.org/dmenu/" rel="noopener noreferrer nofollow ugc">https://tools.suckless.org/dmenu/</a></p>
+<h2>如何使用:</h2>
+<p>虽然你可以安装软件源源里面的预编译版本,但是还是建议自己编译,因为那样可以自定义它.</p>
+<h3>下载源码</h3>
+<pre><code>wget https://dl.suckless.org/tools/dmenu-4.9.tar.gz
+</code></pre>
+<h3>下载补丁 (可选)</h3>
+<p>如果你要使用一些别人已经写好的自定义的话可以下载官网的patch:</p>
+<p><a class="" href="https://tools.suckless.org/dmenu/patches/" rel="noopener noreferrer nofollow ugc">https://tools.suckless.org/dmenu/patches/</a></p>
+<h3>解压源码</h3>
+<pre><code>tar xf dmenu-4.9.tar.gz
+</code></pre>
+<h3>进入解压的源码目录</h3>
+<pre><code>cd dmenu-4.9/
+</code></pre>
+<h3>应用补丁 (可选)</h3>
+<pre><code>patch &lt; 补丁文件
+</code></pre>
+<h3>自定义你需要的功能</h3>
+<pre><code>vim config.mk   # dmenu的安装位置
+</code></pre>
+<pre><code>vim config.def.h   # 决定使用的界面和功能
+</code></pre>
+<h3>编译</h3>
+<pre><code>rm -rf config.h &amp;&amp; make clean &amp;&amp; make
+</code></pre>
+<p>如果没有报错的话说明编译通过</p>
+<p>常见的几个编译失败:</p>
+<p>没有安装编译需要的工具:</p>
+<pre><code>xxx : command not found
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt-get install gcc make -y
+</code></pre>
+<hr>
+<p>头文件未找到:</p>
+<pre><code> fatal error: xxx.h: No such file or directory
+  #include &lt;xxx.h&gt;
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt install apt-file -y &amp;&amp; apt-file update
+</code></pre>
+<p>使用apt-file查找需要的头文件在哪个软件包:</p>
+<pre><code>apt-file search xxx.h
+</code></pre>
+<p>查找到头文件后安装头文件</p>
+<pre><code>apt-file install xxx-dev
+</code></pre>
+<h3>安装</h3>
+<pre><code>make install
+</code></pre>
+<h3>使用</h3>
+<p>在你的桌面中绑定一个启动dmenu的快捷键</p>
+<p>启动dmenu的命令:</p>
+<pre><code> dmenu_run
+</code></pre>
+<blockquote>
+<p>注意:dmenu 需要一个UTF-8的LANG环境变量否则会在输入时退出:比如设置 zh_CN.UTF-8 或 en_US.UTF-8</p>
+</blockquote>
+<h1>slock 简洁的屏幕锁</h1>
+<p>我选择slock的理由:</p>
+<ul>
+<li>性能好:     因为代码很少，所以它很快。</li>
+<li>移植:       因为slock仅仅有为数不多的依赖，所以从BSD到Linux机器，在各个支持Xorg的类Unix都可以不加修改就可以很容易的编译安装使用</li>
+<li>稳定:       我使用slock的日子里，它从来没有出过bug或停止运行</li>
+<li>安全:       因为它功能很少，所以会避免一些安全问题</li>
+</ul>
+<p>主页: <a href="https://tools.suckless.org/slock/" rel="noopener noreferrer nofollow ugc">https://tools.suckless.org/slock/</a></p>
+<h2>如何使用:</h2>
+<p>虽然你可以安装软件源源里面的预编译版本,但是还是建议自己编译,因为那样可以自定义它.</p>
+<h3>下载源码</h3>
+<pre><code>wget https://dl.suckless.org/tools/slock-1.4.tar.gz
+</code></pre>
+<h3>下载补丁 (可选)</h3>
+<p>如果你要使用一些别人已经写好的自定义的话可以下载官网的patch:</p>
+<p><a class="" href="https://tools.suckless.org/slock/patches/" rel="noopener noreferrer nofollow ugc">https://tools.suckless.org/slock/patches/</a></p>
+<h3>解压源码</h3>
+<pre><code>tar xf slock-1.4.tar.gz
+</code></pre>
+<h3>进入解压的源码目录</h3>
+<pre><code>cd slock-1.4/
+</code></pre>
+<h3>应用补丁 (可选)</h3>
+<pre><code>patch &lt; 补丁文件
+</code></pre>
+<h3>自定义你需要的功能</h3>
+<pre><code>vim config.mk   # slock的安装位置
+</code></pre>
+<pre><code>vim config.def.h   # 决定使用的界面和功能
+</code></pre>
+<h3>编译</h3>
+<pre><code>rm -rf config.h &amp;&amp; make clean &amp;&amp; make
+</code></pre>
+<p>如果没有报错的话说明编译通过</p>
+<p>常见的几个编译失败:</p>
+<p>没有安装编译需要的工具:</p>
+<pre><code>xxx : command not found
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt-get install gcc make -y
+</code></pre>
+<hr>
+<p>头文件未找到:</p>
+<pre><code> fatal error: xxx.h: No such file or directory
+  #include &lt;xxx.h&gt;
+</code></pre>
+<p>解决:</p>
+<p>Debian 系:</p>
+<pre><code>apt install apt-file -y &amp;&amp; apt-file update
+</code></pre>
+<p>使用apt-file查找需要的头文件在哪个软件包:</p>
+<pre><code>apt-file search xxx.h
+</code></pre>
+<p>查找到头文件后安装头文件</p>
+<pre><code>apt-file install xxx-dev
+</code></pre>
+<h3>安装</h3>
+<pre><code>make install
+</code></pre>
+<h3>使用</h3>
+<p>在你的桌面中绑定一个启动slock的快捷键</p>
+<p>启动slock的命令:</p>
+<pre><code> slock
+</code></pre>
+<blockquote>
+<p>如果要解除slock的话请输入账户的密码</p>
+</blockquote></div><div class="actions"><span><svg aria-hidden="true"><use href="#heart"/></svg>0</span></div></article>
+<nav class="prevnext"><a href="../../../archive.html?cat=6">← 返回板块</a><a href="#p1">回到首帖 ↑</a></nav></main>
+<dialog aria-label="查看原图"><img alt=""><a target="_blank" rel="noopener">打开原图 ↗</a><button>关闭</button></dialog><footer class="wrap foot"><a href="../../../index.html">parrotsec-cn.org　·　2017 — 2026</a><a href="../../../all.html">主题总目</a><a href="https://github.com/ParrotSec-CN" rel="noopener noreferrer">GitHub ↗</a></footer></body></html>
