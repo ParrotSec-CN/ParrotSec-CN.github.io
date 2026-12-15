@@ -21,3 +21,5 @@ dialog{border:0;background:none;padding:0;max-width:98vw;max-height:98vh;overflo
 .bar form{min-width:0}.layout,.toolbar,.filters,.tabset{min-width:0}
 @media(max-width:370px){.filters{gap:3px}.filters select{min-width:0;max-width:34%;padding:5px 3px}.shuffle{padding-left:5px}.bar input::placeholder{font-size:11px}}
 @media(max-width:370px){.bar form{padding:0 5px}.bar input::placeholder{font-size:10px}.bar{gap:5px}.bar input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}}
+.text a.attachment{overflow-wrap:anywhere;font-weight:500}
+.text a.attachment::before{content:"↓";display:inline-block;margin-right:.3em;font-weight:600}

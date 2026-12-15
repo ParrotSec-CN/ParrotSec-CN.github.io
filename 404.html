@@ -1,7 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>查找原帖 · ParrotSec 中文社区</title><body style="background:#050d19;color:#edf4fb;font:17px/1.9 sans-serif;margin:12vh 8%"><h1>ParrotSec 中文社区</h1><p>这个链接没有对应的公开存档。</p><a style="color:#55e3d2" href="/archive.html">回到社区存档 →</a>
 <script>
+const downloads={"/uploads/default/original/1X/91e6f250c33938a3e8fd34e0f6dc80da20649d60.txt":"/attachments/151/Key.txt","/uploads/default/original/1X/23b3225595c0426180e5c4db7d323fd8175f1364.gz":"/attachments/157/parrot-conky.tar.gz","/uploads/default/original/1X/f70d2e118483f400f860c34ee1761c340bc94ad1.sh":"/attachments/578/parrot-install.sh.txt","/uploads/default/original/1X/4003f2f4a0dad21a92094ee55e34f2853b403838.torrent":"/attachments/672/Parrot-home-3.10.1_i386.iso.torrent","/uploads/default/original/1X/822ee5ce24883ef11bed83a5a073b9c9eec63364.torrent":"/attachments/672/Parrot-security-3.10.1_amd64.iso.torrent","/uploads/default/original/1X/92db0c99c7d21ed438753de12fc4243ed1c251fc.torrent":"/attachments/672/Parrot-security-3.10.1_i386.iso.torrent","/uploads/default/original/1X/78a3ac8bdb420d3d2775dba5cea3db5127a1db3f.torrent":"/attachments/672/Parrot-home-3.10.1_amd64.iso.torrent","/uploads/default/original/2X/3/319809648413d609091b674b3732895c73c09c4a.py":"/attachments/1842/netease-music.py.txt","/uploads/default/original/2X/a/a32733d1b6bc4c4cfc9c0eaa0ef79e1a71a12700.xz":"/attachments/2765/my_cdda_example.cast.xz","/uploads/short-url/vtMkPQeFh4KIo5f3mvbAa864N2d.xlsx":"/attachments/4166/CoreXY-购物清单.xlsx","/uploads/short-url/lhAQCN4sY0xnYkMFzSsNbyW1qom":"/attachments/4166/CoreXY-亚克力切割图.zip","/uploads/short-url/6zhdXtbEb7NSmFG1yy4HmcR6fJU":"/attachments/4166/CoreXY-打印件.zip","/uploads/short-url/ccMfIEr1qproaj4mkWHwjPy9Amn":"/attachments/4166/CoreXY-整机模型.stl"}
 const segments=location.pathname.split('/').filter(Boolean)
-if(segments[0]==='c'){
+if(downloads[location.pathname]){
+ location.replace(downloads[location.pathname])
+}else if(segments[0]==='c'){
  const category=segments.at(-1)
  location.replace('/archive.html'+(/^\d+$/.test(category)?'?cat='+category:''))
 }else if(segments[0]==='t'){

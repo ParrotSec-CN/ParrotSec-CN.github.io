@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+
+import requests
+import subprocess
+
+API_URL = "http://127.0.0.1:3000"
+DOWNLOAD_PATH = "~/Music/"
+
+#####
+def main_menu():
+    print('''Netease Player ''')
+    print('''1. Search Music by name''')
+    print('''2. Play and Download Music by id''')
+    print('''3. Download a playlist by id''')
+    print('''0. Exit''')
+    select = int_input()
+    if select == 1:
+        search_cli_main()
+    if select == 2:
+        play_and_download_music_by_userinput_id()
+    if select == 3:
+        download_a_playlist_main()
+    if select == 0:
+        exit(0)
+    return main_menu()
+
+#####
+
+###
+def int_input():
+    try:
+        num = int(input("Enter NUMBER:"))
+        return num
+    except ValueError:
+        return int_input()
+
+def str_input():
+    string = str(input("Enter String:"))
+    return string
+###
+########
+
+def http_get_json(url):
+    r = requests.get(url)
+    data = r.json()
+    return data
+
+def http_download_file(url, download_path):
+    if url == None:
+        return None
+    else:
+        r = requests.get(url, stream=True)
+        if r.status_code == 200:
+            with open(download_path, 'wb') as f:
+                for chunk in r.iter_content(chunk_size=10240):
+                    f.write(chunk)
+                else:
+                    None
+                    return 0
+        else:
+            return 1
+
+##########
+
+##########
+
+def song_search_by_name(music_name):
+    url = API_URL + "/search?keywords={}".format(music_name)
+    json_data = http_get_json(url)
+    list_song = json_data['result']['songs']
+    return list_song
+
+def get_mp3_url_by_id(music_id):
+    url = API_URL + "/music/url?id={}".format(music_id)
+    json_data = http_get_json(url)
+    music_mp3_url = json_data['data'][0]['url']
+    return music_mp3_url
+
+def get_song_name_by_id(music_id):
+    url = API_URL + "/song/detail?ids={}".format(music_id)
+    json_data = http_get_json(url)
+    if len(json_data['songs']) == 0:
+        return "null"
+    else:
+        song_name = json_data['songs'][0]['name']
+    return song_name
+
+def download_mp3_by_id(music_id):
+    mp3_url = get_mp3_url_by_id(music_id)
+    mp3_name = format_filename(get_song_name_by_id(music_id))
+    full_path = r"{}{}{} {}.mp3".format(DOWNLOAD_PATH, "/", mp3_name, music_id)
+    if http_download_file(mp3_url, full_path) == 0:
+        print("DOWNLOAD SUCCESS")
+        return 0
+    else:
+        print("DWONLOAD FAIL")
+        return 1
+
+def play_mp3_by_id(music_id):
+    mp3_url = get_mp3_url_by_id(music_id)
+    command = "mpg123 '{}'".format(mp3_url)
+    subprocess.getoutput(command)
+    return 0
+
+def get_song_id_list_by_playlist_id(playlist_id):
+    url = API_URL + "/playlist/detail?id={}".format(playlist_id)
+    json_data = http_get_json(url)
+    json_data = json_data['playlist']['trackIds']
+    id_list = []
+    for item in json_data:
+        id_list.append(item['id'])
+    return id_list
+
+def download_a_playlist(playlist_id):
+    id_list = get_song_id_list_by_playlist_id(playlist_id)
+    for song_id in id_list:
+        download_mp3_by_id(song_id)
+    return None
+
+#############
+
+
+
+########
+def printer_song_list(song_info_list, music_name_p=True):
+    if music_name_p:
+        title_name = "Name"
+    title_id = "ID"
+    title = "%10s\t%10s" % (title_id, title_name)
+    print(title)
+    for song_item in song_info_list:
+        music_id = song_item['id']
+        if music_name_p:
+            music_name = song_item['name']
+        else:
+            music_name = ""
+        print("%10s\t%10s" % (music_id,music_name))
+    return 0
+
+########
+
+#####
+def format_filename(filename_string):
+    bad_string = ['/']
+    for x in bad_string:
+        filename_string = filename_string.replace(x,'')
+    return filename_string
+        
+
+#####
+####
+def user_input_search_song():
+    print('''Please Enter Music Name''')
+    input_music_name = str_input()
+    song_info_list = song_search_by_name(input_music_name)
+    printer_song_list(song_info_list)
+
+def user_input_select_id():
+    print('''Please Enter Music ID''')
+    input_id = int_input()
+    return input_id
+
+def play_and_download_music_by_userinput_id():
+    music_user_input_id = user_input_select_id()
+    print("Play the Music?[y/n]")
+    play_p = str_input()
+    if play_p == 'y':
+        play_mp3_by_id(music_user_input_id)
+    print("Download the Music?[y/n]")
+    download_p = str_input()
+    if download_p == 'y':
+        download_mp3_by_id(music_user_input_id)
+    return None
+
+def search_cli_main():
+    user_input_search_song()
+    play_and_download_music_by_userinput_id()
+
+def user_input_playlist_id():
+    print('''Please Enter Playlist ID''')
+    input_id = int_input()
+    return input_id
+
+def download_a_playlist_main():
+    playlist_user_input_id = user_input_playlist_id()
+    download_a_playlist(playlist_user_input_id)
+
+####
+
+
+main_menu()
