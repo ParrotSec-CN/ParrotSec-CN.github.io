@@ -72,7 +72,6 @@ html:has(#farewell[open]) {overflow:hidden}
 #farewell article {font-size:clamp(17px,2.5vw,19px);line-height:1.95;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
 #farewell p {margin:0 0 1.25em;orphans:2;widows:2}
 #farewell .domain {white-space:nowrap}
-#farewell article p:nth-child(2) {text-wrap:balance}
 #farewell strong {color:var(--pine);font-weight:700}
 #farewell .signature {text-align:right;color:var(--pine);margin:2.6em 0 1.8em;font-size:.95em}
 #farewell .ps {color:#635a4d;font-size:.91em}
