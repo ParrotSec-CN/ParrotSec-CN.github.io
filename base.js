@@ -1,6 +1,6 @@
 try {document.documentElement.dataset.theme = localStorage.getItem('parrot-theme') || 'dark'} catch {}
 document.addEventListener('DOMContentLoaded',()=>{
- const $=s=>document.querySelector(s), mode=$('.mode'), dialog=$('dialog')
+ const $=s=>document.querySelector(s), mode=$('.mode'), dialog=$('dialog[aria-label="查看原图"]')
  function theme(){
    const dark=document.documentElement.dataset.theme!=='light'
    mode.title=dark?'切换到浅色':'切换到深色'

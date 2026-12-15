@@ -1,0 +1,97 @@
+html:has(#farewell[open]) {overflow:hidden}
+#farewell {
+  color-scheme:light;
+  --pine:#15493f;
+  --line:#cdc1ad;
+  --inset:clamp(24px,6vw,76px);
+  position:fixed;
+  inset:0;
+  width:min(830px,92vw);
+  height:min(88vh,1060px);
+  height:min(88dvh,1060px);
+  max-width:none;
+  max-height:none;
+  margin:auto;
+  padding:0;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(#fffdf8c9,#fffdf8c9),url(paper.webp) center top / 1650px auto;
+  box-shadow:0 20px 85px #17140852;
+  color:#312c25;
+  font:17px/1.5 "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+  overflow:hidden;
+  -webkit-text-size-adjust:100%;
+}
+#farewell[open] {display:flex;flex-direction:column}
+#farewell::backdrop {background:#161e1c9c;backdrop-filter:blur(5px)}
+#farewell .letter-bar {
+  display:flex;
+  gap:1em;
+  align-items:center;
+  color:var(--pine);
+  padding:12px 0;
+  margin:0 var(--inset);
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+  flex:none;
+}
+#farewell .letter-years {margin-left:auto;font-size:.93em;font-weight:400}
+#farewell button {
+  position:static;
+  border:0;
+  color:var(--pine);
+  background:transparent;
+  padding:0;
+  font:inherit;
+  cursor:pointer;
+  min-height:44px;
+}
+#farewell .letter-bar button {
+  width:44px;
+  border-radius:50%;
+  margin-right:-10px;
+  font:300 30px/1 system-ui,sans-serif;
+}
+#farewell button:hover {background:#15493f0c}
+#farewell button:focus-visible {outline:2px solid var(--pine);outline-offset:1px}
+#farewell .letter-scroll {
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:0 var(--inset) 34px;
+  scrollbar-width:thin;
+  scrollbar-color:#bfaf97 transparent;
+  outline-offset:-3px;
+}
+#farewell h2 {
+  margin:1.1em 0 .9em;
+  line-height:1.35;
+  letter-spacing:.05em;
+  font-size:clamp(24px,5vw,36px);
+  color:#28231e;
+}
+#farewell article {font-size:clamp(17px,2.5vw,19px);line-height:1.95;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
+#farewell p {margin:0 0 1.25em;orphans:2;widows:2}
+#farewell .domain {white-space:nowrap}
+#farewell article p:nth-child(2) {text-wrap:balance}
+#farewell strong {color:var(--pine);font-weight:700}
+#farewell .signature {text-align:right;color:var(--pine);margin:2.6em 0 1.8em;font-size:.95em}
+#farewell .ps {color:#635a4d;font-size:.91em}
+#farewell .finish {width:100%;border-radius:0;border-top:1px solid var(--line);margin-top:1em;padding:1em 0}
+#farewell ::selection {color:#153c34;background:#d4e5d6}
+@media(max-width:650px){
+  #farewell {--inset:5.4vw;width:94vw;height:92vh;height:92dvh}
+  #farewell .letter-bar {padding:5px 0;font-size:15px;gap:8px}
+  #farewell .letter-years {font-size:12px}
+  #farewell article {line-height:1.85}
+  #farewell .signature {font-size:clamp(14px,4vw,16px)}
+}
+@media(max-width:370px){
+  #farewell .letter-years {display:none}
+  #farewell .letter-bar button {margin-left:auto}
+}
+@media print{
+  body:has(#farewell[open]) > :not(#farewell) {display:none}
+  #farewell[open],#farewell .letter-scroll {display:block;position:static;overflow:visible;width:100%;height:auto;max-height:none;background:white;box-shadow:none;padding:0}
+  #farewell button {display:none}
+  #farewell article {font-size:12pt;line-height:1.7}
+}

@@ -33,7 +33,7 @@ main {
   min-height: 100svh;
   padding: clamp(28px,6vh,80px) 4.5vw;
 }
-dialog {
+.welcome {
   position:relative;
   margin:0;
   padding:0;
@@ -119,7 +119,7 @@ footer {margin-top:3.6cqw;border-top:1px solid var(--line)}
 #letter:hover {color:#8e552f}
 @media (max-width:790px) {
   main {padding:22px 4vw}
-  dialog {width:min(100%,470px);grid-template-columns:100%;border-radius:12px}
+  .welcome {width:min(100%,470px);grid-template-columns:100%;border-radius:12px}
   picture {height:clamp(158px,min(61cqw,31svh),280px)}
   picture img {object-position:center 94%}
   .page {padding:clamp(20px,6cqw,28px) 7cqw}
@@ -148,10 +148,10 @@ footer {margin-top:3.6cqw;border-top:1px solid var(--line)}
   #letter:hover .arrow {transform:none}
 }
 </style>
-</head>
+<link rel="stylesheet" href="letter.css"></head>
 <body>
 <main>
-  <dialog open aria-labelledby="brand title" aria-describedby="message">
+  <section class="welcome" aria-labelledby="brand title" aria-describedby="message">
     <picture>
       <source media="(max-width:790px)" srcset="autumn-wide.webp">
       <img src="autumn.webp" alt="夕阳照进宿舍，Alienware 17 R3 的屏幕上还亮着那只折纸鹦鹉。桌上放着黑色 FILCO 87 键侧刻键盘，旁边的玻璃烟灰缸里有几个烟头。" fetchpriority="high">
@@ -173,14 +173,39 @@ footer {margin-top:3.6cqw;border-top:1px solid var(--line)}
         </a>
       </nav>
       <footer>
-        <a id="letter" href="letter.html">
+        <a id="letter" aria-controls="farewell" aria-haspopup="dialog" href="letter.html">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="1.5"/><path d="m2.5 6 9.5 7 9.5-7"/></svg>
           来自站长的告别信
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
         </a>
       </footer>
     </div>
-  </dialog>
+  </section>
 </main>
+<dialog id="farewell" aria-labelledby="letter-title">
+  <div class="letter-bar">
+    <span>ParrotSec 中文社区</span>
+    <span class="letter-years">2017 — 2026</span>
+    <button type="button" aria-label="关闭告别信" autofocus>×</button>
+  </div>
+  <div class="letter-scroll" tabindex="0" aria-label="信件正文">
+    <h2 id="letter-title">来自站长的告别信</h2>
+    <article>
+<p>各位曾经来过 <span class="domain">parrotsec-cn.org</span> 的朋友：</p>
+<p>这封信在心里压了很久，今天终于静下心来写完，正式和大家、也和 <span class="domain">parrotsec-cn.org</span> 道个别。</p>
+<p>2017 年搭起这个社区和 GitHub 组织的时候，我还在读大二。那会儿刚一脚踏进安全圈子，正跟着教程学 Kali，无意间撞见了 Parrot OS——界面利落，透着股当年觉得酷毙了的极客气。翻遍中文互联网，发现相关资料少得可怜，连个专门坐下来聊聊的地方都没有。学生时代总有一股不管不顾的执行力，想着既然没人做，不如自己试试，于是现学着买域名、租服务器、把 Discourse 跑起来，一点点拼出了这个小小的中文角落。</p>
+<p>如今回望，把站点架起来这件事本身，远不如后来遇见的人珍贵。这个小站能一路运转这么多年，首先要特别感谢 <strong>Aveline</strong> 以及 <strong>misaka.io</strong>（当年的 ZeptoVM）慷慨提供的服务器资源支持——对那时还在念书的我来说，这份雪中送炭的托底实在太重要了。</p>
+<p>同样想郑重记下并致谢的，是这几年撑起社区血肉的每一位老朋友：一直陪着忙前忙后、把大家聚在一起的 <strong>情书</strong>，尽心帮着打理站务的“狗管理” <strong>Trans（Transs）</strong>；从建站初期就笔耕不辍、写下大量硬核文档和教程、又总不厌其烦替新手排雷解惑的 <strong>HexChristmas（StarkChristmas）</strong>、<strong>Gray.Ad（TrojanAZhen）</strong>、<strong>lee</strong>、<strong>luhux（liuhx）</strong>、<strong>乱世（Doylee）</strong>，以及 <strong>tutuhong</strong>、<strong>Sephiroth</strong>、<strong>hero141lc</strong>、<strong>sakura</strong>、<strong>Grey</strong>、<strong>nananna</strong>、<strong>epicccal</strong>……是你们一篇篇手打的指南和一条条认真的回复，让这里真正成了能让人学到东西的地方。还有 <strong>肥宅（Aizizhu）</strong>、<strong>iRe</strong>，以及所有在深夜陪着水群、插科打诨、把群聊和闲聊区搅得热热闹闹的群友，和更多没能一一念出名字的老面孔。屏幕两端素未谋面，却一起熬过了那么多排查报错又说说笑笑的晚上，成了我大学时光里最鲜亮的一段回忆。</p>
+<p>后来毕业、步入职场，生活逐渐被工作和现实填满。说实话，也不全是因为忙——我自己也越来越懒了，不再像学生时代那样热衷社交和水群，甚至渐渐提不起劲再去手把手替新手答疑。一方面确实没了当年的余力和耐性，另一方面也越发觉得，很多问题自己动手查资料、踩坑啃明白，比别人直接递答案更有意义。就这样，对社区疏于照顾，运营也就慢慢停滞了。看着页面一天天冷清下来，心里多少还是带着点愧疚，总觉得欠当初在这里留下足迹的大家一个正式的交代。</p>
+<p>不过冷静下来看，社区的安静也顺应了时代的变化。这几年安全工具链愈发成熟，每个人几乎都打磨出了最顺手的个人工作流，Linux 发行版的选择也空前丰富。回过头看，像 Parrot 或 Kali 这种把一堆工具打包集成的旧时代系统，在如今的安全环境里，确实已经不再具备当年那种不可替代的独特性了。它们陪我们这一代人完成了启蒙，现在也算体面退场。</p>
+<p>这阵子我已经把整站内容做完了静态归档备份，替那些年认真写下的文字和对话留一份底稿。即便如今各自散落在不同的城市与岗位，当年聊得热火朝天的许多人早已没了联系，只要想起那段一起摸索的日子，心里依然是暖的。</p>
+<p>谢谢你们陪 <span class="domain">parrotsec-cn.org</span> 走过这一程。愿每一位曾经到访过这里的朋友，在各自的工作流与生活里一切顺遂，常遇新风景。</p>
+<p class="signature"><span class="domain">parrotsec-cn.org</span> 站长 · AresX (Akira)</p>
+<p class="ps">P.S. 没错，我越来越懒了，甚至连这封告别信都是 AI 写的。</p>
+    </article>
+    <button type="button" class="finish">收起这封信</button>
+  </div>
+</dialog>
+<script src="letter.js"></script>
 </body>
 </html>
